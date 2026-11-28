@@ -518,6 +518,9 @@ a release after its date and commit, so the tool compares the dates. It checks t
 A new KytyPS5-Native can change its options, the files in its archive or its GPU helper. So a new pin also needs a
 look at what changed, and a try on the board.
 
+**Install** puts in the pinned release. The version manager also lists KytyPS5-Native's other releases and its
+nightly builds, each checked against the SHA-256 GitHub publishes. None of those is tried on the board.
+
 The PPSSPP, PCSX2 and RPCS3 Managers and Mesh Shaders each pin one release. For PCSX2, that is a nightly. PCSX2 keeps
 its nightlies on GitHub. The pin is `VERSION` or `LANDMARK` in the app's `emulator.py`, and `DIRECTMESH` in
 `apps/mesh/bc250-mesh-shaders.sh`. RPCS3's `emulator.py` also holds the size of the pinned AppImage (`SIZE`). By that
@@ -646,12 +649,12 @@ as its `AppInfo`.
 | `card` | `CardWindow`, the template of a small window, with the header's two symbols and rows of five even places |
 | `action_tab` | `ActionTab`, the last tab of a `QTabWidget` as a button, such as Start game in the game managers. A click acts, and the open page stays open |
 | `log_page` | `LogPage`, the View logs tab of a game manager. Two radio buttons choose the app's log or `emulator.log` beside it, which the run wrapper writes. Clear logs empties the log shown |
-| `gamelog.sh` | The emulator log of a game manager's run wrapper. The wrapper sources it and ends with `gamelog_run`. It writes the game's build, board, game, controllers, displays and memory before the start. After the end it writes the exit code, the time the game ran and the system log's crashes. Every line has its time and a level |
+| `gamelog.sh` | The emulator log of a game manager's run wrapper. The wrapper sources it and ends with `gamelog_run`. It writes the game's build, board, game, controllers, displays and memory before the start. After the end it writes the exit code, the time the game ran and the system log's crashes. Every line has its time and a level. KytyPS5-Native's error report, from `--- Error ---` to its source line, is ERROR as a whole |
 | `settings` | `open_settings(info)` at each app's existing file, geometry helpers, `SettingsStore` (typed defaults) | board-test's `AppSettings` |
 | `help` | `HelpView`. The content stays in the app | upscaler |
 | `updates` | `latest_release()`, `UpdateStatus` and `UpdateChecker`. `latest_release()` takes a tag prefix for the per-app tags. It follows GitHub's release pages from the newest one, until a page holds the prefix, since other releases can fill the first page. The class `UpdateChecker` runs any job off the GUI thread | upscaler + governor |
 | `builds` | Several builds of an emulator side by side, for the game managers' version manager. Each build is in a folder of its own with a `build.json`. The link `current` points to the one in use. The function `install()` checks a build against its SHA-256, which is GitHub's digest or a pinned one. The module also holds `use()`, `delete()`, `add_custom()`, `replaced()`, `github_builds()` and `github_latest()`. The last two give a repository's builds with GitHub's SHA-256 |
-| `builds_dialog` | `BuildsDialog`, the version manager's window, and `fill_menu()`, the menu of a manager's version pill. The window's Installed column has Use, Delete and Add. Its Download column has Refresh and Download. The tested build is marked Tested |
+| `builds_dialog` | `BuildsDialog`, the version manager's window, and `fill_menu()`, the menu of a manager's version pill. The window's Installed column has Use, Delete and Add. Its Download column has Refresh and Download. The tested build is marked Tested. A manager whose emulator is a folder of files passes `custom`, `custom_filter` and `add_custom`, as KytyPS5 Manager does for its `.tar.gz` |
 | `platform` | The XDG folders. Its functions are `xdg_open()`, `launch_in_terminal()`, `show_in_folder()` and `private()`. `launch_in_terminal()` takes an exit file the caller can watch. The function `private()` gives a path or a text with the home folder as `~`, never the user's name. `applog.setup(private=True)` applies it to every line of a log | the bisect GUIs' `terminal.py` |
 | `steam` | Steam's folders and users, `installed()`, `with_steam_closed()`, `shortcuts.vdf` and the shortcuts' artwork in `grid/`. The function `shortcut_number()` gives a shortcut's number in Steam's file, and `play_url()` the address that starts it. The function `signed_in()` says whether Steam runs and is signed in, from its connection log. `steam_environment()` gives the environment Steam starts with, without the SDL values of our controller readers. It uses the standard library only | consoles |
 | `steam_art` | `draw_icon_art()`, which draws a shortcut's four pictures from an app's icon, in the icon's color | consoles |
