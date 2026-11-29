@@ -1,3 +1,7 @@
+Changelog: 29-11-2026 17:19:18
+
+Release 4.13.0.
+
 Changelog: 29-11-2026 15:08:22
 
 Fixed. An unexpected error in the check for a newer DirectMesh release no longer leaves the window looking for one.
