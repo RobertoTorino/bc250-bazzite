@@ -1,3 +1,7 @@
+Changelog: 29-11-2026 21:20:06
+
+Release 31.0.0. Pins bc250-check-v5.0.0, bc250-quickfix-v1.15.0, bc250-gpu-v0.9.0, bc250-upscaler-v6.0.0, bc250-compute-v2.4.0, bc250-cores-v3.0.0, bc250-acpi-v0.7.0, bc250-overlay-v5.0.0, bc250-bios-v4.13.0, bc250-ace-v4.13.0, bc250-mesh-v4.14.0, bc250-vram-v6.0.0, bc250-fan-v4.13.0, bc250-cec-v4.13.0, bc250-sftp-v5.0.0, bc250-turing-v2.13.0, bc250-webcam-v2.13.0, bc250-controller-v2.13.0, bc250-rpcs3-v9.0.0, bc250-consoles-v5.13.0, bc250-clb-v4.13.0, bc250-shadps4-v9.0.0, bc250-datstation-v6.13.0, bc250-ppsspp-v7.0.0, bc250-pcsx2-v9.0.0, bc250-vita3k-v7.0.0, bc250-xenia-v7.0.0, bc250-ssd-v4.0.0, bc250-btpair-v2.13.0, bc250-kytyps5-v0.6.0.
+
 Changelog: 29-11-2026 20:21:26
 
 Fixed. The PlayStation News symbol opens DatStation on its PS News page now.
