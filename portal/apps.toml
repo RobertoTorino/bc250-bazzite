@@ -36,8 +36,8 @@
 [apps.check]
 name = "BC-250 Board Test"
 summary = "Read-only diagnostics, stress test and benchmarks. Always installed."
-tag = "bc250-check-v5.0.0"
-sha256 = "ed5a17141313c59de4706ed5533ed452746deaa5c5d48dd206e6c3ed24771e2c"
+tag = "bc250-check-v5.0.1"
+sha256 = ""
 required = true
 changes_board = false
 category = "sustainable"
@@ -49,8 +49,8 @@ launch = [["Open", "~/.local/bin/bc250-board-test"]]
 [apps.gpu]
 name = "BC-250 GPU Manager"
 summary = "Manage the cyan-skillfish GPU governor, with tuning, safe points, profiles and backups."
-tag = "bc250-gpu-v0.9.0"
-sha256 = "ac4f718f3e43e2ebe32054c6571b593a86c8f2219e19b9a98ff2c73998c02de8"
+tag = "bc250-gpu-v0.9.1"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -89,8 +89,8 @@ launch = [["Open", "~/.local/bin/bc250-upscaler"]]
 [apps.compute]
 name = "BC-250 CU Unlock"
 summary = "Tell bad CUs apart from an unstable CU unlock, and apply a tested unlock."
-tag = "bc250-compute-v2.4.0"
-sha256 = "0d17ed9dc2e0183edcd649767a9570ce520ee6885da6a2889f7f7de22062c6be"
+tag = "bc250-compute-v2.4.1"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -114,8 +114,8 @@ launch = [["Open", "~/.local/bin/bc250-bisect-gui"]]
 [apps.cores]
 name = "BC-250 Core Unlock"
 summary = "Tell bad CPU cores apart from an unstable core unlock, before you persist the 8C/16T unlock."
-tag = "bc250-cores-v3.0.0"
-sha256 = "f956a52abb16a90c99f3a8e0ba28a8e5e04d4f69216af8b51bff15c3377cd5e1"
+tag = "bc250-cores-v3.0.1"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -138,8 +138,8 @@ launch = [["Open", "~/.local/bin/bc250-cores-bisect-gui"]]
 [apps.acpi]
 name = "BC-250 Persistent ACPI"
 summary = "CPU C-states and frequency scaling through a persistent ACPI override (GRUB early initrd)."
-tag = "bc250-acpi-v0.7.0"
-sha256 = "027b0f003072d7c21f07be2da008c68cd5b357bad4640d9008be68d5c68478d8"
+tag = "bc250-acpi-v0.7.1"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -230,8 +230,8 @@ launch = [["Open", "~/.local/bin/bc250-mesh-shaders"]]
 [apps.vram]
 name = "BC-250 Memory Manager"
 summary = "The VRAM split in CMOS, with the GTT, TTM limit and swap layout that go with it."
-tag = "bc250-vram-v6.0.0"
-sha256 = "2b94fa6c752222617beff600f84e67a6fafedfba5663cf617418355fad2701de"
+tag = "bc250-vram-v6.0.1"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -266,8 +266,8 @@ launch = [["Open", "~/.local/bin/bc250-memory-manager"]]
 [apps.fan]
 name = "BC-250 Fan Control"
 summary = "The fans, and a thermal guard that warns, cools and shuts down cleanly at a critical temperature."
-tag = "bc250-fan-v4.13.0"
-sha256 = "e45feee13ab7353bbad21bbef6bee482b23d56d80500403cfe4b8121bcbbb89a"
+tag = "bc250-fan-v4.13.1"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -410,8 +410,8 @@ launch = [["Open", "~/.local/bin/bc250-shadps4-manager"]]
 name = "Bazzite DatStation"
 short = "DatStation"
 summary = "PlayStation quiz, console history, system versions, region codes, user guides and news, with your scores."
-tag = "bc250-datstation-v6.13.0"
-sha256 = "c3b57d641460f948c95ef14f50d1c4367578e0c7eb3ca9cf5679bf4d339812ad"
+tag = "bc250-datstation-v6.13.1"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
