@@ -1,3 +1,14 @@
+Changelog: 29-11-2026 19:21:31
+
+Added. Four round symbols beside the portal's name, after the orange Beta and the i (owner, 29-11-2026). The book
+opens the wiki, and the name itself no longer does. The globe opens the suite's website. The newspaper opens a
+PlayStation News window with the PlayStation Blog's latest posts, as DatStation's PS News page. The portal carries a
+copy of DatStation's news.py for it, so it works without DatStation. The clock opens a Changelog window with the
+Added, Fixed and Breaking entries of the portal and of each installed app. It turns orange after a portal or app
+update until it is opened. The version beside the name is gone. The i shows it now, with the release's date and time
+from the CHANGELOG. The i is as large as the new symbols. The wiki's Portal chapter, the Portal Tour page and the
+tour's script name the symbols.
+
 Changelog: 29-11-2026 17:19:19
 
 Release 30.0.0. Pins bc250-check-v4.14.0, bc250-quickfix-v1.14.0, bc250-upscaler-v5.12.0, bc250-overlay-v4.12.0, bc250-bios-v4.12.0, bc250-ace-v4.12.0, bc250-mesh-v4.13.0, bc250-vram-v5.6.0, bc250-fan-v4.12.0, bc250-cec-v4.12.0, bc250-sftp-v4.12.0, bc250-turing-v2.12.0, bc250-webcam-v2.12.0, bc250-controller-v2.12.0, bc250-rpcs3-v8.0.0, bc250-consoles-v5.12.0, bc250-clb-v4.12.0, bc250-shadps4-v8.0.0, bc250-datstation-v6.12.0, bc250-ppsspp-v6.0.0, bc250-pcsx2-v8.0.0, bc250-vita3k-v6.0.0, bc250-xenia-v6.0.0, bc250-ssd-v3.13.0, bc250-btpair-v2.12.0, bc250-password-v1.12.0, bc250-kytyps5-v0.5.0.

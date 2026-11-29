@@ -84,6 +84,7 @@ import tempfile
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path, PurePath
 
 from PyQt6.QtCore import QCoreApplication, QEvent, QProcess, QTimer, Qt, QUrl, pyqtSignal
@@ -93,7 +94,7 @@ from PyQt6.QtGui import (
 from PyQt6.QtWidgets import (
     QAbstractButton, QAbstractSpinBox, QApplication, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QGridLayout,
     QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QPushButton, QSlider, QTabBar,
-    QSystemTrayIcon, QTextEdit, QVBoxLayout, QWidget, QWidgetAction,
+    QSystemTrayIcon, QTextBrowser, QTextEdit, QVBoxLayout, QWidget, QWidgetAction,
 )
 
 from bc250_core import SUITE_MANUAL_URL, __version__ as CORE_VERSION, upstream
@@ -105,11 +106,11 @@ from bc250_core.app import switch_theme
 from bc250_core.widgets import Pill, current_theme
 
 from . import audio, batteries, desktop_icons, glyphs, keyboard, kwin, music, pointer, shortcuts, status, sysinfo, tour
-from . import wallpaper, weather
+from . import changelog, news, wallpaper, weather
 from .bigpicture import INTRO_BANNER, UPDATE_BANNER, BigPicture, HeaderPill, Intro, SymbolButton
 from .gamepad import TOUCH_SPEED, Gamepad
 from .looks import VEIL
-from . import APP_ICONS, APP_ID, APP_NAME, INFO, STAGE, STAGE_NOTE, __version__
+from . import APP_ICONS, APP_ID, APP_NAME, INFO, ROOT, STAGE, STAGE_NOTE, __version__
 from .manifest import CATEGORIES, AppEntry
 from .portal_update import PortalUpdate
 
@@ -157,6 +158,8 @@ MUSIC_KEY = "portal/music"
 CLOCK_KEYS = ("portal/clock_hours", "portal/clock_seconds", "portal/clock_zone")
 PLACE_KEY = "portal/weather_place"
 TOUCH_KEY = "portal/touchpad_speed"
+CHANGELOG_KEY = "portal/changelog_seen"   # the portal and its apps when the changelog was last opened (changelog.py)
+WEBSITE_URL = "https://robertotorino.github.io/bc250-suite/"     # the suite's website (owner, 29-11-2026)
 TOUCH_SPEEDS = (50, 75, 100, 125, 150)    # % of gamepad.TOUCH_SPEED: the Touchpad pill's steps, a click the next
 # The Settings page: a short line beside each pill (Icons on Desktop, Sound, the music and its track, the theme, the
 # wallpaper, the clock, the weather)
@@ -489,6 +492,106 @@ class PlaceDialog(QDialog):
         super().done(result)
 
 
+class NewsDialog(QDialog):
+    """The PlayStation News (owner, 29-11-2026), as DatStation's PS News page shows it: the latest PlayStation.Blog
+    posts, loaded off the GUI thread, each a link to the post, and the Upcoming Games and New Releases pages. Only
+    PlayStation's own links open (news.allowed)."""
+
+    def __init__(self, opener: Callable[[str], object], parent: QWidget | None = None):
+        super().__init__(parent)
+        self.setWindowTitle(f"{APP_NAME}: PlayStation News")
+        self.opener = opener
+        layout = QVBoxLayout(self)
+        self.view = QTextBrowser()
+        self.view.setOpenLinks(False)
+        self.view.anchorClicked.connect(lambda url: self.open_url(url.toString()))
+        layout.addWidget(self.view, 1)
+        self.note = QLabel()
+        self.note.setWordWrap(True)
+        self.note.setStyleSheet(f"color:{muted(current_theme())};")
+        layout.addWidget(self.note)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        self.upcoming_button = buttons.addButton("Upcoming Games", QDialogButtonBox.ButtonRole.ActionRole)
+        self.upcoming_button.setToolTip(news.UPCOMING_URL)
+        self.upcoming_button.clicked.connect(lambda: self.open_url(news.UPCOMING_URL))
+        self.releases_button = buttons.addButton("New Releases", QDialogButtonBox.ButtonRole.ActionRole)
+        self.releases_button.setToolTip(news.NEW_RELEASES_URL)
+        self.releases_button.clicked.connect(lambda: self.open_url(news.NEW_RELEASES_URL))
+        self.refresh_button = buttons.addButton("Refresh", QDialogButtonBox.ButtonRole.ActionRole)
+        self.refresh_button.setToolTip("Load the news again.")
+        self.refresh_button.clicked.connect(self.load)
+        buttons.rejected.connect(self.close)
+        layout.addWidget(buttons)
+        self.job = UpdateChecker(self)
+        self.job.finished.connect(self._loaded)
+        self.job.failed.connect(lambda error: self._loaded(news.NewsError(failure_text(error))))
+        self.resize(760, 640)
+
+    def load(self) -> None:
+        def ask() -> list[news.NewsItem] | news.NewsError:
+            try:
+                return news.load(INFO.user_agent)
+            except news.NewsError as exc:
+                return exc
+        if self.job.start(ask):
+            self.refresh_button.setEnabled(False)
+            self.note.setText("Loading the news from the PlayStation Blog…")
+
+    def _loaded(self, result: object) -> None:
+        self.refresh_button.setEnabled(True)
+        if isinstance(result, news.NewsError):
+            self.note.setText(f"{result} The news needs an internet connection. Refresh tries again.")
+            return
+        items = list(result or [])
+        self.view.setHtml(news_html(items, datetime.now(timezone.utc)))
+        self.note.setText(f"{len(items)} post{'s' if len(items) != 1 else ''} from the PlayStation Blog." if items else
+                          "The PlayStation Blog has no posts.")
+
+    def open_url(self, url: str) -> None:
+        if news.allowed(url):
+            self.opener(url)
+
+    def done(self, result: int) -> None:  # Qt override: the loading stops with the window
+        self.job.stop(2000)
+        super().done(result)
+
+
+def news_html(items: list[news.NewsItem], now: datetime) -> str:
+    """The news window's text: each post's title as a link, its date under it."""
+    return "".join(f"<p><a href='{escape(item.link, quote=True)}'>{escape(item.title)}</a><br>"
+                   f"<span style='color:{muted(current_theme())};'>{escape(news.format_date(item.published, now))}"
+                   "</span></p>" for item in items)
+
+
+class ChangelogDialog(QDialog):
+    """The changelog (owner, 29-11-2026): the Added, Fixed and Breaking entries of the portal and of each installed
+    app, the portal first, then the apps with the newest change first."""
+
+    def __init__(self, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.setWindowTitle(f"{APP_NAME}: Changelog")
+        layout = QVBoxLayout(self)
+        self.view = QTextBrowser()
+        layout.addWidget(self.view, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(self.close)
+        layout.addWidget(buttons)
+        self.resize(820, 680)
+
+    def fill(self, sections: list[tuple[str, list[changelog.Entry]]]) -> None:
+        """A heading per part, *sections* in their order, each with its entries."""
+        grey = muted(current_theme())
+        parts = []
+        for title, entries in sections:
+            parts.append(f"<h2>{escape(title)}</h2>")
+            for entry in entries:
+                kind, _, rest = entry.text.partition(" ")
+                body = "<br><br>".join(escape(part) for part in rest.split("\n\n"))
+                parts.append(f"<p><span style='color:{grey};'>{escape(entry.stamp)}</span><br>"
+                             f"<b>{escape(kind)}</b> {body}</p>")
+        self.view.setHtml("".join(parts))
+
+
 PORTAL_TOUR_URL = SUITE_MANUAL_URL + "portal-tour/"     # the wiki's Portal Tour page
 PORTAL_TOUR_VIDEO_URL = SUITE_MANUAL_URL + "videos/portal-tour.mp4"     # its video, which the portal plays itself
 
@@ -573,13 +676,18 @@ class MainWindow(QMainWindow):
         self.tile_entries = [tile for entry in entries for tile in entry.tiles()]
         self.by_key = {entry.key: entry for entry in entries}
         self.states: dict[str, AppState] = {tile.tile: AppState(tile) for tile in self.tile_entries}
-        self.big = BigPicture(self.tile_entries, CATEGORIES, CATEGORY_HINTS, __version__, STAGE, STAGE_NOTE)
+        self.big = BigPicture(self.tile_entries, CATEGORIES, CATEGORY_HINTS, STAGE, STAGE_NOTE)
         self.big.set_veil(self.transparency())
         self.big.open_requested.connect(self._open_tile)
         self.big.menu_requested.connect(self._tile_menu)
         self.big.update_requested.connect(self._tile_update)
         self.big.update_banner.clicked.connect(self.portal_update_action)
         self.big.wiki_requested.connect(self.open_wiki)
+        self.big.website_requested.connect(self.open_website)
+        self.big.news_requested.connect(self.show_news)
+        self.big.changelog_requested.connect(self.show_changelog)
+        self.news_window: NewsDialog | None = None
+        self.changelog_window: ChangelogDialog | None = None
         self.big.tour_requested.connect(self.open_tour)
         self.big.weather_requested.connect(self.open_weather)
         self.big.bar.currentChanged.connect(self._category_changed)
@@ -598,7 +706,9 @@ class MainWindow(QMainWindow):
         source = ("Development: apps install from the local checkout " + str(sources.checkout) if sources.local
                   else "Apps are installed from the releases pinned by this portal version and verified using checksums.")
         self.source_text = source
-        self.big.set_about(f"<p><b>{APP_NAME} {__version__}</b> · core {CORE_VERSION}"
+        released = changelog.release_stamp(changelog.read(ROOT / "CHANGELOG"), __version__)
+        self.big.set_about(f"<p><b>{APP_NAME} {__version__}</b>" + (f" · {released}" if released else "")
+                           + f" · core {CORE_VERSION}"
                            + (f"<br>{escape(STAGE_NOTE)}" if STAGE else "") + f"</p><p>{escape(source)}</p>")
 
         # The title row's red button: a restart into a portal installed while this one runs (a newer portal release
@@ -833,6 +943,7 @@ class MainWindow(QMainWindow):
         self.show_counts()
         self.check_installed()
         self.show_update_banner()
+        self.big.changelog_button.set_marked(self.changelog_new())
 
     def tile_states(self, entry: AppEntry) -> list[AppState]:
         """The states of an app's tiles: its own, or one per quickfix."""
@@ -1266,8 +1377,53 @@ class MainWindow(QMainWindow):
 
     @staticmethod
     def open_wiki() -> None:
-        """The wiki's home page, from a click on the portal's name."""
+        """The wiki's home page, from the book beside the title."""
         QDesktopServices.openUrl(QUrl(SUITE_MANUAL_URL))
+
+    @staticmethod
+    def open_website() -> None:
+        """The suite's website, from the globe beside the title."""
+        QDesktopServices.openUrl(QUrl(WEBSITE_URL))
+
+    def show_news(self) -> None:
+        """The PlayStation News, loaded again each time the window opens; one window at a time."""
+        if self.news_window is None:
+            self.news_window = NewsDialog(lambda url: QDesktopServices.openUrl(QUrl(url)), self)
+        self.news_window.load()
+        self.news_window.show()
+        self.news_window.raise_()
+        self.news_window.activateWindow()
+
+    def changelog_sections(self) -> list[tuple[str, list[changelog.Entry]]]:
+        """The portal's changes, then each installed app's, from the release folder the portal kept for it; an app
+        without such a folder (installed with the portal itself, or by hand) has none to show."""
+        apps = []
+        for key, record in self.records.tags().items():
+            entry = self.by_key.get(key)
+            if entry is None or not record or not is_installed(entry):
+                continue
+            folder = self.sources.work / (f"local-{key}" if is_local(record) else record)
+            entries = changelog.changes(changelog.read(folder / "CHANGELOG"))
+            if entries:
+                apps.append((entry.name, entries))
+        apps.sort(key=lambda section: section[1][0].when, reverse=True)
+        return [(APP_NAME, changelog.changes(changelog.read(ROOT / "CHANGELOG"))), *apps]
+
+    def changelog_new(self) -> bool:
+        """Whether the portal or an app was updated since the changelog was last opened (also before it ever was)."""
+        return self.settings.value(CHANGELOG_KEY, "", type=str) != changelog.fingerprint(__version__,
+                                                                                         self.records.tags())
+
+    def show_changelog(self) -> None:
+        """The changelog window, read again each time it opens; its symbol is no longer orange."""
+        if self.changelog_window is None:
+            self.changelog_window = ChangelogDialog(self)
+        self.changelog_window.fill(self.changelog_sections())
+        self.settings.setValue(CHANGELOG_KEY, changelog.fingerprint(__version__, self.records.tags()))
+        self.big.changelog_button.set_marked(False)
+        self.changelog_window.show()
+        self.changelog_window.raise_()
+        self.changelog_window.activateWindow()
 
     def open_tour(self) -> None:
         """The Portal Tour, played over the portal (tour.py), from a click on the suite's icon; its sound follows
