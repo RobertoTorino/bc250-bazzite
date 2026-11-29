@@ -19,7 +19,7 @@ none.
 - The suite's icon, as large as a tile's. Click it to watch the [Portal Tour](portal-tour.md) over the whole screen.
   **A** or Space pauses the tour, and **B** or Esc closes it. Without a connection, the tour opens in the browser.
 - The suite's name, with the **Beta** stage in orange.
-- Five round symbols beside the name, described below.
+- Four white symbols beside the name, described below.
 - A line that says in a few words what the open category is for.
 - **☰ Settings** at the top right, then **– Minimize** and **✕ Exit** in the corner. **– Minimize** hides the
   portal in the system tray. **✕ Exit** closes the portal.
@@ -60,17 +60,13 @@ these:
 
 The line at the bottom says what the keys and the controller's buttons do.
 
-**Beside the name** are five round symbols:
+**Beside the name** are four white symbols:
 
 - **i**: the portal's version with the date and time of its release, the core's version, and where the apps
   install from
 - **Wiki** (a book): opens this wiki in the browser
 - **Website** (a globe): opens the suite's website in the browser
-- **PlayStation News** (a newspaper): opens DatStation on its PS News page
 - **Changelog** (a clock): opens the changelog window
-
-The newspaper needs DatStation. It is grayed out while DatStation is not installed. When DatStation is open
-already, the newspaper brings it to the front on its PS News page.
 
 The changelog window lists what changed in the portal and in each installed app. It shows the entries that start
 with Added, Fixed or Breaking. The portal comes first, then the apps, the one with the newest change first. An app

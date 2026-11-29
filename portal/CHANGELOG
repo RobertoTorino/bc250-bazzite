@@ -1,3 +1,11 @@
+Changelog: 29-11-2026 23:30:09
+
+Fixed. The title row drops the PlayStation News symbol, so DatStation's PS News page no longer opens from the portal.
+The "i", the book, the globe and the clock are white symbols with no disc, each drawing as large as the disc was.
+Under the mouse or with the focus, a symbol is framed in the theme's outline. The clock itself turns orange after an update.
+The Sustainable tab and its apps' tiles show the category's new icon, a teal board.
+The Portal page and DatStation's wiki chapter no longer name the newspaper. The Portal Tour's script no longer shows it.
+
 Changelog: 29-11-2026 21:20:06
 
 Release 31.0.0. Pins bc250-check-v5.0.0, bc250-quickfix-v1.15.0, bc250-gpu-v0.9.0, bc250-upscaler-v6.0.0, bc250-compute-v2.4.0, bc250-cores-v3.0.0, bc250-acpi-v0.7.0, bc250-overlay-v5.0.0, bc250-bios-v4.13.0, bc250-ace-v4.13.0, bc250-mesh-v4.14.0, bc250-vram-v6.0.0, bc250-fan-v4.13.0, bc250-cec-v4.13.0, bc250-sftp-v5.0.0, bc250-turing-v2.13.0, bc250-webcam-v2.13.0, bc250-controller-v2.13.0, bc250-rpcs3-v9.0.0, bc250-consoles-v5.13.0, bc250-clb-v4.13.0, bc250-shadps4-v9.0.0, bc250-datstation-v6.13.0, bc250-ppsspp-v7.0.0, bc250-pcsx2-v9.0.0, bc250-vita3k-v7.0.0, bc250-xenia-v7.0.0, bc250-ssd-v4.0.0, bc250-btpair-v2.13.0, bc250-kytyps5-v0.6.0.
