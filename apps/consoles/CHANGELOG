@@ -21,12 +21,11 @@ Release 5.10.1.
 
 Changelog: 28-11-2026 18:19:45
 
-Fixed. The console address's placeholder writes "e.g.," with its comma, as the PS5 suite's twin does (owner,
-28-11-2026: the spelling pass).
+Fixed. The console address's placeholder writes "e.g.," with its comma, as the PS5 suite's twin does (the spelling pass).
 
 Changelog: 28-11-2026 18:12:28
 
-Fixed. The window text and messages got a spelling and language pass in American English (owner, 28-11-2026). The
+Fixed. The window text and messages got a spelling and language pass in American English. The
 message when a console does not answer now says "(see the wiki)" instead of "(see the manual)", since the
 rest-mode settings are in the wiki. No wrong fact was found.
 
@@ -40,7 +39,7 @@ Release 5.9.3.
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The comments and texts that name an emulator manager use its new name, such as BC-250 PCSX2 Manager (owner, 28-11-2026).
+Fixed. The comments and texts that name an emulator manager use its new name, such as BC-250 PCSX2 Manager.
 
 Changelog: 27-11-2026 19:44:37
 
@@ -174,17 +173,16 @@ Release 3.1.2.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-consoles-v<x.y.z> (owner, 15-11-2026: the
+Fixed. The app looks for its newer releases under the suite's tags, bc250-consoles-v<x.y.z> (the
 BC250 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -203,7 +201,7 @@ Release 3.1.1.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The app has the Gaming category's new icon (owner, 13-11-2026): the Bazzite Console Suite's silver controller
+Fixed. The app has the Gaming category's new icon: the Bazzite Console Suite's silver controller
 with the blue light, instead of the gray metal one; its window, its menu entry and Desktop icon, and the portal's
 tile show it.
 
@@ -213,7 +211,7 @@ Release 3.1.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does (owner, 12-11-2026: inside the apps the Escape key exits the
+Added. Escape closes the window, as its close button does (inside the apps the Escape key exits the
 app, as it exits the portal): a key the window takes for itself comes first, a dialog and a menu keep their own
 Escape, and a window that is busy still asks before it closes. A controller's B does not close this app, as it does
 the others: the controller is the game's while a console streams, and the controller test's. The stream's window keeps
@@ -226,7 +224,7 @@ Release 3.0.4.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Gaming category's new icon (owner, 12-11-2026): a gray metal controller instead of the red
+Fixed. The app has the Gaming category's new icon: a gray metal controller instead of the red
 one; its window, its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 11-11-2026 23:06:24
@@ -235,7 +233,7 @@ Release 3.0.3.
 
 Changelog: 11-11-2026 21:04:02
 
-Fixed. Console Link is now called BC-250 PS Remote Play (owner, 11-11-2026): the window's header and title, the
+Fixed. Console Link is now called BC-250 PS Remote Play: the window's header and title, the
 About text, the app menu and Desktop entry (its generic name PS Remote Play), install.sh's messages, the first line of
 a stream's statistics and the message when a Steam shortcut's launcher is missing. Only the shown name changed: the
 app ID, the launcher (bc250-console-link), the package, the settings and the registered consoles stay as they were,
@@ -249,8 +247,8 @@ Release 3.0.2.
 
 Changelog: 11-11-2026 19:26:21
 
-Fixed. The app has the Gaming category's new icon (owner, 11-11-2026): a red, see-through controller, on a
-transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0, owner, 11-11-2026).
+Fixed. The app has the Gaming category's new icon: a red, see-through controller, on a
+transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0).
 
 Changelog: 10-11-2026 02:13:33
 
@@ -280,8 +278,7 @@ Release 2.2.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the app's blue; a focused text field too.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the app's blue; a focused text field too.
 
 Changelog: 05-11-2026 03:50:19
 
@@ -327,7 +324,7 @@ Release 1.17.1.
 Changelog: 28-10-2026 13:58:20
 
 Fixed. The Disclaimer of the README and of the manual chapter (MANUAL.md) is the one every part of Nexus has, word for
-word (owner, 28-10-2026: all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
+word (all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
 shorter wording. Nothing else changes.
 
 Changelog: 28-10-2026 12:34:13
@@ -412,7 +409,7 @@ Release 1.5.0.
 
 Changelog: 20-10-2026 10:31:32
 
-Added. The window is built like the other gaming apps again, the shadPS4 Manager's layout (owner, 20-10-2026): the
+Added. The window is built like the other gaming apps again, the shadPS4 Manager's layout: the
 gaming blue #0A55B0 of the app's icon in place of the gold of its former icon (style.py, the shadPS4 Manager's style
 sheet: blue table headers, outlines and step numbers), Settings… as a button at the top right instead of a box
 among the status boxes, and four numbered steps with their buttons on the right, all the same size: 1 Find (the
@@ -442,8 +439,8 @@ Release 1.1.2.
 Changelog: 17-10-2026 10:54:05
 
 Fixed. The app's folder in the suite is apps/consoles (was apps/console-link) and its package is consoles_link
-(was bc250_console_link): the suite's naming convention (owner, 17-10-2026), a short folder name and a package
-without the BC-250 prefix; both names are the owner's. With the folder go its key in the portal, its chapter of
+(was bc250_console_link): the suite's naming convention, a short folder name and a package
+without the BC-250 prefix. With the folder go its key in the portal, its chapter of
 the wiki (apps/consoles/), its installer test and its release tags: consoles-v<x.y.z> from the next release on,
 which is also what the app's update check looks for and what the release workflow builds the native wheel for.
 The installed app keeps its name, its launcher bc250-console-link, its environment, its settings, its consoles,
@@ -460,14 +457,13 @@ Changelog: 17-10-2026 04:45:45
 Fixed. The wiki chapter has a section Wi-Fi or cable: ten minutes of the same game streamed once over Ethernet and
 once over a USB Wi-Fi 6 stick, measured on 17-10-2026 with 1.1.1 and a PS4 Pro, side by side (frames lost, the
 gaps between packets, sound, decoding, controller, CPU), and what a player can expect from a good Wi-Fi link: the
-cable's equal, with the occasional hiccup that the recovery holds through. Asked for by the owner as the verified
-test (17-10-2026).
+cable's equal, with the occasional hiccup that the recovery holds through. It is the verified test (17-10-2026).
 
 Changelog: 17-10-2026 04:02:03
 
 Fixed. The list of registered consoles is titled "Select a registered console" instead of "Registered consoles":
 the buttons below it (Wake, Test session, Test stream, Stream, Rest mode and the rest) stay grayed out until a
-console is selected, and the old title did not say so (owner, 17-10-2026). The wiki chapter says it too.
+console is selected, and the old title did not say so. The wiki chapter says it too.
 
 Changelog: 16-10-2026 12:51:06
 
@@ -484,7 +480,7 @@ Release 1.1.0.
 
 Changelog: 16-10-2026 05:03:33
 
-Added. The app takes the gold of its icon (owner, 16-10-2026), in a new style.py: the header's boxes and the
+Added. The app takes the gold of its icon, in a new style.py: the header's boxes and the
 Settings box are a dark gold (#86650F, white text at 5.4:1) in place of the blue, and the main buttons' outline, the
 selected console card and the controller test's dots are the icon's bright gold (#D09F0C) in place of core's purple
 and the blue.
@@ -492,7 +488,7 @@ and the blue.
 Changelog: 16-10-2026 04:36:28
 
 Added. A console's Steam shortcut has artwork drawn from the app's icon (images/bc250-console-link.png, 512 px) by
-core's steam_art, in place of the pictures in images/steam/, which are gone (owner, 16-10-2026): the cards follow
+core's steam_art, in place of the pictures in images/steam/, which are gone: the cards follow
 the icon by themselves. The background is near black in the icon's own color, with a glow of that color behind the
 icon. The portrait and the wide picture have the icon, the console's name and its model; the banner has the name and
 "CONSOLE LINK · <model>" centered, as a game's banner has its title, and the icon itself is the logo Steam lays over
@@ -525,7 +521,7 @@ Release 1.0.7.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
 
 Changelog: 15-10-2026 02:10:51
 
@@ -533,7 +529,7 @@ Release 1.0.6.
 
 Changelog: 15-10-2026 00:46:47
 
-New window design, from the owner's mock (15-10-2026). The header's boxes are all dark blue and the same width; Console is now Console type, and a new last box, Settings, opens the app's own settings: Show personal details and Steam comes to the front on the PS button moved there from the window (owner's choice), with their explanations. Under the header, Consoles on the network and the console address are rounded search fields with a magnifying glass (the title searches the network, the address field searches at that address, Enter too), above the list without a frame. Below it, side by side: Register the board with a console (the account ID and PIN with their buttons; the register button is now called Register the board with a console) and Registered consoles, shown as cards (name, Model, Address, Remote Play, Login passcode) with the selected one outlined in the accent color; when a card has too little room, the captions give way one by one and then the address is shortened at its start. The console buttons are one row below both, Controller test… and History… the next. The hint's link says "More in the wiki". The window opens at 1000 × 900 (was 900 × 860); a saved size is kept. Nothing else changed: the same buttons, jobs and messages. The wiki chapter follows. Tests: the Settings box, Enter in the address field, the cards fitting their place, the Steam note without Steam.
+New window design, from a mock-up (15-10-2026). The header's boxes are all dark blue and the same width; Console is now Console type, and a new last box, Settings, opens the app's own settings: Show personal details and Steam comes to the front on the PS button moved there from the window, with their explanations. Under the header, Consoles on the network and the console address are rounded search fields with a magnifying glass (the title searches the network, the address field searches at that address, Enter too), above the list without a frame. Below it, side by side: Register the board with a console (the account ID and PIN with their buttons; the register button is now called Register the board with a console) and Registered consoles, shown as cards (name, Model, Address, Remote Play, Login passcode) with the selected one outlined in the accent color; when a card has too little room, the captions give way one by one and then the address is shortened at its start. The console buttons are one row below both, Controller test… and History… the next. The hint's link says "More in the wiki". The window opens at 1000 × 900 (was 900 × 860); a saved size is kept. Nothing else changed: the same buttons, jobs and messages. The wiki chapter follows. Tests: the Settings box, Enter in the address field, the cards fitting their place, the Steam note without Steam.
 
 Changelog: 14-10-2026 18:22:56
 
@@ -549,7 +545,7 @@ Release 1.0.4.
 
 Changelog: 14-10-2026 00:37:07
 
-The Steam code that is not about consoles moved to core (bc250_core.steam, owner's decision 14-10-2026, so BC-250 shadPS4 Manager uses the same): the shortcuts.vdf format, the appid, finding Steam, closing it for a change. steam_shortcuts.py keeps the console's shortcut and its artwork, steam_settings.py the PS button setting; both still name the moved functions, so nothing else changed. Unchanged behavior: all 371 tests pass as before, and the old and the new code write byte-identical shortcuts.vdf files for the same console, added and removed.
+The Steam code that is not about consoles moved to core (bc250_core.steam, so BC-250 shadPS4 Manager uses the same): the shortcuts.vdf format, the appid, finding Steam, closing it for a change. steam_shortcuts.py keeps the console's shortcut and its artwork, steam_settings.py the PS button setting; both still name the moved functions, so nothing else changed. Unchanged behavior: all 371 tests pass as before, and the old and the new code write byte-identical shortcuts.vdf files for the same console, added and removed.
 
 Changelog: 14-10-2026 00:16:26
 
@@ -561,7 +557,7 @@ Release 1.0.3.
 
 Changelog: 13-10-2026 23:33:25
 
-History… (owner, 13-10-2026): the games played through the app, per console, with the time played and when last played, the newest first, and the total; Clear history forgets it. During a stream (from the window or the Game Mode shortcut) history.py asks the console every 30 s what it runs (the discovery answer's running-app name and title ID, as the Console box) and credits the time since the last answer to that game; the home screen is not counted, and a missing answer counts as the same game. Kept in ~/.config/bc250-console-link/history.json, mode 0600. The manual describes it, with the file under Where it keeps what and the question to the console under Privacy. Tests: the store, the tracker's crediting, watch_stream keeping the history, the dialog, the button.
+History…: the games played through the app, per console, with the time played and when last played, the newest first, and the total; Clear history forgets it. During a stream (from the window or the Game Mode shortcut) history.py asks the console every 30 s what it runs (the discovery answer's running-app name and title ID, as the Console box) and credits the time since the last answer to that game; the home screen is not counted, and a missing answer counts as the same game. Kept in ~/.config/bc250-console-link/history.json, mode 0600. The manual describes it, with the file under Where it keeps what and the question to the console under Privacy. Tests: the store, the tracker's crediting, watch_stream keeping the history, the dialog, the button.
 
 Changelog: 13-10-2026 22:47:54
 
@@ -569,23 +565,23 @@ Release 1.0.2.
 
 Changelog: 13-10-2026 22:43:36
 
-A new wide picture from the owner (images/steam/wide.png, 920 × 430) without the title at the bottom, so the console's name band no longer covers it.
+A new wide picture (images/steam/wide.png, 920 × 430) without the title at the bottom, so the console's name band no longer covers it.
 
 Changelog: 13-10-2026 22:05:08
 
-A new banner from the owner (images/steam/hero.png): the title on one line, lower, out of the part Steam crops or covers at the top.
+A new banner (images/steam/hero.png): the title on one line, lower, out of the part Steam crops or covers at the top.
 
 Changelog: 13-10-2026 21:41:15
 
-A new banner from the owner (images/steam/hero.png, 3840 × 1240): the app's title at the top left. Steam lays the logo image over the banner; on the board: check the two do not overlap.
+A new banner (images/steam/hero.png, 3840 × 1240): the app's title at the top left. Steam lays the logo image over the banner; on the board: check the two do not overlap.
 
 Changelog: 13-10-2026 21:16:51
 
-The owner's own pictures for the Game Mode shortcut in images/steam/ (portrait 1200 × 1800, wide 920 × 430, banner 3840 × 1240, logo 720 × 720, transparent), used instead of the drawn ones; the console's name and model are written over the portrait. The wide one still has the app's title where the name band goes: the owner makes a new one without it.
+New pictures for the Game Mode shortcut in images/steam/ (portrait 1200 × 1800, wide 920 × 430, banner 3840 × 1240, logo 720 × 720, transparent), used instead of the drawn ones; the console's name and model are written over the portrait. The wide one still has the app's title where the name band goes: a new one without it is coming.
 
 Changelog: 13-10-2026 19:24:20
 
-The Console box (owner, 13-10-2026: a small system info in the window): Console type becomes Console, showing the selected registered console's model and system software (PS4 Pro · 14.00), with a tooltip: the state and what runs on it (the game's name and title ID, which discovery already reported), the Remote Play version and the last stream's network test (round trip, packet sizes). The System column shows a PS4's software version instead of the raw code: target.software_version reads 14008001 as 14.00 (the owner's PS4 Pro on 14.00 answered 14008001 to the board's search); a PS5 reports a Remote Play generation there (08050001), so its code stays as it is. Disk size and free space are not reported by anything the console offers on the network. Tests: the version, the box before and after a search and a session, the System column, the network test from a stream.
+The Console box (a small system info in the window): Console type becomes Console, showing the selected registered console's model and system software (PS4 Pro · 14.00), with a tooltip: the state and what runs on it (the game's name and title ID, which discovery already reported), the Remote Play version and the last stream's network test (round trip, packet sizes). The System column shows a PS4's software version instead of the raw code: target.software_version reads 14008001 as 14.00 (the test PS4 Pro on 14.00 answered 14008001 to the board's search); a PS5 reports a Remote Play generation there (08050001), so its code stays as it is. Disk size and free space are not reported by anything the console offers on the network. Tests: the version, the box before and after a search and a session, the System column, the network test from a stream.
 
 Changelog: 13-10-2026 18:38:03
 
@@ -593,23 +589,23 @@ Remove also offers to remove the console's Game Mode shortcut (it would start a 
 
 Changelog: 13-10-2026 18:30:38
 
-Fix (owner's board, 13-10-2026: streams started with --stream, as the Game Mode shortcut does, ended without their summary when the window was closed, one without the statistics file's last line): closing the window quit the app at once, cutting the stream's own end short (the session closed, the console told). Now the app quits once the stream has closed, within 5 seconds. Also counted: video packets that came late while waited for, apart from those that never came (the log's summary), to find out on Wi-Fi whether waiting up to a frame for a missing packet pays off. Tests: closing waits for the stream; a late and a lost packet (the fake console sends units late).
+Fix (test board, 13-10-2026: streams started with --stream, as the Game Mode shortcut does, ended without their summary when the window was closed, one without the statistics file's last line): closing the window quit the app at once, cutting the stream's own end short (the session closed, the console told). Now the app quits once the stream has closed, within 5 seconds. Also counted: video packets that came late while waited for, apart from those that never came (the log's summary), to find out on Wi-Fi whether waiting up to a frame for a missing packet pays off. Tests: closing waits for the stream; a late and a lost packet (the fake console sends units late).
 
 Changelog: 13-10-2026 18:05:08
 
-Recovery from lost packets (owner, 13-10-2026; the plan's open part of iteration 2): the reference's look into the bitstream, in the native core. bitstream.rs reads the stream's parameter sets (STREAMINFO's headers, now handed to start_stream) and each frame's first slice header: key frame or not, and which earlier frame it refers to (H.264's reference list modification; HEVC's short-term reference set). The video receiver keeps the last 16 frames handed out; a P frame whose reference is not among them is not handed out (HEVC: pointed at an older one when there is one, as in the reference); after a frame FEC could not rebuild, the console is asked for a key frame (IDRREQUEST, the reference's IDR on FEC failure, always on here) and the frames until it comes are skipped; asked again after 60 frames without one (a deliberate addition); and a fail-safe of our own: a reference found missing while nothing was lost since the last key frame means the headers were misread, so the check stays off for that stream and the log says so (the console's own parameter sets are in no test yet). Deliberate differences in the bitstream: H.264 slice headers read as the standard writes them, with the parameter sets' fields that decide which fields come, where the reference assumes the console's usual values; scaling matrices skipped instead of refused; every HEVC key frame type taken as one. Checked on frames recorded from a console (the FEC vectors: P slices) and on the decoder's x264 and x265 clips (a key frame every 6). The log's summary, the statistics file (recovery per second) and the manual say so. For trying it on a network that loses nothing (not for users): --simulate-loss PERCENT with --stream drops that share of the video packets on arrival. Tests: Exp-Golomb and emulation prevention, H.264 SPS, PPS and slices with and without a reference change, HEVC's reference changed in place, the recorded and encoded frames, the receiver's three cases, the whole recovery against the fake console (a key frame asked for once, three frames skipped, the stream on from the next key frame), the simulated loss. The test helpers share one base64 decoder.
+Recovery from lost packets (the plan's open part of iteration 2): the reference's look into the bitstream, in the native core. bitstream.rs reads the stream's parameter sets (STREAMINFO's headers, now handed to start_stream) and each frame's first slice header: key frame or not, and which earlier frame it refers to (H.264's reference list modification; HEVC's short-term reference set). The video receiver keeps the last 16 frames handed out; a P frame whose reference is not among them is not handed out (HEVC: pointed at an older one when there is one, as in the reference); after a frame FEC could not rebuild, the console is asked for a key frame (IDRREQUEST, the reference's IDR on FEC failure, always on here) and the frames until it comes are skipped; asked again after 60 frames without one (a deliberate addition); and a fail-safe of our own: a reference found missing while nothing was lost since the last key frame means the headers were misread, so the check stays off for that stream and the log says so (the console's own parameter sets are in no test yet). Deliberate differences in the bitstream: H.264 slice headers read as the standard writes them, with the parameter sets' fields that decide which fields come, where the reference assumes the console's usual values; scaling matrices skipped instead of refused; every HEVC key frame type taken as one. Checked on frames recorded from a console (the FEC vectors: P slices) and on the decoder's x264 and x265 clips (a key frame every 6). The log's summary, the statistics file (recovery per second) and the manual say so. For trying it on a network that loses nothing (not for users): --simulate-loss PERCENT with --stream drops that share of the video packets on arrival. Tests: Exp-Golomb and emulation prevention, H.264 SPS, PPS and slices with and without a reference change, HEVC's reference changed in place, the recorded and encoded frames, the receiver's three cases, the whole recovery against the fake console (a key frame asked for once, three frames skipped, the stream on from the next key frame), the simulated loss. The test helpers share one base64 decoder.
 
 Changelog: 13-10-2026 16:54:26
 
-Stream settings (owner's decisions, 13-10-2026: per console, in a dialog; resolution, frame rate, bitrate, audio delay, low latency and the picture's fit): Stream settings… beside Stream. stream_options.py: StreamOptions kept with the console in consoles.json (older files get the defaults), so the Game Mode shortcut streams with them too; Automatic is the reference's presets as before; a PS4 that is not a Pro streams at most 720p whatever is chosen. jobs.stream_profile asks for them; the log and the statistics file name them. Audio delay: the sound buffer first fills to the delay, after the start and after every gap, with its drop limits moved up by the same. Low latency: a shorter sound buffer (target 20 ms, at most 60, the output's own 20 ms) and FFmpeg's low-delay mode (native core: Decoder(low_delay=True), bc_decoder_new's new argument). Picture: fit (as before), stretch, or fill (the viewport larger than the window, the edges cut off). options_dialog.py: the dialog, with Restore Defaults. The manual describes each setting. Tests: the settings and their limits, kept with the console, what the stream asks for, the dialog, the window's button (saved, Cancel keeps), the fits, the audio delay, the low-delay decoder against the fake console and on the reference clips (the same pictures).
+Stream settings (per console, in a dialog; resolution, frame rate, bitrate, audio delay, low latency and the picture's fit): Stream settings… beside Stream. stream_options.py: StreamOptions kept with the console in consoles.json (older files get the defaults), so the Game Mode shortcut streams with them too; Automatic is the reference's presets as before; a PS4 that is not a Pro streams at most 720p whatever is chosen. jobs.stream_profile asks for them; the log and the statistics file name them. Audio delay: the sound buffer first fills to the delay, after the start and after every gap, with its drop limits moved up by the same. Low latency: a shorter sound buffer (target 20 ms, at most 60, the output's own 20 ms) and FFmpeg's low-delay mode (native core: Decoder(low_delay=True), bc_decoder_new's new argument). Picture: fit (as before), stretch, or fill (the viewport larger than the window, the edges cut off). options_dialog.py: the dialog, with Restore Defaults. The manual describes each setting. Tests: the settings and their limits, kept with the console, what the stream asks for, the dialog, the window's button (saved, Cancel keeps), the fits, the audio delay, the low-delay decoder against the fake console and on the reference clips (the same pictures).
 
 Changelog: 13-10-2026 16:44:32
 
-Pad info of 7 bytes (owner's board, 13-10-2026: the owner's PS4 Pro sends 00 00 00 40 01 00 00 at the stream's start and when a PS press hands it a controller, a layout the reference does not know): counted and noted once per stream instead of at every message. Test: two such messages, one note.
+Pad info of 7 bytes (test board, 13-10-2026: the test PS4 Pro sends 00 00 00 40 01 00 00 at the stream's start and when a PS press hands it a controller, a layout the reference does not know): counted and noted once per stream instead of at every message. Test: two such messages, one note.
 
 Changelog: 13-10-2026 16:11:03
 
-The several-players experiment (owner, 13-10-2026: find out whether the console takes a second controller as a second player; not for users): a hidden option, --player-experiment MODE[:CONTROLLER_ID[:MARK]] with --stream, run from a terminal. announce: a second CONTROLLERCONNECTION with a controller_id (the reference sends none), the second controller's input kept apart and not sent; marked: also its input, through a second feedback sender whose states and events carry the mark in their first byte (0xa1, 0x81, ...); packed: also its state, as a second state in the first one's FEEDBACK_STATE packets (byte 3 = 2). In the experiment the notes go to the terminal as they happen, with the raw bytes of what the console sends (rumble, pad info, other data, unknown messages, the first 40), and the statistics file's header names it. Without the option nothing changes. The native core: feedback.rs states_packet with several states and a mark, Sender::marked and set_extra; connection.rs PlayerExperiment and the second sender; python.rs set_player_experiment and set_second_controller_state. Tests: the packets (Rust), the option, marked and packed against the fake console (which now records every CONTROLLERCONNECTION), the reader keeping the second controller apart.
+The several-players experiment (find out whether the console takes a second controller as a second player; not for users): a hidden option, --player-experiment MODE[:CONTROLLER_ID[:MARK]] with --stream, run from a terminal. announce: a second CONTROLLERCONNECTION with a controller_id (the reference sends none), the second controller's input kept apart and not sent; marked: also its input, through a second feedback sender whose states and events carry the mark in their first byte (0xa1, 0x81, ...); packed: also its state, as a second state in the first one's FEEDBACK_STATE packets (byte 3 = 2). In the experiment the notes go to the terminal as they happen, with the raw bytes of what the console sends (rumble, pad info, other data, unknown messages, the first 40), and the statistics file's header names it. Without the option nothing changes. The native core: feedback.rs states_packet with several states and a mark, Sender::marked and set_extra; connection.rs PlayerExperiment and the second sender; python.rs set_player_experiment and set_second_controller_state. Tests: the packets (Rust), the option, marked and packed against the fake console (which now records every CONTROLLERCONNECTION), the reader keeping the second controller apart.
 
 Changelog: 13-10-2026 15:53:27
 
@@ -617,19 +613,19 @@ Release 1.0.1.
 
 Changelog: 13-10-2026 15:51:48
 
-The installer installs the Python packages with pip --upgrade (owner's decision, 13-10-2026): installing again brings each package to the newest version its requirements allow, so a security fix within that range arrives with a reinstall from the portal.
+The installer installs the Python packages with pip --upgrade: installing again brings each package to the newest version its requirements allow, so a security fix within that range arrives with a reinstall from the portal.
 
 Changelog: 13-10-2026 15:42:31
 
-The stutter fix explained for developers (owner, 13-10-2026): docs/development/console-link-stream.md, the stream's threads, why the GIL made sound, picture and controller wait while a frame decoded, the rule that the native core lets go of it in every longer call, and how to read the statistics file on any hardware.
+The stutter fix explained for developers: docs/development/console-link-stream.md, the stream's threads, why the GIL made sound, picture and controller wait while a frame decoded, the rule that the native core lets go of it in every longer call, and how to read the statistics file on any hardware.
 
 Changelog: 13-10-2026 15:18:31
 
-Stream statistics (owner's board, 13-10-2026: with Lumines Remastered from the Steam shortcut, full screen, on a cable, the sound stuttered and the picture and the controller lagged; the end-of-stream summary has only totals, and none at all from the shortcut): every stream writes a file with a line per second in ~/.local/state/bc250-console-link/streams (the newest 20 kept, the address masked). stream_stats.py: frames received, Mbit/s, the longest gap between two frames, lost and FEC; decode time per frame, average and longest; sound frames received and lost; pictures shown and skipped, their age from decoder to drawing; the window's longest delay (a 10 ms timer); the sound buffer, its gaps and drops; the controller reader's reads and longest gap; the processor (all cores, the busiest, the app and its busy threads, the clock); waiting on the disk (iowait, pages swapped in and out, the app's page faults read from the disk: owner, 13-10-2026, this board's SSD has no DRAM cache, which matters only when the board swaps or reads from the disk during the stream). The header: versions, the console (address masked), what was asked for, the decoder, the network test, the board and whether Steam started it. Found while building it: the native core held Python's lock (the GIL) while decoding, about 5 ms per 1080p frame, so the window, the sound output and the controller reader waited meanwhile; the video and sound decoders and the picture copy now let go of it. The manual: the file under Where it keeps what and When it does not work. Tests: the files kept, the processor's figures from a /proc made in a temp folder, the line, the recorder, the file from a stream against the fake console.
+Stream statistics (test board, 13-10-2026: with Lumines Remastered from the Steam shortcut, full screen, on a cable, the sound stuttered and the picture and the controller lagged; the end-of-stream summary has only totals, and none at all from the shortcut): every stream writes a file with a line per second in ~/.local/state/bc250-console-link/streams (the newest 20 kept, the address masked). stream_stats.py: frames received, Mbit/s, the longest gap between two frames, lost and FEC; decode time per frame, average and longest; sound frames received and lost; pictures shown and skipped, their age from decoder to drawing; the window's longest delay (a 10 ms timer); the sound buffer, its gaps and drops; the controller reader's reads and longest gap; the processor (all cores, the busiest, the app and its busy threads, the clock); waiting on the disk (iowait, pages swapped in and out, the app's page faults read from the disk: this board's SSD has no DRAM cache, which matters only when the board swaps or reads from the disk during the stream). The header: versions, the console (address masked), what was asked for, the decoder, the network test, the board and whether Steam started it. Found while building it: the native core held Python's lock (the GIL) while decoding, about 5 ms per 1080p frame, so the window, the sound output and the controller reader waited meanwhile; the video and sound decoders and the picture copy now let go of it. The manual: the file under Where it keeps what and When it does not work. Tests: the files kept, the processor's figures from a /proc made in a temp folder, the line, the recorder, the file from a stream against the fake console.
 
 Changelog: 13-10-2026 15:06:45
 
-The mouse pointer hides over the stream's picture after 2 seconds without moving and comes back when the mouse moves (owner, 13-10-2026). The manual says so, and that the desktop's own mute (the speaker on the task bar entry, the volume control) works beside M. Test: hidden, and back on a movement.
+The mouse pointer hides over the stream's picture after 2 seconds without moving and comes back when the mouse moves. The manual says so, and that the desktop's own mute (the speaker on the task bar entry, the volume control) works beside M. Test: hidden, and back on a movement.
 
 Changelog: 13-10-2026 14:27:47
 
@@ -637,45 +633,45 @@ Release 1.0.0.
 
 Changelog: 13-10-2026 13:59:26
 
-The stream window after the owner's test of the shortcut (13-10-2026: picture and sound from Steam, also in Big Picture; started while the app was open, the window came up behind Big Picture and was hard to get to and away from): it asks the desktop to put it in front and give it the keyboard (raise, activate; KDE may still refuse), and its status line names the keys, from the start of a direct stream: F11 full screen, Esc leaves it, M mutes, closing the window ends the stream.
+The stream window after a test of the shortcut (13-10-2026: picture and sound from Steam, also in Big Picture; started while the app was open, the window came up behind Big Picture and was hard to get to and away from): it asks the desktop to put it in front and give it the keyboard (raise, activate; KDE may still refuse), and its status line names the keys, from the start of a direct stream: F11 full screen, Esc leaves it, M mutes, closing the window ends the stream.
 
 Changelog: 13-10-2026 13:19:28
 
-Fix, second part (owner's board, 13-10-2026: still sound but no picture from the shortcut): Steam also preloads its overlay, gameoverlayrenderer.so, into a non-Steam game, and it breaks the app's OpenGL; the shortcut's LD_LIBRARY_PATH was empty, so the first part did not apply. Reproduced with the running shortcut's own environment: no OpenGL with the overlay, OpenGL without it. steam_env.py restarts the app without the overlay as well (the rest of LD_PRELOAD kept, and a library path of the user's own); Steam's overlay is then not over the stream on the desktop. Tests: the overlay left, the rest kept.
+Fix, second part (test board, 13-10-2026: still sound but no picture from the shortcut): Steam also preloads its overlay, gameoverlayrenderer.so, into a non-Steam game, and it breaks the app's OpenGL; the shortcut's LD_LIBRARY_PATH was empty, so the first part did not apply. Reproduced with the running shortcut's own environment: no OpenGL with the overlay, OpenGL without it. steam_env.py restarts the app without the overlay as well (the rest of LD_PRELOAD kept, and a library path of the user's own); Steam's overlay is then not over the stream on the desktop. Tests: the overlay left, the rest kept.
 
-Fix (owner's board, 13-10-2026: the Steam shortcut streamed sound but no picture; the log said "qt.qpa.wayland: EGL not available" and "QOpenGLWidget: Failed to create context", and Python crashed now and then): Steam starts its programs with its own runtime in LD_LIBRARY_PATH, /usr/lib64 included, so the app's Qt (PyQt6's) mixed with the system's Qt libraries. steam_env.py, run before Qt loads: started with Steam's libraries, the app starts itself again without them (once, marked); in Game Mode (gamescope) it uses X11 unless QT_QPA_PLATFORM is set. Reproduced on the board with Steam's environment (Qt does not even load) and checked: without the path OpenGL works, under Wayland and X11. The shortcut's pictures: the app's own from images/steam/ (portrait.png, wide.png, hero.png, logo.png) where there is one, the console's name and model written over the portrait and the wide one on a dark band (owner); the banner as it is (Steam lays the logo image, the console's name, over it); the drawn banner and logo at Steam's largest sizes (3840 × 1240, 1280 × 720). Tests: leaving Steam's libraries once, X11 in Game Mode, the own pictures.
+Fix (test board, 13-10-2026: the Steam shortcut streamed sound but no picture; the log said "qt.qpa.wayland: EGL not available" and "QOpenGLWidget: Failed to create context", and Python crashed now and then): Steam starts its programs with its own runtime in LD_LIBRARY_PATH, /usr/lib64 included, so the app's Qt (PyQt6's) mixed with the system's Qt libraries. steam_env.py, run before Qt loads: started with Steam's libraries, the app starts itself again without them (once, marked); in Game Mode (gamescope) it uses X11 unless QT_QPA_PLATFORM is set. Reproduced on the board with Steam's environment (Qt does not even load) and checked: without the path OpenGL works, under Wayland and X11. The shortcut's pictures: the app's own from images/steam/ (portrait.png, wide.png, hero.png, logo.png) where there is one, the console's name and model written over the portrait and the wide one on a dark band; the banner as it is (Steam lays the logo image, the console's name, over it); the drawn banner and logo at Steam's largest sizes (3840 × 1240, 1280 × 720). Tests: leaving Steam's libraries once, X11 in Game Mode, the own pictures.
 
 Changelog: 13-10-2026 12:37:38
 
-Fix (owner's board, 13-10-2026: Add to Game Mode closed Steam, then reported that Steam did not close within 30 seconds, changed nothing and did not start Steam again): the app's own finished steam -shutdown stayed behind as a zombie process named steam, which the check counted as Steam still running. steam_running() now ignores zombies, and the Steam commands the app starts are collected when they end. The PS button setting used the same check. Tests: a zombie named steam, and no zombie left by a command.
+Fix (test board, 13-10-2026: Add to Game Mode closed Steam, then reported that Steam did not close within 30 seconds, changed nothing and did not start Steam again): the app's own finished steam -shutdown stayed behind as a zombie process named steam, which the check counted as Steam still running. steam_running() now ignores zombies, and the Steam commands the app starts are collected when they end. The PS button setting used the same check. Tests: a zombie named steam, and no zombie left by a command.
 
 Changelog: 13-10-2026 12:25:04
 
-Genuine or fake (owner's decision, 13-10-2026): the controller test says Genuine DS4v1, Genuine DS4v2, Genuine DualSense, or Fake DS4 (Fake DualSense) for a controller whose answers do not match, faulty or not, with the checks it failed; the hedged wording is gone. The manual says it.
+Genuine or fake: the controller test says Genuine DS4v1, Genuine DS4v2, Genuine DualSense, or Fake DS4 (Fake DualSense) for a controller whose answers do not match, faulty or not, with the checks it failed; the hedged wording is gone. The manual says it.
 
 Changelog: 13-10-2026 12:20:02
 
-Game Mode (owner, 13-10-2026): Add to Game Mode makes a Steam shortcut for the selected console. steam_shortcuts.py: Steam's binary shortcuts.vdf read and written (maps, texts, numbers; the other non-Steam games kept), the shortcut with Steam's appid for a non-Steam game (CRC-32 of program and name, top bit set), running ~/.local/bin/bc250-console-link --stream <host id>, found again by that (renamed with the console, its play time kept) and removable; artwork drawn by the app (its logo, the console's name and model on dark blue; the library's portrait and wide images, the banner and its logo), not the console maker's. jobs.steam_shortcut changes them with Steam closed (steam_settings.with_steam_closed, taken out of the PS button setting); the button asks first, needs the installed app, and reads Update in Game Mode when there is one. The direct start (--stream CONSOLE, direct.py): no main window, the stream full screen; the console found by name, host id or address, by its host id on the network when its address changed, woken from rest mode and waited for (jobs.wake_and_wait); what happens in the stream window's status line; closing the window ends the program. Controllers in Game Mode: SDL's ignore list from Steam is cleared, so the real controller (touchpad, motion) is read, and Steam's virtual controller (28DE:11FF) is left out while a real one is there. Not yet: the PS button in Game Mode (Steam keeps it). Tests: the file format, adding beside others, renaming, removing, the artwork's sizes, Steam closed for it, the job and the button; finding and waking the console; the direct window; the virtual controller and the ignore list.
+Game Mode: Add to Game Mode makes a Steam shortcut for the selected console. steam_shortcuts.py: Steam's binary shortcuts.vdf read and written (maps, texts, numbers; the other non-Steam games kept), the shortcut with Steam's appid for a non-Steam game (CRC-32 of program and name, top bit set), running ~/.local/bin/bc250-console-link --stream <host id>, found again by that (renamed with the console, its play time kept) and removable; artwork drawn by the app (its logo, the console's name and model on dark blue; the library's portrait and wide images, the banner and its logo), not the console maker's. jobs.steam_shortcut changes them with Steam closed (steam_settings.with_steam_closed, taken out of the PS button setting); the button asks first, needs the installed app, and reads Update in Game Mode when there is one. The direct start (--stream CONSOLE, direct.py): no main window, the stream full screen; the console found by name, host id or address, by its host id on the network when its address changed, woken from rest mode and waited for (jobs.wake_and_wait); what happens in the stream window's status line; closing the window ends the program. Controllers in Game Mode: SDL's ignore list from Steam is cleared, so the real controller (touchpad, motion) is read, and Steam's virtual controller (28DE:11FF) is left out while a real one is there. Not yet: the PS button in Game Mode (Steam keeps it). Tests: the file format, adding beside others, renaming, removing, the artwork's sizes, Steam closed for it, the job and the button; finding and waking the console; the direct window; the virtual controller and the ignore list.
 
 Changelog: 13-10-2026 12:06:27
 
-Controller test: after a rumble, the hint suggests trying another controller instead of closing Steam. On the owner's board (13-10-2026) one DualShock 4 rumbled by USB and Bluetooth, with Steam running and closed; the other did not: its motor is faulty, not the app or Steam.
+Controller test: after a rumble, the hint suggests trying another controller instead of closing Steam. On the test board (13-10-2026) one DualShock 4 rumbled by USB and Bluetooth, with Steam running and closed; the other did not: its motor is faulty, not the app or Steam.
 
 Changelog: 13-10-2026 11:40:45
 
-Controller test, after the owner's board check (13-10-2026: every button worked, the rumble was not felt): the line above the output buttons says whether SDL sent the rumble, or SDL's reason, and, while Steam runs, that Steam may stop it (SDL notes that it fights other apps over a DualShock 4's rumble and light bar; Steam has the controller open too). The model by its USB ID: DualShock 4 v1 (CUH-ZCT1), v2 (CUH-ZCT2), the USB wireless adapter, DualSense, DualSense Edge, in the test window and in the log when a controller connects (with cable or wireless). The manual: what to do when the PlayStation sign-in's QR code is turned down.
+Controller test, after the test board check (13-10-2026: every button worked, the rumble was not felt): the line above the output buttons says whether SDL sent the rumble, or SDL's reason, and, while Steam runs, that Steam may stop it (SDL notes that it fights other apps over a DualShock 4's rumble and light bar; Steam has the controller open too). The model by its USB ID: DualShock 4 v1 (CUH-ZCT1), v2 (CUH-ZCT2), the USB wireless adapter, DualSense, DualSense Edge, in the test window and in the log when a controller connects (with cable or wireless). The manual: what to do when the PlayStation sign-in's QR code is turned down.
 
 Changelog: 13-10-2026 11:02:38
 
-Controller test and the account ID from the clipboard (owner, 13-10-2026). Controller test…, next to Steam's PS button setting: every input of the controllers on the board live (the 16 buttons, each ticked once pressed, with a count; both sticks drawn with a 10 % circle that a stick at rest should come back into; L2 and R2; the touchpad's fingers; gyro and accelerometer), each controller's details from SDL (USB ID, firmware where SDL knows it, cable or wireless, battery, sensors, touchpad, rumble, light bar), Rumble left, Rumble right and Light bar for the selected controller, so a broken controller shows before the app is suspected. It reads the controllers as the stream does (gamepad.Reader, which gets a watch callback, the controllers' details and battery, and outputs for one controller), and is not opened during a stream. genuine.py: whether a Sony DualShock 4 or DualSense answers like a genuine one, by reading (only) its feature reports through hidraw in the kernel driver's layouts: the firmware information (a build date of its era, hardware and firmware versions; a DualSense's build date is not checked, its place is not confirmed) and the motion sensors' calibration (there, both directions of every axis alike, in the USB or the Bluetooth order); said as a check, not a proof. On the board, the owner's DualShock 4 (CUH-ZCT1, Bluetooth) answered built 15 May 2015, hardware 0x5414, firmware 0x2033 (as the kernel logged them) and a symmetric calibration: like a genuine one. Find my account ID: while the dialog is open it takes the redirect address from the clipboard as soon as it is copied (only that address, not what was there before; also when the dialog has the focus again, as Wayland requires); the sign-in stays in the browser, so the app never has the password. Tests: the genuine check with the owner's controller's answers, the USB and adapter orders, a DualSense, eight ways a copy fails, other controllers; the test window with a stand-in for SDL; the clipboard; the button in the window.
+Controller test and the account ID from the clipboard. Controller test…, next to Steam's PS button setting: every input of the controllers on the board live (the 16 buttons, each ticked once pressed, with a count; both sticks drawn with a 10 % circle that a stick at rest should come back into; L2 and R2; the touchpad's fingers; gyro and accelerometer), each controller's details from SDL (USB ID, firmware where SDL knows it, cable or wireless, battery, sensors, touchpad, rumble, light bar), Rumble left, Rumble right and Light bar for the selected controller, so a broken controller shows before the app is suspected. It reads the controllers as the stream does (gamepad.Reader, which gets a watch callback, the controllers' details and battery, and outputs for one controller), and is not opened during a stream. genuine.py: whether a Sony DualShock 4 or DualSense answers like a genuine one, by reading (only) its feature reports through hidraw in the kernel driver's layouts: the firmware information (a build date of its era, hardware and firmware versions; a DualSense's build date is not checked, its place is not confirmed) and the motion sensors' calibration (there, both directions of every axis alike, in the USB or the Bluetooth order); said as a check, not a proof. On the board, the test DualShock 4 (CUH-ZCT1, Bluetooth) answered built 15 May 2015, hardware 0x5414, firmware 0x2033 (as the kernel logged them) and a symmetric calibration: like a genuine one. Find my account ID: while the dialog is open it takes the redirect address from the clipboard as soon as it is copied (only that address, not what was there before; also when the dialog has the focus again, as Wayland requires); the sign-in stays in the browser, so the app never has the password. Tests: the genuine check with the test controller's answers, the USB and adapter orders, a DualSense, eight ways a copy fails, other controllers; the test window with a stand-in for SDL; the clipboard; the button in the window.
 
 Changelog: 13-10-2026 10:47:37
 
-Steam's PS button setting in the app (owner, 13-10-2026): a checkbox under the registered consoles, Steam comes to the front on the PS button, shows and changes Steam's Guide Button Focus Steam (Settings > Controller > Show Advanced Settings). steam_settings.py: the setting is Controller_CheckGuideButton in each Steam user's userdata/<user>/config/localconfig.vdf (found on the owner's board, "0" after switching it off; on when missing); Steam writes that file when it exits, so the change closes Steam (steam -shutdown, after asking), writes every user's file (the line replaced or added, the rest of the file and its permissions kept) and starts Steam again in the background as the desktop does at login (bazzite-steam -silent on Bazzite). Steam's native folder and the Flatpak's are found. Hidden without Steam; disabled in Game Mode, where Steam keeps the PS button for its menu. Stream notes it in the log while it is on. The stream window's title masks the console's address when it has no name. Tests: reading and writing on Steam folders made in a temp folder, Steam running (closed, changed, started again), not closing (nothing changed), not running, Game Mode, the process check, the job, and the checkbox in the window (no question without Steam running, nothing changed on No).
+Steam's PS button setting in the app: a checkbox under the registered consoles, Steam comes to the front on the PS button, shows and changes Steam's Guide Button Focus Steam (Settings > Controller > Show Advanced Settings). steam_settings.py: the setting is Controller_CheckGuideButton in each Steam user's userdata/<user>/config/localconfig.vdf (found on the test board, "0" after switching it off; on when missing); Steam writes that file when it exits, so the change closes Steam (steam -shutdown, after asking), writes every user's file (the line replaced or added, the rest of the file and its permissions kept) and starts Steam again in the background as the desktop does at login (bazzite-steam -silent on Bazzite). Steam's native folder and the Flatpak's are found. Hidden without Steam; disabled in Game Mode, where Steam keeps the PS button for its menu. Stream notes it in the log while it is on. The stream window's title masks the console's address when it has no name. Tests: reading and writing on Steam folders made in a temp folder, Steam running (closed, changed, started again), not closing (nothing changed), not running, Game Mode, the process check, the job, and the checkbox in the window (no question without Steam running, nothing changed on No).
 
 Changelog: 13-10-2026 10:37:59
 
-Privacy (owner's decisions, 13-10-2026): the PSN account ID, the PSN online ID and the consoles' addresses are masked in the window: the account ID shows only its last 4 characters, an address only its last part (•••.•••.•••.20), the online ID nothing. privacy.py has the masks and a Masker that hides the values it knows and, in free text, anything shaped like an IPv4 address, an account number or an account code. The window: the account ID and address fields show the masked value and are read-only while hidden (an empty one can be typed in and is masked once left), the address columns of both tables, the log (kept as it came, shown masked or in full) and the status badge's tooltip. A Show personal details button at the bottom shows them in full until switched off; every start begins masked. Whatever is copied from the log is masked, even while the window shows the details in full. The Stream button's tooltip no longer says there is no controller. The manual has a Privacy section: what is masked, the button, the copied log, and what the app sends to whom (the consoles, PSN only for Find my account ID, nobody else). Tests: the masks, the masker by value and by shape (an address at a sentence's end, version numbers left alone), and the window masked, shown, copied and hidden again.
+Privacy: the PSN account ID, the PSN online ID and the consoles' addresses are masked in the window: the account ID shows only its last 4 characters, an address only its last part (•••.•••.•••.20), the online ID nothing. privacy.py has the masks and a Masker that hides the values it knows and, in free text, anything shaped like an IPv4 address, an account number or an account code. The window: the account ID and address fields show the masked value and are read-only while hidden (an empty one can be typed in and is masked once left), the address columns of both tables, the log (kept as it came, shown masked or in full) and the status badge's tooltip. A Show personal details button at the bottom shows them in full until switched off; every start begins masked. Whatever is copied from the log is masked, even while the window shows the details in full. The Stream button's tooltip no longer says there is no controller. The manual has a Privacy section: what is masked, the button, the copied log, and what the app sends to whom (the consoles, PSN only for Find my account ID, nobody else). Tests: the masks, the masker by value and by shape (an address at a sentence's end, version numbers left alone), and the window masked, shown, copied and hidden again.
 
 Changelog: 13-10-2026 10:28:04
 
@@ -701,11 +697,11 @@ A PS4 Pro's 1080p and the sound need the native core rebuilt with the new FFmpeg
 
 Changelog: 13-10-2026 03:08:08
 
-A PS4 Pro streams at 1080p (owner, 13-10-2026), at 15 Mbit/s as a PS5; a PS4 stays at 720p and 10 Mbit/s. The console says it is a PS4 Pro when the control connection opens, so jobs.stream_profile takes the server type. Tests: the profiles, and Test stream against a fake PS4 Pro and PS4 asking for 1080p and 720p. The manual says it.
+A PS4 Pro streams at 1080p, at 15 Mbit/s as a PS5; a PS4 stays at 720p and 10 Mbit/s. The console says it is a PS4 Pro when the control connection opens, so jobs.stream_profile takes the server type. Tests: the profiles, and Test stream against a fake PS4 Pro and PS4 asking for 1080p and 720p. The manual says it.
 
 Changelog: 13-10-2026 03:04:35
 
-H.264 from every console, a PS5 too (owner, 13-10-2026): the BC-250 decodes in software, where HEVC takes about twice as long. It was already the session's default; jobs.STREAM_CODEC now says so, and the stream test checks that the launch spec asks a PS5 for avc. The manual says it.
+H.264 from every console, a PS5 too: the BC-250 decodes in software, where HEVC takes about twice as long. It was already the session's default; jobs.STREAM_CODEC now says so, and the stream test checks that the launch spec asks a PS5 for avc. The manual says it.
 
 Changelog: 13-10-2026 02:44:37
 
@@ -717,11 +713,11 @@ Release 0.1.4.
 
 Changelog: 13-10-2026 02:23:15
 
-The ported code's origin is named only where licensing needs it (owner): Console Link's LICENSE and the License sections of the README and the manual chapter, which now also say which files are the modified ones (those marked AGPL-3.0-only) and that the code calls their origin "the reference". Everywhere else, comments, docstrings, test names, the vectors' descriptions, this CHANGELOG and MIGRATION.md, it is "the reference". Messages for the user no longer mention it at all: the made-up session ID line ("which the console accepts for the stream"), the network test's fallback ("safe values instead"), the sign-in dialog and the manual's account ID and sign-in paragraphs.
+The ported code's origin is named only where licensing needs it: Console Link's LICENSE and the License sections of the README and the manual chapter, which now also say which files are the modified ones (those marked AGPL-3.0-only) and that the code calls their origin "the reference". Everywhere else, comments, docstrings, test names, the vectors' descriptions, this CHANGELOG and MIGRATION.md, it is "the reference". Messages for the user no longer mention it at all: the made-up session ID line ("which the console accepts for the stream"), the network test's fallback ("safe values instead"), the sign-in dialog and the manual's account ID and sign-in paragraphs.
 
 Changelog: 13-10-2026 02:18:03
 
-The video decoder (iteration 2, owner's choice 13-10-2026: FFmpeg bundled in the wheel CI builds, so installing stays pip only). native/ffmpeg/build.sh builds FFmpeg 7.1.2 from its pinned sources (signature checked when pinned, checksum checked on every build), static and LGPL only: the H.264 and HEVC decoders with VA-API, nothing else; libva stays the system's, linked dynamically (without its headers, as on Bazzite, they come from libva 2.22.0's pinned sources). The cargo feature "decoder" links it (build.rs, decoder.c: a small C interface over libavcodec, decoder.rs over that); Python gets Decoder, DECODER and FFMPEG_VERSION. The stream opens the decoder at STREAMINFO and decodes every frame; the resolution's header goes in front of the next frame (the reference sends it alone, which FFmpeg's H.264 decoder refuses). VA-API when the GPU has a video decoder, else software: the BC-250 (Cyan Skillfish) has no VCN, so on the board it is software; measured there, one thread with FFmpeg's assembly: 3.6 ms per 720p H.264 frame, 6.6 ms at 1080p, 13.9 ms for 1080p HEVC (without nasm 6.3, 13.2 and 38.5 ms). Test stream reports the frames decoded and how; the log names the decoder and the time per frame. install.sh installs the wheel a release brings (native/wheel), and from a clone builds the core with the decoder when build.sh has built FFmpeg. FFmpeg's LGPL text in native/ffmpeg. Tests: H.264 and HEVC clips made with x264 and x265 (tests/video_vectors.json) decode to the same pictures as the system's FFmpeg, in Rust and Python; the fake console streams those clips in the codec the launch spec asks for.
+The video decoder (iteration 2: FFmpeg bundled in the wheel CI builds, so installing stays pip only). native/ffmpeg/build.sh builds FFmpeg 7.1.2 from its pinned sources (signature checked when pinned, checksum checked on every build), static and LGPL only: the H.264 and HEVC decoders with VA-API, nothing else; libva stays the system's, linked dynamically (without its headers, as on Bazzite, they come from libva 2.22.0's pinned sources). The cargo feature "decoder" links it (build.rs, decoder.c: a small C interface over libavcodec, decoder.rs over that); Python gets Decoder, DECODER and FFMPEG_VERSION. The stream opens the decoder at STREAMINFO and decodes every frame; the resolution's header goes in front of the next frame (the reference sends it alone, which FFmpeg's H.264 decoder refuses). VA-API when the GPU has a video decoder, else software: the BC-250 (Cyan Skillfish) has no VCN, so on the board it is software; measured there, one thread with FFmpeg's assembly: 3.6 ms per 720p H.264 frame, 6.6 ms at 1080p, 13.9 ms for 1080p HEVC (without nasm 6.3, 13.2 and 38.5 ms). Test stream reports the frames decoded and how; the log names the decoder and the time per frame. install.sh installs the wheel a release brings (native/wheel), and from a clone builds the core with the decoder when build.sh has built FFmpeg. FFmpeg's LGPL text in native/ffmpeg. Tests: H.264 and HEVC clips made with x264 and x265 (tests/video_vectors.json) decode to the same pictures as the system's FFmpeg, in Rust and Python; the fake console streams those clips in the codec the launch spec asks for.
 
 Changelog: 13-10-2026 02:02:34
 
@@ -737,19 +733,19 @@ Release 0.1.2.
 
 Changelog: 13-10-2026 01:25:57
 
-Renamed from BC250 Remote Play to BC250 Console Link (owner, 13-10-2026), so the app's name no longer overlaps with the console maker's product: folder apps/console-link, package consoles_link, app ID bc250-console-link (launcher, menu entry, ~/.local/share and ~/.config folders), images bc250-console-link.png, native module bc250_console_link_core (crate bc250-console-link-core), tags console-link-v<x.y.z>. The console's own feature keeps its name Remote Play wherever the app refers to it (its menus, the protocol and its version). Moving over: install.sh removes BC250 Remote Play's program files and moves its settings and registered consoles to ~/.config/bc250-console-link (the .ini renamed with it), and the app does the same at its first start when the new folder does not exist yet, so a registered console needs no new registration. Tests: the move in test_consoles.py and in the installer test.
+Renamed from BC250 Remote Play to BC250 Console Link, so the app's name no longer overlaps with the console maker's product: folder apps/console-link, package consoles_link, app ID bc250-console-link (launcher, menu entry, ~/.local/share and ~/.config folders), images bc250-console-link.png, native module bc250_console_link_core (crate bc250-console-link-core), tags console-link-v<x.y.z>. The console's own feature keeps its name Remote Play wherever the app refers to it (its menus, the protocol and its version). Moving over: install.sh removes BC250 Remote Play's program files and moves its settings and registered consoles to ~/.config/bc250-console-link (the .ini renamed with it), and the app does the same at its first start when the new folder does not exist yet, so a registered console needs no new registration. Tests: the move in test_consoles.py and in the installer test.
 
 Changelog: 13-10-2026 01:15:00
 
-A disclaimer in the README and the manual (owner): an independent project, not affiliated with or endorsed by the makers of PlayStation; PlayStation, PS4, PS5 and PSN are trademarks of their owner.
+A disclaimer in the README and the manual: an independent project, not affiliated with or endorsed by the makers of PlayStation; PlayStation, PS4, PS5 and PSN are their trademarks.
 
 Changelog: 13-10-2026 01:06:19
 
-The app, its messages, the sign-in dialog and the manual name PSN and PlayStation only (owner: no other company name anywhere): "Open the PlayStation sign-in", errors such as "PSN did not accept the code". Only the sign-in service's own address keeps its domain, as the sign-in needs it. The manual's troubleshooting adds a console that was switched off completely (the owner's PS4 after a release test; fixed with the rest-mode settings).
+The app, its messages, the sign-in dialog and the manual name PSN and PlayStation only (no other company name anywhere): "Open the PlayStation sign-in", errors such as "PSN did not accept the code". Only the sign-in service's own address keeps its domain, as the sign-in needs it. The manual's troubleshooting adds a console that was switched off completely (the test PS4 after a release test; fixed with the rest-mode settings).
 
 Changelog: 13-10-2026 01:00:52
 
-The main window names PSN and PlayStation only (owner): the registration hint says the PlayStation sign-in, the footer "Talks to consoles and PSN only when you press a button", and the log "Asking PSN for the account ID".
+The main window names PSN and PlayStation only: the registration hint says the PlayStation sign-in, the footer "Talks to consoles and PSN only when you press a button", and the log "Asking PSN for the account ID".
 
 Changelog: 13-10-2026 00:47:43
 
@@ -761,23 +757,23 @@ Release 0.1.2.
 
 Changelog: 13-10-2026 00:28:25
 
-The PS4's connection history is named by its menu: Settings > Remote Play Connection Settings > Connection History, whose OPTIONS button clears all entries at once (the owner's PS4 Pro); clearing it keeps the registration, as Test session showed right after, in the hint under Registered consoles and the manual.
+The PS4's connection history is named by its menu: Settings > Remote Play Connection Settings > Connection History, whose OPTIONS button clears all entries at once (the test PS4 Pro); clearing it keeps the registration, as Test session showed right after, in the hint under Registered consoles and the manual.
 
 Changelog: 13-10-2026 00:25:00
 
-The texts name the PS4's menus next to the PS5's: the PIN under Add Device (Remote Play Connection Settings), the error messages, the PIN field, the hint under Registered consoles, the uninstaller's goodbye and the manual. A PS4 lists no registered devices; its Remote Play menu keeps a connection history that can be cleared (seen on the owner's PS4 Pro: date, account, Nearby, device PC), so removing the board on the console is a PS5 step only.
+The texts name the PS4's menus next to the PS5's: the PIN under Add Device (Remote Play Connection Settings), the error messages, the PIN field, the hint under Registered consoles, the uninstaller's goodbye and the manual. A PS4 lists no registered devices; its Remote Play menu keeps a connection history that can be cleared (seen on the test PS4 Pro: date, account, Nearby, device PC), so removing the board on the console is a PS5 step only.
 
 Changelog: 13-10-2026 00:22:31
 
-The app has its real icons (images/bc250-remote-play.png and -128.png, the owner's), in place of the placeholder.
+The app has its real icons (images/bc250-remote-play.png and -128.png), in place of the placeholder.
 
 Changelog: 13-10-2026 00:04:22
 
-The session ID message is read as the reference's code implies: the first byte is the ID's length (0x4a, 74, for a normal ID), not a fixed marker; a length that does not match is noted. The owner's PS4 Pro sent the length 16 and the text InvalidSessionId (its bytes from the new log line): the console has no session ID to give, so the made-up one is used, as the reference does, and the log says so in plain words. That message is a test now (recorded bytes), and the fake console sends a 74-character ID as consoles do.
+The session ID message is read as the reference's code implies: the first byte is the ID's length (0x4a, 74, for a normal ID), not a fixed marker; a length that does not match is noted. The test PS4 Pro sent the length 16 and the text InvalidSessionId (its bytes from the new log line): the console has no session ID to give, so the made-up one is used, as the reference does, and the log says so in plain words. That message is a test now (recorded bytes), and the fake console sends a 74-character ID as consoles do.
 
 Changelog: 12-10-2026 23:58:32
 
-First run on a real console (the owner's PS4, 12-10-2026): account ID through the PlayStation sign-in, registration, Test session and Test stream all worked (720p, 291 frames and 499 audio packets in 5 s; the console's key signature checks out). The PS4 sent a session ID message that starts with 10 instead of 4a, and the made-up session ID was used, as the reference does; the log line now shows that message's bytes (up to 48), to find out why.
+First run on a real console (the test PS4, 12-10-2026): account ID through the PlayStation sign-in, registration, Test session and Test stream all worked (720p, 291 frames and 499 audio packets in 5 s; the console's key signature checks out). The PS4 sent a session ID message that starts with 10 instead of 4a, and the made-up session ID was used, as the reference does; the log line now shows that message's bytes (up to 48), to find out why.
 
 Changelog: 12-10-2026 23:34:35
 

@@ -17,11 +17,11 @@ Release 5.10.1.
 Changelog: 28-11-2026 18:19:45
 
 Fixed. The message for HelixSR's own DLL picked as the second upscaler writes "e.g.," with its comma, as the PS5
-suite's twin does (owner, 28-11-2026: the spelling pass).
+suite's twin does (the spelling pass).
 
 Changelog: 28-11-2026 18:12:28
 
-Fixed. The window text and messages got a spelling and language pass in American English (owner, 28-11-2026). The
+Fixed. The window text and messages got a spelling and language pass in American English. The
 question before closing Steam says "afterward" instead of "afterwards". A deployment folder that is gone "does
 not exist anymore" instead of "any more". A canceled HelixSR setup shows "Canceling…" and "Canceled." instead of
 "Cancelling…" and "Cancelled.". No wrong fact was found.
@@ -84,7 +84,7 @@ Changelog: 22-11-2026 17:22:38
 
 Fixed. The text of the app was rewritten to the suite's writing standard. That covers the wiki chapter, the README,
 the window's hints, tooltips, dialogs and messages, and the setup log. It also covers the installer's own messages
-and help, the command line help and the desktop entry's comment. The Help page is now short, as the owner decided.
+and help, the command line help and the desktop entry's comment. The Help page is now short.
 It says what the app does, links to its chapter in the wiki and shows where its files are. What only the Help page
 said moved into the chapter, with a new table of the helixsr.ini keys. The message about invalid helixsr.ini values
 says uncheck instead of untick. The hint under the helixsr.ini check box says Checked and Unchecked. The README links
@@ -137,7 +137,7 @@ Release 5.1.0.
 
 Changelog: 20-11-2026 04:24:33
 
-Added. Native Vulkan kernels for HLX DLSS (owner, 20-11-2026: an option, off by default): a box beside Version on the
+Added. Native Vulkan kernels for HLX DLSS (an option, off by default): a box beside Version on the
 Setup page, remembered, adds --vulkan to HelixSR 3's builder, so Vulkan games run HLX DLSS in Vulkan instead of
 through HelixSR Scaler's DirectX 12 bridge; the build then takes about 11 minutes on a BC-250. The Overview reads from
 the builder's helixsr_setup.json whether the payload has them, and Download and build no longer calls a HelixSR 3
@@ -150,7 +150,7 @@ Fixed. The Overview hashes a file once while its size and time stay the same (He
 
 Changelog: 20-11-2026 04:17:27
 
-Added. HelixSR Scaler for the games without FSR 3.1 (owner, 20-11-2026: in place of the stand-alone folder for
+Added. HelixSR Scaler for the games without FSR 3.1 (in place of the stand-alone folder for
 OptiScaler, with a HelixSR 3 payload). For 3.x Download and build also builds HLX DLSS's network into the release's
 HelixSR/helixsr.dll with HelixSR's own builder (--no-fg); when that build fails HLX FSR 4 is ready all the same and
 the Setup page says why. The whole release stays in the payload, as hard links where it can. The Deploy page's HelixSR
@@ -162,7 +162,7 @@ record and HLX DLSS in the game.
 
 Changelog: 20-11-2026 03:55:30
 
-Added. HelixSR 3 (owner, 20-11-2026: HLX FSR 4 is the default for a game with FSR 3.1). The app sets up HelixSR up to
+Added. HelixSR 3 (HLX FSR 4 is the default for a game with FSR 3.1). The app sets up HelixSR up to
 3.x (known 3.4.1). For 3.x Download and build downloads the release, checked against GitHub's SHA-256, and imports HLX
 FSR 4 from its HLX-FSR4 folder, which comes built with its network inside. Replace the game's DLL puts HLX FSR 4 in
 under the game's file name, the game's file kept as .original.dll as HelixSR's own installer does, and takes away
@@ -202,12 +202,11 @@ Release 3.1.0.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -218,7 +217,7 @@ Release 3.1.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -246,8 +245,7 @@ Release 3.0.0.
 
 Changelog: 07-11-2026 18:41:30
 
-Fixed. The tooltips are framed in the silver outline, as the borders under the mouse are, not in the accent (owner,
-07-11-2026).
+Fixed. The tooltips are framed in the silver outline, as the borders under the mouse are, not in the accent.
 
 Changelog: 06-11-2026 10:25:36
 
@@ -263,8 +261,7 @@ Release 2.2.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the theme's accent or the app's cyan; the selected page's frame too.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the theme's accent or the app's cyan; the selected page's frame too.
 
 Changelog: 04-11-2026 11:32:10
 
@@ -276,7 +273,7 @@ Release 2.1.0.
 
 Changelog: 03-11-2026 20:54:32
 
-Fixed. No user name on the screen or in the log (owner, 03-11-2026: the suite's privacy rule, as the Windows Portable
+Fixed. No user name on the screen or in the log (the suite's privacy rule, as the Windows Portable
 Suite's apps keep it since 29-10-2026): the payload folder, the deployments file and the work folder on the Help page and the payload's folder on the Setup page show your home folder as ~ (core's platform.private).
 
 Changelog: 03-11-2026 16:16:30
@@ -330,7 +327,7 @@ Release 0.14.0.
 
 Changelog: 26-10-2026 04:16:33
 
-Fixed. A neutral header box has the suite's blue left edge, as the portal's pills (owner, 26-10-2026); the widgets
+Fixed. A neutral header box has the suite's blue left edge, as the portal's pills; the widgets
 copy follows core's. The app's own copper and teal boxes are as they were.
 
 Changelog: 26-10-2026 02:14:35
@@ -384,7 +381,7 @@ Release 0.7.1.
 
 Changelog: 21-10-2026 01:54:13
 
-Breaking. The app is BC-250 Upscaler Manager (owner, 21-10-2026: it is not HelixSR itself, and the old name
+Breaking. The app is BC-250 Upscaler Manager (it is not HelixSR itself, and the old name
 confused people), in the window, the menu entry, the portal and the wiki. With the name go the folder apps/upscaler,
 the package upscaler, the portal key upscaler, the release tags upscaler-v<x.y.z>, the wiki chapter
 docs/apps/upscaler.md and the installed name bc250-upscaler: the launcher ~/.local/bin/bc250-upscaler, the folders
@@ -399,12 +396,12 @@ plants a copy under the old name.
 Changelog: 21-10-2026 01:43:59
 
 Added. With OptiScaler installed for a Steam game (Deploy, stand-alone folder), the app also sets the game's Steam
-launch options (owner, 21-10-2026): WINEDLLOVERRIDES="dxgi=n,b" (under the name OptiScaler got), added to the
+launch options: WINEDLLOVERRIDES="dxgi=n,b" (under the name OptiScaler got), added to the
 launch options already there, for every Steam user (userdata/<user>/config/localconfig.vdf, only that line changes).
 Steam writes that file again when it closes, so the app asks to close it, sets them and starts Steam again
 (bc250_core.steam.with_steam_closed, as Console Link does); in Game Mode Steam stays open and the line is copied to the
 clipboard. OptiScaler's record in the HelixSR folder keeps the launch options of before, and Remove puts them back
-unless they were changed since. helixsr now uses bc250_core (its steam module only, owner, 21-10-2026): install.sh
+unless they were changed since. helixsr now uses bc250_core (its steam module only): install.sh
 copies it from the checkout as a release bundles it, and uninstalls it. Help, the Deploy page and the wiki say so.
 Tests: tests/test_optiscaler.py (reading and writing localconfig.vdf, adding the override, the record) and
 tests/test_main_window.py (Deploy and Remove with Steam running, Game Mode); the installer test checks the core.
@@ -425,7 +422,7 @@ Release 0.7.0.
 
 Changelog: 20-10-2026 21:34:32
 
-Added. HelixSR 2.x is set up (owner, 20-10-2026). Its helixsr-setup.sh hands --yes on to its game installer, which
+Added. HelixSR 2.x is set up. Its helixsr-setup.sh hands --yes on to its game installer, which
 would put HelixSR Scaler into every game it finds, and its license does not allow changing the script; so for 2.x the
 app runs what the script runs before its games: HelixSR's own builder, unchanged (setup/helixsr_setup.py on the
 release's HelixSR-fsrfg folder, --yes --no-fg, the DLSS DLL with --dlss), with the portable Python (numpy installed by
@@ -500,8 +497,7 @@ Release 0.3.1.
 
 Changelog: 17-10-2026 12:27:00
 
-Fixed. The app's package is helixsr_manager (was bc250_bazzite_helixsr): the suite's naming convention (owner,
-17-10-2026), the package named after the app without its prefix; the folder stays apps/helixsr, and with it the
+Fixed. The app's package is helixsr_manager (was bc250_bazzite_helixsr): the suite's naming convention, the package named after the app without its prefix; the folder stays apps/helixsr, and with it the
 portal key, the wiki chapter and the helixsr-v<x.y.z> release tags. The installed app keeps its name, its launcher
 bc250-bazzite-helixsr-gui, its folder, its settings, the imported payload and the deployments in games. Installing
 over an older copy removes its package folder under the old name, and so does an uninstall.
@@ -512,7 +508,7 @@ Release 0.3.0.
 
 Changelog: 16-10-2026 07:33:05
 
-Added. The app takes the copper and cyan of its icon (owner, 16-10-2026) in place of the suite's purple, in a new
+Added. The app takes the copper and cyan of its icon in place of the suite's purple, in a new
 style.py: the header's boxes are a dark copper (#8A5A2E) and a dark teal (#0E6F75), both with white text at 5.9:1 (red
 and orange still mark a missing payload or network files); the selected page and the main buttons' outline are the
 icon's cyan (#26A9B0); links are a bright cyan on a dark window (#3FC8CF) and the teal on a light one. widgets.py
@@ -572,7 +568,7 @@ HelixSR no longer crashes when it quits on SIGTERM (at logout, or with the tray 
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): the app is English only, Qt's own dialog buttons included. Gone: translations/ (.ts and .qm), tools/update_translations.sh and compile_translations.py, tests/test_translations.py, --lang, the language picker on the Help page (the page is the help text alone, HelpView), the translator set-up in __main__, TRANSLATIONS_DIR and LANGUAGES; every tr()/translate() is its English text, unchanged. The ui/language setting is ignored.
+No translations: the app is English only, Qt's own dialog buttons included. Gone: translations/ (.ts and .qm), tools/update_translations.sh and compile_translations.py, tests/test_translations.py, --lang, the language picker on the Help page (the page is the help text alone, HelpView), the translator set-up in __main__, TRANSLATIONS_DIR and LANGUAGES; every tr()/translate() is its English text, unchanged. The ui/language setting is ignored.
 
 Changelog: 15-10-2026 02:10:51
 

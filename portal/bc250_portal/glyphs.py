@@ -185,7 +185,7 @@ def globe(color: str) -> QIcon:
 
 
 def news(color: str) -> QIcon:
-    """A newspaper: the PlayStation News."""
+    """A newspaper: DatStation's PS News page."""
     def draw(p: QPainter) -> None:
         pen = p.pen()
         pen.setWidthF(5)

@@ -33,7 +33,7 @@ Release 1.11.0.
 Changelog: 27-11-2026 04:47:26
 
 Added. The Tools window lists umr in the RPM packages group, so Quickfix shows whether it is there and installs
-it (owner, 27-11-2026). BC-250 Board Test's test 21 reads the live CU masks with it, and BC-250 CU Unlock needs it. The CU Unlock
+it. BC-250 Board Test's test 21 reads the live CU masks with it, and BC-250 CU Unlock needs it. The CU Unlock
 wiki chapter says that Quickfix installs it.
 
 Changelog: 26-11-2026 20:03:05
@@ -123,7 +123,7 @@ Fixed. MangoHud Config's Revert pill says Revert changes under it, which was Rea
 
 Changelog: 21-11-2026 10:40:50
 
-Added. Every quickfix's window is a card now, core's template (owner, 21-11-2026). The Refresh pill is gone: a round
+Added. Every quickfix's window is a card now, core's template. The Refresh pill is gone: a round
 refresh symbol of the info symbol's size sits at the right end of the title row, and no pill stands in that row. The
 boxes and pills are all as wide as the widest, five on a row at most, and the window is as wide as a full row. A
 switch has its boxes, Turn on and Turn off on one row. A switch with four boxes has Turn on and Turn off on a second
@@ -143,7 +143,7 @@ Release 1.5.0.
 
 Changelog: 21-11-2026 00:38:50
 
-Added. A quickfix VRM Sensors (bc250-quickfix vrm; owner, 21-11-2026: a Quickfix item beside Sensors Module). It builds
+Added. A quickfix VRM Sensors (bc250-quickfix vrm: a Quickfix item beside Sensors Module). It builds
 the bc250_vrm kernel module for the running kernel and loads it, now and at every boot, through a service of its own
 (bc250-quickfix-vrm.service); a new kernel gets its own build at its first boot. The module's source comes with the
 app, unchanged, from Hexxeh/bc250-vrm-dkms v1.1.0 (GPL-2.0), with a Kbuild of our own: upstream's Makefile names

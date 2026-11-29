@@ -16,7 +16,7 @@ Release 4.12.1.
 
 Changelog: 28-11-2026 18:12:28
 
-Fixed. The window text and messages got a spelling and language pass in American English (owner, 28-11-2026). A
+Fixed. The window text and messages got a spelling and language pass in American English. A
 canceled run shows "canceled" instead of "cancelled" in the status bar and in History. The History graphs are
 titled "Score vs. stock baseline" and "Latency idle vs. loaded", with a period after "vs". No wrong fact was found.
 
@@ -55,10 +55,10 @@ Release 4.11.2.
 
 Changelog: 27-11-2026 04:47:26
 
-Fixed. install-requirements.sh could not install vkpeak and said to install it by hand (owner, 27-11-2026). It
+Fixed. install-requirements.sh could not install vkpeak and said to install it by hand. It
 looked for a release file with ubuntu in its name. vkpeak's release files are named linux now, such as
 vkpeak-20260527-linux.zip. The script looks for linux.
-Added. The RPM packages group installs umr too (owner, 27-11-2026). Test 21 reads the live CU masks with it, and
+Added. The RPM packages group installs umr too. Test 21 reads the live CU masks with it, and
 BC-250 CU Unlock needs it. The Containerfile of the test image layers it as well. The wiki lists it.
 
 Changelog: 26-11-2026 20:03:05
@@ -157,7 +157,7 @@ Release 4.7.1.
 
 Changelog: 21-11-2026 19:37:41
 
-Fixed. The wiki chapter's part on the BIOS follows the suite's rule (owner, 21-11-2026): its main heading is The stock
+Fixed. The wiki chapter's part on the BIOS follows the suite's rule: its main heading is The stock
 P5.00 BIOS, with Disabling the IOMMU and Optional: ACPI fix under it. A custom BIOS is named once, as another route
 that is not part of the suite. The Requirements section said the script's --all installs everything: it leaves out the
 development extras, and it also installs mprime.
@@ -247,7 +247,7 @@ Release 4.0.1.
 
 Changelog: 19-11-2026 11:02:34
 
-Fixed. Test 29 is called Display Session, DisplayPort and HDMI (owner, 19-11-2026), the same name as in the
+Fixed. Test 29 is called Display Session, DisplayPort and HDMI, the same name as in the
 PS5's Board Test; it was Display Session. Its description names the connector status it already shows. The
 wiki's tables have the new name.
 
@@ -258,7 +258,7 @@ Release 4.0.0.
 Changelog: 19-11-2026 04:48:47
 
 Breaking. Test 53 (Wi-Fi Adapter) no longer checks BC-250 Wi-Fi Adapter's service, built modules and loaded
-driver: the app is no longer part of the suite (owner, 19-11-2026). The test still lists every Wi-Fi adapter and
+driver: the app is no longer part of the suite. The test still lists every Wi-Fi adapter and
 whether the kernel has a driver and firmware for it. For an AIC8800D80 stick it now says that Bazzite's kernel has
 no driver for it.
 
@@ -269,7 +269,7 @@ Release 3.2.1.
 Changelog: 18-11-2026 19:03:02
 
 Fixed. Test 28, Suspend Targets, no longer says that resume from sleep is broken and no longer asks for the sleep
-targets to be masked (owner, 18-11-2026, after two sleeps on a board with BIOS P5.00 and kernel 7.3.4, which both
+targets to be masked (after two sleeps on a board with BIOS P5.00 and kernel 7.3.4, which both
 came back). It now reports what is there: the sleep states the kernel offers, whether systemd may use them, and the
 good and failed suspends since boot. Where suspend-to-idle is the only sleep, it says what that means on this board:
 the screen goes to no signal, the board stays powered with its fan running and draws about as much as awake, and the
@@ -317,4 +317,4 @@ Release 2.1.2.
 Changelog: 15-11-2026 04:09:59
 
 Breaking. BC-250 Board Test has its own id, bc250-board-test, for the launcher, the menu entry, the settings and the
-data folders (owner, 15-11-2026). It does not take over a copy installed before: uninstall that one first.
+data folders. It does not take over a copy installed before: uninstall that one first.

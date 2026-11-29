@@ -165,7 +165,7 @@ class Tour(Recorder):
         self.say("The globe opens the suite's website.")
         self.hold(2)
         self.move(self.at(w.big.news_button))
-        self.say("The newspaper shows the PlayStation News.")
+        self.say("The newspaper opens DatStation's PlayStation News.")
         self.hold(2)
         self.move(self.at(w.big.changelog_button))
         self.say("The clock shows the changelog. It turns orange after an update.")

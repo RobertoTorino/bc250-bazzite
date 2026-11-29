@@ -1,3 +1,9 @@
+Changelog: 29-11-2026 20:21:26
+
+Added. A --page option opens one of the app's pages instead of the tiles, for example --page news for PS News.
+A second launch with --page brings the open window to that page. The portal's PlayStation News
+symbol starts the app this way. The wiki's From the terminal section names the option.
+
 Changelog: 29-11-2026 19:57:43
 
 Release 6.12.1.
@@ -24,7 +30,7 @@ Release 6.9.3.
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The comments and texts that name an emulator manager use its new name, such as BC-250 PCSX2 Manager (owner, 28-11-2026).
+Fixed. The comments and texts that name an emulator manager use its new name, such as BC-250 PCSX2 Manager.
 
 Changelog: 27-11-2026 19:44:37
 
@@ -117,22 +123,21 @@ Release 4.1.2.
 Changelog: 15-11-2026 03:58:53
 
 Fixed. Names BC-250 Board Test, BC-250 Webcam, BC-250 Controller, BC-250 Turing Screen, BC-250 Wi-Fi Adapter, BC-250
-SFTP Tools and BC-250 SSD Check by their names, ids and keys where it mentions them (owner, 15-11-2026).
+SFTP Tools and BC-250 SSD Check by their names, ids and keys where it mentions them.
 
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-datstation-v<x.y.z> (owner, 15-11-2026: the
+Fixed. The app looks for its newer releases under the suite's tags, bc250-datstation-v<x.y.z> (the
 BC250 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -151,7 +156,7 @@ Release 4.1.1.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The app has the Gaming category's new icon (owner, 13-11-2026): the Bazzite Console Suite's silver controller
+Fixed. The app has the Gaming category's new icon: the Bazzite Console Suite's silver controller
 with the blue light, instead of the gray metal one; its window, its menu entry and Desktop icon, and the portal's
 tile show it.
 
@@ -161,7 +166,7 @@ Release 4.1.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -175,7 +180,7 @@ Release 4.0.3.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Gaming category's new icon (owner, 12-11-2026): a gray metal controller instead of the red
+Fixed. The app has the Gaming category's new icon: a gray metal controller instead of the red
 one; its window, its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 11-11-2026 20:05:07
@@ -184,7 +189,7 @@ Release 4.0.2.
 
 Changelog: 11-11-2026 19:26:21
 
-Fixed. The app has the Gaming category's new icon (owner, 11-11-2026): a red, see-through controller, on a
+Fixed. The app has the Gaming category's new icon: a red, see-through controller, on a
 transparent square; its images and the portal's tile show it.
 
 Changelog: 10-11-2026 02:13:33
@@ -215,8 +220,7 @@ Release 3.2.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the PlayStation blue.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the PlayStation blue.
 
 Changelog: 04-11-2026 11:32:10
 
@@ -277,7 +281,7 @@ Release 1.9.0.
 Changelog: 26-10-2026 01:04:02
 
 Fixed. The front page's symbols use the PlayStation face-button colors USB HD Control draws (triangle #3dbf9c,
-circle #e8505b, cross #6f9fe8, square #e48fc0; owner, 26-10-2026), so both PlayStation apps share one set.
+circle #e8505b, cross #6f9fe8, square #e48fc0), so both PlayStation apps share one set.
 
 Changelog: 25-10-2026 01:16:49
 
@@ -367,7 +371,7 @@ Release 0.2.1.
 
 Changelog: 17-10-2026 09:04:09
 
-Fixed. The quiz questions are the owner's revised set (17-10-2026): 25 questions dropped, 110 reworded, 43 answers
+Fixed. The quiz questions are a revised set (17-10-2026): 25 questions dropped, 110 reworded, 43 answers
 or answer options corrected, and the true/false options spelled True and False throughout; 1,436 questions in the
 same 11 categories, 230 of them true/false. The quiz tile on the front page counts the shipped questions instead
 of naming a number, so it stays right when the file changes; the test of the shipped questions expects the new
@@ -380,7 +384,7 @@ Release 0.2.1.
 Changelog: 17-10-2026 08:47:31
 
 Fixed. The app's folder in the suite is apps/datstation (was apps/bazzite-datstation) and its package is datstation
-(was bazzite_datstation): the suite's naming convention (owner, 17-10-2026), a short folder name and the package
+(was bazzite_datstation): the suite's naming convention, a short folder name and the package
 named after the app without the Bazzite prefix, here the same word. With the folder go its key in the portal, its
 chapter of the wiki (apps/datstation/), its installer test and its release tags: datstation-v<x.y.z> from the next
 release on, which is also what the app's update check looks for. The installed app keeps its name, its launcher
@@ -402,7 +406,7 @@ Release 0.2.0.
 
 Changelog: 16-10-2026 04:52:58
 
-Added. The app's Steam artwork is drawn from its icon by core's steam_art (owner, 16-10-2026), where it was the
+Added. The app's Steam artwork is drawn from its icon by core's steam_art, where it was the
 logo on a fixed PlayStation blue background: a background in the icon's color, the icon with the app's name and
 "PlayStation" on the portrait and the wide picture, the name centered on the banner, and the icon as the logo, as
 before.

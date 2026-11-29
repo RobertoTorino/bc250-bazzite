@@ -1,18 +1,23 @@
+Changelog: 29-11-2026 20:46:27
+
+Fixed. The CHANGELOG entries no longer say who asked for a change, made a picture or owns a test device.
+The changes and the quoted requests stay as they were.
+
 Changelog: 29-11-2026 12:45:26
 
-Added. Every README has a platform badge after the license badge: "BC-250 · Bazzite", in the suite's purple
-(owner, 29-11-2026). The development apps in dev/ are Nexus's and have none. tools/new_app.py writes it for a new
+Added. Every README has a platform badge after the license badge: "BC-250 · Bazzite", in the suite's purple.
+The development apps in dev/ are Nexus's and have none. tools/new_app.py writes it for a new
 app, and tools/tests/test_readme_badges.py checks it.
 
 Changelog: 28-11-2026 18:26:29
 
 Fixed. The upstream check's reports (tools/check_upstream.py), which become the weekly GitHub issue, say "anymore"
-instead of "any more", in American English (owner, 28-11-2026). Its tests follow.
+instead of "any more", in American English. Its tests follow.
 
 Changelog: 28-11-2026 18:12:28
 
 Fixed. The text check's spelling and language findings in the apps' window text, the scripts' messages and the menu
-entries were read and corrected to American English (owner, 28-11-2026). The fixes are in the CHANGELOGs of BC-250
+entries were read and corrected to American English. The fixes are in the CHANGELOGs of BC-250
 PCSX2 Manager, BC-250 shadPS4 Manager, BC-250 Xenia Manager, BC-250 PS Remote Play, BC-250 Upscaler Manager, BC-250
 Board Test, BC-250 XB Remote Play, the portal and Nexus TTS. The rest were false alarms, such as program names, kernel
 and driver names, regexes the code matches, file types and nouns like "the unlock". The 33 names and terms among them
@@ -20,13 +25,13 @@ went into tools/text_check/words.txt. No wrong fact was found.
 
 Changelog: 28-11-2026 18:04:56
 
-Fixed. The text check (tools/text_check.py) skips ALL-TESTS.md and DESIGN.md (owner, 28-11-2026). Tools write both
+Fixed. The text check (tools/text_check.py) skips ALL-TESTS.md and DESIGN.md. Tools write both
 from the code, so a correction there was written over at the next run. Nexus Text Check lists them no more.
 
 Changelog: 28-11-2026 17:45:40
 
 Fixed. The text check's spelling and language findings in the wiki, the READMEs and the portal's texts were read and
-corrected to American English (owner, 28-11-2026). Of the 168 findings, one was a real error: Nexus Flight Recorder's
+corrected to American English. Of the 168 findings, one was a real error: Nexus Flight Recorder's
 README said "afterwards" and now says "afterward". The other 167 were false alarms, such as program names, people's
 names, paths, labels and nouns like "the unlock". The 43 names and terms among them went into
 tools/text_check/words.txt. No wrong fact was found. Code, comments in code, generated files (ALL-TESTS.md,
@@ -35,17 +40,17 @@ DESIGN.md), the CHANGELOGs, DatStation and SSD Check stay out of this check.
 Changelog: 28-11-2026 17:30:51
 
 Fixed. The upstream check (tools/check_upstream.py) no longer checks a shadPS4 pin, since shadPS4 Manager now installs
-the newest nightly (owner, 28-11-2026). It reports drift only when GitHub's newest nightly has no Linux SDL zip with a
+the newest nightly. It reports drift only when GitHub's newest nightly has no Linux SDL zip with a
 SHA-256, which Install needs. A nightly newer than the one the app was made with is an ok line, with its link to look
 at what changed. Its tests follow.
 
 Changelog: 28-11-2026 16:17:39
 
-Fixed. tools/ci-local.sh names each job when it ends (owner, 28-11-2026). Before, the lines came in the list's order, so a long job held back the lines of the jobs after it.
+Fixed. tools/ci-local.sh names each job when it ends. Before, the lines came in the list's order, so a long job held back the lines of the jobs after it.
 
 Changelog: 28-11-2026 16:06:09
 
-Fixed. tools/ci-local.sh keeps the native job's cargo build folder between runs, as GitHub's cargo cache does (owner, 28-11-2026). Every run built all crates again, about 30 seconds of each full run. The folder starts empty again when Cargo.lock changes.
+Fixed. tools/ci-local.sh keeps the native job's cargo build folder between runs, as GitHub's cargo cache does. Every run built all crates again, about 30 seconds of each full run. The folder starts empty again when Cargo.lock changes.
 
 Changelog: 28-11-2026 12:45:13
 
@@ -53,7 +58,7 @@ Fixed. The wiki's BC-250 Memory Manager chapter and its internals page describe 
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The wiki, the README, DESIGN.md, ALL-TESTS.md and the tools name the emulator managers with the device's name in front, such as BC-250 PCSX2 Manager (owner, 28-11-2026). The wiki's navigation lists the Gaming apps in the new alphabetical order. The portal's tiles show the short names as before, so tools/portal-tour.stamp marks the wiki's Portal Tour as current.
+Fixed. The wiki, the README, DESIGN.md, ALL-TESTS.md and the tools name the emulator managers with the device's name in front, such as BC-250 PCSX2 Manager. The wiki's navigation lists the Gaming apps in the new alphabetical order. The portal's tiles show the short names as before, so tools/portal-tour.stamp marks the wiki's Portal Tour as current.
 
 Changelog: 28-11-2026 12:09:08
 
@@ -61,11 +66,11 @@ Added. Nexus Text Check for BC-250 (dev/textcheck/), a development app around to
 
 Changelog: 28-11-2026 12:01:34
 
-Fixed. The wiki, the README, DESIGN.md and tools/check_upstream.py name BC-250 KytyPS5 Manager, the new name of KytyPS5 Manager (owner, 28-11-2026).
+Fixed. The wiki, the README, DESIGN.md and tools/check_upstream.py name BC-250 KytyPS5 Manager, the new name of KytyPS5 Manager.
 
 Changelog: 28-11-2026 11:31:59
 
-Fixed. The wiki, the README, DESIGN.md, ALL-TESTS.md and the tools name Nexus Dependencies for BC-250, the new name of Nexus Deps (owner, 28-11-2026). The wiki's Dependencies section keeps its address, #deps.
+Fixed. The wiki, the README, DESIGN.md, ALL-TESTS.md and the tools name Nexus Dependencies for BC-250, the new name of Nexus Deps. The wiki's Dependencies section keeps its address, #deps.
 
 Changelog: 28-11-2026 09:58:27
 
@@ -85,7 +90,7 @@ Changelog: 27-11-2026 02:04:29
 
 Added. The Development chapter of the wiki says how to start the previous Bazzite version once, under The development
 machine. Bazzite's grub.cfg never reads the choice of grub2-reboot, so the text gives the custom.cfg that
-applies it. Tested on the BC-250 on 27-11-2026 (owner, 27-11-2026). It also says that each Bazzite version
+applies it. Tested on the BC-250 on 27-11-2026. It also says that each Bazzite version
 keeps its own /etc.
 
 Changelog: 26-11-2026 13:11:12
@@ -96,12 +101,12 @@ and xenia.sh. The check that shadPS4 starts beside the AppImage reads the folder
 
 Changelog: 26-11-2026 07:45:43
 
-Added. The README links the suite's website in a highlighted block under the introduction (owner, 26-11-2026).
+Added. The README links the suite's website in a highlighted block under the introduction.
 
 Changelog: 25-11-2026 23:15:52
 
 Fixed. The disclaimer no longer names Decky Loader, which no app of the suite has used since Decky Loader
-Manager left the suite on 11-11-2026 (owner, 25-11-2026). The text changed in tools/mkdocs/disclaimer.py and in
+Manager left the suite on 11-11-2026. The text changed in tools/mkdocs/disclaimer.py and in
 every copy: the README, the apps' READMEs and their wiki chapters. Decky left tools/text_check/words.txt too.
 
 Changelog: 25-11-2026 21:10:01
@@ -119,8 +124,8 @@ also installs libva2 and libva-drm2. The board has both libraries, so the apps a
 
 Changelog: 24-11-2026 20:47:37
 
-Added. The Portal Tour has a voice that reads every caption out, from Nexus TTS's speech engine in its default voice
-(owner, 24-11-2026). The music under the voice plays at 12 %, and the voice at twice the engine's volume. The voice
+Added. The Portal Tour has a voice that reads every caption out, from Nexus TTS's speech engine in its default voice.
+The music under the voice plays at 12 %, and the voice at twice the engine's volume. The voice
 says async as A-sync and BC-250 as BC twofifty (tools/tour_frames.py: SPOKEN). A caption stays until it is spoken, or
 read without the voice, before the view changes. The Utilities caption was gone before it could be read. The tour
 opens as the portal does: the title card in silence, then the intro with its sound and the welcome. The music starts
@@ -134,7 +139,7 @@ tour with the voice. The size of the wiki's copy is corrected to about 12 MB, an
 Changelog: 24-11-2026 16:29:51
 
 Breaking. BC-250 GPU OC Bisect (apps/oc) is removed, with its wiki chapter, installer test, icons and its line in the
-README, the wiki's lists, CI's shellcheck, requirements-dev.txt and the bug report form (owner, 24-11-2026). It is
+README, the wiki's lists, CI's shellcheck, requirements-dev.txt and the bug report form. It is
 part of BC-250 GPU Manager now, as the GPU sweep. CI's shellcheck checks apps/gpu/bc250-gpu-sweep.sh instead. The
 wiki's portal picture is new.
 
@@ -473,15 +478,15 @@ installed with the app.
 
 Changelog: 20-11-2026 21:05:44
 
-Fixed. CLAUDE.md lost its item on .claude/suite.md, which is removed (owner, 20-11-2026). The files for the text rewrite stay as they were: .claude/writing.md, .claude/text-decisions.md, the /rewrite-text command and its workflow.
+Fixed. CLAUDE.md lost its item on .claude/suite.md, which is removed. The files for the text rewrite stay as they were: .claude/writing.md, .claude/text-decisions.md, the /rewrite-text command and its workflow.
 
 Changelog: 20-11-2026 21:01:14
 
-Fixed. .claude/suite.md is removed (owner, 20-11-2026: only CLAUDE.md is kept). tools/all_tests.py reads the suite's name for ALL-TESTS.md from site_name in mkdocs.yml, where it read the title of suite.md.
+Fixed. .claude/suite.md is removed (only CLAUDE.md is kept). tools/all_tests.py reads the suite's name for ALL-TESTS.md from site_name in mkdocs.yml, where it read the title of suite.md.
 
 Changelog: 20-11-2026 20:48:17
 
-Fixed. Text to Speech is named Nexus TTS (owner, 20-11-2026): the README, the wiki and the tools' texts say the new name. CLAUDE.md's item 77, which described Nexus Remix Studio and Text to Speech, is removed (owner, 20-11-2026), and the items after it moved up one number. The credits in the README and on the wiki's Home page name the portal's welcome sound: made in Nexus Remix Studio, with a voice generated by Nexus TTS. The sentence that the sounds were made without AI now covers the other sounds.
+Fixed. Text to Speech is named Nexus TTS: the README, the wiki and the tools' texts say the new name. CLAUDE.md's item 77, which described Nexus Remix Studio and Text to Speech, is removed, and the items after it moved up one number. The credits in the README and on the wiki's Home page name the portal's welcome sound: made in Nexus Remix Studio, with a voice generated by Nexus TTS. The sentence that the sounds were made without AI now covers the other sounds.
 
 Changelog: 20-11-2026 15:34:19
 
@@ -497,7 +502,7 @@ Fixed. What ruff's F401, PERF and B023 rules found in the tools, the development
 
 Changelog: 20-11-2026 12:22:43
 
-Added. tools/clean_caches.py removes what the development tools leave on the computer, and tools/ci-local.sh runs it before every run (owner, 20-11-2026: "make it a service or feature or script or whatever that does this automatically"): a ci-local venv no run used for a week (tools/ci_local.py marks the ones it uses; a venv from before the marks gets one and stays), pytest's files in /tmp of runs a day ago or longer, an AI assistant's scratch folders in /tmp without a change for six hours, and container images without a name. It reports the system's crash dumps from 1 GB on, with the command that removes them. /tmp is kept in memory on Bazzite: 3.7 GB of such files left the computer short of memory, and the kernel killed the portal's tests in a ci-local run for it. ./test.sh and tools/all_tests.py --run keep no files of a test that passed. PCSX2 Manager's tests remove theirs however pytest was started (apps/pcsx2/tests/conftest.py): its memory cards are 8 to 64 MB each, 1.1 GB a run; the cards are not made smaller, as 8 MB is the smallest card a PS2 has and the tests check the real sizes. The wiki's development page says so.
+Added. tools/clean_caches.py removes what the development tools leave on the computer, and tools/ci-local.sh runs it before every run ("make it a service or feature or script or whatever that does this automatically"): a ci-local venv no run used for a week (tools/ci_local.py marks the ones it uses; a venv from before the marks gets one and stays), pytest's files in /tmp of runs a day ago or longer, an AI assistant's scratch folders in /tmp without a change for six hours, and container images without a name. It reports the system's crash dumps from 1 GB on, with the command that removes them. /tmp is kept in memory on Bazzite: 3.7 GB of such files left the computer short of memory, and the kernel killed the portal's tests in a ci-local run for it. ./test.sh and tools/all_tests.py --run keep no files of a test that passed. PCSX2 Manager's tests remove theirs however pytest was started (apps/pcsx2/tests/conftest.py): its memory cards are 8 to 64 MB each, 1.1 GB a run; the cards are not made smaller, as 8 MB is the smallest card a PS2 has and the tests check the real sizes. The wiki's development page says so.
 
 Changelog: 20-11-2026 12:03:07
 
@@ -505,11 +510,11 @@ Fixed. The cache of the runner packages (.github/actions/runner-packages) is one
 
 Changelog: 20-11-2026 10:42:42
 
-Fixed. The CI jobs no longer download the same packages from Ubuntu's mirror each (owner, 20-11-2026: "every test has to download that same font over and over"): Bazzite's font and the libraries Qt needs, which the Ubuntu 26.04 runner lacks (ten packages per job), are downloaded once, by ci.yml's plan job, and kept in GitHub's cache (.github/actions/runner-packages, tools/ci-apt.sh); the pytest and docs jobs and docs.yml install them from the cache with tools/ci-qt-libs.sh and tools/ci-font.sh. Some runners reach the mirror at about 45 kB/s, and their jobs failed at the step's 5 minutes before a test ran; cutting a try off after 45 seconds did not help there. A download is now tried three times, each try going on where the last stopped, the second and third from the next mirror in the runner's list. Dependabot also reads the action; a change to .github/actions/ or to tools/ci-apt.sh runs every job.
+Fixed. The CI jobs no longer download the same packages from Ubuntu's mirror each ("every test has to download that same font over and over"): Bazzite's font and the libraries Qt needs, which the Ubuntu 26.04 runner lacks (ten packages per job), are downloaded once, by ci.yml's plan job, and kept in GitHub's cache (.github/actions/runner-packages, tools/ci-apt.sh); the pytest and docs jobs and docs.yml install them from the cache with tools/ci-qt-libs.sh and tools/ci-font.sh. Some runners reach the mirror at about 45 kB/s, and their jobs failed at the step's 5 minutes before a test ran; cutting a try off after 45 seconds did not help there. A download is now tried three times, each try going on where the last stopped, the second and third from the next mirror in the runner's list. Dependabot also reads the action; a change to .github/actions/ or to tools/ci-apt.sh runs every job.
 
 Changelog: 20-11-2026 10:32:13
 
-Fixed. A change to the local CI (tools/ci_local.py, tools/ci-local.sh, tools/ci-local/) no longer runs every job (owner, 20-11-2026): no job on GitHub runs these files, so tools/ci_matrix.py plans such a push as a change to any tool, the tests of tools and what else the push changed. A fix to tools/ci_local.py had started all 40 jobs on GitHub. The wiki's development page says so.
+Fixed. A change to the local CI (tools/ci_local.py, tools/ci-local.sh, tools/ci-local/) no longer runs every job: no job on GitHub runs these files, so tools/ci_matrix.py plans such a push as a change to any tool, the tests of tools and what else the push changed. A fix to tools/ci_local.py had started all 40 jobs on GitHub. The wiki's development page says so.
 
 Changelog: 20-11-2026 10:27:17
 
@@ -557,8 +562,8 @@ on Utilities; the page says so now.
 
 Changelog: 19-11-2026 04:48:47
 
-Breaking. BC-250 Wi-Fi Adapter is no longer an app of the suite (owner, 19-11-2026). Its driver for AIC8800D80
-USB sticks worked on the owner's UGREEN AX900, but the stick runs on USB 2.0 and gave 130 to 170 Mbit/s on a
+Breaking. BC-250 Wi-Fi Adapter is no longer an app of the suite. Its driver for AIC8800D80
+USB sticks worked on the test UGREEN AX900, but the stick runs on USB 2.0 and gave 130 to 170 Mbit/s on a
 gigabit line with a 600 Mbit/s 5 GHz link, with power saving on or off: not worth an app. apps/wifi/, its wiki
 chapter, its installer test and its tile are gone, and so are its entries in the README, the wiki's app lists,
 mkdocs.yml, icons/categories.toml, the bug report template and requirements-dev.txt. tools/check_upstream.py no
@@ -567,17 +572,17 @@ GitHub as history.
 
 Changelog: 18-11-2026 17:25:09
 
-Added. One generic CLAUDE.md (owner, 18-11-2026: "one generic CLAUDE.md that can be used in whatever suite we are
+Added. One generic CLAUDE.md ("one generic CLAUDE.md that can be used in whatever suite we are
 working on"). The file is now the same, word for word, in every suite's repository, and names no suite, board or
 app of one suite. What only this suite has moved to .claude/suite.md, which CLAUDE.md reads: its name, repository,
 packages, folders, apps, licenses, the apps that change the board and the rules that hold for it alone. No rule was
-dropped. New in it: the word "board" is always used in "changes the board" (owner, 18-11-2026), and an app's actions
+dropped. New in it: the word "board" is always used in "changes the board", and an app's actions
 are pills. tools/all_tests.py takes the suite's name for ALL-TESTS.md from the title of .claude/suite.md, where it
 took it from CLAUDE.md's.
 
 Changelog: 18-11-2026 15:52:01
 
-Added. Nexus Remix Studio, a development app in dev/studio/ (owner, 18-11-2026). It mixes a voice with a synthesized
+Added. Nexus Remix Studio, a development app in dev/studio/. It mixes a voice with a synthesized
 background and saves the result as an Ogg Vorbis, MP3, FLAC or WAV file. The voice is a sound file or a text spoken
 by Text to Speech's engine, and the background is a pad or a drone made in the app. Nexus Dashboard has its tile, and
 its installer test is tools/installer-tests/studio.sh. The root requirements-dev.txt takes in its requirements. The
@@ -585,7 +590,7 @@ wiki's Dashboard chapter describes it under Remix Studio.
 
 Changelog: 18-11-2026 13:24:49
 
-Added. Text to Speech, a development app in dev/text/ (owner, 18-11-2026). It speaks an English text in a natural
+Added. Text to Speech, a development app in dev/text/. It speaks an English text in a natural
 English voice with the Kokoro model on the machine itself, and saves the speech as an Ogg Vorbis, MP3, FLAC or WAV
 file. Nexus Dashboard has its tile, and its installer test is tools/installer-tests/text.sh. The root
 requirements-dev.txt takes in its requirements, which add numpy and soundfile for its tests. The wiki's Dashboard
@@ -602,7 +607,7 @@ they passed here and in ci-local.
 Changelog: 17-11-2026 23:32:30
 
 Fixed. A release test over a suite that is installed already (tools/check-release.sh local, release and draft:
-Nexus Release Tool's Device test and Test withdrawal) puts that install back (owner, 17-11-2026): it saves the
+Nexus Release Tool's Device test and Test withdrawal) puts that install back: it saves the
 portal, Board Test and Quickfix before it installs the tested portal, and when that portal closes installs the
 saved ones again with the saved portal's own installer, removes the apps installed during the test and gives the
 portal back what it remembered. Before, the tested portal stayed as the installed one, also when the test failed.
@@ -611,7 +616,7 @@ does the putting back by hand, and status says when a test's portal stands over 
 
 Changelog: 17-11-2026 22:52:43
 
-Breaking. BC-250 Quickfix takes the place of the app that held the suite's small windows (owner, 17-11-2026): a new
+Breaking. BC-250 Quickfix takes the place of the app that held the suite's small windows: a new
 app, apps/quickfix with the package quickfix, the launcher bc250-quickfix and its own releases (bc250-quickfix-v),
 from 0.1.0. The windows are the same; the window of Board Test's optional tools is named Quickfix. The earlier
 app, its launcher, its tile keys and its name are gone from the suite, the wiki, the tools and the tests, and
@@ -620,7 +625,7 @@ installed copy is removed with its own installer.
 
 Changelog: 17-11-2026 21:54:36
 
-Fixed. The release workflow has three jobs where it had five (owner, 17-11-2026): the check that CI passed is
+Fixed. The release workflow has three jobs where it had five: the check that CI passed is
 part of the plan job, and the pin commit is made in the portal job, which then builds the portal from it. Every
 job waits for a runner of its own, and one of those waits alone took twenty seconds of a release. What is
 released, pinned and published, and when a run stops, is as before.
@@ -658,7 +663,7 @@ were. The wiki shows the list under Development, as All tests.
 
 Changelog: 17-11-2026 20:49:32
 
-Fixed. CI runs the jobs of what a push changed, here (tools/ci-local.sh) and on GitHub (owner, 17-11-2026: the
+Fixed. CI runs the jobs of what a push changed, here (tools/ci-local.sh) and on GitHub (the
 release took too long). A change to one app ran all 47 jobs: about two minutes here before every push, and on
 GitHub one of the 41 test jobs stalled in its checkout twice in one day and held the release for six and nine
 minutes. The plan job of ci.yml (tools/ci_matrix.py plan) now names the test folders, the installer tests and the
@@ -696,8 +701,7 @@ Added. tools/text_check.py lists what is wrong with the text people read: the wi
 apps' windows, the portal's texts in portal/apps.toml and the messages the apps' scripts print. It checks the text
 against the writing standard in .claude/writing.md, with LanguageTool (spelling, grammar and American English, in
 a podman container) and with Vale (style and readability). It is no test and no CI check. In Claude Code,
-/rewrite-text rewrites the text with it and checks every changed sentence against the code. The owner's decisions
-on the text are in .claude/text-decisions.md.
+/rewrite-text rewrites the text with it and checks every changed sentence against the code. The decisions on the text are in .claude/text-decisions.md.
 
 Changelog: 16-11-2026 00:48:58
 
@@ -754,9 +758,8 @@ not /opt/bc250-check-v<version>.
 
 Changelog: 15-11-2026 11:52:08
 
-Fixed. CLAUDE.md says Nexus Release Tool handles the releases (owner, 15-11-2026): it works out each version from
-the CHANGELOG entries since the last tag (Breaking. major, Added. minor, Fixed. patch); it no longer says the owner
-chooses the numbers.
+Fixed. CLAUDE.md says Nexus Release Tool handles the releases: it works out each version from
+the CHANGELOG entries since the last tag (Breaking. major, Added. minor, Fixed. patch); it no longer says the numbers are chosen by hand.
 
 Changelog: 15-11-2026 11:43:00
 
@@ -770,7 +773,7 @@ Fixed. DESIGN.md: HDMI-CEC's display box is the suite's blue #1565c0, as the app
 
 Changelog: 15-11-2026 10:20:56
 
-Breaking. The portal installs in your home folder, as the Bazzite Console Suite's does (owner, 15-11-2026): the
+Breaking. The portal installs in your home folder, as the Bazzite Console Suite's does: the
 program in ~/.local/share/bc250-bazzite-suite/portal, what it remembers in ~/.local/share/bc250-bazzite-suite/state,
 no /opt copy and no sudo for the portal (Board Test still asks, for /opt/bc250-board-test). Nothing of the old
 layout is carried over: a fresh install. tools/check-release.sh and the installer tests (portal.sh, release.sh,
@@ -814,7 +817,7 @@ Fixed. The wiki's home page names every app, and the Install page downloads the 
 
 Changelog: 15-11-2026 09:02:31
 
-Breaking. SFTP Tools for Windows has its own repository, github.com/RobertoTorino/sftp-tool (owner, 15-11-2026: it
+Breaking. SFTP Tools for Windows has its own repository, github.com/RobertoTorino/sftp-tool (it
 has no relation with the suites): the suite no longer builds the Windows executable, so a release of BC-250 SFTP
 Tools has only its tarball. The release workflow's windows job, CI's windows-exe job, tools/build_windows_exe.py and
 the windows= line of suite_release.py's plan are gone. BC-250 SFTP Tools itself, the portal's tile, stays as it was.
@@ -829,12 +832,12 @@ click on the Theme pill now shows the next theme in the portal itself.
 Changelog: 15-11-2026 07:05:26
 
 Fixed. tools/ci-local.sh runs one at a time on a computer: a second run says that another one is going and waits
-until it ends (owner, 15-11-2026: two runs at once shared the venvs and the logs, a Qt test crashed and a run never
+until it ends (two runs at once shared the venvs and the logs, a Qt test crashed and a run never
 ended).
 
 Changelog: 15-11-2026 06:25:12
 
-Added. tools/check-release.sh cleans up after a test, as the Bazzite Console Suite's does (owner, 15-11-2026): on
+Added. tools/check-release.sh cleans up after a test, as the Bazzite Console Suite's does: on
 a board without the suite, what a test installs (local, release or draft, the Device test too) is marked as a
 test's and removed again when the portal closes; a board that had the suite keeps it, and --keep keeps what a test
 installed. check-release.sh status lists what of the suite is installed and whether a test put it there, and
@@ -849,7 +852,7 @@ offers the bump, instead of its Bump portal, which is gone; DESIGN.md names the 
 
 Changelog: 15-11-2026 03:58:53
 
-Breaking. Eight apps are new apps (owner, 15-11-2026): BC-250 Webcam, BC-250 Controller, BC-250 Turing Screen,
+Breaking. Eight apps are new apps: BC-250 Webcam, BC-250 Controller, BC-250 Turing Screen,
 BC-250 System Overlay, BC-250 SFTP Tools, BC-250 SSD Check, BC-250 Wi-Fi Adapter and BC-250 Board Test (Board Test
 for short), each with its own id, folders, launcher, settings and release tags; the keys of four of them are webcam,
 controller, turing and wifi. The wiki (its chapters apps/webcam, apps/controller, apps/turing, apps/wifi and
@@ -860,7 +863,7 @@ Changelog: 15-11-2026 03:22:26
 
 Added. tools/installer-tests/not-installed.sh runs every app's and the portal's install.sh --uninstall, and with
 --purge, on a computer where nothing is installed: each says so in one line, exits 0, writes nothing and asks for no
-sudo password (owner, 15-11-2026).
+sudo password.
 
 Changelog: 15-11-2026 02:59:45
 
@@ -869,23 +872,23 @@ heavily interfere with it, and a USB extension cable that keeps the two as far a
 
 Changelog: 15-11-2026 02:37:59
 
-Fixed. The main branch's ruleset lets repository admins bypass it too (owner, 15-11-2026), as the repository has it:
+Fixed. The main branch's ruleset lets repository admins bypass it too, as the repository has it:
 the wiki's GitHub settings page says so.
 
 Changelog: 15-11-2026 02:35:15
 
-Fixed. The release-tag ruleset lets repository admins bypass it (owner, 15-11-2026), as the repository has it: the
+Fixed. The release-tag ruleset lets repository admins bypass it, as the repository has it: the
 wiki's GitHub settings page says so, and tools/tag-release.sh, refusing a tag that exists, says a repository admin
 can move it instead of telling to disable the ruleset.
 
 Changelog: 15-11-2026 02:33:54
 
-Fixed. The wiki's GitHub settings page names the release-tag ruleset's rules as the repository has them
-(owner, 15-11-2026): Restrict deletions and Block force pushes.
+Fixed. The wiki's GitHub settings page names the release-tag ruleset's rules as the repository has them:
+Restrict deletions and Block force pushes.
 
 Changelog: 15-11-2026 02:03:59
 
-Breaking. The release tags start with bc250- (owner, 15-11-2026): bc250-<app>-v<x.y.z> and bc250-portal-v<x.y.z>, the
+Breaking. The release tags start with bc250-: bc250-<app>-v<x.y.z> and bc250-portal-v<x.y.z>, the
 prefix in the new TAG_PREFIX file, as the Bazzite Console Suite's start with ps5-. The releases made in Nexus keep
 their plain tags. portal/apps.toml pins the bc250- tags; the portal's manifest, tools/check_manifest.py,
 tools/pin_app.py, tools/suite_release.py, tools/publish_release.sh (a bc250-portal-v release is GitHub's Latest),
@@ -895,8 +898,7 @@ prefix from TAG_PREFIX. The wiki's tags and file names follow.
 
 Changelog: 15-11-2026 01:35:46
 
-Added. DESIGN.md and its color samples in design/colors/ are back, as the Bazzite Console Suite has them (owner,
-15-11-2026): every color of the suite, where it is defined and what it is for, written by tools/make_design.py (taken
+Added. DESIGN.md and its color samples in design/colors/ are back, as the Bazzite Console Suite has them: every color of the suite, where it is defined and what it is for, written by tools/make_design.py (taken
 over from Nexus, with the suite's colors alone: the BC250 rules, the color families, the apps' themes and state
 colors, the wiki, the development apps' Nexus design, the apps' own colors and the portal screenshot's palette).
 tools/make_design.py --check, run by tools/tests, says when DESIGN.md or a sample is out of date, and when the wiki's
@@ -905,7 +907,7 @@ about the suite instead of one about Nexus.
 
 Changelog: 15-11-2026 01:08:09
 
-Fixed. The code paths for a suite made for Windows devices are gone from the tools (owner, 15-11-2026): new_app.py's
+Fixed. The code paths for a suite made for Windows devices are gone from the tools: new_app.py's
 Windows template, build_release.py's refusal of a Windows suite's tag, ci_matrix.py's installers matrix and
 core-first order, sync_icons.py's PNG and wide icons ([icons] format and wide), and the Windows system in suites.py
 (SYSTEM is bazzite). Their tests went with them. Core, Nexus Release Tool, Nexus Dashboard, Nexus Installer Tests and
@@ -914,8 +916,7 @@ SFTP Tools keeps its Windows executable.
 
 Changelog: 14-11-2026 23:58:33
 
-Breaking. The BC250 Bazzite Suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner,
-14-11-2026: one repository per suite, standalone with its own tooling, as the Bazzite Console Suite). Its files were
+Breaking. The BC250 Bazzite Suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (one repository per suite, standalone with its own tooling, as the Bazzite Console Suite). Its files were
 the folder bc250-bazzite/ of github.com/RobertoTorino/nexus and are now this repository's root: portal/, apps/,
 docs/ with mkdocs.yml, icons/, install.sh and tools/. What it took from Nexus is its own now: core/ (bc250_core,
 bundled in every app), the tools (the release and CI tools, the design panel and the disclaimer hook, the tours'

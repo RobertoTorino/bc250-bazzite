@@ -76,7 +76,7 @@ read "system Mesa. The patched driver is not installed." and "system Mesa. The A
 kernel ... with this driver.", with a period where the parentheses were. The comment lines in the two All apps
 environment files start with "Written by BC-250 ACE Queues.". Nothing the app does has changed. Two tests in
 tests/test_script.py follow the new wording: "Build it first" and the run.log line. The installer's messages that every app shares keep their old wording, and so does "Not authorized: the password
-dialog was canceled or refused." (owner, 21-11-2026: those are reworded once, in all installers together).
+dialog was canceled or refused." (those are reworded once, in all installers together).
 
 Changelog: 21-11-2026 12:24:43
 
@@ -85,7 +85,7 @@ Release 4.5.0.
 Changelog: 21-11-2026 10:50:07
 
 Fixed. Refresh is the round refresh symbol at the right end of the title row, of the info symbol's size, and no
-longer a button there (owner, 21-11-2026: no button or pill alone in the title row).
+longer a button there (no button or pill alone in the title row).
 
 Changelog: 21-11-2026 00:56:48
 
@@ -134,17 +134,16 @@ Release 2.1.0.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-ace-v<x.y.z> (owner, 15-11-2026: the BC250
+Fixed. The app looks for its newer releases under the suite's tags, bc250-ace-v<x.y.z> (the BC250
 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -155,7 +154,7 @@ Release 2.1.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -311,7 +310,7 @@ Release 0.2.0.
 Changelog: 17-10-2026 07:30:38
 
 Fixed. The app's folder in the suite is apps/ace (was apps/ace-queues) and its package is ace_queues (was
-bc250_ace_queues): the suite's naming convention (owner, 17-10-2026), a short folder name and the package named
+bc250_ace_queues): the suite's naming convention, a short folder name and the package named
 after the app without the BC-250 prefix. With the folder go its key in the portal, its chapter of the wiki
 (apps/ace/), its installer test and its release tags: ace-v<x.y.z> from the next release on, which is also what
 the app's update check looks for. The installed app keeps its name, its launcher bc250-ace-queues, its script,
@@ -343,7 +342,7 @@ Release 0.1.11.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
 
 Changelog: 15-10-2026 02:10:51
 
@@ -363,7 +362,7 @@ Release 0.1.7.
 
 Changelog: 13-10-2026 15:51:48
 
-The installer installs the Python packages with pip --upgrade (owner's decision, 13-10-2026): installing again brings each package to the newest version its requirements allow, so a security fix within that range arrives with a reinstall from the portal.
+The installer installs the Python packages with pip --upgrade: installing again brings each package to the newest version its requirements allow, so a security fix within that range arrives with a reinstall from the portal.
 
 Changelog: 12-10-2026 09:19:23
 

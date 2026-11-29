@@ -45,45 +45,44 @@ Fixed. tests/test_main_window.py expects the tile of Nexus Garbage Remover, afte
 
 Changelog: 20-11-2026 20:48:17
 
-Fixed. The tile, the info text and the README say Nexus TTS, the new name of Text to Speech (owner, 20-11-2026).
+Fixed. The tile, the info text and the README say Nexus TTS, the new name of Text to Speech.
 
 Changelog: 18-11-2026 15:52:01
 
-Added. The dashboard has a tile for Nexus Remix Studio (dev/studio/, owner 18-11-2026), after Nexus Installer Tests.
+Added. The dashboard has a tile for Nexus Remix Studio (dev/studio/), after Nexus Installer Tests.
 Its info text and its README name the app.
 
 Changelog: 18-11-2026 13:24:49
 
-Added. The dashboard has a tile for Text to Speech (dev/text/, owner 18-11-2026), after Nexus Sound Lab. Its info
+Added. The dashboard has a tile for Text to Speech (dev/text/), after Nexus Sound Lab. Its info
 text and its README name the app.
 
 Changelog: 15-11-2026 10:09:36
 
-Breaking. One suite (owner, 15-11-2026): the repository is the suite, so the suite chosen in the header, --suite and
+Breaking. One suite: the repository is the suite, so the suite chosen in the header, --suite and
 its setting are gone. The tours, Convert icons and Test local apps work on the checkout; Test local apps serves the
 suite's wiki alone (Wiki on the network), and the apps start without --suite.
 
-Breaking. Windows support is removed (owner, 15-11-2026): no run.ps1 or install.ps1, run.sh uses .venv-linux, and an
+Breaking. Windows support is removed: no run.ps1 or install.ps1, run.sh uses .venv-linux, and an
 app starts with its run.sh.
 
-Breaking. No VERSION (owner, 15-11-2026): a development app is never released, so its header names the checkout's
+Breaking. No VERSION: a development app is never released, so its header names the checkout's
 last commit and its time ("5fb1aa8 · 15-11-2026 07:20", core's nexus.header()) where it showed a version, and
 --version prints the same. The Dev app versions tile is gone with the versions.
 
-Fixed. A click on the header's icon opens the suite's wiki, not the Nexus page (owner, 15-11-2026). Convert icons
+Fixed. A click on the header's icon opens the suite's wiki, not the Nexus page. Convert icons
 runs tools/sync_icons.py without --suite, which it no longer takes. A tour video's name starts with the suite's
 TAG_PREFIX, with no bc250- of its own when there is none. The About text names Nexus Deps.
 
 Changelog: 15-11-2026 01:08:09
 
-Fixed. The handling of a suite made for Windows devices is gone (owner, 15-11-2026): a suite's portal and apps no
+Fixed. The handling of a suite made for Windows devices is gone: a suite's portal and apps no
 longer start with a run.ps1 of theirs, Convert icons knows no PNG or wide icons, and the suite's tours run on Linux.
 The dashboard itself still runs on Windows.
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite (owner,
-14-11-2026), where the suite is the repository itself: it lists the suite at the root, and its icons, tours and wiki
+Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite, where the suite is the repository itself: it lists the suite at the root, and its icons, tours and wiki
 come from there.
 
 Changelog: 14-11-2026 13:50:33
@@ -95,7 +94,7 @@ answer within 5 seconds is ended. Two starts at the same moment (a double-click)
 Changelog: 13-11-2026 21:08:01
 
 Fixed. The test of the suites in the checkout no longer names the Bazzite Console Suite: that repository is standalone
-(owner, 13-11-2026) and is not cloned into the checkout. The app did not change.
+and is not cloned into the checkout. The app did not change.
 
 Changelog: 13-11-2026 20:18:54
 
@@ -105,7 +104,7 @@ cloned into the checkout as bazzite-console/. The app did not change.
 Changelog: 13-11-2026 19:01:22
 
 Fixed. The tests that use the Windows Portable Suite skip in a checkout without it: the suite is a repository of its
-own (owner, 13-11-2026), cloned into the checkout as windows-portable/. The app did not change.
+own, cloned into the checkout as windows-portable/. The app did not change.
 
 Changelog: 11-11-2026 19:04:21
 
@@ -114,13 +113,13 @@ longer lists Decky Loader.
 
 Changelog: 07-11-2026 19:13:44
 
-Added. Nexus Deps' tile (dev/deps, owner 07-11-2026): it starts with the chosen suite (--suite) and is off for a
+Added. Nexus Deps' tile (dev/deps): it starts with the chosen suite (--suite) and is off for a
 suite without a catalog of its own.
 
 Changelog: 06-11-2026 10:55:45
 
 Fixed. Test local apps on Windows starts the Windows Portable Suite's portal and apps with their own run.ps1, as when
-they are run by hand from the checkout (owner, 06-11-2026: it was python -m with the dashboard's environment, not a
+they are run by hand from the checkout (it was python -m with the dashboard's environment, not a
 real run from the checkout). The other apps and the wikis start as before. A local app on Windows starts without a
 console window, as the Nexus apps do.
 
@@ -135,13 +134,13 @@ Version 0.2.0.
 
 Changelog: 04-11-2026 20:53:37
 
-Added. The Dev app versions tile (owner, 04-11-2026): the Nexus apps with their versions, what changed since each
+Added. The Dev app versions tile: the Nexus apps with their versions, what changed since each
 one's last version and the version that asks for, set with Set version (the checkout's tools/dev_versions.py),
 another one typed or with a note.
 
 Changelog: 04-11-2026 20:28:29
 
-Added. A click on Nexus's icon in the header opens the Nexus page (owner, 04-11-2026). What this app does no longer
+Added. A click on Nexus's icon in the header opens the Nexus page. What this app does no longer
 calls Nexus Demo Recorder Linux only.
 
 Changelog: 04-11-2026 20:08:16
@@ -170,7 +169,7 @@ group of its own, and keeps running when the dashboard closes; a test runs a run
 
 Changelog: 04-11-2026 10:54:41
 
-Added. Test local apps and Close issues, from Nexus Release Tool's Test on this board (owner, 04-11-2026: the
+Added. Test local apps and Close issues, from Nexus Release Tool's Test on this board (the
 release tool is the release, the dashboard the place for working on a suite). Under the tiles, Test local apps
 shows the chosen suite's portal and app windows from the checkout (an orange ! on an app that changes the board,
 which asks first; an open portal is warned about, not started again) and the suite's wiki and the Nexus page served
@@ -187,7 +186,7 @@ by themselves.
 
 Changelog: 02-11-2026 00:56:43
 
-Added. Nexus Dashboard, a Nexus app in dev/dash/ (owner, 02-11-2026: the tools for working on the suites were
+Added. Nexus Dashboard, a Nexus app in dev/dash/ (the tools for working on the suites were
 spread over the suites and the root; one door to them, with the tools kept where their suite's rules put them).
 The window: the suite chosen in the header (remembered; --suite NAME opens one), tiles for the Nexus apps of the
 checkout (Nexus Release Tool, Nexus Demo Recorder, Nexus Installer Tests: a click starts the app with its run

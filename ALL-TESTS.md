@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3853 test functions (4415 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3854 test functions (4416 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
 
 ## Summary
 
@@ -21,7 +21,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/consoles](#appsconsoles) | 25 | 239 | 10.1 s |
 | [apps/controller](#appscontroller) | 13 | 165 | 6.3 s |
 | [apps/cores](#appscores) | 9 | 63 | 0.3 s |
-| [apps/datstation](#appsdatstation) | 7 | 39 | 2.5 s |
+| [apps/datstation](#appsdatstation) | 7 | 40 | 2.5 s |
 | [apps/fan](#appsfan) | 2 | 38 | 0.5 s |
 | [apps/gpu](#appsgpu) | 15 | 73 | 5.8 s |
 | [apps/kytyps5](#appskytyps5) | 7 | 76 |  |
@@ -56,7 +56,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 239 | 29.0 s |
 | [tools](#tools) | 43 | 259 | 11.1 s |
-| **All** | | **3853** | **182 s** |
+| **All** | | **3854** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -1127,7 +1127,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/datstation
 
-39 tests in 7 files, 2.5 s in a local run.
+40 tests in 7 files, 2.5 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1144,6 +1144,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_a_perfect_quick_quiz_and_the_mute_setting` |  |  | A perfect quick quiz and the mute setting. |
 | `test_main_window.py` | `test_the_scores_page_shows_the_store` |  |  | The scores page shows the store. |
 | `test_main_window.py` | `test_the_news_page_with_a_test_feed` |  | 0.1 s | The news page with a test feed. |
+| `test_main_window.py` | `test_a_launch_with_page_opens_that_page` |  |  | The portal's PlayStation News symbol starts DatStation with --page news; the open window takes it too. |
 | `test_main_window.py` | `test_the_history_page_links` |  | 0.1 s | The history page links. |
 | `test_main_window.py` | `test_the_versions_page_switches_systems` |  | 0.1 s | The versions page switches systems. |
 | `test_main_window.py` | `test_the_quiz_tile_counts_the_shipped_questions` |  |  | The quiz tile counts the shipped questions. |
@@ -3847,7 +3848,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_changelog.py` | `test_the_globe_opens_the_website` |  |  | The globe opens the website. |
 | `test_changelog.py` | `test_the_changelog_is_orange_after_an_update_until_opened` |  |  | Orange the first time, and after every portal or app update; opened, it is the theme's color again. |
 | `test_changelog.py` | `test_the_changelog_shows_the_portal_then_the_apps_newest_first` |  |  | The changelog shows the portal then the apps newest first. |
-| `test_changelog.py` | `test_the_news_window_lists_the_posts_and_opens_only_playstation_links` |  |  | The news window lists the posts and opens only playstation links. |
+| `test_changelog.py` | `test_the_news_symbol_opens_datstation_on_its_news_page` |  |  | Owner, 29-11-2026: the PlayStation News is DatStation's PS News page, grayed out without DatStation. |
 | `test_desktop_icons.py` | `test_add_and_remove_only_the_apps_icons` |  |  | Add and remove only the apps icons. |
 | `test_desktop_icons.py` | `test_an_icon_without_a_menu_entry_is_not_the_suites` |  |  | An icon without a menu entry is not the suites. |
 | `test_desktop_icons.py` | `test_no_menu_or_desktop_folder` |  |  | No menu or desktop folder. |

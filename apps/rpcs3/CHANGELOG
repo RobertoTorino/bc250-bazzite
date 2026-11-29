@@ -30,21 +30,20 @@ Release 7.12.0.
 
 Changelog: 28-11-2026 18:26:29
 
-Fixed. tests/test_games.py's failing card no longer breaks the removal of the test's temporary folder on Python 3.15
-(owner, 28-11-2026). Its stand-in for os.scandir replaces the real one for all of Python while the test runs. Python
+Fixed. tests/test_games.py's failing card no longer breaks the removal of the test's temporary folder on Python 3.15.
+Its stand-in for os.scandir replaces the real one for all of Python while the test runs. Python
 3.15's shutil.rmtree, which pytest uses with ./test.sh's tmp_path_retention_policy=failed, hands os.scandir a folder's
 descriptor, and the stand-in made a path of that number. It now passes a descriptor to the real os.scandir.
 test_a_failing_card_ends_no_scan ended with an error in ./test.sh, though the test itself passed.
 
 Changelog: 28-11-2026 17:08:04
 
-Added. Install puts in RPCS3 build 0.0.43-20664 (6ecaa560, 28-11-2026) in place of 0.0.43-20395 (owner, 28-11-2026:
-the latest version). SIZE moves with it, so the app still sees when RPCS3 replaced itself. Not tried on a board yet.
+Added. Install puts in RPCS3 build 0.0.43-20664 (6ecaa560, 28-11-2026) in place of 0.0.43-20395 (the latest version). SIZE moves with it, so the app still sees when RPCS3 replaced itself. Not tried on a board yet.
 
 Changelog: 28-11-2026 17:08:04
 
 Fixed. The window's tooltip and desktop notification without a controller no longer name a PS button, since any
-controller can be connected (owner, 28-11-2026). They now say to switch the controller on, or wake it. The wiki
+controller can be connected. They now say to switch the controller on, or wake it. The wiki
 chapter says the same. The run wrapper's notification says the same.
 
 Changelog: 28-11-2026 16:33:38
@@ -57,11 +56,11 @@ Fixed. The run wrapper points shellcheck at core's gamelog.sh from the repositor
 
 Changelog: 28-11-2026 15:48:05
 
-Added. When the window opens without a controller, a desktop notification says so and asks to switch it on or press its PS button (owner, 28-11-2026). The app's log notes it as a warning.
+Added. When the window opens without a controller, a desktop notification says so and asks to switch it on or press its PS button. The app's log notes it as a warning.
 
 Changelog: 28-11-2026 15:36:57
 
-Added. The emulator log says what each game ran with and how it ended, through core's gamelog.sh (owner, 28-11-2026). Every line has the time and a level, also what RPCS3 prints. Before the game it names the build, the board, the processor, the game, each controller, the displays and the desktop's mode. After the game it gives the exit code with its signal, the time the game ran and the system log's crashes. A crash is an ERROR.
+Added. The emulator log says what each game ran with and how it ended, through core's gamelog.sh. Every line has the time and a level, also what RPCS3 prints. Before the game it names the build, the board, the processor, the game, each controller, the displays and the desktop's mode. After the game it gives the exit code with its signal, the time the game ran and the system log's crashes. A crash is an ERROR.
 
 Changelog: 28-11-2026 13:50:08
 
@@ -69,7 +68,7 @@ Release 7.10.3.
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The app is called BC-250 RPCS3 Manager now, with the device's name in front (owner, 28-11-2026). The window, the menu entry, the run script's messages and the wiki use that name. The Steam collection keeps the tag RPCS3 Manager, so the shortcuts already in Steam stay in one collection.
+Fixed. The app is called BC-250 RPCS3 Manager now, with the device's name in front. The window, the menu entry, the run script's messages and the wiki use that name. The Steam collection keeps the tag RPCS3 Manager, so the shortcuts already in Steam stay in one collection.
 
 Changelog: 27-11-2026 19:44:37
 
@@ -111,7 +110,7 @@ Release 7.9.0.
 
 Changelog: 22-11-2026 21:22:46
 
-Added. Exit RPCS3 is the first button under the games (owner, 22-11-2026). It is on only while RPCS3 runs. A click ends
+Added. Exit RPCS3 is the first button under the games. It is on only while RPCS3 runs. A click ends
 RPCS3 and everything it started at once, with no question. Its tooltip says that a game that is running ends without
 saving. The check whether RPCS3 runs now finds its processes with core's processes module, by the same name. The wiki
 chapter describes the button. New tests cover the button and finding and ending the processes.
@@ -185,7 +184,7 @@ Release 7.4.0.
 
 Changelog: 20-11-2026 18:45:57
 
-Added. The window's new order (owner, 20-11-2026: shadPS4 Manager's design in every manager). The header's pills are
+Added. The window's new order (shadPS4 Manager's design in every manager). The header's pills are
 the RPCS3 version, RPCS3 Install, RPCS3 Uninstall and Refresh. The row under them is Games Install, Games Uninstall,
 Available in Steam, RPCN Account and Play time. Games Uninstall is new: it is what the Remove game… button under the
 table did, and that button went. The Your games box went. Under the pills are two columns: the five state lines,
@@ -222,7 +221,7 @@ Release 7.1.0.
 
 Changelog: 20-11-2026 03:33:40
 
-Added. The version manager (owner, 20-11-2026: as shadPS4's own launcher has one; core's builds). The version box in
+Added. The version manager (as shadPS4's own launcher has one; core's builds). The version box in
 the header is a pill: its menu lists the RPCS3 builds installed and puts another in use, and Manage versions… opens
 the version manager, which downloads RPCS3's newest build (GitHub lists its builds by name, not by date, so only the
 newest) from GitHub, checked against the SHA-256 GitHub publishes, adds a custom AppImage, puts a build in use and
@@ -279,17 +278,16 @@ Release 5.1.2.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-rpcs3-v<x.y.z> (owner, 15-11-2026: the
+Fixed. The app looks for its newer releases under the suite's tags, bc250-rpcs3-v<x.y.z> (the
 BC250 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -308,7 +306,7 @@ Release 5.1.1.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The app has the Gaming category's new icon (owner, 13-11-2026): the Bazzite Console Suite's silver controller
+Fixed. The app has the Gaming category's new icon: the Bazzite Console Suite's silver controller
 with the blue light, instead of the gray metal one; its window, its menu entry and Desktop icon, and the portal's
 tile show it.
 
@@ -318,12 +316,12 @@ Release 5.1.0.
 
 Changelog: 12-11-2026 14:22:00
 
-Fixed. The Settings tab no longer opens with a line of explanation above its boxes (owner, 12-11-2026: no long lines of
+Fixed. The Settings tab no longer opens with a line of explanation above its boxes (no long lines of
 text in the window); the boxes start at the top. What the line said is in the wiki chapter's Settings section.
 
 Changelog: 12-11-2026 13:24:27
 
-Added. A tab Start game (owner, 12-11-2026: in the game apps a tab that starts the selected game in Steam): the last
+Added. A tab Start game (in the game apps a tab that starts the selected game in Steam): the last
 tab is a button (core's ActionTab). A click starts the game chosen under Your games through Steam, as its shortcut
 there does: the shortcut's number is read from Steam's file (core's steam.shortcut_number) and steam://rungameid/ is
 opened for it, so Steam starts first when it does not run. The tab that was open stays open, and the keyboard passes
@@ -332,7 +330,7 @@ and nothing starts. The wiki chapter has a Start game section; "The app has no P
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -345,7 +343,7 @@ Release 5.0.4.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Gaming category's new icon (owner, 12-11-2026): a gray metal controller instead of the red
+Fixed. The app has the Gaming category's new icon: a gray metal controller instead of the red
 one; its window, its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 11-11-2026 23:06:24
@@ -354,13 +352,13 @@ Release 5.0.3.
 
 Changelog: 11-11-2026 22:44:17
 
-Fixed. The firmware dropped in ~/Games/PS3/Firmware is installed without RPCS3's window (owner, 11-11-2026: RPCS3's
+Fixed. The firmware dropped in ~/Games/PS3/Firmware is installed without RPCS3's window (RPCS3's
 window and its Success! box came up): RPCS3 runs with --headless --installfw as the window's job, as the packages do,
 and the result is read from RPCS3's log ("PS3 firmware 4.93 is installed.", or RPCS3's error). Without its window
 RPCS3 no longer asks before it installs an older firmware, so the app does not give it one older than the
 installed version and says so in the log.
 
-Fixed. The Firmware and Disc games lines are short (owner, 11-11-2026): "No firmware detected" or "Firmware 4.93 is
+Fixed. The Firmware and Disc games lines are short: "No firmware detected" or "Firmware 4.93 is
 installed.", and the game folders by name, with the disc games' count in the tooltip. What to do is behind an info
 symbol beside each: where to download PS3UPDAT.PUP and where to drop it, and where to drop your games.
 
@@ -370,8 +368,8 @@ Release 5.0.2.
 
 Changelog: 11-11-2026 19:26:21
 
-Fixed. The app has the Gaming category's new icon (owner, 11-11-2026): a red, see-through controller, on a
-transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0, owner, 11-11-2026).
+Fixed. The app has the Gaming category's new icon: a red, see-through controller, on a
+transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0).
 
 Changelog: 10-11-2026 02:13:33
 
@@ -389,7 +387,7 @@ Release 5.0.0.
 
 Changelog: 07-11-2026 20:18:45
 
-Added. The RPCS3 line under the pills says only the state, in the words every manager uses (owner, 07-11-2026): "Not
+Added. The RPCS3 line under the pills says only the state, in the words every manager uses: "Not
 installed." with "Install it with the Install button." under it, or "Installed." with "Uninstall with the Uninstall
 button." under it. The version installed, what Install takes, another version than the app brings, RPCS3 updated itself,
 and a newer RPCS3 are in the line's tooltip; another version and a newer RPCS3 also go to the log, once.
@@ -408,8 +406,7 @@ Release 4.1.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the app's blue; the chosen tab and the choice boxes too.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the app's blue; the chosen tab and the choice boxes too.
 
 Changelog: 05-11-2026 03:50:19
 
@@ -433,14 +430,14 @@ Changelog: 03-11-2026 21:43:44
 Added. A game renamed or moved after it was put in Steam keeps its mark when the app can tell it is the same game
 (its code, else its file's size; core's renamed, the app's settings remember what each game in Steam is): Refresh,
 or the next start, shows it under its new name, ticked and said so under the tabs, and Update Steam puts it in
-Steam under that name and takes the old shortcut out (owner, 03-11-2026, from the Windows Portable Suite's managers,
+Steam under that name and takes the old shortcut out (from the Windows Portable Suite's managers,
 01-11-2026). A shortcut to a game that is no longer there no longer starts RPCS3 with a file that is not
 there: the run wrapper says so and ends with 1, and shows a message box of the app's own (--gone, core's gone),
 which closes by itself, so Steam sees the game end. The wiki says so.
 
 Changelog: 03-11-2026 21:37:27
 
-Added. Remove game… on Your games (owner, 03-11-2026, from the Windows Portable Suite's managers, 30-10-2026 and
+Added. Remove game… on Your games (from the Windows Portable Suite's managers, 30-10-2026 and
 01-11-2026: a game that no longer plays goes, files and all, and before deleting anything the user decides what to
 keep; core's keep and keep_dialog): a window lists what of the chosen game would go, a row each with its size, every
 row ticked; unticking a row keeps it, Delete marked deletes the rows still ticked off the window's thread (read-only
@@ -450,7 +447,7 @@ The wiki says so.
 
 Changelog: 03-11-2026 21:23:42
 
-Breaking. No folder is chosen or browsed to for the disc games and the firmware any more (owner, 03-11-2026, from
+Breaking. No folder is chosen or browsed to for the disc games and the firmware any more (from
 the Windows Portable Suite's RPCS3 Manager, 30-10-2026: fixed folders, no folder selecting): the pills Firmware
 Install and Games Add folder, with their windows, and the links in the Disc games line that took a folder out are
 gone, and the folders added before are no longer looked in (the settings' folders key is dropped; library.py).
@@ -467,14 +464,14 @@ Games Install window for packages opens in ~/Games/PS3. The Disc games line name
 Changelog: 03-11-2026 21:04:45
 
 Fixed. Update Steam reads Steam's file back right after writing it, while Steam is still closed, and says on the
-status line and in the output when a game it wrote is not found there, by name (owner, 03-11-2026, from the Windows
+status line and in the output when a game it wrote is not found there, by name (from the Windows
 Portable Suite's managers, 29-10-2026: "it still says 0 games in Steam"), so the message tells whether the file or
 the reading is at fault; a failed read of the file is said too instead of passed over. Nothing changes when the
 shortcuts read back as written.
 
 Changelog: 03-11-2026 20:54:32
 
-Fixed. No user name on the screen or in the log (owner, 03-11-2026: the suite's privacy rule, as the Windows Portable
+Fixed. No user name on the screen or in the log (the suite's privacy rule, as the Windows Portable
 Suite's apps keep it since 29-10-2026): the Log tab's line that names the log file, every message under the tabs and in the Log tab, and every line of the log file (core's applog with private=True) show your home folder as ~ (core's platform.private).
 
 Changelog: 03-11-2026 17:26:31
@@ -485,8 +482,7 @@ Changelog: 03-11-2026 17:06:47
 
 Added. The app turns RPCS3's question before a game's window closes off (GuiConfigs/CurrentSettings.ini,
 [main_window] confirmationBoxExitGame=false), as it does the welcome dialog and the update check, before RPCS3's
-window first opens: a game's window closed from Steam or by the wrapper no longer stops at "Exit Game?" (owner,
-03-11-2026, from the Windows Portable Suite's RPCS3 Manager). The log's "RPCS3 set up" line names it, and the wiki
+window first opens: a game's window closed from Steam or by the wrapper no longer stops at "Exit Game?" (from the Windows Portable Suite's RPCS3 Manager). The log's "RPCS3 set up" line names it, and the wiki
 says so.
 
 Changelog: 03-11-2026 16:16:30
@@ -523,7 +519,7 @@ Release 2.3.1.
 Changelog: 28-10-2026 13:58:20
 
 Fixed. The Disclaimer of the README and of the manual chapter (MANUAL.md) is the one every part of Nexus has, word for
-word (owner, 28-10-2026: all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
+word (all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
 shorter wording. Nothing else changes.
 
 Changelog: 28-10-2026 12:34:13
@@ -572,13 +568,13 @@ Release 1.1.0.
 
 Changelog: 24-10-2026 23:19:01
 
-Added. Unmute beside Bazzite's volume for RPCS3 in the Settings tab (owner, 24-10-2026), shown while RPCS3 is muted
+Added. Unmute beside Bazzite's volume for RPCS3 in the Settings tab, shown while RPCS3 is muted
 there: core's unmute runs off the window, the row follows what WirePlumber stored, a failure is said in red and
 logged, and the status line's message names the button. Test: the button shown while muted, a click, and a failure.
 
 Changelog: 24-10-2026 22:59:30
 
-Fixed. A click on a link in a state line did nothing (the owner found it in shadPS4 Manager's window, built the
+Fixed. A click on a link in a state line did nothing (found in shadPS4 Manager's window, built the
 same way, 24-10-2026): the lines allowed text selection only, not links, so a disc games folder's name could not
 take the folder out and the firmware page link did not open. Test: a real mouse click on a folder's name asks to
 take it out.
@@ -589,7 +585,7 @@ Release 1.0.1.
 
 Changelog: 24-10-2026 20:46:27
 
-Fixed. The owner's two remarks after the release (24-10-2026). The RPCS3 version box showed the whole build
+Fixed. Two remarks after the release (24-10-2026). The RPCS3 version box showed the whole build
 (0.0.43-20133), too wide for the box: it shows the landmark alone (0.0.43), and the RPCS3 line the installed
 version alone; the advice that this version of the app brings another build went to the line's tooltip and the
 log, once. The Settings tab's Sound box was squeezed unreadable under Emulation: the introduction above the tabs
@@ -605,14 +601,13 @@ Release 1.0.0.
 
 Changelog: 24-10-2026 18:16:35
 
-Added. The pinned RPCS3 moves to build 0.0.43-20395 (46b7fb67, 24-10-2026; owner, 24-10-2026: the first pin
+Added. The pinned RPCS3 moves to build 0.0.43-20395 (46b7fb67, 24-10-2026: the first pin
 after 19-10-2026, when RPCS3 began to re-attach a controller that reconnects with a new device path: a Bluetooth
 controller switched off during a game and woken again is read again). Its AppImage is 83,180,532 bytes
 (SHA-256 9df18bd0…817a5c), checked before it is installed; "about 80 MB" in the wiki. The headless package
-install was tried with it on the board as with 20133 (a dummy package: no window, the lines in RPCS3's log). The
-board test with a game is the owner's.
+install was tried with it on the board as with 20133 (a dummy package: no window, the lines in RPCS3's log). The board test with a game is still to come.
 
-Added. The owner's remarks after the package install and a game (24-10-2026). Games Install no longer opens
+Added. Remarks after the package install and a game (24-10-2026). Games Install no longer opens
 RPCS3's window: RPCS3 installs the packages headless (--headless --installpkg, which this build supports; proved
 on the board with a dummy package), once per file, as the window's job off the GUI thread with the pills disabled
 meanwhile: the .rap and .edat licenses first (RPCS3 copies them into its exdata), then the packages in the app's
@@ -623,28 +618,28 @@ before its game's). RPCS3's exit code says nothing (the build ends a headless ru
 the work is done), so the result comes from RPCS3's own log (~/.cache/rpcs3/RPCS3.log: the titles installed, the
 packages it could not install, the files that are no package, the licenses copied), and the games and licenses
 that came are counted when the log says nothing. Only the folder's own files are taken, as RPCS3 takes them. The
-state lines (owner): Disc games shows the folders' names alone, each a link that takes the folder out after a
+state lines: Disc games shows the folders' names alone, each a link that takes the folder out after a
 question (the paths and the count in the tooltip; Remove a folder… went); PKG games shows RPCS3's games folder as
 dev_hdd0/game/ while a game is installed and — while none is, the count and what Install takes in the tooltip.
 The Settings tab's Sound box shows Bazzite's volume for RPCS3, the one its sound settings remember per application
-(WirePlumber's stream-properties, read only; the owner found RPCS3 muted there): Muted or 0 % in red, said once
+(WirePlumber's stream-properties, read only; RPCS3 was found muted there): Muted or 0 % in red, said once
 in the status line and the log. The controller tooltip and the wiki say that a controller switched off during a
 game (USB HD Control's idle timer did it on the board, after 10 minutes) is not picked up again by this RPCS3
 build when it comes back: RPCS3 matches a known controller by name, device path and serial, and a Bluetooth
 reconnect brings a new path; RPCS3 changed this on 19-10-2026, after the pinned build (30-09-2026). The run
 wrapper knows --headless (no game logged) and lists it in its help. Tests: the headless install with a fake RPCS3
-(the order, the log read, nothing while RPCS3 runs), the package header (the first bytes of the owner's three
+(the order, the log read, nothing while RPCS3 runs), the package header (the first bytes of three
 Lumines Supernova packages as fixtures), the install order, the report from RPCS3's log, the saved volume, the
 Sound row, the state lines, the folder link (No keeps it), the wrapper and the installer test. The reading of
 Bazzite's volume moved to core (sound.py) the same day, for every manager; the Sound row reads the same.
 
 Changelog: 24-10-2026 15:22:00
 
-Added. The owner's remarks on the rebuilt window and the round from scratch (24-10-2026). Games Install, a pill in
+Added. Remarks on the rebuilt window and the round from scratch (24-10-2026). Games Install, a pill in
 place of Games Remove folder: it takes the folder with your .pkg files and hands it to RPCS3 (--installpkg with the
 folder, in RPCS3's own window), which installs every package below it and copies the .rap and .edat licenses beside
 them into its exdata; the window follows RPCS3's games and licenses until they change, as it follows the firmware,
-and says what was installed. Remove a folder is a link in the Disc games line. The state lines are short (owner):
+and says what was installed. Remove a folder is a link in the Disc games line. The state lines are short:
 RPCS3 shows the version alone, the build and a newer landmark in the tooltip (the newer one also in the log once);
 Firmware the version; Disc games the folders with the number of disc games found (or that RPCS3 knows); PKG games
 the number installed in RPCS3. A Screen setting column in the table, as PCSX2 Manager's: 16:9 (RPCS3's default),
@@ -662,13 +657,13 @@ comment of the app's and a pad file RPCS3's own Pads settings wrote is never tou
 links to Steam (steam://open/games: Steam's library, Steam started when it does not run). The run wrapper knows
 --installpkg (no game logged for it) and lists it in its help. Fixed. The Refresh pill had another background
 than the boxes beside it when the window opened: it holds the keyboard focus then, and the focus style painted a
-translucent tint over the window instead of the pill's sheen (seen by the owner in PCSX2 Manager, the same here);
+translucent tint over the window instead of the pill's sheen (seen in PCSX2 Manager, the same here);
 the focus now changes nothing and the mouse's tint is the sheen with the blue mixed in. Tests: the set-up and the
 pad file (RPCS3's own left alone, the kernel's names without SDL3), the packages and the watch, the screen column,
 the Steam link, the short state lines, the look (the focused Refresh pill's pixels against the box beside it), the
 SDL probe, the wrapper's --installpkg (also in the installer test). The wiki says it all.
 
-Added. A Settings tab, as PCSX2 Manager's (owner, 24-10-2026, after the screenshots: the picture settings PCSX2
+Added. A Settings tab, as PCSX2 Manager's (after the screenshots: the picture settings PCSX2
 Manager has, at least): the picture (the renderer, the resolution scale, anisotropic filtering, MSAA, VSync, the
 frame limit, output scaling, Fill the screen as the default for games without a Screen setting), the emulation
 (the PPU and SPU decoders), the sound (the output library, the volume up to 200 %, buffering) and the messages in
@@ -678,14 +673,14 @@ kept; a value the app does not know is shown as it is (settings_page.py). With t
 chooses RPCS3's dark style once, while none is chosen and the suite's theme is dark: the welcome dialog, now off,
 would have ticked it. Tests: the model (defaults, a line in a file RPCS3 wrote, the values RPCS3 spells), the tab
 (a change, an unknown value, nothing while RPCS3 runs, a widget per kind) and the window's tab following the file.
-Quitting a game on the controller (owner, 24-10-2026, asked for Options + Share as PCSX2 Manager's Select +
+Quitting a game on the controller (asked for Options + Share as PCSX2 Manager's Select +
 Start): RPCS3 has no chord that quits a game outright; its home menu, with Exit Game in it, is the pad's way out,
 and the mapping the app writes opens it with Share + Options together (RPCS3's default for the PS Button,
 "Back&Start,Guide") or the Guide button. The controller's tooltip and the wiki say so.
 
 Changelog: 24-10-2026 11:24:12
 
-Breaking. The window is built as PCSX2 Manager's (owner, 24-10-2026: the manager that works as it should is the
+Breaking. The window is built as PCSX2 Manager's (the manager that works as it should is the
 blueprint for the others). The Play button is gone, with the double-click that started a game: a game is started
 from Steam. The three numbered steps with their buttons are a row of five pills under the introduction, the header
 pills' size, spread over the window's width in equal parts, what each is for in large type and what it does under
@@ -712,7 +707,7 @@ Mode the handheld's session. The introduction links to RPCS3's release notes (th
 its link to the manual is called Wiki. Refresh and the new pills keep the blue left edge only, also under the
 mouse, and every choice box is flat with a thin chevron (arrow-down.svg in the package). RPCS3 settings stays, as
 a button under the games: RPCS3's own window is still where its settings, the controllers and game updates are
-set; the owner decides when it goes. Tests: the pills, the header boxes, the play time, the controller state, the
+set, until it is decided when it goes. Tests: the pills, the header boxes, the play time, the controller state, the
 Log tab, the wrapper's log line (also in the installer test) and the window's look; the Play tests went.
 
 Changelog: 24-10-2026 10:26:20
@@ -733,7 +728,7 @@ Release 0.7.0.
 
 Changelog: 22-10-2026 18:09:01
 
-Added. Covers from SteamGridDB for the portrait in Steam's library (owner, 22-10-2026). A PS3 game has no 2:3
+Added. Covers from SteamGridDB for the portrait in Steam's library. A PS3 game has no 2:3
 picture of its own, so the portrait was always drawn from its icon and title. With the suite's SteamGridDB API key,
 one for every app (core's covers, kept in ~/.config/bc250-bazzite-suite/steamgriddb-key) and entered under the new
 Covers… button, Update Game Mode first looks each ticked game up by its title and takes the still 600 × 900
@@ -772,8 +767,8 @@ Release 0.2.1.
 Changelog: 17-10-2026 13:00:58
 
 Fixed. The app's folder in the suite is apps/rpcs3 (was apps/rpcs3-manager) and its package is rpcs3_manager (was
-bc250_rpcs3_manager): the suite's naming convention (owner, 17-10-2026), a short folder name and the package named
-after the app without the BC-250 prefix; both names are the owner's. With the folder go its key in the portal, its
+bc250_rpcs3_manager): the suite's naming convention, a short folder name and the package named
+after the app without the BC-250 prefix. With the folder go its key in the portal, its
 chapter of the wiki (apps/rpcs3/, which the Manual link opens), its installer test and its release tags:
 rpcs3-v<x.y.z> from the next release on, which the app's update check follows. The installed app keeps its name,
 its launcher bc250-rpcs3-manager, the run wrapper bc250-rpcs3-run that the Steam shortcuts start, its folder under
@@ -786,20 +781,19 @@ Release 0.2.1.
 
 Changelog: 17-10-2026 02:23:22
 
-Fixed. The app's icon is replaced by the owner's newer version (owner, 17-10-2026): RPCS3 with MANAGER below it, on
-the same dark-blue frame, so the window's blue stays as it is. images/bc250-rpcs3-manager.png is the owner's 512 px
-file; images/bc250-rpcs3-manager-128.png is scaled from it.
+Fixed. The app's icon is replaced by a newer version: RPCS3 with MANAGER below it, on
+the same dark-blue frame, so the window's blue stays as it is. images/bc250-rpcs3-manager.png is the 512 px source file; images/bc250-rpcs3-manager-128.png is scaled from it.
 
 Changelog: 17-10-2026 01:11:56
 
-Fixed. The app's color follows its new icon (owner, 17-10-2026): the icon's blue, #0A55B0, with links in #5B93DA on a
+Fixed. The app's color follows its new icon: the icon's blue, #0A55B0, with links in #5B93DA on a
 dark window, in place of the indigo of RPCS3's own logo (#4F34C9). White text on it reads at 7:1. The style is the
 shadPS4 Manager's, which has the same blue.
 
 Changelog: 17-10-2026 01:05:19
 
-Fixed. The app has a new icon (owner, 17-10-2026): its name, RPCS3, in bold outlined letters on the dark-blue frame.
-images/bc250-rpcs3-manager.png is the owner's 512 px file; images/bc250-rpcs3-manager-128.png is scaled from it. The
+Fixed. The app has a new icon: its name, RPCS3, in bold outlined letters on the dark-blue frame.
+images/bc250-rpcs3-manager.png is the 512 px source file; images/bc250-rpcs3-manager-128.png is scaled from it. The
 window, the menu entry, the Desktop icon and the Steam artwork of the games use it.
 
 Changelog: 16-10-2026 06:02:49
@@ -816,7 +810,7 @@ Release 0.1.3.
 
 Changelog: 15-10-2026 22:35:35
 
-Game Mode shortcuts are named with the system first, "[PS3] Title" (owner, 15-10-2026), so Steam's menus, such as the
+Game Mode shortcuts are named with the system first, "[PS3] Title", so Steam's menus, such as the
 recent games in the tray icon's menu, tell a game apart from the same title on Steam or on another system. A shortcut
 in Steam with another name than the app gives it now, as one from before, turns Update Game Mode on; the update
 renames it, keeps its play time, and removes the artwork under its old Steam number (core's write_shortcuts).
@@ -839,7 +833,7 @@ Release 0.1.1.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
 
 Changelog: 15-10-2026 02:10:51
 
@@ -859,7 +853,7 @@ The manual's What you need says it as the firmware step does: download the firmw
 
 Changelog: 14-10-2026 18:08:29
 
-The firmware step says "download the firmware here (official page), then press Install firmware", with "here" the link to the official download page. The README and the manual have a disclaimer, as BC250 Console Link's: an independent project, not affiliated with or endorsed by the makers of PlayStation; PlayStation and PS3 are trademarks of their owner (owner, 14-10-2026). The manual names no company: the firmware is "the PS3's system software".
+The firmware step says "download the firmware here (official page), then press Install firmware", with "here" the link to the official download page. The README and the manual have a disclaimer, as BC250 Console Link's: an independent project, not affiliated with or endorsed by the makers of PlayStation; PlayStation and PS3 are their trademarks. The manual names no company: the firmware is "the PS3's system software".
 
 Changelog: 14-10-2026 17:35:13
 

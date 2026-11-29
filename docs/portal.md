@@ -66,12 +66,11 @@ The line at the bottom says what the keys and the controller's buttons do.
   install from
 - **Wiki** (a book): opens this wiki in the browser
 - **Website** (a globe): opens the suite's website in the browser
-- **PlayStation News** (a newspaper): opens the news window
+- **PlayStation News** (a newspaper): opens DatStation on its PS News page
 - **Changelog** (a clock): opens the changelog window
 
-The news window lists the latest posts of the PlayStation Blog, the same news as DatStation's PS News page. It works
-without DatStation installed. Click a post to read it in the browser. **Upcoming Games** and **New Releases** open
-those pages of PlayStation's website. **Refresh** loads the news again. The news needs an internet connection.
+The newspaper needs DatStation. It is grayed out while DatStation is not installed. When DatStation is open
+already, the newspaper brings it to the front on its PS News page.
 
 The changelog window lists what changed in the portal and in each installed app. It shows the entries that start
 with Added, Fixed or Breaking. The portal comes first, then the apps, the one with the newest change first. An app

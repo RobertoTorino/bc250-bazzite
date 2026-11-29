@@ -16,11 +16,10 @@ Release 3.11.0.
 
 Changelog: 28-11-2026 17:45:20
 
-Added. A Free space box beside Health shows the space left on the drive's mounted file systems (owner, 28-11-2026).
+Added. A Free space box beside Health shows the space left on the drive's mounted file systems.
 Each file system counts once, also when Bazzite mounts it in several folders. Its tooltip gives the total size and how
 many file systems it counts, with no folder names. The Refresh pill is gone: a refresh symbol and the i now sit at the
-right end of the title's line, and the window is as wide as the four pills and the margin after them (owner,
-28-11-2026, picture approved). smart.py reads one mount point per file system (file_system_points) and their free
+right end of the title's line, and the window is as wide as the four pills and the margin after them (picture approved). smart.py reads one mount point per file system (file_system_points) and their free
 space (free_space). New tests cover both and the layout. The wiki chapter says the same.
 
 Changelog: 28-11-2026 16:33:38
@@ -129,4 +128,4 @@ Release 1.1.0.
 Changelog: 15-11-2026 04:09:59
 
 Breaking. BC-250 SSD Check has its own id, bc250-ssd-check, for the launcher, the menu entry, the settings and the
-data folders (owner, 15-11-2026). It does not take over a copy installed before: uninstall that one first.
+data folders. It does not take over a copy installed before: uninstall that one first.

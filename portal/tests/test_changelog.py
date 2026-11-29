@@ -5,12 +5,12 @@ the "i"."""
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime
 
 import pytest
 
 from bc250_core.theme import ORANGE
-from bc250_portal import APP_NAME, MANIFEST, ROOT, changelog, news
+from bc250_portal import APP_NAME, MANIFEST, ROOT, changelog
 from bc250_portal import main_window as mw
 from bc250_portal.manifest import load
 from bc250_portal.sources import Records, Sources
@@ -148,21 +148,18 @@ def test_the_changelog_shows_the_portal_then_the_apps_newest_first(window):
     window.changelog_window.close()
 
 
-def test_the_news_window_lists_the_posts_and_opens_only_playstation_links(window, monkeypatch):
-    item = news.NewsItem("A new game", "https://blog.playstation.com/2026/11/29/a-new-game/",
-                         datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc))
-    monkeypatch.setattr(mw.news, "load", lambda user_agent: [item])
+def test_the_news_symbol_opens_datstation_on_its_news_page(window, monkeypatch):
+    """Owner, 29-11-2026: the PlayStation News is DatStation's PS News page, grayed out without DatStation."""
     opened = []
-    monkeypatch.setattr(mw.QDesktopServices, "openUrl", lambda url: opened.append(url.toString()))
+    monkeypatch.setattr(window, "open_app", lambda entry, command: opened.append((entry.key, command)))
+    monkeypatch.setattr(mw, "is_installed", lambda entry: False)
+    window.refresh()
+    assert not window.big.news_button.isEnabled() and "Install DatStation" in window.big.news_button.toolTip()
     window.show_news()
-    dialog = window.news_window
-    dialog.job.stop()
-    dialog._loaded([item])
-    assert "A new game" in dialog.view.toPlainText() and dialog.note.text() == "1 post from the PlayStation Blog."
-    assert dialog.windowTitle() == f"{APP_NAME}: PlayStation News"
-    dialog.open_url("https://example.com/")
-    dialog.upcoming_button.click()
-    assert opened == [news.UPCOMING_URL]
-    dialog._loaded(news.NewsError("Could not reach blog.playstation.com (offline)."))
-    assert "internet connection" in dialog.note.text()
-    dialog.close()
+    assert opened == []
+    monkeypatch.setattr(mw, "is_installed", lambda entry: entry.key == mw.NEWS_APP)
+    window.refresh()
+    assert window.big.news_button.isEnabled()
+    window.big.news_button.click()
+    launcher = window.by_key[mw.NEWS_APP].launch[0][1]
+    assert opened == [(mw.NEWS_APP, f"{launcher} --page news")]

@@ -1,10 +1,17 @@
+Changelog: 29-11-2026 20:21:26
+
+Fixed. The PlayStation News symbol opens DatStation on its PS News page now.
+The portal's own news window and its copy of DatStation's news.py are gone. The symbol is grayed out while
+DatStation is not installed, and its tooltip says so. With DatStation open already, it goes to the front on PS News.
+The wiki's Portal chapter, the DatStation chapter and the Portal Tour's line follow.
+
 Changelog: 29-11-2026 19:57:43
 
 Release 30.1.0. Pins bc250-datstation-v6.12.1.
 
 Changelog: 29-11-2026 19:21:31
 
-Added. Four round symbols beside the portal's name, after the orange Beta and the i (owner, 29-11-2026). The book
+Added. Four round symbols beside the portal's name, after the orange Beta and the i. The book
 opens the wiki, and the name itself no longer does. The globe opens the suite's website. The newspaper opens a
 PlayStation News window with the PlayStation Blog's latest posts, as DatStation's PS News page. The portal carries a
 copy of DatStation's news.py for it, so it works without DatStation. The clock opens a Changelog window with the
@@ -36,7 +43,7 @@ Release 29.8.0. Pins bc250-check-v4.12.1, bc250-gpu-v0.8.2, bc250-upscaler-v5.10
 
 Changelog: 28-11-2026 18:12:28
 
-Fixed. The window text and messages got a spelling and language pass in American English (owner, 28-11-2026). A
+Fixed. The window text and messages got a spelling and language pass in American English. A
 withdrawn app "is not available anymore" in the message and in the update tooltip, instead of "any more". The
 wiki's Portal Tour does not show it, so its stamp was renewed. No wrong fact was found.
 
@@ -58,11 +65,11 @@ Fixed. BC-250 Memory Manager's Changes the board text names the PS5 emulator pro
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The emulator managers are called BC-250 RPCS3 Manager, BC-250 shadPS4 Manager, BC-250 PPSSPP Manager, BC-250 PCSX2 Manager, BC-250 Vita3K Manager and BC-250 Xenia Manager (owner, 28-11-2026). Their tiles keep their short names.
+Fixed. The emulator managers are called BC-250 RPCS3 Manager, BC-250 shadPS4 Manager, BC-250 PPSSPP Manager, BC-250 PCSX2 Manager, BC-250 Vita3K Manager and BC-250 Xenia Manager. Their tiles keep their short names.
 
 Changelog: 28-11-2026 12:01:34
 
-Fixed. The tile of KytyPS5 Manager is called BC-250 KytyPS5 Manager (owner, 28-11-2026).
+Fixed. The tile of KytyPS5 Manager is called BC-250 KytyPS5 Manager.
 
 Changelog: 28-11-2026 10:49:04
 
@@ -90,8 +97,8 @@ Release 29.1.2.
 
 Changelog: 27-11-2026 04:55:23
 
-Fixed. Memory Manager's Changes the board text says that a fresh install of Bazzite does not reset the VRAM split
-(owner, 27-11-2026). The split is in the board's CMOS, not on the drive. The wiki chapter's box has the same text.
+Fixed. Memory Manager's Changes the board text says that a fresh install of Bazzite does not reset the VRAM split.
+The split is in the board's CMOS, not on the drive. The wiki chapter's box has the same text.
 
 Changelog: 27-11-2026 00:34:05
 
@@ -186,11 +193,11 @@ Release 28.0.0.
 Changelog: 24-11-2026 21:25:57
 
 Added. A click on the weather in the status opens the place's forecast at wttr.in in Brave Browser, a page without
-ads (owner, 24-11-2026). It goes by the place's coordinates. Without Brave Browser's Flatpak, the portal says it is
+ads. It goes by the place's coordinates. Without Brave Browser's Flatpak, the portal says it is
 required. The weather's tooltip says so, and the wiki's Portal and Privacy pages too.
 
 Fixed. The line under the title that says what the category is for, and the version beside the title, are bold in the
-theme's text color (owner, 24-11-2026). They were muted gray and hardly readable. The Beta stage is orange, in place of
+theme's text color. They were muted gray and hardly readable. The Beta stage is orange, in place of
 the theme's accent.
 
 Fixed. The weather's symbol was cut off on a screen with a scale above 100 %, such as a 3840 px wide screen at 150 %.
@@ -199,7 +206,7 @@ is now as large as a line of text at every scale.
 
 Changelog: 24-11-2026 16:29:51
 
-Breaking. BC-250 GPU OC Bisect is removed from the portal (owner, 24-11-2026). It is part of BC-250 GPU Manager now,
+Breaking. BC-250 GPU OC Bisect is removed from the portal. It is part of BC-250 GPU Manager now,
 as the GPU sweep. Its old key gpu-oc-bisect no longer points anywhere. GPU Manager's board_change text names what the
 sweep changes.
 
@@ -379,8 +386,7 @@ Release 26.7.0.
 
 Changelog: 20-11-2026 20:45:28
 
-Added. A welcome sound plays when the intro has ended (owner, 20-11-2026). It is sounds/welcome.wav, made by the
-owner in Nexus Remix Studio and turned up by 4 dB for the portal. It plays at full volume, where the other sounds
+Added. A welcome sound plays when the intro has ended. It is sounds/welcome.wav, made in Nexus Remix Studio and turned up by 4 dB for the portal. It plays at full volume, where the other sounds
 play at 0.7. The portal reads it while the intro plays, so it starts without a delay. A skipped intro gets no
 welcome, as a skip also stops the intro's sound. The Sound pill turns it off with the other sounds. The music starts
 at the same moment, as before.
@@ -447,7 +453,7 @@ Release 24.0.0.
 
 Changelog: 19-11-2026 04:48:47
 
-Breaking. BC-250 Wi-Fi Adapter is no longer an app of the suite (owner, 19-11-2026: the stick it served is too
+Breaking. BC-250 Wi-Fi Adapter is no longer an app of the suite (the stick it served is too
 slow on USB 2.0), so its [apps.wifi] entry and its tile are gone from apps.toml. A portal with this manifest shows
 no Wi-Fi Adapter tile. A Wi-Fi Adapter installed on a board stays until its own uninstall, which also removes its
 driver, service and udev rule: bash install.sh --uninstall --purge from the app's folder.
@@ -462,7 +468,7 @@ Release 23.1.0. Pins bc250-check-v3.2.0, bc250-quickfix-v0.2.0, bc250-upscaler-v
 
 Changelog: 18-11-2026 00:33:00
 
-Added. A GitHub symbol in the header's row, after YouTube (owner, 18-11-2026): a cat in a disc that opens
+Added. A GitHub symbol in the header's row, after YouTube: a cat in a disc that opens
 github.com in the desktop's own browser (xdg-open), in a normal window with its tabs and address bar. A browser
 that runs already comes to the front (its window's id asked from xdg-settings). The row holds twelve symbols now.
 
@@ -540,7 +546,7 @@ Release 22.0.0. Pins bc250-check-v3.0.0, bc250-upscaler-v4.0.0, bc250-overlay-v3
 Changelog: 15-11-2026 10:16:55
 
 Breaking. The portal installs as a copy of your own in ~/.local/share/bc250-bazzite-suite/portal, as the Bazzite
-Console Suite's portal does (owner, 15-11-2026): no root-owned /opt/bc250-bazzite-suite-v<version>, no symlink and no
+Console Suite's portal does: no root-owned /opt/bc250-bazzite-suite-v<version>, no symlink and no
 sudo for the portal (Board Test still asks for it, for its copy in /opt). What the portal remembers (the apps it
 installed and their releases, the wallpaper, the music) is in ~/.local/share/bc250-bazzite-suite/state now, which an
 install never touches. Nothing is carried over from the earlier layout: a fresh install. A portal installed from a
@@ -565,14 +571,14 @@ Release 21.1.0. Pins bc250-check-v2.2.0, bc250-upscaler-v3.2.0, bc250-overlay-v2
 
 Changelog: 15-11-2026 07:41:29
 
-Added. The portal starts with its example wallpaper behind it (owner, 15-11-2026, as the Bazzite Console Suite's
+Added. The portal starts with its example wallpaper behind it (as the Bazzite Console Suite's
 portal). It had none until one was chosen. A picture of your own goes before it, and No wallpaper in the Wallpaper
 pill's menu is remembered. A portal that had no wallpaper shows the example after this update: choose No wallpaper
 once to have none again. The Portal Tour still starts without a wallpaper and chooses the example.
 
 Changelog: 15-11-2026 07:41:29
 
-Fixed. A click on the Theme pill shows the theme at once (owner, 15-11-2026: the portal had to be started again to
+Fixed. A click on the Theme pill shows the theme at once (the portal had to be started again to
 show it). The pill saved the next theme and the portal kept the colors it read when it started. The portal now takes
 the theme at once and stays open: the window, the header, the tiles, the Settings page, the menus and the tooltips
 are drawn again in it. The Settings page's line says so. Each app takes the theme the next time it starts, as before.
@@ -591,7 +597,7 @@ Release 21.0.1.
 
 Changelog: 15-11-2026 04:10:07
 
-Breaking. Version 21.0.0 (owner, 15-11-2026). apps.toml pins the first releases of the new apps,
+Breaking. Version 21.0.0. apps.toml pins the first releases of the new apps,
 bc250-webcam-v0.1.0, bc250-controller-v0.1.0, bc250-turing-v0.1.0 and bc250-wifi-v0.1.0, without a checksum until
 they are released (tools/pin_app.py adds it). BC-250 Board Test, BC-250 SSD Check, BC-250 SFTP Tools and BC-250
 System Overlay keep their versions and pins.
@@ -600,26 +606,26 @@ Changelog: 15-11-2026 03:58:53
 
 Breaking. apps.toml lists BC-250 Webcam (webcam), BC-250 Controller (controller), BC-250 Turing Screen (turing) and
 BC-250 Wi-Fi Adapter (wifi) as new apps, and BC-250 System Overlay, BC-250 SFTP Tools, BC-250 SSD Check and BC-250
-Board Test under their names, each found by its new launcher (owner, 15-11-2026); their tiles show the name without
+Board Test under their names, each found by its new launcher; their tiles show the name without
 BC-250. The portal's own texts say Board Test.
 
 Changelog: 15-11-2026 03:22:26
 
 Fixed. install.sh --uninstall on a computer where nothing of the suite is installed (no portal, no Bazzite Test, no
-other suite app) says so and stops, without asking for the sudo password (owner, 15-11-2026). Its list of the other
+other suite app) says so and stops, without asking for the sudo password. Its list of the other
 installed suite apps takes only installers of this suite: another suite's apps in /opt beside them were taken for
 its own, and --uninstall --all would have removed them.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The suite's tags start with bc250- (owner, 15-11-2026): apps.toml pins bc250-<app>-v<x.y.z>, the manifest
+Fixed. The suite's tags start with bc250-: apps.toml pins bc250-<app>-v<x.y.z>, the manifest
 refuses a tag without the prefix, the portal looks for its own update under bc250-portal-v<x.y.z>, and install.sh
 takes the bundled bc250-check-v release. A release folder an earlier portal kept, without the prefix, is still known
 by its app.
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026), laid out as
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite, laid out as
 the suite: portal/, apps/, core/ and tools/ at its root. The portal looks for its releases there, and its update
 notice reads a newer portal's apps.toml at portal/apps.toml of that tag. Run from a checkout, or installed from one,
 it takes the repository as the checkout and installs the apps from its apps/. Its install.sh takes core from core/ at
@@ -643,8 +649,8 @@ Release 20.1.0. Pins check-v2.1.1, gpu-v0.6.1, compute-v0.5.1, cores-v0.5.1, oc-
 
 Changelog: 14-11-2026 17:13:10
 
-Added. The portal plays background music (owner, 14-11-2026): a track that plays quietly, over and over, while the
-portal is in front. It is the owner's remix of DAT Station's Sea Breeze, made in Audacity. Two new pills on the
+Added. The portal plays background music: a track that plays quietly, over and over, while the
+portal is in front. It is a remix of DAT Station's Sea Breeze, made in Audacity. Two new pills on the
 Settings page: Music (Yes or No) switches it, apart from Sound, so either can be off while the other is on; Music
 track chooses a track of your own (an Ogg, Opus, MP3, FLAC, WAV or M4A file, kept as a copy in the portal's state
 folder) or the portal's again. The music waits while the intro or the Portal Tour plays, while the portal is
@@ -654,8 +660,8 @@ Music pill. The tools that draw the portal (tools/portal_tour.py, tools/portal_s
 
 Changelog: 14-11-2026 15:33:23
 
-Added. A click on the suite's icon in the header plays the Portal Tour over the whole screen, in the portal itself
-(owner, 14-11-2026): the wiki's video, played from the wiki, so the portal does not carry it. A or Space pauses it
+Added. A click on the suite's icon in the header plays the Portal Tour over the whole screen, in the portal itself:
+the wiki's video, played from the wiki, so the portal does not carry it. A or Space pauses it
 and plays on, B or Esc closes it, it closes by itself at its end, and its sound follows the Sound setting. Without a
 connection the wiki's Portal Tour page opens in the browser. A click on the portal's name opens the wiki. The icon
 opened the wiki, and the name did nothing. The Portal Tour is recorded again and shows both; the wiki's Portal and
@@ -663,13 +669,13 @@ Portal Tour pages say so.
 
 Changelog: 14-11-2026 14:22:59
 
-Fixed. The Sustainable category has a new icon (owner, 14-11-2026): the Bazzite Console Suite's silver circuit board,
+Fixed. The Sustainable category has a new icon: the Bazzite Console Suite's silver circuit board,
 instead of the green one (icons/sustainable, copied from that suite's and written with tools/sync_icons.py). The
 Sustainable tab's picture (images/categories/sustainable.webp) and the tiles of the Sustainable apps show it.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The Gaming category has a new icon (owner, 13-11-2026): the Bazzite Console Suite's silver controller with the
+Fixed. The Gaming category has a new icon: the Bazzite Console Suite's silver controller with the
 blue light, instead of the gray metal one (icons/gaming, copied from that suite's and written with
 tools/sync_icons.py). The Gaming tab's picture (images/categories/gaming.webp) and the tiles of the Gaming apps show it.
 
@@ -703,27 +709,27 @@ Release 20.0.0.
 
 Changelog: 12-11-2026 13:24:29
 
-Fixed. B right after the portal got the focus back does nothing for half a second (owner, 12-11-2026: B closes an
+Fixed. B right after the portal got the focus back does nothing for half a second (B closes an
 app). The portal reads the controller too and has the focus the moment an app closes, so the press that closed the app
 would have closed the portal with it.
 
 Changelog: 12-11-2026 13:24:28
 
-Fixed. The line at the bottom no longer says "X / Menu key Menu" (owner, 12-11-2026): it read as the settings menu,
+Fixed. The line at the bottom no longer says "X / Menu key Menu": it read as the settings menu,
 and X is the button that opens on a PlayStation controller, where the tile's menu is on Square. ☰ Settings is the one
 menu the line names. The tile's menu is where it was: the Menu key, M, the left button of the controller's four, and a
 right click on a tile with nothing to update. The wiki says which button it is on each controller.
 
 Changelog: 12-11-2026 13:24:27
 
-Added. Two more shortcuts in the row of symbols (owner, 12-11-2026): Volume (a loudspeaker) opens the desktop's sound
+Added. Two more shortcuts in the row of symbols: Volume (a loudspeaker) opens the desktop's sound
 settings and Screen (a screen on its foot) its display settings: KDE Plasma's System Settings on kcm_pulseaudio and
 kcm_kscreen, else the module alone, else GNOME's Settings. Files now comes before Steam. The row has eleven symbols,
 drawn smaller where it would not fit beside the status (a 1280 px screen).
 
 Changelog: 12-11-2026 13:24:26
 
-Breaking. The status on the right of the symbols is three lines (owner, 12-11-2026): the CPU's and the GPU's load and
+Breaking. The status on the right of the symbols is three lines: the CPU's and the GPU's load and
 temperature, the date and time, and the weather of the chosen place (its symbol, the place, the temperature and the
 sky, the rest in its tooltip). It was one line that broke in two where the row was too narrow, and the weather was a
 symbol with the place's name in the row of symbols: that symbol is gone from the row, and with it its menu there. The
@@ -740,7 +746,7 @@ Release 19.0.0.
 
 Changelog: 12-11-2026 11:25:54
 
-Added. Five shortcuts in the header's row of symbols (owner, 12-11-2026), after Install all updates: Steam (opens
+Added. Five shortcuts in the header's row of symbols, after Install all updates: Steam (opens
 Steam, or brings its window to the front), Files (the desktop's file manager on the home folder), YouTube (YouTube
 fullscreen in Brave Browser's kiosk mode; Brave Browser must be installed as a Flatpak, and without it the portal
 says so), Bluetooth and Network (the desktop's Bluetooth and network settings: KDE Plasma's System Settings on that
@@ -751,17 +757,17 @@ otherwise (BigPicture.fit_symbols). The wiki's Portal chapter describes the symb
 
 Changelog: 12-11-2026 11:25:53
 
-Breaking. The portal no longer asks "Do you really want to exit the Portal?" (owner, 12-11-2026; the question on
+Breaking. The portal no longer asks "Do you really want to exit the Portal?" (the question on
 every exit was of 05-11-2026): the close symbol in the top right corner, B and Escape close it at once, and so do
 the desktop's own close and Alt+F4. Only while a download or an install runs the question still comes, with what
 exiting does to it (the download stops, or the installer finishes without the portal recording it), No the default.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The suite's icon is redrawn again (owner, 12-11-2026), still the purple circuit board: the portal's header,
+Fixed. The suite's icon is redrawn again, still the purple circuit board: the portal's header,
 intro, window icon, menu entry, Desktop icon and own tile (images/bc250-bazzite-suite.webp, -1024.webp, -128.png,
 images/apps/portal.webp) and the wiki's logo and favicon (docs/images/wiki-icon.webp, .png) show it. Three categories
-have new icons (owner, 12-11-2026; icons/gaming, icons/sustainable and icons/utilities, made with
+have new icons (icons/gaming, icons/sustainable and icons/utilities, made with
 tools/sync_icons.py): Gaming a gray metal controller instead of the red one, Sustainable and Utilities their green
 and blue circuit boards, redrawn. The category tabs' pictures (images/categories/gaming.webp, sustainable.webp,
 utilities.webp) and the tiles of those categories' apps show them. Graphics keeps its icon.
@@ -776,10 +782,10 @@ Release 18.1.0. Pins btpair-v0.1.0.
 
 Changelog: 12-11-2026 00:54:20
 
-Fixed. The suite has a redrawn icon (owner, 12-11-2026), still purple: the portal's header, intro, window
+Fixed. The suite has a redrawn icon, still purple: the portal's header, intro, window
 icon, menu entry, Desktop icon and own tile (images/bc250-bazzite-suite.webp, -1024.webp, -128.png,
 images/apps/portal.webp) and the wiki's logo and favicon (docs/images/wiki-icon.webp, .png) show it. The Utilities
-category has a new icon (owner, 12-11-2026): a blue circuit board instead of the silver one (icons/utilities, made
+category has a new icon: a blue circuit board instead of the silver one (icons/utilities, made
 with tools/sync_icons.py). The Utilities tab's picture (images/categories/utilities.webp) and the tiles of the
 Utilities apps show it.
 
@@ -794,7 +800,7 @@ Release 18.0.1.
 Changelog: 11-11-2026 21:04:02
 
 Fixed. The manifest (apps.toml) lists Console Link by its new name, BC-250 PS Remote Play, with the short name PS
-Remote Play (owner, 11-11-2026); its ID (consoles), tag and launcher stay the same. BC-250 CEC Manager's tile no
+Remote Play; its ID (consoles), tag and launcher stay the same. BC-250 CEC Manager's tile no
 longer shows its old short name, HDMI-CEC, but CEC Manager (its name without the BC-250 prefix).
 
 Changelog: 11-11-2026 20:05:07
@@ -808,22 +814,22 @@ Release 18.0.0.
 Changelog: 11-11-2026 19:38:54
 
 Fixed. The manifest (apps.toml) lists Console LinkB by its new name, BC-250 XB Remote Play, with the short name XB
-Remote Play (owner, 11-11-2026); its ID (clb), tag and launcher stay the same.
+Remote Play; its ID (clb), tag and launcher stay the same.
 
 Changelog: 11-11-2026 19:33:59
 
-Fixed. The manifest (apps.toml) lists HDMI CEC Manager by its new name, BC-250 CEC Manager (owner, 11-11-2026); its ID
+Fixed. The manifest (apps.toml) lists HDMI CEC Manager by its new name, BC-250 CEC Manager; its ID
 (cec), tag and launcher stay the same.
 
 Changelog: 11-11-2026 19:26:21
 
-Fixed. The Gaming category has a new icon (owner, 11-11-2026): a red, see-through controller (icons/gaming, made
+Fixed. The Gaming category has a new icon: a red, see-through controller (icons/gaming, made
 square with tools/sync_icons.py). The Gaming tab's picture (images/categories/gaming.webp) and the tiles of the
 Gaming apps show it.
 
 Changelog: 11-11-2026 19:04:21
 
-Breaking. Decky Loader Manager and Bazzite NetcatGUI are no longer apps of the suite (owner, 11-11-2026): their
+Breaking. Decky Loader Manager and Bazzite NetcatGUI are no longer apps of the suite: their
 [apps.decky] and [apps.ncgui] entries are gone from apps.toml (and from the root's copy), and with them their tiles
 on Gaming and Utilities, the tile pictures and the keys they were renamed from (decky-manager, bazzite-netcatgui).
 The Desktop icons setting no longer counts bazzite-netcatgui.desktop as the suite's. The Gaming and Utilities hints
@@ -856,8 +862,7 @@ chapter that Nexus Deps asks GitHub for the emulators' latest releases and Sony 
 
 Changelog: 09-11-2026 11:58:23
 
-Fixed. The wiki's Privacy chapter says what Nexus Deps asks now that it shows every update of the machine (owner,
-09-11-2026): rpm-ostree, Flatpak, Homebrew, rustup and pip talk to their own servers, and its reminder is hourly.
+Fixed. The wiki's Privacy chapter says what Nexus Deps asks now that it shows every update of the machine: rpm-ostree, Flatpak, Homebrew, rustup and pip talk to their own servers, and its reminder is hourly.
 tools/installer-tests/deps.sh checks the hourly timer and that install.sh removes the old nexus-dev-updates timer.
 
 Changelog: 07-11-2026 22:04:25
@@ -866,7 +871,7 @@ Release 16.0.0.
 
 Changelog: 07-11-2026 19:13:44
 
-Breaking. The Dependency Checker is no longer an app of the suite (owner, 07-11-2026): it is Nexus Deps, a Nexus
+Breaking. The Dependency Checker is no longer an app of the suite: it is Nexus Deps, a Nexus
 app run from a checkout (dev/deps), with a Fix for what is missing. Its [apps.package] entry is gone from apps.toml
 (and from the root's copy), and with it the tile on Utilities. A Dependency Checker installed on a board stays
 until its own uninstall (~/.local/bin/bc250-portal-dependency-checker's install.sh --uninstall) or Nexus Deps'
@@ -887,40 +892,39 @@ Release 15.3.1.
 
 Changelog: 05-11-2026 22:27:18
 
-Added. The GPU Governor Manager is the GPU Manager now (owner, 05-11-2026): its tile, its tooltip and the notice
+Added. The GPU Governor Manager is the GPU Manager now: its tile, its tooltip and the notice
 say GPU Manager, its full name in apps.toml BC-250 GPU Manager (the root's copy of apps.toml too). Its key, gpu,
 and its launcher stay.
 
-Added. An app that runs already comes to the front when its tile is pressed (owner, 05-11-2026: one moved behind
+Added. An app that runs already comes to the front when its tile is pressed (one moved behind
 the portal had no way back). Its second start asks it to show itself as before, and the portal has KWin make its
 window the active one, unminimized (kwin.py: a short KWin script over the session bus, the window found by the
 app's id or by the process the portal started), since on Wayland the app cannot take the focus by itself. The
 board warning comes when an app is opened, not each time it comes back. Without KWin nothing more happens than
 before.
 
-Added. The touchpad of a DualShock 4 or a DualSense moves the mouse pointer while the portal has the focus (owner,
-05-11-2026: as Steam Input does for the Steam Controller): a finger moves it, a press of the pad clicks, a press
+Added. The touchpad of a DualShock 4 or a DualSense moves the mouse pointer while the portal has the focus (as Steam Input does for the Steam Controller): a finger moves it, a press of the pad clicks, a press
 with two fingers on it is a right click (gamepad.py). The pointer is a virtual mouse of the portal's own through
 /dev/uinput (pointer.py), made at the first touch and gone when the portal closes; without access to uinput the
-touchpad does nothing. Tried on the owner's board with a DualShock 4 over USB, a DualSense and a DualSense Edge
+touchpad does nothing. Tried on the test board with a DualShock 4 over USB, a DualSense and a DualSense Edge
 (05-11-2026), all moving the pointer and clicking alike: the finger is pygame-ce's finger_id, and a finger across the whole pad moves
 the pointer 1000 pixels at the normal speed.
 
-Added. Touchpad on the Settings page (owner, 05-11-2026): the touchpad pointer's speed, 50, 75, 100, 125 or 150 %
+Added. Touchpad on the Settings page: the touchpad pointer's speed, 50, 75, 100, 125 or 150 %
 of the normal speed, a click for the next one, kept. The Settings page scrolls when its pills do not fit (seven at
 1280 x 720), the focus taking it along.
 
-Added. Clock on the Settings page (owner, 05-11-2026): the time in the status line with a 12- or 24-hour clock,
+Added. Clock on the Settings page: the time in the status line with a 12- or 24-hour clock,
 with or without the seconds, in the board's own time zone, CET (CEST in summer) or UTC; the date follows the zone.
 The default is the clock as it was. The time is drawn every second now, the loads still sampled every two seconds.
 
-Added. Weather on the Settings page (owner, 05-11-2026): a place searched for at Open-Meteo, as USB IPS3.5 has it
+Added. Weather on the Settings page: a place searched for at Open-Meteo, as USB IPS3.5 has it
 (weather.py), and its weather beside Install all updates: its symbol (glyphs.weather: sun or moon, clouds, fog,
 rain, snow, thunder) and the place's name, the sky, the temperature, the wind and the humidity in its tooltip.
 Asked every 30 minutes while the portal is not minimized; Open-Meteo down keeps the last weather and says why.
 Nothing is sent until a place is chosen, and No weather stops it.
 
-Added. The status line takes a second line when it does not fit beside the symbols (owner, 05-11-2026): the date
+Added. The status line takes a second line when it does not fit beside the symbols: the date
 and the time under the loads. A value too wide for its pill on the Settings page ends in … (a long place name).
 
 The wiki's portal and privacy chapters follow; tools/portal_screenshot.py sets the demo status line as its two
@@ -932,7 +936,7 @@ Release 15.3.0.
 
 Changelog: 05-11-2026 19:57:55
 
-Added. The header's top row is big symbols in place of the pills (owner, 05-11-2026): Refresh, Sys info, Install
+Added. The header's top row is big symbols in place of the pills: Refresh, Sys info, Install
 all apps and Install all updates, what each does in its tooltip, a red badge with the number of updates waiting and
 the batch's progress (2/5) on the badge while one runs. ☰ Settings moved to the top right. On the right of the
 symbols the installed count (12/27 installed) and a status line, read every two seconds and not while the portal is
@@ -948,7 +952,7 @@ Release 15.2.0. Pins check-v1.3.0, gpu-v0.4.3, upscaler-v2.2.0, compute-v0.4.3, 
 Changelog: 05-11-2026 18:18:09
 
 Fixed. The pills, the tiles, the notices, the update banner and the chosen category are framed in silver under
-the mouse and with the focus (owner, 05-11-2026), not in the theme's steel-blue accent; the update banner's frame
+the mouse and with the focus, not in the theme's steel-blue accent; the update banner's frame
 was white. The wiki's portal chapter says so.
 
 Changelog: 05-11-2026 18:02:07
@@ -983,15 +987,14 @@ Release 15.0.0. Pins ssd-v0.1.0.
 
 Changelog: 05-11-2026 00:47:43
 
-Added. A short sound on every controller action: each move of the d-pad or the stick and each button (owner,
-05-11-2026; the owner made the sound, sounds/blob.wav). The button that skips the intro stays silent, and the Sound
+Added. A short sound on every controller action: each move of the d-pad or the stick and each button (sounds/blob.wav). The button that skips the intro stays silent, and the Sound
 setting switches it off with the intro's sound; the Settings page's line under Sound says so. The wiki's
 Development section had the command that runs the portal from the checkout with the paths from before the suite's
 move into bc250-bazzite/; it has the right ones now.
 
 Changelog: 05-11-2026 00:37:42
 
-Added. R3 shows Bazzite's on-screen keyboard, Plasma Keyboard, and hides it again (owner, 05-11-2026), also while a
+Added. R3 shows Bazzite's on-screen keyboard, Plasma Keyboard, and hides it again, also while a
 question or the file dialog is open. KWin shows it only after touch or pen input by default, so while it shows the
 portal sets it to any input and sets the user's choice back when R3 hides it or the portal closes. Without a virtual
 keyboard chosen for the desktop, R3 says where to choose one. The legend at the bottom names R3 Keyboard; to keep the
@@ -999,7 +1002,7 @@ line on a handheld's screen its entries sit closer and X reads Menu.
 
 Changelog: 04-11-2026 23:52:10
 
-Added. A Settings page behind ☰, as the Windows Portable Suite's portal has (owner, 04-11-2026). The ☰ pill at the
+Added. A Settings page behind ☰, as the Windows Portable Suite's portal has. The ☰ pill at the
 end of the header, or the ☰ button on the controller (Start), shows it in place of the category strip and the
 tiles: Icons on Desktop, Sound, the theme switcher and the wallpaper, each a pill with a short line beside it, work
 as before. B, Escape or ☰ again go back to the apps. The header keeps Refresh, Installed apps, Install All updates,
@@ -1007,7 +1010,7 @@ Install All apps and Sys info, and the legend at the bottom names ☰ Settings.
 
 Changelog: 04-11-2026 23:41:00
 
-Added. The portal updates itself, as the Windows Portable Suite's portal does (owner, 04-11-2026). When a newer
+Added. The portal updates itself, as the Windows Portable Suite's portal does. When a newer
 portal release is out, an orange PORTAL UPDATE AVAILABLE shows under the name on the intro and an orange UPDATE
 AVAILABLE, PRESS Y TO UPDATE beside the category strip, its tooltip naming what the release brings. Y, a right click
 on a tile or a click on the banner downloads the release, checks it against its SHA256SUMS, runs its install.sh in a
@@ -1025,7 +1028,7 @@ banner takes its place and installs the update itself.
 Changelog: 04-11-2026 23:21:37
 
 Fixed. The line at the bottom that names the keys and the controller's buttons is bold now (weight 700, was
-600), so it reads better from a distance (owner, 04-11-2026).
+600), so it reads better from a distance.
 
 Changelog: 04-11-2026 22:27:58
 
@@ -1041,7 +1044,7 @@ Release 14.0.0. Pins check-v1.1.0, gpu-v0.4.2, upscaler-v2.1.0, compute-v0.4.2, 
 
 Changelog: 04-11-2026 00:31:48
 
-Fixed. An installed portal stopped at start with "name 'ROOT' is not defined" (owner, 04-11-2026: Test app updates
+Fixed. An installed portal stopped at start with "name 'ROOT' is not defined" (Test app updates
 on the board, the checkout's portal installed at 13.2.0, which was never tagged). The build check added on
 03-11-2026 reads build.sha256 from the portal's folder, ROOT, which __main__.py had not imported; from a checkout
 the line is skipped, so the tests and the portal run from the checkout never saw it. Imported now.
@@ -1056,7 +1059,7 @@ Release 13.2.0.
 
 Changelog: 03-11-2026 21:00:41
 
-Added. A release built again under the portal's own version is offered as an update (owner, 03-11-2026, as the
+Added. A release built again under the portal's own version is offered as an update (as the
 Windows Portable Suite's portal since 31-10-2026): install.sh writes build.sha256 beside the program, the sha256 of
 the tarball it installed from when that lies beside the unpacked folder (the install steps and check-release.sh
 leave it there). The update check reads the newest release's SHA256SUMS too, and the red button says "Portal
@@ -1066,7 +1069,7 @@ compares versions only. The installer test checks the file; the wiki says so.
 
 Changelog: 03-11-2026 21:00:41
 
-Added. Escape, or B, while a download or an install runs asks first (owner, 03-11-2026, as the Windows Portable
+Added. Escape, or B, while a download or an install runs asks first (as the Windows Portable
 Suite's portal since 28-10-2026): the banner says what closing does (the download stops; an installer finishes in
 its terminal window, unrecorded), and a second press within five seconds closes the portal. The window closed by
 the desktop (its close button, Alt+F4) asks the same in a dialog. Before, the portal closed at once and dropped the
@@ -1075,7 +1078,7 @@ download.
 Changelog: 03-11-2026 21:00:41
 
 Fixed. A download shows how far it is on the tile (Downloading… 40 MB), read from the part file every half second
-(owner, 03-11-2026, as the Windows Portable Suite's portal since 28-10-2026: Downloading… alone looked like a hang
+(as the Windows Portable Suite's portal since 28-10-2026: Downloading… alone looked like a hang
 for a large release).
 
 Changelog: 03-11-2026 17:38:38
@@ -1096,7 +1099,7 @@ Release 13.1.0.
 
 Changelog: 03-11-2026 11:50:55
 
-Added. Every app that changes the board says what it changes (owner, 03-11-2026): a board_change text in apps.toml
+Added. Every app that changes the board says what it changes: a board_change text in apps.toml
 for each [apps.<key>] with changes_board = true (gpu, compute, cores, oc, acpi, ace, mesh, vram, fan, wdriver), a
 few plain sentences on what the app touches, what stays after a reboot or a power off, what it never touches (the
 BIOS, the firmware) and how it is undone, written from the code. The tile's tooltip shows it in orange under
@@ -1119,7 +1122,7 @@ Release 12.2.0.
 
 Changelog: 02-11-2026 01:00:58
 
-Breaking. Media Tool is no longer an app of the suite (owner, 02-11-2026): every part of it was work on a checkout,
+Breaking. Media Tool is no longer an app of the suite: every part of it was work on a checkout,
 not on a board, so its [apps.mtool] entry is gone from apps.toml (and from the root's copy). Its OBS demo recording
 is Nexus Demo Recorder (dev/demo), its video tours and its icons are in Nexus Dashboard (dev/dash), both run from
 a checkout and never released. A portal with this manifest shows no Media Tool tile; a Media Tool installed on a
@@ -1128,7 +1131,7 @@ which removes it. Its releases up to mtool-v1.0.1 stay on GitHub as history.
 
 Changelog: 01-11-2026 16:27:14
 
-Breaking. One view (owner, 01-11-2026): Suite Desktop Mode, the window of apps in tabs, is gone, and with it the
+Breaking. One view: Suite Desktop Mode, the window of apps in tabs, is gone, and with it the
 Suite mode pill, F11, Y and Start on the controller, the remembered mode and the window's saved size. The portal
 opens fullscreen in what was Suite Big Picture Mode, and shows its intro before the view appears: dark from its
 first frame, the suite's name as BC250 BAZZITE SUITE. The start-up swoosh is gone (swoosh.wav,
@@ -1170,7 +1173,7 @@ Release 11.0.0.
 
 Changelog: 27-10-2026 18:59:46
 
-Breaking. No Development tab (owner, 27-10-2026: it had no purpose for someone using the board and only confused):
+Breaking. No Development tab (it had no purpose for someone using the board and only confused):
 the portal lists only released apps. Nexus Releases and BC-250 Installer Tests, which run from a checkout of the
 repository, are no longer tiles: start them from the checkout, or give them a menu entry with their own install.sh
 (Nexus Releases' manual is the Nexus page's Releases chapter). A portal installed from a release no longer looks
@@ -1189,7 +1192,7 @@ Release 10.0.1.
 
 Changelog: 26-10-2026 13:21:15
 
-Fixed. Nexus Releases' tile (portal/images/apps/releases.webp) is the Nexus icon (owner, 26-10-2026: a Nexus app
+Fixed. Nexus Releases' tile (portal/images/apps/releases.webp) is the Nexus icon (a Nexus app
 takes Nexus's icon), a lossless copy of the drawing at 256 px written by tools/make_icons.py, no longer the
 development category's icon; icons/categories.toml no longer lists the app.
 
@@ -1210,7 +1213,7 @@ Release 10.0.0. Pins check-v0.16.0, gpu-v0.4.0, upscaler-v1.0.0, compute-v0.4.0,
 
 Changelog: 26-10-2026 10:29:27
 
-Added. install.sh --uninstall --all removes the whole suite at once (owner, 26-10-2026): instead of a question per
+Added. install.sh --uninstall --all removes the whole suite at once: instead of a question per
 app it prints a warning that names every app it will remove, with the portal and Bazzite Test, and asks once,
 "Are you sure you want to delete everything permanently?"; with --purge the apps' own settings, history and results
 go as well, and the warning says so. It needs a terminal, and --all without --uninstall is refused.
@@ -1218,7 +1221,7 @@ go as well, and the warning says so. It needs a terminal, and --all without --un
 Changelog: 26-10-2026 10:20:10
 
 Fixed. The portal's uninstall offers every other suite app that is installed, not only the apps of its manifest
-(owner, 26-10-2026: Suite Releases, Installer Tests and three dropped emulator managers stayed behind): the apps
+(Suite Releases, Installer Tests and three dropped emulator managers stayed behind): the apps
 that run from a checkout, and the apps an earlier portal installed that this one no longer lists, found by the
 record and release folder the portal kept for them, else by their own installed copy under ~/.local/share or
 /opt; each is removed with its own uninstaller.
@@ -1240,8 +1243,7 @@ Release 9.2.1. Pins oc-v0.2.4.
 
 Changelog: 26-10-2026 05:06:06
 
-Fixed. An app installed from a checkout of the repository showed no update in a portal from a release (owner,
-26-10-2026: GPU OC Bisect stayed at 0.1.9, "installed from the suite checkout", while the portal pinned 0.2.3): its
+Fixed. An app installed from a checkout of the repository showed no update in a portal from a release (GPU OC Bisect stayed at 0.1.9, "installed from the suite checkout", while the portal pinned 0.2.3): its
 record said only "local", which the comparison with the pin skipped. A checkout install now records the staged app's
 version ("local-v0.1.9"), and a portal from a release compares that with the version it pins as it does a tag: the
 red dot, "installed from the suite checkout (v0.1.9), this portal pins oc-v0.2.3". A record from an earlier portal,
@@ -1255,20 +1257,19 @@ Release 9.2.0. Pins check-v0.15.0, gpu-v0.3.1, upscaler-v0.14.0, oc-v0.2.3, acpi
 
 Changelog: 26-10-2026 03:19:06
 
-Added. Install all apps (owner, 26-10-2026): the last tab is a button that looks like a tab (PillTabBar's
+Added. Install all apps: the last tab is a button that looks like a tab (PillTabBar's
 action_index; a click never opens it). It installs every app of the open category that is not installed yet as one
 batch, the same way as Install all updates: one question with the list and the board warning, each installer in its
 own terminal, the tab showing which one of how many; a portal installed for the first time fills a category with one
 click. It is disabled once every app of the category is installed, and on Development (tools for working on the
-suite, which a board does not need; their tiles install them). Sys info lists the input devices (owner, 26-10-2026):
+suite, which a board does not need; their tiles install them). Sys info lists the input devices:
 keyboards, mice and controllers, each with the bus it is on (USB, Bluetooth, PS/2, I2C or a virtual one); the
 board's own buttons and the GPU's audio jacks are left out.
 
 Changelog: 26-10-2026 03:19:06
 
-Fixed. The intro of Suite Big Picture Mode lasts three seconds instead of two, and its sound with it (owner,
-26-10-2026: the end came too abruptly); tools/make_portal_sounds.py makes the longer bigpicture.wav with a longer
-fade. A terminal whose installer ended well closes by itself (owner, 26-10-2026); one that failed stays open with
+Fixed. The intro of Suite Big Picture Mode lasts three seconds instead of two, and its sound with it (the end came too abruptly); tools/make_portal_sounds.py makes the longer bigpicture.wav with a longer
+fade. A terminal whose installer ended well closes by itself; one that failed stays open with
 what happened until Enter is pressed (bc250_core.platform's keep_open="on_error").
 
 Changelog: 26-10-2026 02:42:59
@@ -1301,7 +1302,7 @@ Release 7.1.0.
 
 Changelog: 24-10-2026 19:31:59
 
-Breaking. The SwanStation, mGBA and SameBoy Managers leave the manifest (owner, 24-10-2026: the three managers are
+Breaking. The SwanStation, mGBA and SameBoy Managers leave the manifest (the three managers are
 dropped), with their tile icons; the Gaming tab no longer shows them, and a copy installed on a board is not
 listed any more (its own install.sh --uninstall takes it out).
 
@@ -1475,11 +1476,11 @@ Changelog: 21-10-2026 12:01:48
 
 Added. The intro of Suite Big Picture Mode draws the portal's icon from a 1024 px picture
 (images/bc250-bazzite-suite-1024.webp), larger than before and scaled once to the screen's own pixels, and switching
-back to Suite Desktop Mode plays the start-up swoosh again (owner, 21-10-2026).
+back to Suite Desktop Mode plays the start-up swoosh again.
 
 Changelog: 21-10-2026 11:31:43
 
-Fixed. Suite Big Picture Mode (owner, 21-10-2026): the orange local-build banner shows in it too, and so do all the
+Fixed. Suite Big Picture Mode: the orange local-build banner shows in it too, and so do all the
 header's pills, the same ones as in Suite Desktop Mode (the window's row moves under the title and back): the focus
 reaches them with up from the top row of icons, and A or Enter presses one. The mode pill reads Desktop or BPM mode,
 and the dedicated Sound and mode pills of the mode are gone. An install or an update leaves the mode for the desktop,
@@ -1487,7 +1488,7 @@ where its terminal opens. The start-up swoosh has more bass and little above 2 k
 
 Changelog: 21-10-2026 11:22:52
 
-Fixed. Suite Big Picture Mode (owner, 21-10-2026): the mode pill reads BPM mode and is as wide as the Sound pill, so its
+Fixed. Suite Big Picture Mode: the mode pill reads BPM mode and is as wide as the Sound pill, so its
 text is no longer cut off; the line under the title is a short one per category, and ends in … where a screen is too
 narrow for it. The icons are drawn from the 512 px icon of their category (portal/images/categories/, written by
 tools/sync_icons.py), scaled once to the screen's own pixels, instead of the 256 px tile.
@@ -1495,14 +1496,14 @@ tools/sync_icons.py), scaled once to the screen's own pixels, instead of the 256
 Changelog: 21-10-2026 11:08:05
 
 Added. The portal fits a 1280 px handheld screen, the Steam Deck's (1280 x 800) and the ROG XBOX Ally X's (1280 x 720
-with the desktop's scaling) (owner, 21-10-2026). The header's pills are in one row where there is room, else in
+with the desktop's scaling). The header's pills are in one row where there is room, else in
 rows of about equal length, so the window is no longer 1390 px wide at least; the window opens at most as wide as the
 screen. Suite Big Picture Mode draws its icons, type and header smaller on a screen under 1000 px high, swipes with a
 finger.
 
 Changelog: 21-10-2026 10:55:32
 
-Added. Sound and Suite Big Picture Mode (owner, 21-10-2026). A swoosh plays when the portal opens; the new Sound pill
+Added. Sound and Suite Big Picture Mode. A swoosh plays when the portal opens; the new Sound pill
 (Yes or No, kept) switches it and the mode's sound off, and without an audio output it is disabled and the portal
 silent. The new Suite mode pill, and F11, switch between Suite Desktop Mode, the window as it was, and Suite Big
 Picture Mode: fullscreen, with large icons and type, a category strip, and a focus that moves with the arrow keys or
@@ -1530,7 +1531,7 @@ Release 5.1.1. Pins sftp-v0.6.1, consoles-v1.6.1.
 
 Changelog: 21-10-2026 02:36:01
 
-Added. Two pills in the header (owner, 21-10-2026): Installed apps, how many of the listed apps are installed (12/27;
+Added. Two pills in the header: Installed apps, how many of the listed apps are installed (12/27;
 a withdrawn app not counted), and Install all updates, the number of apps the notice names. A click installs them
 all after one question (with the board warning when one changes the board), one after the other, each in its own
 terminal; an installer that asks for the sudo password holds the batch until it has ended. A failed install does not
@@ -1547,7 +1548,7 @@ Release 5.1.0. Pins upscaler-v0.7.1.
 
 Changelog: 21-10-2026 01:54:13
 
-Added. The HelixSR Manager is BC-250 Upscaler Manager, under the key upscaler (owner, 21-10-2026), with its
+Added. The HelixSR Manager is BC-250 Upscaler Manager, under the key upscaler, with its
 launcher bc250-upscaler; RENAMED moves an installed copy's record from helixsr to upscaler. apps.toml pins
 upscaler-v0.7.1 without a checksum until the first release under the new prefix.
 
@@ -1561,7 +1562,7 @@ Release 5.0.1.
 
 Changelog: 20-10-2026 23:29:27
 
-Added. The Sys info window is semi-transparent (owner, 20-10-2026): its background is the theme's window color at
+Added. The Sys info window is semi-transparent: its background is the theme's window color at
 85 %, so what lies behind shows through a little, while the text stays opaque and as readable as before. The header
 pills have a blue left edge, as the apps' status boxes do; until now they had none.
 
@@ -1575,7 +1576,7 @@ Release 5.0.0. Pins helixsr-v0.7.0.
 
 Changelog: 20-10-2026 22:51:30
 
-Added. Sys info, a fifth pill in the header (owner, 20-10-2026): a small window with what the system reports about
+Added. Sys info, a fifth pill in the header: a small window with what the system reports about
 the board, the BIOS (with UEFI and Secure Boot), the CPU, each GPU (with its PCIe link), the memory, the drives, the
 displays, the sound cards, the network adapters and Bluetooth controllers, the USB devices, the sensors and the OS,
 read from sysfs, /proc and /etc each time it opens, in two columns. Copy puts it on the clipboard as text. It shows
@@ -1583,7 +1584,7 @@ no host or user name, no serial numbers and no MAC or IP addresses.
 
 Changelog: 20-10-2026 22:51:00
 
-Breaking. The portal always opens on the first tab, Sustainable (owner, 20-10-2026), instead of the tab used last.
+Breaking. The portal always opens on the first tab, Sustainable, instead of the tab used last.
 
 Changelog: 20-10-2026 22:03:21
 
@@ -1591,7 +1592,7 @@ Release 4.2.1. HelixSR 2.0 fix implemented
 
 Changelog: 20-10-2026 21:16:14
 
-Added. The wallpaper's transparency (owner, 20-10-2026): a slider in the Wallpaper pill's menu sets how much of the
+Added. The wallpaper's transparency: a slider in the Wallpaper pill's menu sets how much of the
 theme's color lies over the picture, from 0 to 90 % in steps of 5, and the window changes while it moves. A dark or
 busy picture can take more, so the icons on it stand out. It starts at 60 %, the veil until now, and is kept in the
 portal's settings (portal/wallpaper_transparency); the pill's tooltip names it. Without a wallpaper the slider is off.
@@ -1603,12 +1604,12 @@ Release 4.2.0. Pins check-v0.8.0, overlay-v0.6.0, bios-v0.6.0, ace-v0.6.0, mesh-
 
 Changelog: 20-10-2026 20:21:21
 
-Added. An example wallpaper (owner, 20-10-2026): the portal ships images/wallpaper-example.webp, to show how a
+Added. An example wallpaper: the portal ships images/wallpaper-example.webp, to show how a
 wallpaper looks before you add your own. It is never set by itself: the Wallpaper pill's menu has Example wallpaper.
 The pill reads None (as before, the start), Example or Custom. The choice is remembered in the state folder
 (wallpaper-example), which --purge removes. Tests: tests/test_window.py.
 
-Added. Bazzite Test is the first tile on the Sustainable tab (owner, 20-10-2026), no longer above the tabs; the
+Added. Bazzite Test is the first tile on the Sustainable tab, no longer above the tabs; the
 notice of updates stays above the tabs, and a link to Bazzite Test in it opens Sustainable. Tests:
 tests/test_window.py.
 
@@ -1621,8 +1622,8 @@ Release 4.1.0. Pins wdriver-v0.4.1, consoles-v1.5.0, decky-v0.5.1.
 
 Changelog: 20-10-2026 11:34:30
 
-Added. The Wallpaper pill's menu lists the last 10 wallpapers chosen, newest first and each once, under Used before
-(owner, 20-10-2026): a click uses one again, the current one is ticked, one moved or deleted since is grayed out as
+Added. The Wallpaper pill's menu lists the last 10 wallpapers chosen, newest first and each once, under Used before:
+a click uses one again, the current one is ticked, one moved or deleted since is grayed out as
 not found. The portal keeps only where each came from, in wallpapers.json in its state folder
 (bc250_portal/wallpaper.py). Tests: tests/test_window.py.
 
@@ -1633,7 +1634,7 @@ tests/test_window.py.
 
 Changelog: 20-10-2026 10:22:30
 
-Added. The header looks like an app's header with pills (owner, 20-10-2026): the portal's icon as large as the
+Added. The header looks like an app's header with pills: the portal's icon as large as the
 tiles' icons (128 px), beside it the name with the version and where the apps install from, then a row of pills:
 Refresh, Icons on Desktop (Yes or No; a click switches, was the App icons on the Desktop check box), Theme switcher
 (the theme's name; a click takes the next theme, was a drop-down box) and Wallpaper. Under the mouse an app's icon
@@ -1677,7 +1678,7 @@ Changelog: 19-10-2026 16:45:13
 
 Added. The header shows the suite's stage beside the version, a Beta pill whose tooltip says what it means: the
 suite is in active development, and features and layout may still change between releases. STAGE and STAGE_NOTE
-in bc250_portal/__init__.py set it (the owner, 19-10-2026); STAGE = "" hides the pill. The version numbers stay
+in bc250_portal/__init__.py set it (19-10-2026); STAGE = "" hides the pill. The version numbers stay
 plain x.y.z. Tests: tests/test_window.py.
 
 Changelog: 19-10-2026 16:36:08
@@ -2012,7 +2013,7 @@ Changelog: 17-10-2026 05:34:01
 
 Added. apps.toml lists BC-250 USB Wi-Fi (usb-wifi, pinned to its first release usb-wifi-v0.1.0, not tagged yet,
 without sha256) with changes_board = true, with the icon images/apps/usb-wifi.png (a copy of the app's 128 px
-image, a placeholder until the owner draws the icon). tools/tests/test_portal_icons.py checks the icon against its
+image, a placeholder until the real icon is drawn). tools/tests/test_portal_icons.py checks the icon against its
 source.
 
 Changelog: 17-10-2026 02:23:22
@@ -2081,8 +2082,7 @@ Release 1.4.0. Pins bazzite-test-v0.2.0, system-overlay-v0.2.0, bios-reader-v0.2
 Changelog: 16-10-2026 05:48:42
 
 Fixed. A tile's icon shows a light purple behind it on hover (#D1C4E9 at 85 %), in the family of the suite's accent,
-in place of the off-white, and a deeper purple while pressed (#B39DDB) in place of the solid off-white (owner,
-16-10-2026).
+in place of the off-white, and a deeper purple while pressed (#B39DDB) in place of the solid off-white.
 
 Changelog: 16-10-2026 03:21:47
 
@@ -2136,7 +2136,7 @@ tests, pcsx2-manager, portal-dependency-checker, ppsspp-manager and suite-releas
 
 Changelog: 15-10-2026 19:33:01
 
-Three window fixes from the owner's look at the portal (15-10-2026). A click on the suite's logo opens the wiki's home
+Three window fixes from a look at the portal (15-10-2026). A click on the suite's logo opens the wiki's home
 page in the browser (the logo showed a hand cursor but did nothing). A tile's icon shows an off-white behind it on
 hover (palette(midlight) was near-black on the dark theme, hardly visible) and sinks while pressed (a solid off-white,
 the icon nudged down-right). Thirteen tile icons in images/apps were stale copies and are the apps' current 128 px
@@ -2205,7 +2205,7 @@ link-v1.0.7, shadps4-manager-v0.1.4, decky-manager-v0.1.2.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the
 app was English only already and stays so.
 
 Changelog: 15-10-2026 02:29:06
@@ -2260,12 +2260,12 @@ Changelog: 14-10-2026 14:48:41
 
 A portal window that stays open while a newer portal is installed (its install.sh in a terminal) kept running the old
 portal with its old pins, so the apps the new one updates showed no red dot until the portal was closed and started
-again (owner's board, 14-10-2026, portal 1.1.2 with shadps4-manager-v0.1.1). The window now looks at the installed
+again (test board, 14-10-2026, portal 1.1.2 with shadps4-manager-v0.1.1). The window now looks at the installed
 portal (/opt/bc250-bazzite-suite/VERSION, installed_copy(); not from a checkout) on every refresh and whenever it
 becomes the active window again, and when that is another version shows a red button "Restart: portal x.y.z is
 installed" in place of the newer-release button; it starts the portal again a second after this one has gone (it
 allows one window) and closes this one, and waits while an install or uninstall runs. Bazzite Test's button beside its
-icon is the arrow into a tray, as every app's (owner, 14-10-2026), not the circular arrow, which now marks only an app
+icon is the arrow into a tray, as every app's, not the circular arrow, which now marks only an app
 that needs a reinstall (its version unknown). The button's tooltip names the version it installs ("Reinstall BC-250
 Bazzite Test v0.1.8") instead of the tag. The manual says both. Tests: Bazzite Test's arrow and tooltip, the restart
 (same version, newer, while busy, the command, a start that fails), none from a checkout.
@@ -2316,7 +2316,7 @@ Release 1.0.6.
 
 Changelog: 14-10-2026 01:56:03
 
-The shadPS4 Manager's tile has the owner's icon (portal/images/apps/shadps4.png, its 128 px icon).
+The shadPS4 Manager's tile has its new icon (portal/images/apps/shadps4.png, its 128 px icon).
 
 Changelog: 14-10-2026 00:45:29
 
@@ -2347,8 +2347,7 @@ BC-250 Mesh Shaders has its own icon: images/apps/mesh-shaders.png is the app's 
 
 Changelog: 13-10-2026 22:17:49
 
-BC-250 HelixSR Manager and BC-250 Mesh Shaders are listed under Gaming (section = "gaming", owner's decision,
-13-10-2026), with Console Link. The manual (portal.md, the index, both chapters) and the README say so; the window
+BC-250 HelixSR Manager and BC-250 Mesh Shaders are listed under Gaming (section = "gaming"), with Console Link. The manual (portal.md, the index, both chapters) and the README say so; the window
 test expects the three.
 
 Changelog: 13-10-2026 22:02:36
@@ -2358,7 +2357,7 @@ images/apps/mesh-shaders.png (a placeholder).
 
 Changelog: 13-10-2026 19:04:30
 
-BC250 Bazzite tools (owner, 13-10-2026): the board's apps, Bazzite Test first, in a section of their own that folds
+BC250 Bazzite tools: the board's apps, Bazzite Test first, in a section of their own that folds
 away like Gaming and Development only, open until closed and remembered. The manual says so. Test: the section, open,
 closed and remembered.
 
@@ -2370,13 +2369,13 @@ sftp-tools-v0.1.1, demo-tool-v0.1.6, dependency-checker-v0.1.10, console-link-v1
 
 Changelog: 13-10-2026 15:51:48
 
-The installer installs the Python packages with pip --upgrade (owner's decision, 13-10-2026): installing the portal
+The installer installs the Python packages with pip --upgrade: installing the portal
 again brings the shared venv's packages to the newest version their requirements allow, a security fix within that
 range included.
 
 Changelog: 13-10-2026 15:06:45
 
-A Gaming section (owner, 13-10-2026): apps.toml's new field section = "gaming" lists an app there, below the apps and
+A Gaming section: apps.toml's new field section = "gaming" lists an app there, below the apps and
 above Development only, in a solid frame; open until closed, and remembered like Development only. Not for the
 required app nor development apps. BC250 Console Link moves there from Development only. apps.toml's comment also
 names the withdrawn field. Tests: the field and its checks, the section, open and remembered, hidden without gaming
@@ -2388,7 +2387,7 @@ Release 1.0.0. Pins dependency-checker-v0.1.9, console-link-v1.0.0.
 
 Changelog: 13-10-2026 11:45:43
 
-Withdrawn releases (owner's decisions, 13-10-2026): apps.toml takes withdrawn = "<reason>" in an app's entry (not for
+Withdrawn releases: apps.toml takes withdrawn = "<reason>" in an app's entry (not for
 the required app nor checkout-only apps; manifest.py). A withdrawn app's tile shows App not available in red, with the
 reason; it cannot be installed or opened and shows no update. At start the portal removes a withdrawn app that is
 installed, after saying why, with the app's own uninstaller in a terminal, one app after another; one that could not
@@ -2471,7 +2470,7 @@ The portal no longer asks for the suite checkout when a checkout-only app is ins
 from the launcher of an installed checkout tool in ~/.local/bin (Suite Releases records its checkout there), else the
 first checkout in the home folder up to three folders deep, hidden folders skipped. It looks at startup, so the tiles
 know where they come from. Only when there is none does it ask, first whether to choose a folder at all. Asking for a
-folder straight away, at the first install, was not liked on the owner's board (12-10-2026).
+folder straight away, at the first install, was not liked on the test board (12-10-2026).
 
 Changelog: 12-10-2026 06:18:24
 

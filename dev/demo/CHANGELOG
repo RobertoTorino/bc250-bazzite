@@ -12,28 +12,27 @@ app does has changed. No test changed.
 
 Changelog: 15-11-2026 10:09:36
 
-Breaking. Windows support is removed (owner, 15-11-2026): run.sh uses .venv-linux, and the window's text no longer
+Breaking. Windows support is removed: run.sh uses .venv-linux, and the window's text no longer
 mentions Windows.
 
-Breaking. No VERSION (owner, 15-11-2026): a development app is never released, so its header names the checkout's
+Breaking. No VERSION: a development app is never released, so its header names the checkout's
 last commit and its time ("5fb1aa8 · 15-11-2026 07:20", core's nexus.header()) where it showed a version, and
 --version prints the same.
 
 Changelog: 15-11-2026 03:58:53
 
 Fixed. Names BC-250 Board Test, BC-250 Webcam, BC-250 Controller, BC-250 Turing Screen, BC-250 Wi-Fi Adapter, BC-250
-SFTP Tools and BC-250 SSD Check by their names, ids and keys where it mentions them (owner, 15-11-2026).
+SFTP Tools and BC-250 SSD Check by their names, ids and keys where it mentions them.
 
 Changelog: 15-11-2026 01:08:09
 
-Breaking. Linux only (owner, 15-11-2026): the Windows mode, which recorded the install of a Windows Portable Suite
+Breaking. Linux only: the Windows mode, which recorded the install of a Windows Portable Suite
 portal release with install.ps1 in a PowerShell window and stopped on a Windows hot key, is gone with its run.ps1.
 The recorder records a BC250 portal installation, as before.
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite (owner,
-14-11-2026), where the suite is the repository itself: the portal install it records is the repository's own
+Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite, where the suite is the repository itself: the portal install it records is the repository's own
 portal/install.sh.
 
 Changelog: 13-11-2026 19:25:42
@@ -53,7 +52,7 @@ Version 0.2.0.
 
 Changelog: 04-11-2026 20:08:16
 
-Added. Nexus Demo Recorder runs on Windows (owner, 04-11-2026), where it records the Windows Portable Suite's
+Added. Nexus Demo Recorder runs on Windows, where it records the Windows Portable Suite's
 portal: a portal release (wp-portal-v<x.y.z>.zip) extracted in Downloads, or chosen, whose install.ps1 runs in a
 PowerShell window of its own; the status it ends with goes back to the window as install.sh's does. There is no
 install from the checkout on Windows. Ctrl+Alt+F12, which stops the recording, is a hot key of Windows' own
@@ -70,7 +69,7 @@ with forward slashes (a backslash in a TOML string is an escape).
 
 Changelog: 02-11-2026 00:44:49
 
-Added. Nexus Demo Recorder, a Nexus app in dev/demo/ (owner, 02-11-2026: the tools for working on the suites are
+Added. Nexus Demo Recorder, a Nexus app in dev/demo/ (the tools for working on the suites are
 Nexus's, in one place, and the Media Tool, released as an app of the BC250 Bazzite Suite, was dev work in a
 portal): the OBS part of the Media Tool (mtool-v1.0.1, its last release) as an app of its own. It records a demo of
 a portal installation with OBS: an extracted portal release in Downloads, found by itself, or, without one, the

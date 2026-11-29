@@ -9,7 +9,7 @@ View logs tab has the details.
 
 Changelog: 29-11-2026 14:20:25
 
-Breaking. The Settings tab is gone (owner, 29-11-2026). Its settings that Xenia's own window does not have moved to
+Breaking. The Settings tab is gone. Its settings that Xenia's own window does not have moved to
 More settings, a button beside Xenia settings under the games. Anti-aliasing and Scaling and sharpening went, because
 Xenia's own Post-processing settings window (F6) sets them.
 
@@ -38,28 +38,28 @@ Release 5.13.0.
 
 Changelog: 28-11-2026 18:26:29
 
-Fixed. tests/test_games.py's failing card no longer breaks the removal of the test's temporary folder on Python 3.15
-(owner, 28-11-2026). Its stand-in for os.scandir replaces the real one for all of Python while the test runs. Python
+Fixed. tests/test_games.py's failing card no longer breaks the removal of the test's temporary folder on Python 3.15.
+Its stand-in for os.scandir replaces the real one for all of Python while the test runs. Python
 3.15's shutil.rmtree, which pytest uses with ./test.sh's tmp_path_retention_policy=failed, hands os.scandir a folder's
 descriptor, and the stand-in made a path of that number. It now passes a descriptor to the real os.scandir.
 test_a_failing_card_ends_no_scan ended with an error in ./test.sh, though the test itself passed.
 
 Changelog: 28-11-2026 18:12:28
 
-Fixed. The window text and messages got a spelling and language pass in American English (owner, 28-11-2026). Starting
+Fixed. The window text and messages got a spelling and language pass in American English. Starting
 a game that is not in Steam yet now says "check it and press Update Steam first" instead of "tick it and press
 Update Steam first". No wrong fact was found.
 
 Changelog: 28-11-2026 17:08:04
 
-Added. Install puts in Xenia Canary 078898c (28-11-2026) in place of 54386cb (owner, 28-11-2026: the latest version).
+Added. Install puts in Xenia Canary 078898c (28-11-2026) in place of 54386cb (the latest version).
 Since this build, Xenia stays open when a game exits to the dashboard, with a Stop Game item in its File menu. Before,
 Xenia closed. Its window still opens through X11. Not tried on a board yet.
 
 Changelog: 28-11-2026 17:08:04
 
 Fixed. The window's tooltip and desktop notification without a controller no longer name a PS button, since any
-controller can be connected (owner, 28-11-2026). They now say to switch the controller on, or wake it. The wiki
+controller can be connected. They now say to switch the controller on, or wake it. The wiki
 chapter says the same.
 
 Changelog: 28-11-2026 16:33:38
@@ -72,11 +72,11 @@ Fixed. The run wrapper points shellcheck at core's gamelog.sh from the repositor
 
 Changelog: 28-11-2026 15:48:05
 
-Added. When the window opens without a controller, a desktop notification says so and asks to switch it on or press its PS button (owner, 28-11-2026). The app's log notes it as a warning.
+Added. When the window opens without a controller, a desktop notification says so and asks to switch it on or press its PS button. The app's log notes it as a warning.
 
 Changelog: 28-11-2026 15:36:57
 
-Added. The emulator log says what each game ran with and how it ended, through core's gamelog.sh (owner, 28-11-2026). Every line has the time and a level, also what Xenia prints. Before the game it names the build, the board, the processor, the game, each controller, the displays and the desktop's mode. After the game it gives the exit code with its signal, the time the game ran and the system log's crashes. A crash is an ERROR.
+Added. The emulator log says what each game ran with and how it ended, through core's gamelog.sh. Every line has the time and a level, also what Xenia prints. Before the game it names the build, the board, the processor, the game, each controller, the displays and the desktop's mode. After the game it gives the exit code with its signal, the time the game ran and the system log's crashes. A crash is an ERROR.
 
 Changelog: 28-11-2026 13:50:08
 
@@ -84,7 +84,7 @@ Release 5.11.3.
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The app is called BC-250 Xenia Manager now, with the device's name in front (owner, 28-11-2026). The window, the menu entry, the run script's messages and the wiki use that name. The Steam collection keeps the tag Xenia Manager, so the shortcuts already in Steam stay in one collection.
+Fixed. The app is called BC-250 Xenia Manager now, with the device's name in front. The window, the menu entry, the run script's messages and the wiki use that name. The Steam collection keeps the tag Xenia Manager, so the shortcuts already in Steam stay in one collection.
 
 Changelog: 27-11-2026 19:44:37
 
@@ -126,7 +126,7 @@ Release 5.10.0.
 
 Changelog: 22-11-2026 21:22:46
 
-Added. Exit Xenia is the first button under the games (owner, 22-11-2026). It is on only while Xenia runs. A click ends
+Added. Exit Xenia is the first button under the games. It is on only while Xenia runs. A click ends
 Xenia and everything it started at once, with no question. Its tooltip says that a game that is running ends without
 saving. The check whether Xenia runs now finds its processes with core's processes module, by the same name. The wiki
 chapter describes the button. New tests cover the button and finding and ending the processes.
@@ -201,7 +201,7 @@ Release 5.5.0.
 
 Changelog: 20-11-2026 18:45:57
 
-Added. The window's new order (owner, 20-11-2026: shadPS4 Manager's design in every manager). The header's pills are
+Added. The window's new order (shadPS4 Manager's design in every manager). The header's pills are
 the Xenia version, Xenia Install, Xenia Uninstall and Refresh. The row under them is Games Uninstall and Available
 in Steam. Games Uninstall is new: it is what the Remove game… button under the table did, and that button went. The
 Your games box went. Under the pills are two columns: the two state lines, each name with a colon (Xenia:, Game
@@ -237,7 +237,7 @@ Release 5.2.0.
 
 Changelog: 20-11-2026 03:33:40
 
-Added. The version manager (owner, 20-11-2026: as shadPS4's own launcher has one; core's builds). The version box in
+Added. The version manager (as shadPS4's own launcher has one; core's builds). The version box in
 the header is a pill: its menu lists the Xenia builds installed and puts another in use, and Manage versions… opens
 the version manager, which downloads the Canary builds from GitHub, checked against the SHA-256 GitHub publishes, adds
 a custom AppImage, puts a build in use and deletes one. Builds stay side by side: Install no longer deletes the
@@ -303,17 +303,16 @@ Release 3.1.2.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-xenia-v<x.y.z> (owner, 15-11-2026: the
+Fixed. The app looks for its newer releases under the suite's tags, bc250-xenia-v<x.y.z> (the
 BC250 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -332,7 +331,7 @@ Release 3.1.1.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The app has the Gaming category's new icon (owner, 13-11-2026): the Bazzite Console Suite's silver controller
+Fixed. The app has the Gaming category's new icon: the Bazzite Console Suite's silver controller
 with the blue light, instead of the gray metal one; its window, its menu entry and Desktop icon, and the portal's
 tile show it.
 
@@ -342,19 +341,18 @@ Release 3.1.0.
 
 Changelog: 12-11-2026 14:22:00
 
-Fixed. The Settings tab no longer opens with a line of explanation above its boxes (owner, 12-11-2026: no long lines of
+Fixed. The Settings tab no longer opens with a line of explanation above its boxes (no long lines of
 text in the window); the boxes start at the top. What the line said is in the wiki chapter's Settings section.
 
 Changelog: 12-11-2026 14:00:06
 
-Added. The Game folder line names the folders alone, and what goes in them is behind an info symbol beside it (owner,
-12-11-2026: as shadPS4 Manager's; no long lines of text in the window): "Drop your games in ~/Games/XBOX360, .ISO,
+Added. The Game folder line names the folders alone, and what goes in them is behind an info symbol beside it (as shadPS4 Manager's; no long lines of text in the window): "Drop your games in ~/Games/XBOX360, .ISO,
 unpacked discs, .zar archives, Games on Demand and Arcade packages. A USB drive or an SD card with a Games/XBOX360
 folder is also checked for content." The wiki chapter's Game folder line says so.
 
 Changelog: 12-11-2026 13:24:27
 
-Added. A tab Start game (owner, 12-11-2026: in the game apps a tab that starts the selected game in Steam): the last
+Added. A tab Start game (in the game apps a tab that starts the selected game in Steam): the last
 tab is a button (core's ActionTab). A click starts the game chosen under Your games through Steam, as its shortcut
 there does: the shortcut's number is read from Steam's file (core's steam.shortcut_number) and steam://rungameid/ is
 opened for it, so Steam starts first when it does not run. The tab that was open stays open, and the keyboard passes
@@ -363,7 +361,7 @@ and nothing starts. The wiki chapter has a Start game section; "The app has no P
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -376,7 +374,7 @@ Release 3.0.3.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Gaming category's new icon (owner, 12-11-2026): a gray metal controller instead of the red
+Fixed. The app has the Gaming category's new icon: a gray metal controller instead of the red
 one; its window, its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 11-11-2026 20:05:07
@@ -385,8 +383,8 @@ Release 3.0.2.
 
 Changelog: 11-11-2026 19:26:21
 
-Fixed. The app has the Gaming category's new icon (owner, 11-11-2026): a red, see-through controller, on a
-transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0, owner, 11-11-2026).
+Fixed. The app has the Gaming category's new icon: a red, see-through controller, on a
+transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0).
 
 Changelog: 10-11-2026 02:13:33
 
@@ -404,7 +402,7 @@ Release 3.0.0.
 
 Changelog: 07-11-2026 20:18:45
 
-Breaking. The window is built as RPCS3 Manager's (owner, 07-11-2026: RPCS3 Manager's design is every manager's). The app
+Breaking. The window is built as RPCS3 Manager's (RPCS3 Manager's design is every manager's). The app
 has no Play button any more: a game is started from Steam, and a double-click on a game no longer starts it. Settings…
 is gone: Xenia's settings are in the Settings tab. Covers… is now Steam artwork…, Update Game Mode is now Update Steam,
 the Game Mode column is In Steam and the In Game Mode box is Available in Steam. The messages box under the table is
@@ -422,7 +420,7 @@ Update Steam, and a link that opens Steam's library), Settings and Log. What the
 
 Changelog: 07-11-2026 20:18:45
 
-Added. The Xenia line under the pills says only the state, in the words every manager uses (owner, 07-11-2026): "Not
+Added. The Xenia line under the pills says only the state, in the words every manager uses: "Not
 installed." with "Install it with the Install button." under it, or "Installed." with "Uninstall with the Uninstall
 button." under it. The version installed, what Install takes, another version than the app brings, and a newer Xenia are
 in the line's tooltip; another version and a newer Xenia also go to the log, once.
@@ -441,8 +439,7 @@ Release 2.1.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the app's blue.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the app's blue.
 
 Changelog: 05-11-2026 12:08:01
 
@@ -470,7 +467,7 @@ Release 2.0.0.
 
 Changelog: 03-11-2026 22:09:14
 
-Added. Settings…, a window with Xenia's settings that matter for playing, in the app (owner, 03-11-2026, from the
+Added. Settings…, a window with Xenia's settings that matter for playing, in the app (from the
 Windows Portable Suite's Xenia Manager; core's settings_page over xenia_settings): graphics (Vulkan, the Linux
 build's), the resolution scale, anti-aliasing, scaling and sharpening, the picture's shape and VSync; the frame
 limit and readback resolve; the sound output (SDL) and mute; the arcade license, achievement messages and the
@@ -483,14 +480,14 @@ Changelog: 03-11-2026 21:47:23
 Added. A game renamed or moved after it was put in Steam keeps its mark when the app can tell it is the same game
 (its code, else its file's size; core's renamed, the app's settings remember what each game in Steam is): Refresh,
 or the next start, shows it under its new name, ticked and said so under the tabs, and Update Steam puts it in
-Steam under that name and takes the old shortcut out (owner, 03-11-2026, from the Windows Portable Suite's managers,
+Steam under that name and takes the old shortcut out (from the Windows Portable Suite's managers,
 01-11-2026). A shortcut to a game that is no longer there no longer starts Xenia with a file that is not
 there: the run wrapper says so and ends with 1, and shows a message box of the app's own (--gone, core's gone),
 which closes by itself, so Steam sees the game end. The wiki says so.
 
 Changelog: 03-11-2026 21:37:27
 
-Added. Remove game… on Your games (owner, 03-11-2026, from the Windows Portable Suite's managers, 30-10-2026 and
+Added. Remove game… on Your games (from the Windows Portable Suite's managers, 30-10-2026 and
 01-11-2026: a game that no longer plays goes, files and all, and before deleting anything the user decides what to
 keep; core's keep and keep_dialog): a window lists what of the chosen game would go, a row each with its size, every
 row ticked; unticking a row keeps it, Delete marked deletes the rows still ticked off the window's thread (read-only
@@ -500,7 +497,7 @@ The wiki says so.
 
 Changelog: 03-11-2026 21:17:50
 
-Breaking. No folder is chosen or browsed to any more (owner, 03-11-2026, from the Windows Portable Suite's Xenia
+Breaking. No folder is chosen or browsed to any more (from the Windows Portable Suite's Xenia
 Manager, 30-10-2026: fixed folders, no folder selecting): the buttons Add folder… and Remove folder…, with their
 windows, are gone, and the folders added before are no longer looked in (the settings' folders key is dropped;
 library.py). Added. The app's own game folder: ~/Games/XBOX360, made when the window opens, and Games/XBOX360 on each
@@ -511,14 +508,14 @@ Where your games go.
 Changelog: 03-11-2026 21:04:45
 
 Fixed. Update Steam reads Steam's file back right after writing it, while Steam is still closed, and says on the
-status line and in the output when a game it wrote is not found there, by name (owner, 03-11-2026, from the Windows
+status line and in the output when a game it wrote is not found there, by name (from the Windows
 Portable Suite's managers, 29-10-2026: "it still says 0 games in Steam"), so the message tells whether the file or
 the reading is at fault; a failed read of the file is said too instead of passed over. Nothing changes when the
 shortcuts read back as written.
 
 Changelog: 03-11-2026 20:54:32
 
-Fixed. No user name on the screen or in the log (owner, 03-11-2026: the suite's privacy rule, as the Windows Portable
+Fixed. No user name on the screen or in the log (the suite's privacy rule, as the Windows Portable
 Suite's apps keep it since 29-10-2026): the game folders on the first step, and every message under the tabs and in the output show your home folder as ~ (core's platform.private).
 
 Changelog: 03-11-2026 16:16:30
@@ -554,7 +551,7 @@ Release 0.12.1.
 Changelog: 28-10-2026 13:58:20
 
 Fixed. The Disclaimer of the README and of the manual chapter (MANUAL.md) is the one every part of Nexus has, word for
-word (owner, 28-10-2026: all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
+word (all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
 shorter wording. Nothing else changes.
 
 Changelog: 28-10-2026 12:34:13
@@ -627,7 +624,7 @@ Release 0.2.0.
 
 Changelog: 22-10-2026 18:09:37
 
-Added. Pictures from SteamGridDB for the games in Steam (owner, 22-10-2026), with core's covers. The app reads no
+Added. Pictures from SteamGridDB for the games in Steam, with core's covers. The app reads no
 pictures from a game, so all four were always drawn from the app's icon and the game's title. With the suite's
 SteamGridDB API key, entered under the new Covers… button (one key for every app of the suite, kept in
 ~/.config/bc250-bazzite-suite/steamgriddb-key), Update Game Mode first looks each ticked game up by its title, without

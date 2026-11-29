@@ -117,10 +117,14 @@ them all, after asking.
 ```bash
 bazzite-datstation              # the window
 bazzite-datstation --version    # the app's and core's version
+bazzite-datstation --page news  # the window on the PS News page
 ```
 
 The window opens once: a second launch (the menu entry, the Desktop icon, the Steam shortcut) brings the open
-window to the front.
+window to the front. A second launch with `--page` also opens that page.
+
+`--page` takes a tile's name: `quiz`, `history`, `versions`, `regions`, `guides`, `news` or `scores`. The portal's
+PlayStation News symbol starts DatStation with `--page news`.
 
 ## Files
 
@@ -160,8 +164,7 @@ The app follows the suite's [architecture](../development/architecture.md): the 
 the app root (its data in `data/`, the music in `sounds/`), `images/` (the icon),
 `tests/`, `install.sh`, `VERSION`, `CHANGELOG`, `LICENSE` and `.gitignore`, on `bc250_core` (the header, the
 settings, the Steam shortcuts, the one-instance socket). The quiz engine (`quiz.py`) and the feed reader
-(`news.py`) have no Qt in them, so their tests run without a display; the pages are tested offscreen. The portal
-carries a copy of `news.py` for its PlayStation News window. A change to one goes into the other.
+(`news.py`) have no Qt in them, so their tests run without a display; the pages are tested offscreen.
 
 ```bash
 ./test.sh                                                  # every test suite of the checkout, offscreen

@@ -84,7 +84,6 @@ import tempfile
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path, PurePath
 
 from PyQt6.QtCore import QCoreApplication, QEvent, QProcess, QTimer, Qt, QUrl, pyqtSignal
@@ -106,7 +105,7 @@ from bc250_core.app import switch_theme
 from bc250_core.widgets import Pill, current_theme
 
 from . import audio, batteries, desktop_icons, glyphs, keyboard, kwin, music, pointer, shortcuts, status, sysinfo, tour
-from . import changelog, news, wallpaper, weather
+from . import changelog, wallpaper, weather
 from .bigpicture import INTRO_BANNER, UPDATE_BANNER, BigPicture, HeaderPill, Intro, SymbolButton
 from .gamepad import TOUCH_SPEED, Gamepad
 from .looks import VEIL
@@ -160,6 +159,9 @@ PLACE_KEY = "portal/weather_place"
 TOUCH_KEY = "portal/touchpad_speed"
 CHANGELOG_KEY = "portal/changelog_seen"   # the portal and its apps when the changelog was last opened (changelog.py)
 WEBSITE_URL = "https://robertotorino.github.io/bc250-suite/"     # the suite's website (owner, 29-11-2026)
+# The PlayStation News symbol opens DatStation on its PS News page (owner, 29-11-2026): the app's key in apps.toml
+# and the page its --page option opens.
+NEWS_APP, NEWS_PAGE = "datstation", "news"
 TOUCH_SPEEDS = (50, 75, 100, 125, 150)    # % of gamepad.TOUCH_SPEED: the Touchpad pill's steps, a click the next
 # The Settings page: a short line beside each pill (Icons on Desktop, Sound, the music and its track, the theme, the
 # wallpaper, the clock, the weather)
@@ -492,77 +494,6 @@ class PlaceDialog(QDialog):
         super().done(result)
 
 
-class NewsDialog(QDialog):
-    """The PlayStation News (owner, 29-11-2026), as DatStation's PS News page shows it: the latest PlayStation.Blog
-    posts, loaded off the GUI thread, each a link to the post, and the Upcoming Games and New Releases pages. Only
-    PlayStation's own links open (news.allowed)."""
-
-    def __init__(self, opener: Callable[[str], object], parent: QWidget | None = None):
-        super().__init__(parent)
-        self.setWindowTitle(f"{APP_NAME}: PlayStation News")
-        self.opener = opener
-        layout = QVBoxLayout(self)
-        self.view = QTextBrowser()
-        self.view.setOpenLinks(False)
-        self.view.anchorClicked.connect(lambda url: self.open_url(url.toString()))
-        layout.addWidget(self.view, 1)
-        self.note = QLabel()
-        self.note.setWordWrap(True)
-        self.note.setStyleSheet(f"color:{muted(current_theme())};")
-        layout.addWidget(self.note)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
-        self.upcoming_button = buttons.addButton("Upcoming Games", QDialogButtonBox.ButtonRole.ActionRole)
-        self.upcoming_button.setToolTip(news.UPCOMING_URL)
-        self.upcoming_button.clicked.connect(lambda: self.open_url(news.UPCOMING_URL))
-        self.releases_button = buttons.addButton("New Releases", QDialogButtonBox.ButtonRole.ActionRole)
-        self.releases_button.setToolTip(news.NEW_RELEASES_URL)
-        self.releases_button.clicked.connect(lambda: self.open_url(news.NEW_RELEASES_URL))
-        self.refresh_button = buttons.addButton("Refresh", QDialogButtonBox.ButtonRole.ActionRole)
-        self.refresh_button.setToolTip("Load the news again.")
-        self.refresh_button.clicked.connect(self.load)
-        buttons.rejected.connect(self.close)
-        layout.addWidget(buttons)
-        self.job = UpdateChecker(self)
-        self.job.finished.connect(self._loaded)
-        self.job.failed.connect(lambda error: self._loaded(news.NewsError(failure_text(error))))
-        self.resize(760, 640)
-
-    def load(self) -> None:
-        def ask() -> list[news.NewsItem] | news.NewsError:
-            try:
-                return news.load(INFO.user_agent)
-            except news.NewsError as exc:
-                return exc
-        if self.job.start(ask):
-            self.refresh_button.setEnabled(False)
-            self.note.setText("Loading the news from the PlayStation Blog…")
-
-    def _loaded(self, result: object) -> None:
-        self.refresh_button.setEnabled(True)
-        if isinstance(result, news.NewsError):
-            self.note.setText(f"{result} The news needs an internet connection. Refresh tries again.")
-            return
-        items = list(result or [])
-        self.view.setHtml(news_html(items, datetime.now(timezone.utc)))
-        self.note.setText(f"{len(items)} post{'s' if len(items) != 1 else ''} from the PlayStation Blog." if items else
-                          "The PlayStation Blog has no posts.")
-
-    def open_url(self, url: str) -> None:
-        if news.allowed(url):
-            self.opener(url)
-
-    def done(self, result: int) -> None:  # Qt override: the loading stops with the window
-        self.job.stop(2000)
-        super().done(result)
-
-
-def news_html(items: list[news.NewsItem], now: datetime) -> str:
-    """The news window's text: each post's title as a link, its date under it."""
-    return "".join(f"<p><a href='{escape(item.link, quote=True)}'>{escape(item.title)}</a><br>"
-                   f"<span style='color:{muted(current_theme())};'>{escape(news.format_date(item.published, now))}"
-                   "</span></p>" for item in items)
-
-
 class ChangelogDialog(QDialog):
     """The changelog (owner, 29-11-2026): the Added, Fixed and Breaking entries of the portal and of each installed
     app, the portal first, then the apps with the newest change first."""
@@ -686,7 +617,6 @@ class MainWindow(QMainWindow):
         self.big.website_requested.connect(self.open_website)
         self.big.news_requested.connect(self.show_news)
         self.big.changelog_requested.connect(self.show_changelog)
-        self.news_window: NewsDialog | None = None
         self.changelog_window: ChangelogDialog | None = None
         self.big.tour_requested.connect(self.open_tour)
         self.big.weather_requested.connect(self.open_weather)
@@ -941,6 +871,7 @@ class MainWindow(QMainWindow):
         self.marked = marked
         self.show_notice(marked)
         self.show_counts()
+        self.show_news_button()
         self.check_installed()
         self.show_update_banner()
         self.big.changelog_button.set_marked(self.changelog_new())
@@ -1385,14 +1316,23 @@ class MainWindow(QMainWindow):
         """The suite's website, from the globe beside the title."""
         QDesktopServices.openUrl(QUrl(WEBSITE_URL))
 
+    def news_app(self) -> AppEntry | None:
+        """DatStation, when it is installed and can be opened: the PlayStation News symbol needs it."""
+        entry = self.by_key.get(NEWS_APP)
+        return entry if entry is not None and entry.launch and not entry.withdrawn and is_installed(entry) else None
+
+    def show_news_button(self) -> None:
+        """The PlayStation News symbol is grayed out while DatStation is not installed."""
+        entry = self.news_app()
+        self.big.news_button.setEnabled(entry is not None)
+        self.big.news_button.setToolTip("PlayStation News: opens DatStation on its PS News page." if entry else
+                                        "PlayStation News opens DatStation. Install DatStation to use it.")
+
     def show_news(self) -> None:
-        """The PlayStation News, loaded again each time the window opens; one window at a time."""
-        if self.news_window is None:
-            self.news_window = NewsDialog(lambda url: QDesktopServices.openUrl(QUrl(url)), self)
-        self.news_window.load()
-        self.news_window.show()
-        self.news_window.raise_()
-        self.news_window.activateWindow()
+        """The PlayStation News: DatStation on its PS News page, or the open DatStation brought to that page."""
+        entry = self.news_app()
+        if entry is not None:
+            self.open_app(entry, f"{entry.launch[0][1]} --page {NEWS_PAGE}")
 
     def changelog_sections(self) -> list[tuple[str, list[changelog.Entry]]]:
         """The portal's changes, then each installed app's, from the release folder the portal kept for it; an app

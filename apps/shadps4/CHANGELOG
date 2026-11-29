@@ -9,7 +9,7 @@ View logs tab has the details.
 
 Changelog: 29-11-2026 14:20:36
 
-Breaking. The Settings tab is gone (owner, 29-11-2026). shadPS4's own window, opened with shadPS4 settings, holds
+Breaking. The Settings tab is gone. shadPS4's own window, opened with shadPS4 settings, holds
 its settings. The frame rate counter went with the tab.
 Start game now starts the chosen game directly, without Steam, as BC-250 KytyPS5 Manager's does. It runs the run
 wrapper with the Steam shortcut's arguments through core's processes.start, in a session of its own, with nothing as
@@ -34,23 +34,22 @@ Release 7.11.0.
 
 Changelog: 28-11-2026 18:26:29
 
-Fixed. tests/test_games.py's failing card no longer breaks the removal of the test's temporary folder on Python 3.15
-(owner, 28-11-2026). Its stand-in for os.scandir replaces the real one for all of Python while the test runs. Python
+Fixed. tests/test_games.py's failing card no longer breaks the removal of the test's temporary folder on Python 3.15.
+Its stand-in for os.scandir replaces the real one for all of Python while the test runs. Python
 3.15's shutil.rmtree, which pytest uses with ./test.sh's tmp_path_retention_policy=failed, hands os.scandir a folder's
 descriptor, and the stand-in made a path of that number. It now passes a descriptor to the real os.scandir.
 test_a_failing_card_ends_no_scan ended with an error in ./test.sh, though the test itself passed.
 
 Changelog: 28-11-2026 18:12:28
 
-Fixed. The window text and messages got a spelling and language pass in American English (owner, 28-11-2026). Starting
+Fixed. The window text and messages got a spelling and language pass in American English. Starting
 a game that is not in Steam yet now says "check it and press Update Steam first" instead of "tick it and press
 Update Steam first". No wrong fact was found.
 
 Changelog: 28-11-2026 17:23:00
 
-Added. Install puts in shadPS4's newest nightly in place of the stable 0.21.0 (owner, 28-11-2026: the nightly builds).
-shadPS4 keeps only one nightly on GitHub and deletes it when the next one comes, so no nightly can be pinned (owner's
-choice: Install always takes the newest). Install asks GitHub which nightly is the newest and checks it against the
+Added. Install puts in shadPS4's newest nightly in place of the stable 0.21.0 (the nightly builds).
+shadPS4 keeps only one nightly on GitHub and deletes it when the next one comes, so no nightly can be pinned (Install always takes the newest). Install asks GitHub which nightly is the newest and checks it against the
 SHA-256 GitHub publishes. Already in the app's folder, it is put in use without a download. Install is on when shadPS4
 is not installed, or when GitHub's newest nightly is not the build in use. The tooltip and the log say when that is
 so. VERSION and the rest are now the nightly this version of the app was made with (2026-11-28-86aad15), marked Tested
@@ -60,7 +59,7 @@ never ask GitHub: the conftest's offline_newest answers for it. The wiki chapter
 Changelog: 28-11-2026 17:08:04
 
 Fixed. The window's tooltip and desktop notification without a controller no longer name a PS button, since any
-controller can be connected (owner, 28-11-2026). They now say to switch the controller on, or wake it. The wiki
+controller can be connected. They now say to switch the controller on, or wake it. The wiki
 chapter says the same. The run wrapper's notification says the same.
 
 Changelog: 28-11-2026 16:33:38
@@ -73,11 +72,11 @@ Fixed. The run wrapper points shellcheck at core's gamelog.sh from the repositor
 
 Changelog: 28-11-2026 15:48:05
 
-Added. When the window opens without a controller, a desktop notification says so and asks to switch it on or press its PS button (owner, 28-11-2026). The app's log notes it as a warning.
+Added. When the window opens without a controller, a desktop notification says so and asks to switch it on or press its PS button. The app's log notes it as a warning.
 
 Changelog: 28-11-2026 15:36:57
 
-Added. The emulator log says what each game ran with and how it ended, through core's gamelog.sh (owner, 28-11-2026). Every line has the time and a level, also what shadPS4 prints. Before the game it names the build, the board, the processor, the game, each controller, the displays and the desktop's mode. After the game it gives the exit code with its signal, the time the game ran and the system log's crashes. A crash is an ERROR.
+Added. The emulator log says what each game ran with and how it ended, through core's gamelog.sh. Every line has the time and a level, also what shadPS4 prints. Before the game it names the build, the board, the processor, the game, each controller, the displays and the desktop's mode. After the game it gives the exit code with its signal, the time the game ran and the system log's crashes. A crash is an ERROR.
 
 Changelog: 28-11-2026 13:50:08
 
@@ -85,7 +84,7 @@ Release 7.9.3.
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The app is called BC-250 shadPS4 Manager now, with the device's name in front (owner, 28-11-2026). The window, the menu entry, the run script's messages and the wiki use that name. The Steam collection keeps the tag shadPS4 Manager, so the shortcuts already in Steam stay in one collection.
+Fixed. The app is called BC-250 shadPS4 Manager now, with the device's name in front. The window, the menu entry, the run script's messages and the wiki use that name. The Steam collection keeps the tag shadPS4 Manager, so the shortcuts already in Steam stay in one collection.
 
 Changelog: 27-11-2026 19:44:37
 
@@ -127,7 +126,7 @@ Release 7.8.0.
 
 Changelog: 22-11-2026 21:22:46
 
-Added. Exit shadPS4 is the first button under the games (owner, 22-11-2026). It is on only while shadPS4 runs. A click
+Added. Exit shadPS4 is the first button under the games. It is on only while shadPS4 runs. A click
 ends shadPS4 and everything it started at once, with no question. Its tooltip says that a game that is running ends
 without saving. The check whether shadPS4 runs is unchanged. The wiki chapter describes the button. New tests cover the
 button and finding and ending the processes.
@@ -196,7 +195,7 @@ Release 7.3.0.
 
 Changelog: 20-11-2026 16:56:17
 
-Added. A check for a game that is in Steam more than once (owner, 20-11-2026). The app says which games and how
+Added. A check for a game that is in Steam more than once. The app says which games and how
 often, the game's In Steam box says it in its tooltip, and Update Steam lights and leaves one shortcut of each, with
 the latest play time; its question says how many double shortcuts go.
 
@@ -209,7 +208,7 @@ Fixed. Start game still started no game: the line stayed on Starting… and Stea
 check whether Steam takes commands never said yes on Bazzite (see core's CHANGELOG), so the app waited for a Steam
 that was up already.
 
-Fixed. The chosen row of a table is lighter: 30 % blue, it was 50 % (owner, 20-11-2026: still hard to tell from the
+Fixed. The chosen row of a table is lighter: 30 % blue, it was 50 % (still hard to tell from the
 header when the first row is chosen).
 
 Changelog: 20-11-2026 16:27:54
@@ -218,7 +217,7 @@ Release 7.2.0.
 
 Changelog: 20-11-2026 16:16:04
 
-Added. The window's new order (owner, 20-11-2026). The header's pills are the shadPS4 version, shadPS4 Install,
+Added. The window's new order. The header's pills are the shadPS4 version, shadPS4 Install,
 shadPS4 Uninstall and Refresh. The row under them is Games Install, Games Uninstall, Available in Steam, shadNet
 Account and Play time. Games Uninstall is new: it is what the Remove game… button under the table did, and that
 button went. The Your games box went. Under the pills are two columns: the four state lines, each name with a colon
@@ -240,7 +239,7 @@ Release 7.1.0.
 
 Changelog: 20-11-2026 03:33:40
 
-Added. The version manager (owner, 20-11-2026: as shadPS4's own launcher has one; core's builds). The version box in
+Added. The version manager (as shadPS4's own launcher has one; core's builds). The version box in
 the header is a pill: its menu lists the shadPS4 builds installed and puts another in use, and Manage versions… opens
 the version manager, which downloads the stable releases and the pre-release (a nightly) from GitHub, checked against
 the SHA-256 GitHub publishes, adds a custom AppImage, puts a build in use and deletes one. Builds stay side by side:
@@ -291,17 +290,16 @@ Release 5.2.2.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-shadps4-v<x.y.z> (owner, 15-11-2026: the
+Fixed. The app looks for its newer releases under the suite's tags, bc250-shadps4-v<x.y.z> (the
 BC250 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -320,7 +318,7 @@ Release 5.2.1.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The app has the Gaming category's new icon (owner, 13-11-2026): the Bazzite Console Suite's silver controller
+Fixed. The app has the Gaming category's new icon: the Bazzite Console Suite's silver controller
 with the blue light, instead of the gray metal one; its window, its menu entry and Desktop icon, and the portal's
 tile show it.
 
@@ -330,12 +328,12 @@ Release 5.2.0.
 
 Changelog: 12-11-2026 14:22:00
 
-Fixed. The Settings tab no longer opens with a line of explanation above its boxes (owner, 12-11-2026: no long lines of
+Fixed. The Settings tab no longer opens with a line of explanation above its boxes (no long lines of
 text in the window); the boxes start at the top. What the line said is in the wiki chapter's Settings section.
 
 Changelog: 12-11-2026 13:24:27
 
-Added. A tab Start game (owner, 12-11-2026: in the game apps a tab that starts the selected game in Steam): the last
+Added. A tab Start game (in the game apps a tab that starts the selected game in Steam): the last
 tab is a button (core's ActionTab). A click starts the game chosen under Your games through Steam, as its shortcut
 there does: the shortcut's number is read from Steam's file (core's steam.shortcut_number) and steam://rungameid/ is
 opened for it, so Steam starts first when it does not run. The tab that was open stays open, and the keyboard passes
@@ -344,7 +342,7 @@ and nothing starts. The wiki chapter has a Start game section.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -357,7 +355,7 @@ Release 5.1.1.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Gaming category's new icon (owner, 12-11-2026): a gray metal controller instead of the red
+Fixed. The app has the Gaming category's new icon: a gray metal controller instead of the red
 one; its window, its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 12-11-2026 09:37:25
@@ -376,7 +374,7 @@ Release 5.0.3.
 
 Changelog: 11-11-2026 22:44:17
 
-Fixed. The Game folders line shows the folders by name (owner, 11-11-2026); what goes in them is behind an info
+Fixed. The Game folders line shows the folders by name; what goes in them is behind an info
 symbol beside it: drop your games in ~/Games/PS4, each in a folder of its own, a package shows up under Your games
 and can be unpacked there, and a USB drive or an SD card with a Games/PS4 folder is also checked.
 
@@ -386,8 +384,8 @@ Release 5.0.2.
 
 Changelog: 11-11-2026 19:26:21
 
-Fixed. The app has the Gaming category's new icon (owner, 11-11-2026): a red, see-through controller, on a
-transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0, owner, 11-11-2026).
+Fixed. The app has the Gaming category's new icon: a red, see-through controller, on a
+transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0).
 
 Changelog: 10-11-2026 02:13:33
 
@@ -405,7 +403,7 @@ Release 5.0.0.
 
 Changelog: 07-11-2026 20:18:45
 
-Added. The shadPS4 line under the pills says only the state, in the words every manager uses (owner, 07-11-2026): "Not
+Added. The shadPS4 line under the pills says only the state, in the words every manager uses: "Not
 installed." with "Install it with the Install button." under it, or "Installed." with "Uninstall with the Uninstall
 button." under it. The version installed, what Install takes, another version than the app brings, and a newer shadPS4
 are in the line's tooltip; another version and a newer shadPS4 also go to the log, once.
@@ -424,8 +422,7 @@ Release 4.2.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the app's blue; the chosen tab and the choice boxes too.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the app's blue; the chosen tab and the choice boxes too.
 
 Changelog: 05-11-2026 03:50:19
 
@@ -438,7 +435,7 @@ part of Nexus shares (tools/mkdocs/disclaimer.py).
 
 Changelog: 05-11-2026 01:06:31
 
-Added. A package put in a game folder waits under Your games (owner, 05-11-2026, as the Windows Portable Suite's
+Added. A package put in a game folder waits under Your games (as the Windows Portable Suite's
 shadPS4 Manager since 30-10-2026): a row of its own, PKG or PKG update, with where it goes in its tooltip. Unpack
 takes the chosen one, Unpack all every one, the games first; a game goes into its ID's folder beside its package, an
 update beside its game wherever that is and replaces an older one there only when every file was written, and an
@@ -456,7 +453,7 @@ Release 4.0.0.
 
 Changelog: 03-11-2026 22:21:03
 
-Added. Extract PKG takes several packages at once (owner, 03-11-2026, as the Windows Portable Suite's, 29-10-2026):
+Added. Extract PKG takes several packages at once (as the Windows Portable Suite's, 29-10-2026):
 more than one chosen in Browse, dropped together on the window or opened together from the file manager (the menu
 entry takes several files; a launch of the app with several packages, too). The first is loaded as before, the
 rest wait under the PKG line, the games first, then their updates and add-on content, and Extract PKG unpacks the
@@ -468,14 +465,14 @@ Changelog: 03-11-2026 21:47:23
 Added. A game renamed or moved after it was put in Steam keeps its mark when the app can tell it is the same game
 (its code, else its file's size; core's renamed, the app's settings remember what each game in Steam is): Refresh,
 or the next start, shows it under its new name, ticked and said so under the tabs, and Update Steam puts it in
-Steam under that name and takes the old shortcut out (owner, 03-11-2026, from the Windows Portable Suite's managers,
+Steam under that name and takes the old shortcut out (from the Windows Portable Suite's managers,
 01-11-2026). A shortcut to a game that is no longer there no longer starts shadPS4 with a file that is not
 there: the run wrapper says so and ends with 1, and shows a message box of the app's own (--gone, core's gone),
 which closes by itself, so Steam sees the game end. The wiki says so.
 
 Changelog: 03-11-2026 21:37:27
 
-Added. Remove game… on Your games (owner, 03-11-2026, from the Windows Portable Suite's managers, 30-10-2026 and
+Added. Remove game… on Your games (from the Windows Portable Suite's managers, 30-10-2026 and
 01-11-2026: a game that no longer plays goes, files and all, and before deleting anything the user decides what to
 keep; core's keep and keep_dialog): a window lists what of the chosen game would go, a row each with its size, every
 row ticked; unticking a row keeps it, Delete marked deletes the rows still ticked off the window's thread (read-only
@@ -485,7 +482,7 @@ The wiki says so.
 
 Changelog: 03-11-2026 21:27:37
 
-Breaking. No folder is chosen or browsed to for the games and the system modules any more (owner, 03-11-2026, from
+Breaking. No folder is chosen or browsed to for the games and the system modules any more (from
 the Windows Portable Suite's shadPS4 Manager, 30-10-2026: fixed folders, no folder selecting): the pills Modules
 Install and Games Add folder, with their windows, and the links in the Game folders line that took a folder out of
 shadPS4's are gone (library.py). Added. The app's own game folder: ~/Games/PS4, made with ~/Games/PS4/Modules when
@@ -500,20 +497,19 @@ modules. The wiki has a chapter for it, Where your games go.
 Changelog: 03-11-2026 21:04:45
 
 Fixed. Update Steam reads Steam's file back right after writing it, while Steam is still closed, and says on the
-status line and in the output when a game it wrote is not found there, by name (owner, 03-11-2026, from the Windows
+status line and in the output when a game it wrote is not found there, by name (from the Windows
 Portable Suite's managers, 29-10-2026: "it still says 0 games in Steam"), so the message tells whether the file or
 the reading is at fault; a failed read of the file is said too instead of passed over. Nothing changes when the
 shortcuts read back as written.
 
 Changelog: 03-11-2026 20:54:32
 
-Fixed. No user name on the screen or in the log (owner, 03-11-2026: the suite's privacy rule, as the Windows Portable
+Fixed. No user name on the screen or in the log (the suite's privacy rule, as the Windows Portable
 Suite's apps keep it since 29-10-2026): the Log tab's line that names the log file, every message under the tabs and in the Log tab, and every line of the log file (core's applog with private=True) show your home folder as ~ (core's platform.private).
 
 Changelog: 03-11-2026 20:40:12
 
-Added. The app installs shadPS4 0.21.0 (30-10-2026), the newest stable release, in place of 0.20.0 (owner,
-03-11-2026, as the Windows Portable Suite's shadPS4 Manager since 31-10-2026: the suite follows the emulators'
+Added. The app installs shadPS4 0.21.0 (30-10-2026), the newest stable release, in place of 0.20.0 (as the Windows Portable Suite's shadPS4 Manager since 31-10-2026: the suite follows the emulators'
 release cycle). With 0.20.0 installed the shadPS4 line's tooltip and the log say that this version of the app brings
 0.21.0 and Install puts it in, as before for a new pin; what the player made stays in shadPS4's own folder. The zip
 (shadps4-linux-sdl-0.21.0.zip, 32 MB) matches the SHA-256 GitHub publishes for it and still holds the one AppImage.
@@ -557,7 +553,7 @@ Release 2.3.1.
 Changelog: 28-10-2026 13:58:20
 
 Fixed. The Disclaimer of the README and of the manual chapter (MANUAL.md) is the one every part of Nexus has, word for
-word (owner, 28-10-2026: all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
+word (all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
 shorter wording. Nothing else changes.
 
 Changelog: 28-10-2026 12:34:13
@@ -606,14 +602,14 @@ Release 1.0.0.
 
 Changelog: 24-10-2026 23:19:01
 
-Added. Unmute beside Bazzite's volume for shadPS4 in the Settings tab (owner, 24-10-2026), shown while shadPS4 is
+Added. Unmute beside Bazzite's volume for shadPS4 in the Settings tab, shown while shadPS4 is
 muted there: core's unmute runs off the window, the row follows what WirePlumber stored, a failure is said in red
 and logged, and the status line's message names the button. Test: the button shown while muted, a click, and a
 failure.
 
 Changelog: 24-10-2026 22:59:30
 
-Added. The owner's remarks on the rebuilt window (24-10-2026). The pills in the owner's order: shadPS4 Install and
+Added. Remarks on the rebuilt window (24-10-2026). The pills in a new order: shadPS4 Install and
 Uninstall, Modules Install, Games Install (Extract PKG, which was Games Extract PKG) and Games Add folder, shadNet
 Account. The system modules line is Sys modules, Ok in bold green or Missing sys modules in bold red, the count,
 the folder and what is missing in its tooltip (its link to the folder went). The shadNet line is the nickname that
@@ -624,7 +620,7 @@ not links. Test: a real mouse click on a folder's name asks to take it out.
 
 Changelog: 24-10-2026 22:18:32
 
-Breaking. The window rebuilt on PCSX2 Manager's and RPCS3 Manager's (owner, 24-10-2026: PCSX2 Manager is the
+Breaking. The window rebuilt on PCSX2 Manager's and RPCS3 Manager's (PCSX2 Manager is the
 pattern for the other managers). The Play button went: a game starts from Steam. The nightly channel went, as it
 went in PCSX2 Manager: the app installs the shadPS4 release it was tried with (an installed nightly build shows as
 another version, which Install replaces). Update Game Mode is Update Steam, Covers… is Steam artwork…, the Manual
@@ -636,7 +632,7 @@ time, the time spent in all games as shadPS4 counts it in play_time.txt (per gam
 tooltip; the System modules box went, its line says it). The states beside the title end at the last pill's middle:
 the app's, shadNet's and the controller's (looked at every 3 s; a game started from Steam reads the controller there
 when it starts). The four numbered steps are six pills: shadPS4 Install and Uninstall, Modules Install (the .sprx
-files of a chosen folder copied into shadPS4's module folder, as the owner asked of PCSX2 Manager's BIOS step),
+files of a chosen folder copied into shadPS4's module folder, as PCSX2 Manager's BIOS step does),
 Games Add folder and Extract PKG, shadNet Account. The state lines are short, with more in their tooltips: the
 version alone, the modules as a count with a link that opens the folder, the game folders by name, each a link that
 takes the folder out of shadPS4's game folders after a question (config.json's install_dirs, as shadPS4's own
@@ -680,7 +676,7 @@ Release 0.8.0.
 
 Changelog: 22-10-2026 18:07:44
 
-Added. Covers from SteamGridDB for the portrait in Steam's library (owner, 22-10-2026), with core's covers. A PS4
+Added. Covers from SteamGridDB for the portrait in Steam's library, with core's covers. A PS4
 game has no 2:3 picture of its own, so the portrait was always drawn from its icon and title. With the suite's
 SteamGridDB API key, entered under the new Covers… button (one key for every manager), Update Game Mode first looks
 each ticked game up by its title and takes the highest-scored portrait; the wide picture, the banner and the logo stay
@@ -712,7 +708,7 @@ input_config/global.ini, when it starts, the lines it lacks of Share + Options (
 Ctrl+Shift+End and Ctrl+Shift+End on the keypad. shadPS4 opened it only on Ctrl+Shift+End with the End key of its
 own, which a keyboard without one does not have, and from no controller button; a game started from Big Picture on
 the desktop could only be quit through Steam. shadPS4's own default goes in too, as shadPS4 adds it only to a file
-without hotkey_quit. Tested on the owner's board with a DualSense Edge and a keyboard whose End is on the keypad.
+without hotkey_quit. Tested on the test board with a DualSense Edge and a keyboard whose End is on the keypad.
 Test: the file made from nothing, and as shadPS4 0.20.0 writes it.
 
 Changelog: 22-10-2026 11:00:15
@@ -749,8 +745,8 @@ Release 0.2.1.
 Changelog: 17-10-2026 13:05:02
 
 Fixed. The app's folder in the suite is apps/shadps4 (was apps/shadps4-manager) and its package is shadps4_manager
-(was bc250_shadps4_manager): the suite's naming convention (owner, 17-10-2026), a short folder name and the package
-named after the app without the BC-250 prefix; both names are the owner's. With the folder go its key in the
+(was bc250_shadps4_manager): the suite's naming convention, a short folder name and the package
+named after the app without the BC-250 prefix. With the folder go its key in the
 portal, its chapter of the wiki (apps/shadps4/, which the Manual link opens), its installer test and its release
 tags: shadps4-v<x.y.z> from the next release on, which the app's update check follows. The installed app keeps its
 name, its launchers bc250-shadps4-manager and bc250-shadps4-pkg-cli (which the installer writes with the package's
@@ -764,14 +760,13 @@ Release 0.2.1.
 
 Changelog: 17-10-2026 02:23:22
 
-Fixed. The app's icon is replaced by the owner's newer version (owner, 17-10-2026): SHADPS4 with MANAGER below it, on
-the same dark-blue frame, so the window's blue stays as it is. images/bc250-shadps4-manager.png is the owner's 512 px
-file; images/bc250-shadps4-manager-128.png is scaled from it.
+Fixed. The app's icon is replaced by a newer version: SHADPS4 with MANAGER below it, on
+the same dark-blue frame, so the window's blue stays as it is. images/bc250-shadps4-manager.png is the 512 px source file; images/bc250-shadps4-manager-128.png is scaled from it.
 
 Changelog: 17-10-2026 01:05:19
 
-Fixed. The app has a new icon (owner, 17-10-2026): its name, SHADPS4, in bold outlined letters on the dark-blue frame.
-images/bc250-shadps4-manager.png is the owner's 512 px file; images/bc250-shadps4-manager-128.png is scaled from it.
+Fixed. The app has a new icon: its name, SHADPS4, in bold outlined letters on the dark-blue frame.
+images/bc250-shadps4-manager.png is the 512 px source file; images/bc250-shadps4-manager-128.png is scaled from it.
 The window, the menu entry, the Desktop icon and the Steam artwork of the games use it.
 
 Changelog: 16-10-2026 06:02:49
@@ -780,7 +775,7 @@ Release 0.2.0.
 
 Changelog: 16-10-2026 05:03:33
 
-Added. The app's blue is the blue of its icon (owner, 16-10-2026): #0A55B0 in place of #006FCD, with its hover,
+Added. The app's blue is the blue of its icon: #0A55B0 in place of #006FCD, with its hover,
 pressed, tint and outline shades and a lighter link color on a dark window (#5B93DA) to match.
 
 Changelog: 16-10-2026 04:11:04
@@ -803,14 +798,14 @@ Release 0.1.6.
 
 Changelog: 15-10-2026 22:35:35
 
-Game Mode shortcuts are named with the system first, "[PS4] Title" (owner, 15-10-2026), so Steam's menus, such as the
+Game Mode shortcuts are named with the system first, "[PS4] Title", so Steam's menus, such as the
 recent games in the tray icon's menu, tell a game apart from the same title on Steam or on another system. A shortcut
 in Steam with another name than the app gives it now, as one from before, turns Update Game Mode on; the update
 renames it, keeps its play time, and removes the artwork under its old Steam number (core's write_shortcuts).
 
 Changelog: 15-10-2026 21:28:55
 
-Extract PKG (owner's decision 15-10-2026): the standalone Bazzite pkgxtractor is absorbed into this app and dropped
+Extract PKG: the standalone Bazzite pkgxtractor is absorbed into this app and dropped
 from the suite. Extract PKG… in the third step, a .pkg dropped on the window, or a package given to the app
 (bc250-shadps4-manager file.pkg, the menu entry's %f; a later launch hands it to the open window) opens its window as
 a dialog: the SFO preview, the icon and pictures (save as wallpaper), Rename to CONTENT_ID, Extract, Preview Only,
@@ -831,7 +826,7 @@ caller's folder and the standalone removed.
 
 Changelog: 15-10-2026 18:58:07
 
-A nightly channel (owner's decision 15-10-2026: shadPS4's nightly builds are mostly stable). The first step has a
+A nightly channel (shadPS4's nightly builds are mostly stable). The first step has a
 Nightly builds box: ticked, Install downloads shadPS4's newest nightly (its rolling GitHub pre-release,
 Pre-release-shadPS4-<date>-<commit>, the same zip with the same Shadps4-sdl.AppImage inside) and checks it against
 the SHA-256 GitHub computed for that build (the asset's digest in the API), which proves the download is whole, not
@@ -849,7 +844,7 @@ Release 0.1.4.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the
 app was English only already and stays so.
 
 Changelog: 15-10-2026 02:10:51
@@ -866,7 +861,7 @@ and settings are unchanged.
 Changelog: 14-10-2026 18:08:29
 
 The README and the manual have a disclaimer, as BC250 Console Link's: an independent project, not affiliated with or
-endorsed by the makers of PlayStation; PlayStation and PS4 are trademarks of their owner (owner, 14-10-2026).
+endorsed by the makers of PlayStation; PlayStation and PS4 are their trademarks.
 
 Changelog: 14-10-2026 15:12:03
 
@@ -874,7 +869,7 @@ Release 0.1.2.
 
 Changelog: 14-10-2026 14:55:41
 
-The header shows shadNet's state beside the app's own (owner, 14-10-2026): shadNet Online, Offline or Off. While
+The header shows shadNet's state beside the app's own: shadNet Online, Offline or Off. While
 shadPS4 runs it comes from shadPS4's newest log, read every 5 s (shadnet.session: "Logged in npid=...", "Login
 rejected error code N", a dropped connection); otherwise from whether the server answers, without signing in
 (shadnet.server_answers: the server's greeting, as shadPS4's own probe), off the GUI thread, at start and on every
@@ -914,7 +909,7 @@ Changelog: 14-10-2026 13:50:21
 
 Steam's overlay over a game started from Steam on the desktop: shadPS4 opened its window through Wayland (its log:
 VK_KHR_wayland_surface), which Steam does not see, so Shift+Tab and the PS button did nothing and there was no way to
-the game's page, controller layout or settings while it ran (owner's board, 14-10-2026). The run wrapper sets
+the game's page, controller layout or settings while it ran (test board, 14-10-2026). The run wrapper sets
 SDL_VIDEO_DRIVER=x11 when Steam starts it (SteamGameId) on a Wayland desktop with XWayland, unless SDL_VIDEO_DRIVER is
 set already; started outside Steam nothing changes. The manual says how to reach the overlay. Test: the wrapper on a
 Wayland desktop, outside Steam, X11 only, and with the user's own choice.
@@ -926,7 +921,7 @@ sce_sys/icon0.png, copied as it is; a game without one gets none and Steam shows
 a game in Steam whose shortcut has no logo yet (made by an earlier version), so it gets one (shortcuts.logo_missing).
 Controllers: a game started from Steam got SDL told to ignore the real controllers and only Steam's virtual controller
 (28DE:11FF), without motion sensors or touchpad, which on the desktop followed Steam's Desktop Configuration, so the
-game got no controller input (owner's board, 14-10-2026: shadPS4 registered a pad without gyro, Steam's controller log
+game got no controller input (test board, 14-10-2026: shadPS4 registered a pad without gyro, Steam's controller log
 showed its desktop layout active). The run wrapper now replaces Steam's list with Steam's virtual controller while a
 real controller is connected (in /proc/bus/input/devices), as BC250 Console Link does; with none, Steam's choice
 stands. Started outside Steam, nothing changes. Tests: the logo with and without icon0.png, a shortcut without its
@@ -948,7 +943,7 @@ The app's folder is apps/shadps4-manager and its package bc250_shadps4_manager, 
 (apps/shadps4-manager/) all carry its name; the launcher, the run wrapper bc250-shadps4-run (which the Game Mode
 shortcuts start), the folders and the settings keep theirs. The game list now shows a game copied from a PS4 that had
 its update installed: its param.sfo says category "gp", as an update's does, and the scan dropped every such folder
-(LUMINES REMASTERED, CUSA11624, on the owner's board). A "gp" folder is now left out only when its game, with the same
+(LUMINES REMASTERED, CUSA11624, on the test board). A "gp" folder is now left out only when its game, with the same
 title ID, is found too; updates in a folder named with -UPDATE, -patch or -mods are left out as before. The window has
 its own look in the blue #006FCD (style.py): the status boxes, the table's header and selection, the links and the
 main buttons (Install, Update Game Mode) filled in it, the other buttons outlined in it, and the three steps numbered
@@ -960,7 +955,7 @@ Release 0.1.0.
 
 Changelog: 14-10-2026 01:56:03
 
-The owner's icons replace the placeholder: images/bc250-shadps4-manager.png (512 px, the window header, menu entry and
+New icons replace the placeholder: images/bc250-shadps4-manager.png (512 px, the window header, menu entry and
 Desktop icon) and images/bc250-shadps4-manager-128.png (128 px, also the portal's and the manual's icon).
 
 Changelog: 14-10-2026 00:46:54
@@ -972,7 +967,7 @@ it; Remove takes it out, shadPS4's own folder (saves, settings, system modules) 
 the system modules shadPS4 0.19.0 cannot do without are in its module folder (the app ships none: they come from the
 user's own PS4), adds game folders through shadPS4's own --add-game-folder, and lists the games found in them (up to
 five folders deep; title, ID and version from sce_sys/param.sfo, the folder's name without "[PS4]" when it has none;
-updates, mods and add-ons left out). The scan follows the owner's Windows launcher Nexus. Play starts a game on the
+updates, mods and add-ons left out). The scan follows the Windows launcher Nexus. Play starts a game on the
 desktop, shadPS4 settings opens shadPS4's own window (-b). Update Game Mode adds the ticked games to Steam as non-
 Steam games and takes out the others and games no longer found, with Steam closed for it and started again (core's
 bc250_core.steam); the artwork is drawn from the game's own icon0.png and pic1.png. The shortcuts run

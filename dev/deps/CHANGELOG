@@ -1,42 +1,42 @@
 Changelog: 28-11-2026 17:23:00
 
 Added. The shadPS4 and PCSX2 cards look at the newest release of all, nightlies included, since both apps now install
-nightlies (owner, 28-11-2026; nightly in the catalog). shadPS4's card compares the dates (its pin is PUBLISHED) and
+nightlies (nightly in the catalog). shadPS4's card compares the dates (its pin is PUBLISHED) and
 says that Install in the app puts a newer nightly in (newest in the catalog).
 
 Changelog: 28-11-2026 17:08:04
 
 Added. Each firmware card shows its Sony pages as links on the card, and each emulator card links to its project and
-its latest release on GitHub (owner, 28-11-2026). Every link on a card opens in the browser, the card's text too.
+its latest release on GitHub. Every link on a card opens in the browser, the card's text too.
 Vita3K's link goes to Vita3K/Vita3K (project in the catalog), not to the repository of its builds. The PlayStation
-Portal page is the one the owner named (en-sg). The catalog has the newer KytyPS5-Native, RPCS3, Vita3K and Xenia
+Portal page is the one asked for (en-sg). The catalog has the newer KytyPS5-Native, RPCS3, Vita3K and Xenia
 pins.
 
 Changelog: 28-11-2026 12:38:25
 
-Fixed. The comments and texts that name an emulator manager use its new name, such as BC-250 PCSX2 Manager (owner, 28-11-2026).
+Fixed. The comments and texts that name an emulator manager use its new name, such as BC-250 PCSX2 Manager.
 
 Changelog: 28-11-2026 12:17:30
 
-Fixed. The catalog lists the programs that the portal, the apps and core run and that it lacked (owner, 28-11-2026: add them).
+Fixed. The catalog lists the programs that the portal, the apps and core run and that it lacked (add them).
 It has 39 more tools, 95 in all, and 74 more sources, each found in the code.
 Programs that do their work only as root are marked so: modprobe, insmod and semanage.
 Core counts as installed while any app is installed, because every app carries it. Before, core's tools showed as not needed.
-The test that each tool is named in the code of each owner reads core/ and portal/ for the owners core and portal.
+The test that each tool is named in the code of the part that uses it reads core/ and portal/ for core and portal.
 
 Changelog: 28-11-2026 11:51:20
 
-Added. An Emulators section follows the firmware (owner, 28-11-2026). It has a card for each emulator manager: KytyPS5, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia.
+Added. An Emulators section follows the firmware. It has a card for each emulator manager: KytyPS5, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia.
 A card shows the build the manager was tested with and the latest release on GitHub.
 PCSX2, PPSSPP, RPCS3 and shadPS4 are compared with their latest stable release. KytyPS5, Vita3K and Xenia publish builds only.
 A newer one stays on the card until a release of the manager has it, and the hourly reminder names it once. Nothing is installed from here.
 The pins and repositories are read from each manager's emulator.py by --sync-upstreams, and tests/test_upstreams.py fails while the catalog misses a manager.
 This brings back what the change of 28-11-2026 00:38:32 removed, with Nexus's GitHub check: a sign-in with gh raises GitHub's limit from 60 to 5,000 requests an hour.
-The Check again button's icon is drawn 1.5 pixels heavier, so it matches the bold Fix beside it (owner, 28-11-2026).
+The Check again button's icon is drawn 1.5 pixels heavier, so it matches the bold Fix beside it.
 
 Changelog: 28-11-2026 11:31:59
 
-Added. Nexus Deps is called Nexus Dependencies for BC-250 now (owner, 28-11-2026). The window, the menu entry, the notifications and the wiki use that name.
+Added. Nexus Deps is called Nexus Dependencies for BC-250 now. The window, the menu entry, the notifications and the wiki use that name.
 The PS5 system software card and the PlayStation Portal card read the newest version from Sony's system software pages.
 A new version there is news once, as on the PS4 card. Both cards were checked on the device before.
 Each firmware card's information box links to Sony's pages for it.
@@ -44,7 +44,7 @@ The DualSense card links to Sony's steps to update a DualSense on a PC or PS5, a
 
 Changelog: 28-11-2026 00:38:32
 
-Breaking. Nexus Deps no longer lists the emulators (owner, 28-11-2026). Each emulator manager fetches the versions
+Breaking. Nexus Deps no longer lists the emulators. Each emulator manager fetches the versions
 from GitHub and installs the one you choose, and that is the only way to choose one. The GitHub cards, their pins
 and the check that every emulator app is listed are gone. The window's section is called Firmware now and holds
 Sony's firmware cards. `--sync-upstreams` reads only the names and launchers of the apps from `apps.toml`.
@@ -125,19 +125,19 @@ Added. Nexus Deps knows a flattened Bazzite (no /run/ostree-booted, such as a PS
 
 Changelog: 19-11-2026 04:48:47
 
-Breaking. The catalog no longer lists BC-250 Wi-Fi Adapter (owner, 19-11-2026: no longer an app of the suite),
+Breaking. The catalog no longer lists BC-250 Wi-Fi Adapter (no longer an app of the suite),
 nor the tools only it needed: gcc, make, git, kmod and eject. Its lines under PyQt6, pkexec, systemctl,
 journalctl, udevadm and notify-send are gone too. Those tools stay for the apps that use them.
 
 Changelog: 15-11-2026 10:09:36
 
-Breaking. One suite (owner, 15-11-2026): the repository is the suite, so --suite is gone, the catalog is
+Breaking. One suite: the repository is the suite, so --suite is gone, the catalog is
 catalogs/bc250-bazzite.toml, and catalogs/upstreams.json lists an app without its suite. An upstream's card names
 the app alone.
 
-Breaking. Windows support is removed (owner, 15-11-2026): run.sh uses .venv-linux.
+Breaking. Windows support is removed: run.sh uses .venv-linux.
 
-Breaking. No VERSION (owner, 15-11-2026): a development app is never released, so its header names the checkout's
+Breaking. No VERSION: a development app is never released, so its header names the checkout's
 last commit and its time ("5fb1aa8 · 15-11-2026 07:20", core's nexus.header()) where it showed a version, and
 --version prints the same. The GitHub requests say nexus-deps.
 
@@ -150,12 +150,11 @@ reported missing in the suite's venv while they were installed, and Fix could no
 Changelog: 15-11-2026 03:58:53
 
 Fixed. Names BC-250 Board Test, BC-250 Webcam, BC-250 Controller, BC-250 Turing Screen, BC-250 Wi-Fi Adapter, BC-250
-SFTP Tools and BC-250 SSD Check by their names, ids and keys where it mentions them (owner, 15-11-2026).
+SFTP Tools and BC-250 SSD Check by their names, ids and keys where it mentions them.
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite (owner,
-14-11-2026), where the suite is the repository itself: the catalog and the upstream list read the suite's apps and
+Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite, where the suite is the repository itself: the catalog and the upstream list read the suite's apps and
 manifest at the root.
 
 Changelog: 14-11-2026 00:36:00
@@ -171,32 +170,32 @@ Version 4.0.0.
 
 Changelog: 13-11-2026 15:34:58
 
-Breaking. The Bazzite Console Suite left Nexus (owner, 13-11-2026), so upstreams.json no longer lists its apps and
+Breaking. The Bazzite Console Suite left Nexus, so upstreams.json no longer lists its apps and
 the Decky Loader card is gone: Decky Loader Manager was that suite's only. The code that read Decky's version file
 and its loader.py went with it; an upstream is an emulator pinned in an app's emulator.py.
 
 Changelog: 11-11-2026 21:04:02
 
 Fixed. The BC250 Bazzite Suite's catalog and upstreams.json call Console Link by its new name, BC-250 PS Remote
-Play (owner, 11-11-2026), as do the Rust card's text and the FFmpeg and cryptography descriptions.
+Play, as do the Rust card's text and the FFmpeg and cryptography descriptions.
 
 Changelog: 11-11-2026 19:38:54
 
-Fixed. The BC250 Bazzite Suite's catalog calls Console LinkB by its new name, BC-250 XB Remote Play (owner, 11-11-2026).
+Fixed. The BC250 Bazzite Suite's catalog calls Console LinkB by its new name, BC-250 XB Remote Play.
 
 Changelog: 11-11-2026 19:33:59
 
-Fixed. The BC250 Bazzite Suite's catalog calls HDMI CEC Manager by its new name, BC-250 CEC Manager (owner, 11-11-2026).
+Fixed. The BC250 Bazzite Suite's catalog calls HDMI CEC Manager by its new name, BC-250 CEC Manager.
 
 Changelog: 11-11-2026 19:04:21
 
 Breaking. The BC250 Bazzite Suite's catalog no longer lists Decky Loader Manager and Bazzite NetcatGUI, which left
-the suite (owner, 11-11-2026), nor their tools and packages; upstreams.json lists Decky Loader for the Bazzite
+the suite, nor their tools and packages; upstreams.json lists Decky Loader for the Bazzite
 Console Suite's Decky Loader Manager only.
 
 Changelog: 09-11-2026 12:26:22
 
-Added. Emulators and firmware (owner, 09-11-2026: we also check the app dependencies we use, emulators, and
+Added. Emulators and firmware (we also check the app dependencies we use, emulators, and
 PlayStation firmware for systems and peripherals; the list a separate JSON file kept in sync): a card for each
 emulator the suites' apps pin (RPCS3, PCSX2, PPSSPP, Vita3K, Xenia Canary, shadPS4) and Decky Loader, with GitHub's
 latest release, an installed one behind the app's pin, and a newer one than the pin (it comes with a release of
@@ -208,14 +207,14 @@ is stale or misses an app. The reminder names each piece of news once.
 
 Changelog: 09-11-2026 12:26:22
 
-Added. Every update says what Update does and how to handle it (owner, 09-11-2026), behind an i beside the card's
+Added. Every update says what Update does and how to handle it, behind an i beside the card's
 name; what needs care is on the card: a new major version (marked on its row), an image used after a restart. A
 Bazzite image of a new Fedora release has no Update but By hand, with the steps (its release notes, ujust update, a
 restart, what the new Python leaves without packages, how to roll back). The header's box is Updates.
 
 Changelog: 09-11-2026 11:40:07
 
-Added. Every update of the machine (owner, 09-11-2026: the hourly notification named updates the window did not
+Added. Every update of the machine (the hourly notification named updates the window did not
 show; Nexus Deps picks up everything system wide): under System, a card per source shows what is newer, installed
 and new version: Bazzite's image (rpm-ostree upgrade --check), the Flatpaks, Homebrew's formulae and casks, the Rust
 toolchain and the checkout's development venv (.venv-linux, within what requirements-dev.txt allows; what it holds
@@ -228,13 +227,13 @@ image with a new python3 leaves it without its packages) and lists the missing o
 Changelog: 09-11-2026 11:40:07
 
 Breaking. install.sh removes the development machine's hourly nexus-dev-updates timer (tools/dev-updates.sh, gone):
-Nexus Deps' reminder takes its place, and runs every hour instead of every Monday (owner, 09-11-2026), as the
+Nexus Deps' reminder takes its place, and runs every hour instead of every Monday, as the
 removed timer did. A notification nobody answers ends after 50 minutes, before the next hour's.
 
 Changelog: 07-11-2026 19:13:44
 
 Breaking. The BC250 Bazzite Suite's Dependency Checker (apps/package, package_checker) is Nexus Deps (dev/deps,
-nexus_deps), a Nexus app (owner, 07-11-2026): it runs from the checkout with run.sh, takes Nexus's design and icon,
+nexus_deps), a Nexus app: it runs from the checkout with run.sh, takes Nexus's design and icon,
 has no releases of its own and is in no portal; Nexus Dashboard has its tile. Its catalog is per suite,
 nexus_deps/catalogs/<suite>.toml (the BC250 Bazzite Suite's so far), chosen with --suite. install.sh writes a
 launcher, a menu entry, a Desktop icon and the weekly timer nexus-deps-reminder, and removes an installed Dependency
@@ -243,7 +242,7 @@ bc250-bazzite-update-reminder). --bazzite-reminder is gone: --remind does the we
 
 Changelog: 07-11-2026 19:13:44
 
-Added. Fix (owner, 07-11-2026: a tool to fix missing dependencies): a button beside the check, on when something
+Added. Fix (a tool to fix missing dependencies): a button beside the check, on when something
 can be fixed. It lists every command and asks first, then runs them in a window with their output, stopping at the
 first failure, and checks again. A Python package that is missing, at a wrong version or that must be updated goes
 into the app's own venv with pip, at the versions its apps allow (and at least the release that fixes a known
@@ -254,13 +253,13 @@ window and asks at once.
 
 Changelog: 07-11-2026 19:13:44
 
-Added. The weekly notification (owner, 07-11-2026: "everything, some need user interaction yes/no") covers
+Added. The weekly notification ("everything, some need user interaction yes/no") covers
 Bazzite's update state and the dependencies: packages missing or to update, tools an installed app needs. Fix…
 opens the window and asks to fix them; Open Nexus Deps opens it. Nothing is said when all is well.
 
 Changelog: 07-11-2026 19:13:44
 
-Fixed. The window's explanation is behind an info symbol, as the windows' rule asks (owner, 01-11-2026), and the
+Fixed. The window's explanation is behind an info symbol, as the windows' rule asks, and the
 advice under a missing package names Fix.
 
 Changelog: 07-11-2026 12:29:55
@@ -278,7 +277,7 @@ Release 3.4.0.
 
 Changelog: 05-11-2026 22:27:18
 
-Added. The GPU Governor Manager is listed by its new name, BC-250 GPU Manager (owner, 05-11-2026).
+Added. The GPU Governor Manager is listed by its new name, BC-250 GPU Manager.
 
 Changelog: 05-11-2026 18:44:37
 
@@ -286,8 +285,7 @@ Release 3.3.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the theme's accent.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the theme's accent.
 
 Changelog: 05-11-2026 03:50:19
 
@@ -338,7 +336,7 @@ Release 2.2.0.
 
 Changelog: 27-10-2026 18:59:46
 
-Fixed. The app is on the portal's Utilities tab (owner, 27-10-2026: the Development tab is gone) and has the
+Fixed. The app is on the portal's Utilities tab (the Development tab is gone) and has the
 Utilities category's icon, in its window, its menu entry and its tile.
 
 Changelog: 26-10-2026 14:12:03
@@ -371,8 +369,7 @@ Release 1.1.1.
 
 Changelog: 25-10-2026 01:12:22
 
-Fixed. The wiki link points to the suite's own wiki, robertotorino.github.io/nexus/bc250-bazzite-suite/ (owner,
-25-10-2026); robertotorino.github.io/nexus/ is now the Nexus page.
+Fixed. The wiki link points to the suite's own wiki, robertotorino.github.io/nexus/bc250-bazzite-suite/; robertotorino.github.io/nexus/ is now the Nexus page.
 
 Changelog: 25-10-2026 01:00:04
 
@@ -397,7 +394,7 @@ Release 1.0.0.
 
 Changelog: 24-10-2026 19:31:59
 
-Breaking. The SwanStation, mGBA and SameBoy Managers leave dependencies.toml (owner, 24-10-2026: the three
+Breaking. The SwanStation, mGBA and SameBoy Managers leave dependencies.toml (the three
 managers are dropped), with the Flatpak tool, which only they used, and their lines under the Steam and FUSE 2
 tools.
 
@@ -510,7 +507,7 @@ Release 0.9.1.
 
 Changelog: 21-10-2026 01:54:13
 
-Fixed. The HelixSR Manager is BC-250 Upscaler Manager (owner, 21-10-2026): its catalog entry is [app.upscaler]
+Fixed. The HelixSR Manager is BC-250 Upscaler Manager: its catalog entry is [app.upscaler]
 with the launcher ~/.local/bin/bc250-upscaler.
 
 Changelog: 20-10-2026 20:38:28
@@ -534,7 +531,7 @@ Changelog: 19-10-2026 16:36:08
 
 Fixed. The catalog lists Media Tool (was Simple Demo Tool) as [app.mtool] (was [app.dtool]) with its launcher
 ~/.local/bin/media-tool, after the tool's rename and move to apps/mtool; its sources (OBS and the Python packages)
-name that owner.
+name it.
 
 Changelog: 19-10-2026 16:16:56
 
@@ -560,23 +557,22 @@ Release 0.4.7.
 Changelog: 17-10-2026 14:10:30
 
 Fixed. The catalog lists System Overlay as [app.overlay] (was [app.system-overlay]), its key in the portal after
-the app's move to apps/overlay; its sources name that owner.
+the app's move to apps/overlay; its sources name it.
 
 Changelog: 17-10-2026 14:05:45
 
 Fixed. The catalog lists BC-250 USB Wi-Fi as [app.wdriver] (was [app.usb-wifi]), its key in the portal after the
-app's move to apps/wdriver; its sources (the build tools, kmod, eject, udevadm and the Python packages) name that
-owner.
+app's move to apps/wdriver; its sources (the build tools, kmod, eject, udevadm and the Python packages) name it.
 
 Changelog: 17-10-2026 13:56:22
 
 Fixed. The catalog lists Bazzite SFTP Tools as [app.sftp] (was [app.sftp-tools]), its key in the portal after the
-app's move to apps/sftp; its sources (paramiko and the other Python packages) name that owner.
+app's move to apps/sftp; its sources (paramiko and the other Python packages) name it.
 
 Changelog: 17-10-2026 13:46:57
 
 Fixed. The catalog lists BC-250 Persistent ACPI as [app.acpi] (was [app.persistent-acpi]), its key in the portal
-after the app's move to apps/acpi; its sources name that owner.
+after the app's move to apps/acpi; its sources name it.
 
 Changelog: 17-10-2026 13:24:38
 
@@ -585,8 +581,8 @@ Release 0.4.6.
 Changelog: 17-10-2026 13:21:37
 
 Fixed. The app's folder in the suite is apps/package (was apps/dependency-checker) and its package is
-package_checker (was bc250_dependency_checker): the suite's naming convention (owner, 17-10-2026), a short folder
-name and the package named after what the app checks, without the BC-250 prefix; both names are the owner's. With
+package_checker (was bc250_dependency_checker): the suite's naming convention, a short folder
+name and the package named after what the app checks, without the BC-250 prefix. With
 the folder go its key in the portal, its chapter of the wiki (apps/package/), its installer test and its release
 tags: package-v<x.y.z> from the next release on, which the app's update check follows. The catalog lists the app
 itself as [app.package] (was [app.dependency-checker]). The installed app keeps its name, its launcher
@@ -596,27 +592,27 @@ timer, which starts the launcher; the portal moves its record of the installed c
 Changelog: 17-10-2026 13:17:20
 
 Fixed. The catalog lists Simple Demo Tool as [app.dtool] (was [app.demo-tool]), its key in the portal after the
-tool's move to apps/dtool; its sources (OBS and the Python packages) name that owner.
+tool's move to apps/dtool; its sources (OBS and the Python packages) name it.
 
 Changelog: 17-10-2026 13:10:58
 
 Fixed. The catalog lists Vita3K Manager as [app.vita3k] (was [app.vita3k-manager]), its key in the portal after
-the app's move to apps/vita3k; its sources (the emulator's needs and the Python packages) name that owner.
+the app's move to apps/vita3k; its sources (the emulator's needs and the Python packages) name it.
 
 Changelog: 17-10-2026 13:05:02
 
 Fixed. The catalog lists shadPS4 Manager as [app.shadps4] (was [app.shadps4-manager]), its key in the portal after
-the app's move to apps/shadps4; its sources (the emulator's needs and the Python packages) name that owner.
+the app's move to apps/shadps4; its sources (the emulator's needs and the Python packages) name it.
 
 Changelog: 17-10-2026 13:00:58
 
 Fixed. The catalog lists RPCS3 Manager as [app.rpcs3] (was [app.rpcs3-manager]), its key in the portal after the
-app's move to apps/rpcs3; its sources (the emulator's needs and the Python packages) name that owner.
+app's move to apps/rpcs3; its sources (the emulator's needs and the Python packages) name it.
 
 Changelog: 17-10-2026 12:58:02
 
 Fixed. The catalog lists PPSSPP Manager as [app.ppsspp] (was [app.ppsspp-manager]), its key in the portal after
-the app's move to apps/ppsspp; its sources (the emulator's needs and the Python packages) name that owner.
+the app's move to apps/ppsspp; its sources (the emulator's needs and the Python packages) name it.
 
 Changelog: 17-10-2026 12:45:18
 
@@ -625,51 +621,50 @@ Release 0.4.6.
 Changelog: 17-10-2026 12:35:30
 
 Fixed. The catalog lists PCSX2 Manager as [app.pcsx2] (was [app.pcsx2-manager]), its key in the portal after the
-app's move to apps/pcsx2; its sources (the emulator's needs and the Python packages) name that owner.
+app's move to apps/pcsx2; its sources (the emulator's needs and the Python packages) name it.
 
 Changelog: 17-10-2026 12:32:49
 
 Fixed. The catalog lists BC-250 Mesh Shaders as [app.mesh] (was [app.mesh-shaders]), its key in the portal after
-the app's move to apps/mesh; its sources (podman, the Vulkan tools and the Python packages) name that owner.
+the app's move to apps/mesh; its sources (podman, the Vulkan tools and the Python packages) name it.
 
 Changelog: 17-10-2026 12:29:59
 
 Fixed. The catalog lists BC-250 Memory Manager as [app.vram] (was [app.memory-manager]), its key in the portal
-after the app's move to apps/vram; its sources (pkexec and the Python packages) name that owner.
+after the app's move to apps/vram; its sources (pkexec and the Python packages) name it.
 
 Changelog: 17-10-2026 12:21:59
 
 Fixed. The catalog lists HDMI CEC Manager as [app.cec] (was [app.hdmi-cec]), its key in the portal after the
-app's move to apps/cec; its sources (the CEC tools and the Python packages) name that owner.
+app's move to apps/cec; its sources (the CEC tools and the Python packages) name it.
 
 Changelog: 17-10-2026 12:18:12
 
 Fixed. The catalog lists BC-250 GPU OC Bisect as [app.oc] (was [app.gpu-oc-bisect]), its key in the portal after
 the app's move to apps/oc; its sources (the governor package, the load tools the sweep uses, and the Python
-packages) name that owner.
+packages) name it.
 
 Changelog: 17-10-2026 12:09:45
 
 Fixed. The catalog lists BC-250 GPU Governor Manager as [app.gpu] (was [app.governor]), its key in the portal
 after the app's move to apps/gpu; its sources (the governor package, the stress and metrics tools, and the Python
-packages) name that owner.
+packages) name it.
 
 Changelog: 17-10-2026 12:04:59
 
 Fixed. The catalog lists BC-250 Fan Control as [app.fan] (was [app.fan-control]), its key in the portal after the
-app's move to apps/fan; its sources (the sensors and the tools the guard uses, and the Python packages) name that
-owner.
+app's move to apps/fan; its sources (the sensors and the tools the guard uses, and the Python packages) name it.
 
 Changelog: 17-10-2026 12:01:38
 
 Fixed. The catalog lists Decky Loader Manager as [app.decky] (was [app.decky-manager]), its key in the portal after
-the app's move to apps/decky; its sources (the tools Decky's install uses, and the Python packages) name that owner.
+the app's move to apps/decky; its sources (the tools Decky's install uses, and the Python packages) name it.
 
 Changelog: 17-10-2026 11:56:42
 
 Fixed. The catalog lists BC-250 CU Bisect as [app.compute] (was [app.cu-bisect]), its key in the portal after the
 app's move to apps/compute; its sources (umr and the other tools the bisect and the unlock use, and the Python
-packages) name that owner.
+packages) name it.
 
 Changelog: 17-10-2026 11:06:03
 
@@ -679,13 +674,12 @@ Changelog: 17-10-2026 11:02:44
 
 Fixed. The catalog lists BC-250 Cores Bisect as [app.cores] (was [app.cores-bisect]), its key in the portal after
 the app's move to apps/cores; its sources (stress-ng and the other tools the bisect uses, and the Python packages)
-name that owner.
+name it.
 
 Changelog: 17-10-2026 10:54:05
 
 Fixed. The catalog lists Console Link as [app.consoles] (was [app.console-link]), its key in the portal after
-the app's move to apps/consoles; its sources (FFmpeg, libva, SDL3, Steam, Rust and the Python packages) name that
-owner. The FFmpeg probe still asks the app's environment for bc250_console_link_core, which keeps its name.
+the app's move to apps/consoles; its sources (FFmpeg, libva, SDL3, Steam, Rust and the Python packages) name it. The FFmpeg probe still asks the app's environment for bc250_console_link_core, which keeps its name.
 
 Changelog: 17-10-2026 10:10:41
 
@@ -694,7 +688,7 @@ Release 0.4.4.
 Changelog: 17-10-2026 10:05:20
 
 Fixed. The catalog lists BC-250 BIOS Reader as [app.bios] (was [app.bios-reader]), its key in the portal after
-the app's move to apps/bios; its sources (flashrom, pkexec and the Python packages) name that owner.
+the app's move to apps/bios; its sources (flashrom, pkexec and the Python packages) name it.
 
 Changelog: 17-10-2026 09:41:48
 
@@ -703,7 +697,7 @@ Release 0.4.3.
 Changelog: 17-10-2026 09:27:13
 
 Fixed. The catalog lists BC-250 Bazzite Test as [app.check] (was [app.bazzite-test]), its key in the portal
-after the app's move to apps/check; its sources name that owner, and its wiki links go to apps/check/.
+after the app's move to apps/check; its sources name it, and its wiki links go to apps/check/.
 
 Changelog: 17-10-2026 09:05:54
 
@@ -716,7 +710,7 @@ Release 0.4.2.
 Changelog: 17-10-2026 08:47:31
 
 Fixed. The catalog lists Bazzite DatStation as [app.datstation] (was [app.bazzite-datstation]), its key in the
-portal after the app's move to apps/datstation; its sources name that owner, and its wiki links go to
+portal after the app's move to apps/datstation; its sources name it, and its wiki links go to
 apps/datstation/.
 
 Changelog: 17-10-2026 07:36:38
@@ -727,7 +721,7 @@ Changelog: 17-10-2026 07:30:38
 
 Fixed. The catalog lists BC-250 ACE Queues as [app.ace] (was [app.ace-queues]) and Bazzite NetcatGUI as
 [app.ncgui] (was [app.bazzite-netcatgui]), their keys in the portal after the apps' moves to apps/ace and
-apps/ncgui; their sources name those owners, and their wiki links go to apps/ace/ and apps/ncgui/.
+apps/ncgui; their sources name them, and their wiki links go to apps/ace/ and apps/ncgui/.
 
 Changelog: 17-10-2026 05:35:56
 
@@ -789,7 +783,7 @@ Release 0.1.21.
 
 Changelog: 15-10-2026 22:04:04
 
-Bazzite's update state (owner's decision 15-10-2026, an exception to the suite's scope rule): a Bazzite card on top
+Bazzite's update state (an exception to the suite's scope rule): a Bazzite card on top
 (bazzite.py) shows the running image with its build date, an update installed and waiting for a reboot (Reboot to
 update; a rollback is not taken for one), and uupd's last run, warning when it failed or has not run for over a week.
 It only reads, from rpm-ostree status --json and systemctl show, without root or the network. A weekly reminder:
@@ -797,7 +791,7 @@ It only reads, from rpm-ostree status --json and systemctl show, without root or
 updater failed or stopped; install.sh writes the systemd user units bc250-bazzite-update-reminder.service and .timer
 (Mondays 10:00, Persistent, so a missed Monday is caught up at the next login) and enables them (without a user
 session by the enable link itself), and --uninstall stops and removes them. The portal, README and wiki summaries
-mention it. Tests: tests/test_bazzite.py (the owner's board's recorded state, an update waiting, a rollback, the
+mention it. Tests: tests/test_bazzite.py (the test board's recorded state, an update waiting, a rollback, the
 updater failed, stale or never run, no rpm-ostree, only read commands, the notification, the entry point) and the card
 in test_window.py; the installer test covers the units, enabling with and without a session, and the removal.
 
@@ -844,7 +838,7 @@ Release 0.1.18.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the
 app was English only already and stays so.
 
 Changelog: 15-10-2026 02:18:10
@@ -940,24 +934,23 @@ Release 0.1.10.
 
 Changelog: 13-10-2026 15:51:48
 
-The installer installs the Python packages with pip --upgrade (owner's decision, 13-10-2026): installing again brings
+The installer installs the Python packages with pip --upgrade: installing again brings
 each package to the newest version its requirements allow, so a security fix within that range arrives with a
 reinstall from the portal.
 
 Changelog: 13-10-2026 15:45:38
 
-Needs update (owner, 13-10-2026: a status for action required): a package must be updated when an installed app needs
+Needs update (a status for action required): a package must be updated when an installed app needs
 a newer version than the one installed (too_old: below a lower bound of the app's specifier) or when a newer release
 fixes a known vulnerability of the installed version. It comes before Wrong version (now only a version an update does
 not fix, newer than allowed) and Vulnerable (now only when no release fixes it yet); Update available stays for a
 newer version that is not needed. The status's tooltip says why and to which version; a red Needs update box beside
-Missing counts them, and the line at the bottom names them. The manual has a table of every status (owner asked what
-Not installed and Available mean). Tests: too old or too new, an environment that needs an update, the card, the box
+Missing counts them, and the line at the bottom names them. The manual has a table of every status (what Not installed and Available mean). Tests: too old or too new, an environment that needs an update, the card, the box
 and the line; two tests follow the change (an older PyQt6 than wanted, a vulnerability with a fix).
 
 Changelog: 13-10-2026 15:37:48
 
-Console Link's dependencies (owner, 13-10-2026: every new dependency in the checker): FFmpeg (required; it is inside
+Console Link's dependencies (every new dependency in the checker): FFmpeg (required; it is inside
 the app's native core, so the new probe console-link-ffmpeg asks the installed core through the app's python which
 FFmpeg it holds and the card shows the version; a core built without the video decoder or one that does not load is
 said so), libva (required: the native core links libva and libva-drm and does not load without them), Steam (optional:
@@ -982,7 +975,7 @@ Release 0.1.8.
 Changelog: 13-10-2026 01:25:57
 
 BC250 Remote Play is renamed BC250 Console Link: its entry [app.console-link] (launcher ~/.local/bin/bc250-console-
-link) and the owner of its packages.
+link) and the app its packages belong to.
 
 Changelog: 12-10-2026 22:00:05
 
@@ -1069,7 +1062,7 @@ Release 0.1.1.
 
 Changelog: 11-10-2026 17:01:09
 
-A new app icon (images/portal-dependency-checker.png, 512 px, by the owner); the portal tile uses its 128 px version.
+A new app icon (images/portal-dependency-checker.png, 512 px); the portal tile uses its 128 px version.
 
 Changelog: 11-10-2026 16:32:48
 

@@ -53,7 +53,7 @@ remove." keep their wording. Nothing the app does has changed. Tests changed: te
 tests/test_main_window.py expects "Restart to load it.", and test_install_copies_the_tables_and_adds_the_grub_line in
 tests/test_override.py looks for "Restart" in the script's output. tools/text_check/words.txt gained "e-tho" and
 "vendored". The installer's messages that every app shares keep their old wording, and so does "Not authorized: the password
-dialog was canceled or refused." (owner, 21-11-2026: those are reworded once, in all installers together).
+dialog was canceled or refused." (those are reworded once, in all installers together).
 
 Changelog: 15-11-2026 04:52:06
 
@@ -66,12 +66,11 @@ Release 0.5.2.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 Nothing else works differently.
 
@@ -89,7 +88,7 @@ Release 0.5.1.
 
 Changelog: 14-11-2026 14:22:59
 
-Fixed. The app has the Sustainable category's new icon (owner, 14-11-2026): the Bazzite Console Suite's silver
+Fixed. The app has the Sustainable category's new icon: the Bazzite Console Suite's silver
 circuit board, instead of the green one; its window, its menu entry and Desktop icon, and the portal's tile show
 it.
 
@@ -99,7 +98,7 @@ Release 0.5.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -113,7 +112,7 @@ Release 0.4.6.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Sustainable category's new icon (owner, 12-11-2026): the green circuit board, redrawn; its
+Fixed. The app has the Sustainable category's new icon: the green circuit board, redrawn; its
 window, its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 11-11-2026 23:06:24
@@ -136,8 +135,7 @@ Release 0.4.3.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the theme's accent.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the theme's accent.
 
 Changelog: 03-11-2026 16:16:30
 
@@ -176,7 +174,7 @@ Release 0.3.1.
 
 Changelog: 26-10-2026 04:03:35
 
-Fixed. The window has the suite's header (owner, 26-10-2026): the icon at 96 px, the title with the version and
+Fixed. The window has the suite's header: the icon at 96 px, the title with the version and
 the override's state beside it (Installed, Not installed, Incomplete, as a colored dot and text), About at the
 right end, and under them three status boxes read from the script's status lines: the override, the frequency
 steps and the idle states. The banner across the window is gone; the description is a muted note under the header.
@@ -188,7 +186,7 @@ Release 0.3.0.
 
 Changelog: 26-10-2026 01:04:02
 
-Fixed. The error label uses the suite's red text tint #e57373 (DESIGN.md's color families, owner, 26-10-2026),
+Fixed. The error label uses the suite's red text tint #e57373 (DESIGN.md's color families),
 not a second red of its own.
 
 Changelog: 25-10-2026 01:16:49
@@ -228,8 +226,8 @@ Release 0.1.6.
 Changelog: 17-10-2026 13:46:57
 
 Fixed. The app's folder in the suite is apps/acpi (was apps/persistent-acpi) and its package is locked_acpi (was
-bc250_acpi_gui): the suite's naming convention (owner, 17-10-2026), a short folder name and a package name without
-the BC-250 prefix; both names are the owner's. With the folder go its key in the portal, its chapter of the wiki
+bc250_acpi_gui): the suite's naming convention, a short folder name and a package name without
+the BC-250 prefix. With the folder go its key in the portal, its chapter of the wiki
 (apps/acpi/), its installer test and its release tags: acpi-v<x.y.z> from the next release on. The installed app
 keeps its name, its launcher bc250-persistent-acpi-gui, its root-owned folder /opt/bc250-persistent-acpi (each
 install replaces the whole folder, so no old package folder stays behind), its venv and its settings, and the ACPI
@@ -253,7 +251,7 @@ Release 0.1.4.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): the app is English only, Qt's own dialog buttons included. Qt's own dialog buttons are no longer translated to the system language either.
+No translations: the app is English only, Qt's own dialog buttons included. Qt's own dialog buttons are no longer translated to the system language either.
 
 Changelog: 15-10-2026 02:10:51
 
@@ -273,7 +271,7 @@ Release 0.1.2.
 
 Changelog: 13-10-2026 15:51:48
 
-The installer installs the Python packages with pip --upgrade (owner's decision, 13-10-2026): installing again brings each package to the newest version its requirements allow, so a security fix within that range arrives with a reinstall from the portal.
+The installer installs the Python packages with pip --upgrade: installing again brings each package to the newest version its requirements allow, so a security fix within that range arrives with a reinstall from the portal.
 
 Changelog: 11-10-2026 19:25:11
 

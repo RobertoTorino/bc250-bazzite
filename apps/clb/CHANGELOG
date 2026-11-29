@@ -21,7 +21,7 @@ Release 4.10.1.
 
 Changelog: 28-11-2026 18:12:28
 
-Fixed. The window text and messages got a spelling and language pass in American English (owner, 28-11-2026). A
+Fixed. The window text and messages got a spelling and language pass in American English. A
 session wait that was stopped ends with "canceled" instead of "cancelled". No wrong fact was found.
 
 Changelog: 28-11-2026 16:33:38
@@ -115,7 +115,7 @@ Release 4.5.0.
 Changelog: 21-11-2026 10:50:07
 
 Fixed. Refresh is the round refresh symbol at the right end of the title row, of the info symbol's size, and no
-longer a button there (owner, 21-11-2026: no button or pill alone in the title row).
+longer a button there (no button or pill alone in the title row).
 
 Changelog: 21-11-2026 00:56:48
 
@@ -164,17 +164,16 @@ Release 2.1.2.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-clb-v<x.y.z> (owner, 15-11-2026: the BC250
+Fixed. The app looks for its newer releases under the suite's tags, bc250-clb-v<x.y.z> (the BC250
 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -193,7 +192,7 @@ Release 2.1.1.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The app has the Gaming category's new icon (owner, 13-11-2026): the Bazzite Console Suite's silver controller
+Fixed. The app has the Gaming category's new icon: the Bazzite Console Suite's silver controller
 with the blue light, instead of the gray metal one; its window, its menu entry and Desktop icon, and the portal's
 tile show it.
 
@@ -203,7 +202,7 @@ Release 2.1.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does (owner, 12-11-2026: inside the apps the Escape key exits the
+Added. Escape closes the window, as its close button does (inside the apps the Escape key exits the
 app, as it exits the portal): a key the window takes for itself comes first, a dialog and a menu keep their own
 Escape, and a window that is busy still asks before it closes. A controller's B does not close this app, as it does
 the others: the controller is the game's while it streams. The stream's window keeps every key for the game, Escape
@@ -215,7 +214,7 @@ Release 2.0.3.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Gaming category's new icon (owner, 12-11-2026): a gray metal controller instead of the red
+Fixed. The app has the Gaming category's new icon: a gray metal controller instead of the red
 one; its window, its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 11-11-2026 20:05:07
@@ -224,15 +223,15 @@ Release 2.0.2.
 
 Changelog: 11-11-2026 19:38:54
 
-Fixed. Console LinkB is now called BC-250 XB Remote Play (owner, 11-11-2026): the window's header, the About text, the
+Fixed. Console LinkB is now called BC-250 XB Remote Play: the window's header, the About text, the
 app menu and Desktop entry (its generic name XB Remote Play) and install.sh's messages. Only the shown name changed: the
 app ID, the launcher (bc250-console-linkb), the package, the settings and the name the app gives Microsoft's services
 when it connects stay as they were, so an update keeps everything installed and signed in.
 
 Changelog: 11-11-2026 19:26:21
 
-Fixed. The app has the Gaming category's new icon (owner, 11-11-2026): a red, see-through controller, on a
-transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0, owner, 11-11-2026).
+Fixed. The app has the Gaming category's new icon: a red, see-through controller, on a
+transparent square; its images and the portal's tile show it. The app stays blue (#0A55B0).
 
 Changelog: 10-11-2026 02:13:33
 
@@ -262,8 +261,7 @@ Release 1.2.0.
 
 Changelog: 05-11-2026 18:18:09
 
-Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now (owner,
-05-11-2026), the theme's outline from core, not the app's blue.
+Fixed. Every border that shows under the mouse, with the focus or on what is chosen is silver now, the theme's outline from core, not the app's blue.
 
 Changelog: 05-11-2026 03:50:19
 
@@ -309,7 +307,7 @@ Release 0.12.1.
 Changelog: 28-10-2026 13:58:20
 
 Fixed. The Disclaimer of the README and of the manual chapter (MANUAL.md) is the one every part of Nexus has, word for
-word (owner, 28-10-2026: all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
+word (all disclaimers look the same; tools/mkdocs/disclaimer.py), where the app had its own
 shorter wording. Nothing else changes.
 
 Changelog: 28-10-2026 12:34:13

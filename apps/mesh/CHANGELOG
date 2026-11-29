@@ -90,7 +90,7 @@ Release 4.6.0.
 
 Changelog: 21-11-2026 11:51:00
 
-Added. The window is a card, in Quickfix's design (owner, 21-11-2026). The info symbol stands beside the state and says
+Added. The window is a card, in Quickfix's design. The info symbol stands beside the state and says
 what the app changes. Under the header are the checkbox and the introduction, then two rows of even boxes and pills:
 the Build, Driver and Test boxes with Copy options and Switches, and Build, Install, Remove and Run test. Under them
 the boxes 1. Build to 4. Use name the steps, with each step's text beside its box. Copy launch options is Copy
@@ -99,7 +99,7 @@ options now, and Switches counts the switches that are on under its name instead
 Changelog: 21-11-2026 10:50:07
 
 Fixed. Refresh is the round refresh symbol at the right end of the title row, of the info symbol's size, and no
-longer a button there (owner, 21-11-2026: no button or pill alone in the title row).
+longer a button there (no button or pill alone in the title row).
 
 Changelog: 21-11-2026 00:56:48
 
@@ -161,17 +161,16 @@ Release 2.1.0.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-mesh-v<x.y.z> (owner, 15-11-2026: the BC250
+Fixed. The app looks for its newer releases under the suite's tags, bc250-mesh-v<x.y.z> (the BC250
 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -182,7 +181,7 @@ Release 2.1.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -352,8 +351,8 @@ Release 0.2.1.
 Changelog: 17-10-2026 12:32:49
 
 Fixed. The app's folder in the suite is apps/mesh (was apps/mesh-shaders) and its package is mesh_shaders (was
-bc250_mesh_shaders): the suite's naming convention (owner, 17-10-2026), a short folder name and the package named
-after the app without the BC-250 prefix; both names are the owner's. With the folder go its key in the portal, its
+bc250_mesh_shaders): the suite's naming convention, a short folder name and the package named
+after the app without the BC-250 prefix. With the folder go its key in the portal, its
 chapter of the wiki (apps/mesh/, which the Manual link opens), its installer test and its release tags:
 mesh-v<x.y.z> from the next release on, which the app's update check follows. The installed app keeps its name,
 its launcher bc250-mesh-shaders, its folder under /opt, the script, the build, the test results, the driver in
@@ -391,7 +390,7 @@ Release 0.1.4.
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
 
 Changelog: 15-10-2026 02:10:51
 
@@ -407,7 +406,7 @@ Release 0.1.1.
 
 Changelog: 13-10-2026 23:19:18
 
-The app looks for a newer DirectMesh release (owner, 13-10-2026: the developer is active; notify only). At start, unless switched off (Look for a newer DirectMesh release at start, or --no-update-check), one request to GitHub's release list of lonewolf0622/bc250meshtaskwork; the Build step says "DirectMesh v1.x is out" with a link to its release notes, that the release it builds is the newest, or why the check failed, with a link to check again. The app keeps building the release it pins: a new one comes with a new version of the app. updates.py has its own lookup on core's github_fetch, since DirectMesh tags have two or three numbers (directmesh-v1.3, directmesh-v1.3.1) and core's latest_release() reads three. The manual has a section New DirectMesh releases.
+The app looks for a newer DirectMesh release (the developer is active; notify only). At start, unless switched off (Look for a newer DirectMesh release at start, or --no-update-check), one request to GitHub's release list of lonewolf0622/bc250meshtaskwork; the Build step says "DirectMesh v1.x is out" with a link to its release notes, that the release it builds is the newest, or why the check failed, with a link to check again. The app keeps building the release it pins: a new one comes with a new version of the app. updates.py has its own lookup on core's github_fetch, since DirectMesh tags have two or three numbers (directmesh-v1.3, directmesh-v1.3.1) and core's latest_release() reads three. The manual has a section New DirectMesh releases.
 
 Changelog: 13-10-2026 22:47:54
 
@@ -415,11 +414,11 @@ Release 0.1.0.
 
 Changelog: 13-10-2026 22:46:12
 
-The owner's icons replace the placeholder: images/bc250-mesh-shaders.png (512 px, the window header, menu entry and Desktop icon) and images/bc250-mesh-shaders-128.png (128 px, also the portal's and the manual's icon).
+New icons replace the placeholder: images/bc250-mesh-shaders.png (512 px, the window header, menu entry and Desktop icon) and images/bc250-mesh-shaders-128.png (128 px, also the portal's and the manual's icon).
 
 Changelog: 13-10-2026 22:17:49
 
-The test is the app's own (owner's decision, 13-10-2026): bc250-mesh-test no longer comes with a copy of BC-250 ACE Queues' test (acetest/ is gone). Besides the four draws it now gives every queue of the dedicated compute family work at the same time: a copy into an image and back through the driver's copy shaders, and dispatches with a partial last workgroup (meshtest/mesh-test.comp), compared word for word after the draws. So the compute queues DirectMesh opens and the task shaders' compute side are busy at once, which the copied test never did. Without a dedicated compute family the test checks the draws alone and says so; --compute-on-graphics runs the compute work on the graphics queue, for trying the test on a driver without one (checked on lavapipe, with a wrong value and a wrong tile each caught). The manual's test section says so.
+The test is the app's own: bc250-mesh-test no longer comes with a copy of BC-250 ACE Queues' test (acetest/ is gone). Besides the four draws it now gives every queue of the dedicated compute family work at the same time: a copy into an image and back through the driver's copy shaders, and dispatches with a partial last workgroup (meshtest/mesh-test.comp), compared word for word after the draws. So the compute queues DirectMesh opens and the task shaders' compute side are busy at once, which the copied test never did. Without a dedicated compute family the test checks the draws alone and says so; --compute-on-graphics runs the compute work on the graphics queue, for trying the test on a driver without one (checked on lavapipe, with a wrong value and a wrong tile each caught). The manual's test section says so.
 
 Changelog: 13-10-2026 22:02:36
 

@@ -68,7 +68,7 @@ ends with a link to the wiki. No label is renamed. Two facts in the wiki chapter
 small round i repeats the header in short. It says in short what the app does. The chapter also said the header shows
 the controller batteries. Its Batteries box shows whether the batteries go to the Bluetooth icon, not their levels.
 Nothing the app does has changed. No test changed. The installer's messages that every app shares keep their old wording, and so does "Not authorized: the password
-dialog was canceled or refused." (owner, 21-11-2026: those are reworded once, in all installers together).
+dialog was canceled or refused." (those are reworded once, in all installers together).
 
 Changelog: 21-11-2026 12:24:43
 
@@ -81,7 +81,7 @@ Fixed. The info symbol stands beside the state in the title row, as on a card, a
 Changelog: 21-11-2026 10:50:07
 
 Fixed. Refresh is the round refresh symbol at the right end of the title row, of the info symbol's size, and no
-longer a button there (owner, 21-11-2026: no button or pill alone in the title row).
+longer a button there (no button or pill alone in the title row).
 
 Changelog: 21-11-2026 00:56:48
 
@@ -130,17 +130,16 @@ Release 0.2.0.
 Changelog: 15-11-2026 03:22:26
 
 Fixed. The uninstall on a computer where the app is not installed says so ("… is not installed: nothing to remove.")
-and stops, without asking for the sudo password; it listed its removal steps for what was never there (owner,
-15-11-2026). With anything of the app there, it uninstalls as before.
+and stops, without asking for the sudo password; it listed its removal steps for what was never there. With anything of the app there, it uninstalls as before.
 
 Changelog: 15-11-2026 02:03:59
 
-Fixed. The app looks for its newer releases under the suite's tags, bc250-btpair-v<x.y.z> (owner, 15-11-2026: the
+Fixed. The app looks for its newer releases under the suite's tags, bc250-btpair-v<x.y.z> (the
 BC250 Bazzite Suite's tags start with bc250-).
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (owner, 14-11-2026). The app's
+Fixed. The suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite. The app's
 links name it: its releases, its source and its chapter in the wiki, now at robertotorino.github.io/bc250-bazzite/.
 From a checkout, its install.sh takes core from core/ at the repository's root, one folder up from before. Nothing
 else works differently.
@@ -151,7 +150,7 @@ Release 0.2.0.
 
 Changelog: 12-11-2026 13:24:26
 
-Added. Escape closes the window, as its close button does, and so does B on a controller (owner, 12-11-2026: inside
+Added. Escape closes the window, as its close button does, and so does B on a controller (inside
 the apps the B button and the Escape key exit the app, as they exit the portal): an open menu first, then a question
 or a dialog, then the window. A key the window takes for itself comes first, and a window that is busy still asks
 before it closes. B is read with pygame-ce from the suite's venv, only while the app has the focus and has had it for
@@ -164,7 +163,7 @@ Release 0.1.1.
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The app has the Utilities category's new icon (owner, 12-11-2026): the blue circuit board, redrawn; its window,
+Fixed. The app has the Utilities category's new icon: the blue circuit board, redrawn; its window,
 its menu entry and Desktop icon, and the portal's tile show it.
 
 Changelog: 12-11-2026 09:37:25
@@ -173,7 +172,7 @@ Release 0.1.0.
 
 Changelog: 12-11-2026 00:14:40
 
-Added. BC-250 Bluetooth Pairing: the first version (owner, 12-11-2026), from the owner's own bt-autopair and
+Added. BC-250 Bluetooth Pairing: the first version, from the earlier bt-autopair and
 bt-battery scripts. After every boot a system service searches for 5 minutes for the listed devices and pairs, trusts
 and connects the ones in pairing mode, on the login screen; one that refuses its old pairing twice is paired again,
 and other names are never paired. A second service shows PlayStation controller batteries in the Bluetooth icon. The

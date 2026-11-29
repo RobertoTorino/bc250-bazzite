@@ -268,7 +268,8 @@ class RoundInfo(InfoButton):
 
 class RoundSymbol(QToolButton):
     """A round symbol in the title row (owner, 29-11-2026): a white glyph on a disc of the theme's color, as the "i"
-    beside it, what it does in its tooltip. Marked, the disc is orange: the changelog after an update."""
+    beside it, what it does in its tooltip. Marked, the disc is orange: the changelog after an update. Grayed out,
+    the disc is gray: the PlayStation News without DatStation."""
 
     def __init__(self, glyph, tooltip: str):
         super().__init__()
@@ -296,7 +297,8 @@ class RoundSymbol(QToolButton):
         colour = ORANGE if self.marked else accent()
         self.setStyleSheet(
             f"QToolButton {{ border:1px solid {colour}; border-radius:{self.side // 2}px; background:{colour};"
-            " padding:0; } QToolButton:hover, QToolButton:focus { border-color:white; }")
+            " padding:0; } QToolButton:hover, QToolButton:focus { border-color:white; }"
+            f" QToolButton:disabled {{ border-color:{muted(current_theme())}; background:{muted(current_theme())}; }}")
 
 
 class HeaderPill(Pill):
@@ -723,7 +725,7 @@ class BigPicture(Backdrop):
         self.wiki_button.clicked.connect(self.wiki_requested)
         self.website_button = RoundSymbol(glyphs.globe, "Open the website in the browser")
         self.website_button.clicked.connect(self.website_requested)
-        self.news_button = RoundSymbol(glyphs.news, "PlayStation News")
+        self.news_button = RoundSymbol(glyphs.news, "PlayStation News")         # DatStation's PS News page
         self.news_button.clicked.connect(self.news_requested)
         self.changelog_button = RoundSymbol(glyphs.changelog, "Changelog")
         self.changelog_button.clicked.connect(self.changelog_requested)

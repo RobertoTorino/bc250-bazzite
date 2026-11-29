@@ -11,30 +11,29 @@ No label is renamed and no fact is corrected. Nothing the app does has changed. 
 
 Changelog: 15-11-2026 10:09:36
 
-Breaking. One suite (owner, 15-11-2026): the repository is the suite, so the suite chosen in the header, --suite and
+Breaking. One suite: the repository is the suite, so the suite chosen in the header, --suite and
 its setting are gone; the window lists the checkout's tools/installer-tests.
 
-Breaking. Windows support is removed (owner, 15-11-2026): run.sh uses .venv-linux, and the tests are always listed.
+Breaking. Windows support is removed: run.sh uses .venv-linux, and the tests are always listed.
 
-Breaking. No VERSION (owner, 15-11-2026): a development app is never released, so its header names the checkout's
+Breaking. No VERSION: a development app is never released, so its header names the checkout's
 last commit and its time ("5fb1aa8 · 15-11-2026 07:20", core's nexus.header()) where it showed a version, and
 --version prints the same.
 
 Changelog: 15-11-2026 01:08:09
 
-Fixed. The tests are the suite's .sh scripts, on Linux (owner, 15-11-2026): the .ps1 tests of a suite made for
+Fixed. The tests are the suite's .sh scripts, on Linux: the .ps1 tests of a suite made for
 Windows devices are gone, and on Windows the window lists none and says where they run. run.ps1 is gone with them.
 
 Changelog: 14-11-2026 23:58:33
 
-Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite (owner,
-14-11-2026), where the suite is the repository itself: it lists the installer tests of tools/installer-tests/ at the
+Fixed. The app is part of the BC250 Bazzite Suite's own repository, github.com/RobertoTorino/bc250-bazzite, where the suite is the repository itself: it lists the installer tests of tools/installer-tests/ at the
 root.
 
 Changelog: 13-11-2026 21:08:01
 
 Fixed. The test of the suites in the checkout no longer names the Bazzite Console Suite: that repository is standalone
-(owner, 13-11-2026) and is not cloned into the checkout. The app did not change.
+and is not cloned into the checkout. The app did not change.
 
 Changelog: 13-11-2026 20:18:54
 
@@ -48,7 +47,7 @@ Version 0.2.1.
 Changelog: 13-11-2026 19:01:22
 
 Fixed. The tests that use the Windows Portable Suite skip in a checkout without it: the suite is a repository of its
-own (owner, 13-11-2026), cloned into the checkout as windows-portable/. The app did not change.
+own, cloned into the checkout as windows-portable/. The app did not change.
 
 Changelog: 04-11-2026 21:04:28
 
@@ -67,7 +66,7 @@ runner's PATH test uses this system's path separator.
 
 Changelog: 02-11-2026 00:49:20
 
-Added. Nexus Installer Tests, a Nexus app in dev/itests/ (owner, 02-11-2026: the tools for working on the suites
+Added. Nexus Installer Tests, a Nexus app in dev/itests/ (the tools for working on the suites
 are Nexus's, in one place): BC-250 Installer Tests moved out of the BC250 Bazzite Suite (tools/installer-tests/gui)
 and made every suite's. The header's Suite box lists the suites of the checkout whose installer tests run on this
 system, a Bazzite suite's .sh tests on Linux (bash, with fakeroot) and a Windows suite's .ps1 tests on Windows
@@ -76,7 +75,7 @@ system, a Bazzite suite's .sh tests on Linux (bash, with fakeroot) and a Windows
 icon (core's nexus.py; the development category icon it had is gone), and is never released (.checkout-only).
 install.sh writes the launcher, menu entry and Desktop icon for this checkout, and removes the earlier name's.
 Breaking. The app id is nexus-installer-tests (it was bc250-installer-test-gui) and the package installer_tests;
-the version stays 0.1.0 until the owner bumps it.
+the version stays 0.1.0 until it is bumped.
 
 Changelog: 26-10-2026 09:42:18
 
@@ -84,7 +83,7 @@ Fixed. run.sh finds the dev venv at the root of the repository, two levels above
 
 Changelog: 26-10-2026 01:04:02
 
-Fixed. A passed test shows the suite's green #2e7d32 (DESIGN.md's color families, owner, 26-10-2026).
+Fixed. A passed test shows the suite's green #2e7d32 (DESIGN.md's color families).
 
 Changelog: 19-10-2026 23:41:01
 
