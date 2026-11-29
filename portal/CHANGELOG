@@ -1,3 +1,7 @@
+Changelog: 29-11-2026 13:23:16
+
+Release 29.10.0. Pins bc250-check-v4.13.1, bc250-quickfix-v1.13.1, bc250-gpu-v0.8.3, bc250-upscaler-v5.11.1, bc250-compute-v2.3.0, bc250-cores-v2.1.0, bc250-acpi-v0.6.2, bc250-overlay-v4.11.1, bc250-bios-v4.11.1, bc250-ace-v4.11.1, bc250-mesh-v4.12.1, bc250-vram-v5.5.1, bc250-fan-v4.11.1, bc250-cec-v4.11.1, bc250-sftp-v4.11.1, bc250-turing-v2.11.1, bc250-webcam-v2.11.1, bc250-controller-v2.11.1, bc250-rpcs3-v7.13.1, bc250-consoles-v5.11.1, bc250-clb-v4.11.1, bc250-shadps4-v7.12.1, bc250-datstation-v6.11.1, bc250-ppsspp-v5.12.1, bc250-pcsx2-v7.13.1, bc250-vita3k-v5.14.1, bc250-xenia-v5.14.1, bc250-ssd-v3.12.1, bc250-btpair-v2.11.1, bc250-password-v1.11.1, bc250-kytyps5-v0.4.1.
+
 Changelog: 28-11-2026 23:39:02
 
 Release 29.9.0. Pins bc250-check-v4.13.0, bc250-quickfix-v1.13.0, bc250-upscaler-v5.11.0, bc250-overlay-v4.11.0, bc250-bios-v4.11.0, bc250-ace-v4.11.0, bc250-mesh-v4.12.0, bc250-vram-v5.5.0, bc250-fan-v4.11.0, bc250-cec-v4.11.0, bc250-sftp-v4.11.0, bc250-turing-v2.11.0, bc250-webcam-v2.11.0, bc250-controller-v2.11.0, bc250-rpcs3-v7.13.0, bc250-consoles-v5.11.0, bc250-clb-v4.11.0, bc250-shadps4-v7.12.0, bc250-datstation-v6.11.0, bc250-ppsspp-v5.12.0, bc250-pcsx2-v7.13.0, bc250-vita3k-v5.14.0, bc250-xenia-v5.14.0, bc250-ssd-v3.12.0, bc250-btpair-v2.11.0, bc250-password-v1.11.0, bc250-kytyps5-v0.4.0.
