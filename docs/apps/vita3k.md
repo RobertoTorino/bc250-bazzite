@@ -74,12 +74,12 @@ Then comes a row of six tabs:
 
 - **Your games**
 - **Start game**
+- **Start in Steam**
 - **Memory cards**
-- **Settings**
 - **View logs**
 - **Clear logs**
 
-**Start game** and **Clear logs** are buttons.
+**Start game**, **Start in Steam** and **Clear logs** are buttons.
 
 The three state lines say this:
 
@@ -140,6 +140,7 @@ The table lists every game Vita3K has installed. For each game it shows these th
 - the title and the ID, such as PCSB… or PCSE…, from the game's own files
 - its version
 - its folder in Vita3K's storage (`ux0/app`)
+- its **Screen setting**
 
 **Games Uninstall**, the pill above, deletes the chosen game from the disk. A window first lists what would go, a
 row each with its size:
@@ -154,12 +155,24 @@ saves stay.
 The app deletes only a game in Vita3K's storage. For any other game, the line under the tabs says so. Delete such a
 game by hand.
 
-**Vita3K settings**, under the games, opens Vita3K's own window. It has Vita3K's other settings, its controls and
-its game list. A game runs from Steam. [**Start game**](#start-game) starts the chosen game there.
+**Vita3K settings**, under the games, opens Vita3K's own window. It has Vita3K's settings, its controls and its game
+list. [**Start game**](#start-game) starts the chosen game directly. [**Start in Steam**](#start-in-steam) starts it
+through Steam.
 
 **Exit Vita3K**, the first button under the games, closes Vita3K from the app. Use it when the line under the tabs asks
 you to close Vita3K first. The button is on only while Vita3K runs. A click ends Vita3K at once, with no question. A
 game that is running ends without saving.
+
+#### Screen setting
+
+**Screen setting** sets how the game fills the screen. You choose it per game:
+
+- **As the PS Vita**: the PS Vita's picture in its own shape, with borders where the screen is wider.
+- **Fill screen**: the picture stretched to fill the window, whatever its shape.
+
+Vita3K keeps the choice in the game's own settings. That is the file Vita3K's own window writes for a game's custom
+configuration, `config/config_<folder>.xml` in `~/.config/Vita3K`. The app changes the screen part and leaves the
+rest. A game without that file shows the choice of Vita3K's own settings. The app changes nothing while Vita3K runs.
 
 #### Game updates and extra content
 
@@ -178,7 +191,7 @@ game gets its own pictures:
 The app takes out the games you unchecked and the games no longer installed. Steam keeps these files in memory. So
 Steam closes for the change and starts again in the background.
 
-The info symbol under the list says in short what the boxes and **Start game** do. **Steam** in its text is a link.
+The info symbol under the list says in short what the boxes, **Screen setting** and **Start game** do. **Steam** in its text is a link.
 It opens Steam's library, and Steam starts when it does not run.
 
 In Steam each game's name starts with its system, for example **[PS Vita] Gravity Rush**. So it stands apart in
@@ -216,7 +229,13 @@ how many double shortcuts go.
 #### Start game
 
 The tab beside Your games, **Start game**, is a button. Choose a game in the table and click it. The game starts
-through Steam, as its shortcut in Steam starts it.
+directly, without Steam. It does not need to be in Steam, and Steam does not start for it. The app starts it with the
+same command as its Steam shortcut. The line under the tabs says when Vita3K runs. While Vita3K already runs, the app
+starts no second game. The tab you were on stays open.
+
+#### Start in Steam
+
+Click the **Start in Steam** tab to start the chosen game through Steam, as its shortcut in Steam starts it.
 
 When Steam does not run, the app starts Steam first and waits until it is up. That takes a while. Then the app
 starts the game. The line under the tabs says **Starting…** until Vita3K runs. It says so when Steam did not start
@@ -224,41 +243,6 @@ the game. While Vita3K already runs, the app starts no second game. The tab you 
 
 The app does not start a game that is not in Steam yet. The line under the tabs then says to check it and press
 **Update Steam** first.
-
-### Settings
-
-This tab holds Vita3K's settings that matter for playing. The app writes each one into Vita3K's own settings file
-(`config.yml`) the moment you change it. A game's own settings in Vita3K come before these. Everything else is in
-Vita3K's own window, under **Vita3K settings** below the games. The tab scrolls when it is higher than the window.
-
-- **Picture** holds these settings:
-    - **Renderer**: Vulkan on the BC-250. OpenGL helps only a game that fails with Vulkan.
-    - **Resolution**: a multiple of the PS Vita's 960 × 544. 2x fills a 1080p screen sharply. A higher one asks more
-      of the GPU.
-    - **Screen filter**: Bilinear is smooth, and Nearest keeps sharp pixels. Bicubic is sharper, and FXAA smooths
-      edges. FidelityFX Super Resolution works with Vulkan only.
-    - **Anisotropic filtering**
-    - **Fill the screen**: the picture stretches to the whole screen. Off, the picture keeps the PS Vita's shape,
-      with borders.
-    - **VSync**
-- **Speed** holds these settings:
-    - **High accuracy**: Vita3K draws more exactly, for a game that shows errors. It is slower.
-    - **Compile shaders in the background**: the game goes on while Vita3K compiles, with less stutter.
-    - **Refresh rate**: how often the game's screen refreshes: 60 Hz (the PS Vita's own), 120 Hz or Follow the
-      screen. Raise it only for a game that runs at 60 FPS. A game that ties its speed to the frame rate runs too fast.
-    - **Performance overlay**: the frames per second over the game.
-    - **Shader compilation message**
-- **Sound** holds these settings:
-    - **Volume**
-    - **Sound output**: SDL is Vita3K's own choice. Pick Cubeb when the sound crackles.
-    - **NGS sound**: the PS Vita's sound engine. Off, many games are silent. Turn it off for a game that hangs on it.
-- **System** holds two settings:
-    - **Confirm button**: Cross as on a PS Vita sold outside Japan, or Circle as in Japan.
-    - **Language** of the PS Vita. A game that has that language shows it.
-
-Each setting shows what Vita3K's settings file holds. While the file does not name a setting, you see Vita3K's own
-default. A value set in Vita3K that the app does not offer is shown as it is. The app writes nothing while Vita3K
-runs. Vita3K writes its settings back when it closes, over any change.
 
 ### Memory cards
 

@@ -24,7 +24,7 @@ from PyQt6.QtWidgets import (QAbstractButton, QCheckBox, QColorDialog, QComboBox
 from bc250_core import window_title
 from bc250_core.settings import restore_geometry, save_geometry
 from bc250_core.theme import GREY, STATE_COLORS
-from bc250_core.updates import UpdateChecker
+from bc250_core.updates import UpdateChecker, failure_text
 from bc250_core.widgets import AppHeader, StatusText, hint_label, same_width
 
 from . import (APP_NAME, INFO, LOGO_PATH, __version__, controller, feedback, firmware, hidraw, idle, inputs, profiles,
@@ -282,8 +282,10 @@ class MainWindow(QWidget):
 
         self.check_job = UpdateChecker(self)
         self.check_job.finished.connect(self._check_done)
+        self.check_job.failed.connect(self._check_job_failed)
         self.update_job = UpdateChecker(self)
         self.update_job.finished.connect(self._update_done)
+        self.update_job.failed.connect(self._update_job_failed)
 
         self.timer = QTimer(self, interval=INTERVAL_MS)
         self.timer.timeout.connect(self.refresh)
@@ -946,6 +948,10 @@ class MainWindow(QWidget):
         if self.check_job.start(_job(firmware.latest, self.get)):
             self.check_button.setEnabled(False)
 
+    def _check_job_failed(self, error: BaseException) -> None:
+        """check_job's job raised (in the app's log): said through _check_done's failure path."""
+        self._check_done(RuntimeError(failure_text(error)))
+
     def _check_done(self, result) -> None:
         if isinstance(result, Exception):
             self.progress_text.setText(_error(result))
@@ -1056,6 +1062,10 @@ class MainWindow(QWidget):
                   progress.total else "")
         last = progress.log[-1] if progress.log else ""
         self.progress_text.setText(" · ".join(part for part in (step, detail, last) if part))
+
+    def _update_job_failed(self, error: BaseException) -> None:
+        """update_job's job raised (in the app's log): said through _update_done's failure path."""
+        self._update_done(RuntimeError(failure_text(error)))
 
     def _update_done(self, result) -> None:
         self.updating = False

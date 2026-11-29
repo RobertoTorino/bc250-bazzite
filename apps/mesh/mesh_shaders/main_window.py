@@ -15,7 +15,7 @@ from PyQt6.QtWidgets import QApplication, QCheckBox, QDialog, QGridLayout, QHBox
 from bc250_core import SUITE_MANUAL_URL, window_title
 from bc250_core import __version__ as CORE_VERSION
 from bc250_core.settings import SettingsStore
-from bc250_core.updates import Fetch, UpdateChecker
+from bc250_core.updates import Fetch, UpdateChecker, failure_text
 from bc250_core.card import CardWindow
 from bc250_core.theme import GREEN, GREY, ORANGE, RED
 from bc250_core.widgets import ActionPill, MetricBox, Terminal, hint_label, same_width
@@ -62,6 +62,7 @@ class MainWindow(CardWindow):
         self.release: Release | None = None          # the newest DirectMesh release, once looked up
         self.update_checker = UpdateChecker(self)
         self.update_checker.finished.connect(self._release_checked)
+        self.update_checker.failed.connect(self._update_checker_failed)
         self.settings = MeshSettings(INFO, self)
         self.status = Status()
         self.action = ""
@@ -308,6 +309,10 @@ class MainWindow(CardWindow):
         fetch = self.fetch
         if self.update_checker.start(lambda: latest_release(fetch)):
             self.set_status(self.status)
+
+    def _update_checker_failed(self, error: BaseException) -> None:
+        """update_checker's job raised (in the app's log): said through _release_checked's failure path."""
+        self._release_checked(Release(error=failure_text(error).removesuffix(".")))  # the line adds its own period
 
     def _release_checked(self, release: Release) -> None:
         self.release = release

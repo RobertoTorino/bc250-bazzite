@@ -12,7 +12,8 @@ emulator. The app does these things for you:
 - It finds your games and adds them to Steam.
 
 A game then starts straight away, on the desktop or from Steam's **Big Picture Mode**. On a handheld, that is Game
-Mode. A game runs from Steam. [**Start game**](#start-game) starts the chosen one there.
+Mode. [**Start game**](#start-game) starts the chosen game directly, without Steam. [**Start in
+Steam**](#start-in-steam) starts it from Steam.
 
 The app sets RPCS3 up for that:
 
@@ -87,12 +88,12 @@ Then comes a row of six tabs:
 
 - **Your games**
 - **Start game**
+- **Start in Steam**
 - **Memory cards**
-- **Settings**
 - **View logs**
 - **Clear logs**
 
-**Start game** and **Clear logs** are buttons.
+**Start game**, **Start in Steam** and **Clear logs** are buttons.
 
 - **RPCS3**: this line says **Not installed.** or **Installed.**, and names the button to use.
     - The version box in the header shows the version installed.
@@ -218,8 +219,8 @@ RPCS3 keeps the choice in the game's own settings. That is the file RPCS3's own 
 configuration. The app changes its two lines and leaves the rest.
 
 The app writes the choice the moment you change it, while RPCS3 does not run. RPCS3 writes its own settings when it
-closes, over any change made meanwhile. Steam starts a game full screen. `bc250-rpcs3-run` without `--fullscreen`
-starts it in a window. See [From a terminal](#from-a-terminal).
+closes, over any change made meanwhile. Steam and **Start game** start a game full screen. `bc250-rpcs3-run`
+without `--fullscreen` starts it in a window. See [From a terminal](#from-a-terminal).
 
 #### Steam
 
@@ -228,7 +229,7 @@ pictures are the game's own icon and background. Its icon (`ICON0.PNG`) is the l
 the games you unchecked, and the games it no longer finds. Steam keeps these files in memory. So Steam closes for the
 change and starts again in the background.
 
-The info symbol under the list says in short what the boxes and **Start game** do. **Steam** in its text is a link.
+The info symbol under the list says in short what the boxes, **Start in Steam** and **Start game** do. **Steam** in its text is a link.
 It opens Steam's library, and Steam starts when it does not run.
 
 In Steam, each game's name starts with its system, for example **[PS3] Lumines**. So it stands apart in Steam's
@@ -270,6 +271,21 @@ question says how many double shortcuts go.
 #### Start game
 
 **Start game**, the tab beside Your games, is a button. Choose a game in the table and click it. The game starts
+directly, without Steam. The app runs `bc250-rpcs3-run` with what the game's shortcut in Steam passes. So the game
+runs full screen, as from Steam. The game need not be in Steam.
+
+- RPCS3 runs in a session of its own, with no terminal as its input.
+- The line under the tabs says **Starting…** until RPCS3 runs. It says so when RPCS3 did not start within 30 seconds.
+  The emulator log under **View logs** then says why.
+- While RPCS3 runs already, the app starts no second game.
+- The tab you were on stays open.
+
+A game started this way runs without Steam's overlay. Close it with **Share + Options**, RPCS3's own menu. See
+[Controllers](#controllers).
+
+#### Start in Steam
+
+**Start in Steam**, the tab beside Start game, is a button. Choose a game in the table and click it. The game starts
 through Steam, as its shortcut in Steam starts it.
 
 - When Steam does not run, the app starts Steam first and waits until it is up. That takes a while. Then it starts
@@ -281,45 +297,22 @@ through Steam, as its shortcut in Steam starts it.
 The app does not start a game that is not in Steam yet. The line under the tabs then says to check it and press
 **Update Steam** first.
 
-### Settings
+### Bazzite's volume for RPCS3
 
-The tab scrolls when it is higher than the window.
+Bazzite's sound settings remember a volume and a mute per application, also once the application is closed. So a
+game plays without sound while RPCS3 is muted there. It is not RPCS3's own volume.
 
-The tab holds RPCS3's settings that matter for playing. The app writes each one into RPCS3's own settings file
-(`config.yml`) the moment you change it, while RPCS3 does not run. RPCS3 reads them when a game starts. A game's own
-settings in RPCS3 come first. Those are the Screen setting, and settings made for the game in RPCS3's window. The
-tooltips say what each setting does.
-
-- **Picture**:
-    - the renderer, Vulkan on the BC-250
-    - the resolution scale. 150 % fills a 1080p screen, 300 % a 4K one. A higher scale asks more of the GPU.
-    - anisotropic filtering
-    - anti-aliasing
-    - VSync
-    - the frame limit
-    - output scaling: bilinear, nearest or AMD's FidelityFX Super Resolution
-    - **Fill the screen**, the stretch for every game without a Screen setting of its own
-- **Emulation**: the PPU and SPU decoders. The recompilers are the fast ones. The interpreters are exact and slow.
-- **Sound**: the sound output library, the volume (up to 200 %) and buffering.
-- **Messages in a game**: the trophy message and the shader compilation message.
-
-Beside the volume is **Bazzite's volume for RPCS3**. It is not RPCS3's own volume. Bazzite's sound settings remember
-a volume and a mute per application, also once the application is closed. So a game plays without sound while RPCS3
-is muted there.
-
-- The app says so in red when RPCS3 is muted or turned down to nothing.
-- **Unmute** beside it turns a muted RPCS3 on again. Bazzite keeps it on from then on.
+- The line under the tabs says so in red when RPCS3 is muted or turned down to nothing.
+- **Unmute**, in the row under the games, turns a muted RPCS3 on again. It shows only while RPCS3 is muted. Bazzite
+  keeps it on from then on.
 - To change a volume that is turned down, use the sound applet while a game plays. That is the speaker in the panel,
   under Applications.
 
-The app shows a value as it is when RPCS3 knows it and the app does not. Everything else RPCS3 can set stays in
-RPCS3's own window (**RPCS3 settings**).
+### RPCS3's settings
 
-#### RPCS3's settings
+**RPCS3 settings**, under the games, opens RPCS3's own window. You set RPCS3 there:
 
-**RPCS3 settings** opens RPCS3's own window for what the app does not set:
-
-- its other settings
+- its settings, such as the renderer, the resolution scale, the frame limit and the sound
 - its controllers beyond player 1 and 2 (**Pads**)
 - its online service (RPCN)
 
@@ -340,7 +333,7 @@ that is running ends without saving.
 RPCS3's Settings may open with a `config.yml` that another build of RPCS3 wrote. RPCS3 then asks **Remove obsolete
 settings?**, because the two builds know different settings. That happened on the board after RPCS3 updated itself
 in its own window. With its update check off, it no longer does. Answer **Yes** to let RPCS3 tidy its file for the
-build that runs. The app's settings are not in it.
+build that runs.
 
 ### Memory cards
 
@@ -489,6 +482,8 @@ settings](#rpcs3s-settings). A game started from Steam never asks.
 The Steam shortcuts start `bc250-rpcs3-run`, which starts RPCS3. Two things change because Steam is the one that
 starts it.
 
+**Start game** starts `bc250-rpcs3-run` too, but not through Steam. Neither change applies to a game started that way.
+
 ### Controllers
 
 When Steam starts a game, it tells the game's controller library (SDL) to ignore the controllers Steam handles
@@ -556,7 +551,7 @@ through X11 already.
 | RPCS3 | `~/.local/share/bc250-rpcs3-manager/emulator` |
 | RPCS3's firmware, saves, settings, installed games | `~/.config/rpcs3` (RPCS3's own folder) |
 | RPCS3's play time per game | `~/.config/rpcs3/GuiConfigs/persistent_settings.dat`, RPCS3's own |
-| RPCS3's settings (the Settings tab) | `~/.config/rpcs3/config.yml`, RPCS3's own |
+| RPCS3's settings (**RPCS3 settings**) | `~/.config/rpcs3/config.yml`, RPCS3's own |
 | RPCS3's GUI settings for the welcome dialog, the exit question, the update check and the style | `~/.config/rpcs3/GuiConfigs/CurrentSettings.ini`, RPCS3's own |
 | Player 1 and 2 on your controllers | `~/.config/rpcs3/input_configs/global/Default.yml`, RPCS3's own |
 | Each game's screen setting | `~/.config/rpcs3/custom_configs/config_<Id>.yml`, RPCS3's own |

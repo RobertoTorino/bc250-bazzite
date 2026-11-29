@@ -62,12 +62,13 @@ Then comes a row of six tabs:
 
 - **Your games**
 - **Start game**
+- **Start in Steam**
 - **Memory cards**
-- **Settings**
 - **View logs**
 - **Clear logs**
 
-**Start game** and **Clear logs** are buttons.
+**Start game**, **Start in Steam** and **Clear logs** are buttons. PPSSPP's own window holds its settings. Open it
+with **PPSSPP settings** under the games.
 
 The two state lines say this:
 
@@ -119,8 +120,8 @@ those games to `~/Games/PSP`.
 ### Your games
 
 The table lists every game found. For each game it shows the title and the ID, such as ULUS… or UCES…. Both come
-from the `PARAM.SFO` inside the image. The table also shows the game's kind and its file. There are two kinds of
-games:
+from the `PARAM.SFO` inside the image. The table also shows the game's kind, its file and its
+[screen setting](#screen-setting). There are two kinds of games:
 
 - **Disc images** in the game folders. The app reads an ISO or CSO for its title, ID and pictures. A **CHD** is
   listed under its file name. The app does not look into this MAME archive format. So Steam gets no pictures from a
@@ -138,8 +139,9 @@ marked**. **Cancel** deletes nothing. The saves on the memory stick stay.
 The app will not delete some games. One is a game at the top of a drive. Another is a game in a folder that holds
 another game. The line under the tabs says so. Delete such a game by hand.
 
-**PPSSPP settings**, under the games, opens PPSSPP's own window. It has PPSSPP's other settings, its controller
-settings and its game list. A game runs from Steam. [**Start game**](#start-game) starts the chosen game there.
+**PPSSPP settings**, under the games, opens PPSSPP's own window. It has PPSSPP's settings, its controller settings
+and its game list. [**Start game**](#start-game) starts the chosen game directly. [**Start in
+Steam**](#start-in-steam) starts it through Steam.
 
 **Exit PPSSPP**, the first button under the games, closes PPSSPP from the app. Use it when the line under the tabs asks
 you to close PPSSPP first. The button is on only while PPSSPP runs. A click ends PPSSPP at once, with no question. A
@@ -156,7 +158,8 @@ game gets its own pictures from inside the image:
 The app takes out the games you unchecked and the games it no longer finds. Steam keeps these files in memory. So
 Steam closes for the change and starts again in the background.
 
-The info symbol under the list says in short what the boxes and **Start game** do. **Steam** in its text is a link.
+The info symbol under the list says in short what the boxes, the two start tabs and **Screen setting** do.
+**Steam** in its text is a link.
 It opens Steam's library, and Steam starts when it does not run.
 
 In Steam each game's name starts with its system, for example **[PSP] Lumines**. So it stands apart in Steam's
@@ -193,9 +196,34 @@ game and says how often it is there. The tooltip of its **In Steam** box says th
 for it. It leaves one shortcut of each game, with the latest play time, and takes the others out. Its question says
 how many double shortcuts go.
 
+#### Screen setting
+
+The **Screen setting** column sets how each game fills the screen:
+
+- **Original** shows the PSP's picture in its own shape. This is PPSSPP's default.
+- **Fill screen** stretches the picture to fill the window.
+
+The app keeps the choice in the game's own settings in PPSSPP. That is the file `<ID>_ppsspp.ini` beside
+`ppsspp.ini`, for example `ULUS10041_ppsspp.ini`. A game without its own file starts with PPSSPP's own setting.
+The column then shows that setting.
+
+PPSSPP's own settings for a game also live in that file. A game's file holds a copy of your controller mapping and
+your post-processing shaders. PPSSPP needs that copy, or it uses its own mapping for the game. The app makes the copy
+when it makes the file. A later change to these in PPSSPP's main settings does not reach the game's file.
+
+A game without a disc ID has no box to change. That can be a CHD or a homebrew game. The app writes nothing while
+PPSSPP runs.
+
 #### Start game
 
 The tab beside Your games, **Start game**, is a button. Choose a game in the table and click it. The game starts
+directly in PPSSPP, without Steam. PPSSPP opens full screen, as from the game's shortcut in Steam. The game need not
+be in Steam. The line under the tabs says **Starting…** until PPSSPP runs. While PPSSPP already runs, the app starts
+no second game.
+
+#### Start in Steam
+
+The tab beside Start game, **Start in Steam**, is a button. Choose a game in the table and click it. The game starts
 through Steam, as its shortcut in Steam starts it.
 
 When Steam does not run, the app starts Steam first and waits until it is up. That takes a while. Then the app
@@ -204,34 +232,6 @@ the game. While PPSSPP already runs, the app starts no second game. The tab you 
 
 The app does not start a game that is not in Steam yet. The line under the tabs then says to check it and press
 **Update Steam** first.
-
-### Settings
-
-This tab holds PPSSPP's settings that matter for playing. The app writes each one into PPSSPP's own settings file
-the moment you change it. Everything else is in PPSSPP's own window, under **PPSSPP settings** below the games. The
-tab scrolls when it is higher than the window.
-
-- **Picture** holds these settings:
-    - **Renderer**: Vulkan is PPSSPP's own choice on the BC-250. Pick OpenGL when a game shows faults.
-    - **Internal resolution**: Automatic follows the screen. 3x fills a 1080p screen sharply, 6x a 4K one. A
-      higher one asks more of the GPU.
-    - **Stretch to the screen**
-    - **Integer scaling**
-    - **Texture filtering**: Nearest keeps pixel art sharp.
-    - **Anisotropic filtering**
-    - **VSync**
-- **Game** holds **Frame skipping** and **Cheats**. Frame skipping leaves frames out to keep a slow game at full
-  speed. Cheats turns on the cheats in PPSSPP's cheats folder.
-- **Sound** holds the **Volume**.
-- **Controller** holds two settings:
-    - **Stick dead zone**: how far a stick moves before the game sees it. This helps with a stick that drifts.
-    - **Stick sensitivity**: how far the PSP's stick goes for the stick's travel. PPSSPP's 1.10 reaches the edge
-      a little sooner.
-- **On screen** holds **Show FPS** and **Show speed**. They show in a corner of the picture.
-
-Each setting shows what PPSSPP's settings file holds. While the file does not name a setting, you see PPSSPP's own
-default. A value set in PPSSPP that the app does not offer is shown as it is. The app writes nothing while PPSSPP
-runs. PPSSPP writes its settings back when it closes, over any change.
 
 ### Memory cards
 
@@ -345,8 +345,9 @@ The app turns off PPSSPP's own notice of a new release, as described below. On L
 ## How it works
 
 The Steam shortcuts start `bc250-ppsspp-run`, which starts PPSSPP. Two things change when Steam is the one that
-starts it. Started from outside Steam, PPSSPP runs as it is. That is the case with **PPSSPP settings** or with
-`bc250-ppsspp-run` in a terminal.
+starts it. Started from outside Steam, PPSSPP runs as it is. That is the case with **Start game**, with **PPSSPP
+settings** and with `bc250-ppsspp-run` in a terminal. **Start game** runs the wrapper in a session of its own
+(`systemd-run --user --scope`), with nothing as its input.
 
 Once PPSSPP is installed, the app turns off PPSSPP's notice of a newer release. It does so each time the window
 opens, while PPSSPP does not run. The setting is in `PSP/SYSTEM/ppsspp.ini` on PPSSPP's memory stick. A newer PPSSPP

@@ -27,7 +27,7 @@ check "no sudo used" "! grep -q 'sudo called' $T/log1 && [ -z \"\$(ls -A $T/opt)
 check "app copied" "[ -f $A/pcsx2_manager/main_window.py ] && [ -f $A/images/$APP.webp ] && [ -f $A/images/$APP-128.png ]"
 check "core bundled from checkout" "[ -f $A/bc250_core/steam.py ]"
 check "memory card code copied" "[ -f $A/pcsx2_manager/memcard_page.py ] && [ -f $A/pcsx2_manager/mymc/save/lzari.py ]"
-check "settings tab and core's log copied" "[ -f $A/pcsx2_manager/settings_page.py ] && [ -f $A/bc250_core/applog.py ]"
+check "memory cards tab and core's log copied" "[ -f $A/pcsx2_manager/memcard_page.py ] && [ -f $A/bc250_core/applog.py ]"
 check "no tests or caches copied" "[ ! -d $A/tests ] && ! find $A -name __pycache__ | grep -q ."
 check "shared venv and its user marker" "[ -x $D/bc250-bazzite-suite/venv/bin/python ] && [ -f $D/bc250-bazzite-suite/venv-users/$APP ]"
 check "launcher uses shared venv" "grep -qF 'bc250-bazzite-suite/venv/bin/python\" -m pcsx2_manager' $HOME/.local/bin/$APP"

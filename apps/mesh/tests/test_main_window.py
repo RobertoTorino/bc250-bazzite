@@ -4,6 +4,9 @@ enables, the commands its buttons run and the switches in the launch options."""
 
 from __future__ import annotations
 
+import sys
+import time
+
 import pytest
 from PyQt6.QtWidgets import QApplication, QDialog, QMessageBox
 
@@ -194,6 +197,26 @@ def test_a_failed_check_says_so(qapp, board, monkeypatch):
     w = checked(qapp, board, monkeypatch, urllib.error.URLError("Name or service not known"))
     assert "Could not look for a newer DirectMesh release: no connection (Name or service not known)." in \
         w.build_state.text()
+    w.close()
+
+
+def test_an_unexpected_error_in_the_check_is_shown(qapp, board, monkeypatch):
+    for key, value in board.env.items():
+        monkeypatch.setenv(key, value)
+
+    def broken(url: str):
+        raise RuntimeError("no answer")
+    monkeypatch.setattr(sys, "excepthook", lambda *exc: None)      # the app's log takes it: not in a test
+    w = MainWindow(SCRIPT, check_updates=False, fetch=broken)
+    w.check_for_updates()
+    assert "Looking for a newer DirectMesh release" in w.build_state.text()
+    deadline = time.monotonic() + 10
+    while w.update_checker.running and time.monotonic() < deadline:
+        qapp.processEvents()
+        time.sleep(0.01)
+    qapp.processEvents()
+    assert ("Could not look for a newer DirectMesh release: It stopped on an error: no answer. The app&#x27;s log has "
+            "the details. <a href='#check'>Check again</a>") in w.build_state.text()
     w.close()
 
 
