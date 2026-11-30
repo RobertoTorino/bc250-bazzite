@@ -1,3 +1,7 @@
+Changelog: 30-11-2026 15:27:40
+
+Release 31.0.2. Pins bc250-check-v5.0.2, bc250-quickfix-v1.15.1, bc250-gpu-v0.9.2, bc250-upscaler-v6.0.1, bc250-compute-v2.4.2, bc250-cores-v3.0.2, bc250-acpi-v0.7.2, bc250-overlay-v5.0.1, bc250-bios-v4.13.1, bc250-ace-v4.13.1, bc250-mesh-v4.14.1, bc250-vram-v6.0.2, bc250-fan-v4.13.2, bc250-cec-v4.13.1, bc250-sftp-v5.0.1, bc250-turing-v2.13.1, bc250-webcam-v2.13.1, bc250-controller-v2.13.1, bc250-ssd-v4.0.1, bc250-btpair-v2.13.1, bc250-password-v1.12.1.
+
 Changelog: 30-11-2026 15:24:56
 
 Release 31.0.2.
