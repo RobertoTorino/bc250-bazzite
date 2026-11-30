@@ -204,6 +204,7 @@ def test_other_board_disables_the_actions(qapp, sys_root, proc_root):
     w = make(qapp, sys_root, proc_root, Board())
     assert not w.apply_button.isEnabled() and not w.read_button.isEnabled()
     assert "not a BC-250" in w.block_reason.text()
+    assert w.block_reason.text().endswith("Its board name is 'Other Board'.")   # plain text: the quotes as they are
     w.close()
 
 

@@ -1,3 +1,12 @@
+Changelog: 30-11-2026 20:39:06
+
+Fixed. The reason and note lines under the split, the GTT limit and the swap layout show an apostrophe or a quote
+as it is. They showed its HTML code, such as &#x27;.
+
+Changelog: 30-11-2026 19:51:48
+
+Fixed. The five boxes at the top sit side by side from the left instead of spread over the width.
+
 Changelog: 30-11-2026 15:27:40
 
 Release 6.0.2.

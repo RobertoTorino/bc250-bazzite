@@ -146,6 +146,7 @@ class MainWindow(QMainWindow):
         boxes = [self.vram_box, self.ttm_box, self.swap_box, self.record_box, self.round_box]
         for box in boxes:
             header.add_second(box)
+        header.second_row.addStretch(1)                 # the boxes side by side, not spread
         same_width(boxes)
         # Under Advanced: the GTT and the RAM, beside vm.swappiness.
         self.gtt_box = MetricBox("GTT (RAM the GPU borrows)", BLUE)
@@ -607,7 +608,7 @@ class MainWindow(QMainWindow):
                 current = f"{system.mib_text(m.vram_mib)} split" if m.vram_mib else "Unknown split"
                 kind = "ok" if m.vram_mib == RECOMMENDED_MB else "info" if m.vram_mib else "neutral"
                 self.badge.set_status(current, kind)
-            self.split_note.setText(escape(outcome))
+            self.split_note.setText(escape(outcome, quote=False))
         self.split_note.setVisible(bool(self.split_note.text()))
         target = pending or m.vram_mib
         if target in SPLITS:
@@ -615,7 +616,7 @@ class MainWindow(QMainWindow):
 
         problem = cmos.board_problem(self.sys_root)
         self.block_problem = problem
-        self.block_reason.setText(escape(problem))
+        self.block_reason.setText(escape(problem, quote=False))
         self.block_reason.setVisible(bool(problem))
         self.read_button.setEnabled(not problem)
         previous = self.settings.get("previous_mb")
@@ -645,8 +646,8 @@ class MainWindow(QMainWindow):
         m, nxt = self.memory, self.next_boot
         waiting = ""
         if nxt.error:
-            self.ttm_note.setText(escape(self.settings.get("ttm_outcome")))
-            self.ttm_reason.setText(escape(nxt.error))
+            self.ttm_note.setText(escape(self.settings.get("ttm_outcome"), quote=False))
+            self.ttm_reason.setText(escape(nxt.error, quote=False))
         else:
             if self.ttm_combo.findData(nxt.pages) < 0:
                 self.ttm_combo.addItem(f"{system.mib_text(kargs.mib(nxt.pages))}, as set now", nxt.pages)
@@ -654,11 +655,11 @@ class MainWindow(QMainWindow):
             if nxt.pages != m.ttm_cmdline_pages:
                 waiting = (f"The {ttm_label(nxt.pages)} is in the next boot's kernel arguments. Restart the board "
                            "to use it. The app does not restart the board by itself.")
-                self.ttm_note.setText(f"<b>{escape(waiting)}</b>")
+                self.ttm_note.setText(f"<b>{escape(waiting, quote=False)}</b>")
                 self.ttm_box.caption.setText(f"next boot {system.mib_text(kargs.mib(nxt.pages))}" if nxt.pages
                                              else "next boot: default")
             else:
-                self.ttm_note.setText(escape(self.settings.get("ttm_outcome")))
+                self.ttm_note.setText(escape(self.settings.get("ttm_outcome"), quote=False))
             self.ttm_reason.setText("")
         self.ttm_note.setVisible(bool(self.ttm_note.text()))
         self.ttm_reason.setVisible(bool(self.ttm_reason.text()))
@@ -727,7 +728,7 @@ class MainWindow(QMainWindow):
         if picked.layout == swap.ZSWAP_FILE:
             problem = swap.file_problem(picked.file_mib, self.var_root, self.proc_root)
         self.swap_button.setEnabled(not problem and picked != self.swap_setup)
-        self.swap_reason.setText(escape(problem))
+        self.swap_reason.setText(escape(problem, quote=False))
         self.swap_reason.setVisible(bool(problem))
 
     def refresh_swap(self) -> str:
@@ -741,7 +742,7 @@ class MainWindow(QMainWindow):
         waiting = ""
         if self.settings.get("pending_swap"):
             waiting = "The swap layout is written. Restart the board to use it."
-            self.swap_note.setText(f"<b>{escape(waiting)}</b>")
+            self.swap_note.setText(f"<b>{escape(waiting, quote=False)}</b>")
         else:
             self.swap_note.setText(escape(self.settings.get("swap_outcome"), quote=False))
         self.swap_note.setVisible(bool(self.swap_note.text()))
