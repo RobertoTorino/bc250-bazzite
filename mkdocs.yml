@@ -73,6 +73,8 @@ nav:
           - BC-250 GPU Manager: apps/gpu.md
           - BC-250 Memory Manager: apps/vram.md
           - BC-250 Persistent ACPI: apps/acpi.md
+          - BC-250 SSD Check: apps/ssd.md
+          - BC-250 System Overlay: apps/overlay.md
       - Graphics:
           - BC-250 ACE Queues: apps/ace.md
           - BC-250 Mesh Shaders: apps/mesh.md
@@ -96,8 +98,6 @@ nav:
           - BC-250 Password Generator: apps/password.md
           - BC-250 Quickfix: apps/quickfix.md
           - BC-250 SFTP Tools: apps/sftp.md
-          - BC-250 SSD Check: apps/ssd.md
-          - BC-250 System Overlay: apps/overlay.md
           - BC-250 Turing Screen: apps/turing.md
           - BC-250 Webcam: apps/webcam.md
   - Development:

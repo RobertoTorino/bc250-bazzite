@@ -16,6 +16,7 @@ shows Bazzite's update state and every update of the machine:
 - Rust
 - the development venv
 - Prime95's mprime
+- Xtreme Download Manager
 
 **Fix** installs what is missing, outdated or newer. It shows every command first and asks. An hourly notification
 tells you when something needs you. Nexus Dependencies is a development app. It runs from the checkout it lives in and has no

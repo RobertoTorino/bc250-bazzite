@@ -1,3 +1,8 @@
+Changelog: 30-11-2026 14:36:14
+
+Fixed. The portal stills in images/shots/ show the new Sustainable, Graphics and Utilities icons.
+The Utilities line in copy.md no longer names the SSD, as SSD Check moved to Sustainable.
+
 Changelog: 28-11-2026 17:45:22
 
 Fixed. The shadPS4 Manager line in copy.md says that the app sets up shadPS4's newest nightly build. It said a tested release. The PCSX2 Manager line says a tested nightly build instead of a tested release. Both now match the apps' wiki chapters. The next Publish puts them on the website.

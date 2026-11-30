@@ -362,6 +362,7 @@ On top, it shows whether a Bazzite update waits for you. It also shows every upd
 - Rust
 - the development venv
 - Prime95's mprime, when it is in `~/mprime`
+- Xtreme Download Manager, when it is in `~/.local/opt/xdm-app`
 
 It runs from the checkout, like every development app. Its catalog of the suite is
 `dev/deps/nexus_deps/catalogs/bc250-bazzite.toml`. The catalog lists the programs that the portal, the apps and
@@ -406,6 +407,12 @@ installed → new.
 | Rust | `rustup check` (the toolchains and rustup) | `rustup update` |
 | Python venv (.venv-linux) | `pip list --outdated` and a dry run of `requirements-dev.txt` | `pip install --upgrade` of the outdated packages within `requirements-dev.txt` |
 | Prime95 (mprime), when it is in `~/mprime` | mersenne.org's download page, against `~/mprime/.release` | Board Test's `install-requirements.sh --mprime` |
+| Xtreme Download Manager, when it is in `~/.local/opt/xdm-app` | GitHub's latest release of `subhra74/xdm`, against the version in `lib/app/xdm-app.cfg` | `xdm_update.sh`: the release's Linux x64 archive, checked against GitHub's SHA-256, in place of the folder |
+
+Xtreme Download Manager (XDM) is no package. Its Linux release is one folder. Unpack the whole folder into
+`~/.local/opt/xdm-app` and link `~/.local/bin/xdm-app` to its `bin/xdm-app`. The card shows up when that folder is
+there. Quit XDM before **Update**, from its tray icon too. Update stops while XDM runs. XDM keeps its settings in
+`~/.local/share/xdm-app`, which Update leaves alone.
 
 **Update** on a card asks first with its command. Then it runs the command in a window with its output. **Fix**
 runs every card's command, with the packages' and tools' fixes. A source whose tool is missing has no card. A card

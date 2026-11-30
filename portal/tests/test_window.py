@@ -182,10 +182,10 @@ def test_a_tile_opens_only_an_installed_program(qapp, home, settings_dir, tmp_pa
 def test_icon_is_greyed_until_installed(window, home):
     tile = window.big.tiles["overlay"]
     grey = tile.pixmap.cacheKey()
-    assert grey == window.big.art("utilities", "overlay", False).cacheKey()
+    assert grey == window.big.art("sustainable", "overlay", False).cacheKey()
     (home / ".local" / "bin" / "bc250-system-overlay").write_text("#!/bin/sh\n")
     window.refresh()
-    assert tile.pixmap.cacheKey() == window.big.art("utilities", "overlay", True).cacheKey() != grey
+    assert tile.pixmap.cacheKey() == window.big.art("sustainable", "overlay", True).cacheKey() != grey
 
 
 def test_board_warning_under_the_icon(window, home):

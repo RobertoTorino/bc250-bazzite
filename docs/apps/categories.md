@@ -29,10 +29,10 @@ name.
 
 | Icon | Category | What it stands for |
 |---|---|---|
-| ![](../assets/categories/sustainable.webp){ .app-icon } | **Sustainable** | The board itself: test it, tune it, unlock it, cool it, and keep it running well for a long time. Most of these apps change how the board runs. |
+| ![](../assets/categories/sustainable.webp){ .app-icon } | **Sustainable** | The board itself: test it, watch it, tune it, unlock it, cool it, and keep it running well for a long time. Most of these apps change how the board runs. They also include an overlay and an SSD check. |
 | ![](../assets/categories/graphics.webp){ .app-icon } | **Graphics** | Upscaling, async compute and mesh shaders for games on the board's GPU. |
 | ![](../assets/categories/gaming.webp){ .app-icon } | **Gaming** | Apps for playing games. They include the emulators, Remote Play with your console and PlayStation trivia. |
-| ![](../assets/categories/utilities.webp){ .app-icon } | **Utilities** | Handy tools around the board. They include an overlay, a USB stats screen and the PS5 HD Camera as a webcam. Others cover the DualSense's firmware, the BIOS settings, the TV over HDMI-CEC and file transfer. They also include an SSD check, Bluetooth pairing at boot, small quickfixes and a password generator. |
+| ![](../assets/categories/utilities.webp){ .app-icon } | **Utilities** | Handy tools around the board. They include a USB stats screen and the PS5 HD Camera as a webcam. Others cover the DualSense's firmware, the BIOS settings, the TV over HDMI-CEC and file transfer. They also include Bluetooth pairing at boot, small quickfixes and a password generator. |
 
 ## Apps by category
 
@@ -47,6 +47,8 @@ Every app with its icon and its category.
 | ![](../assets/apps/acpi.webp){ .app-icon } [BC-250 Persistent ACPI](acpi.md) | Sustainable |
 | ![](../assets/apps/vram.webp){ .app-icon } [BC-250 Memory Manager](vram.md) | Sustainable |
 | ![](../assets/apps/fan.webp){ .app-icon } [BC-250 Fan Control](fan.md) | Sustainable |
+| ![](../assets/apps/ssd.webp){ .app-icon } [BC-250 SSD Check](ssd.md) | Sustainable |
+| ![](../assets/apps/overlay.webp){ .app-icon } [BC-250 System Overlay](overlay.md) | Sustainable |
 | ![](../assets/apps/upscaler.webp){ .app-icon } [BC-250 Upscaler Manager](upscaler.md) | Graphics |
 | ![](../assets/apps/ace.webp){ .app-icon } [BC-250 ACE Queues](ace.md) | Graphics |
 | ![](../assets/apps/mesh.webp){ .app-icon } [BC-250 Mesh Shaders](mesh.md) | Graphics |
@@ -60,14 +62,12 @@ Every app with its icon and its category.
 | ![](../assets/apps/xenia.webp){ .app-icon } [BC-250 Xenia Manager](xenia.md) | Gaming |
 | ![](../assets/apps/datstation.webp){ .app-icon } [Bazzite DatStation](datstation.md) | Gaming |
 | ![](../assets/apps/kytyps5.webp){ .app-icon } [BC-250 KytyPS5 Manager](kytyps5.md) | Gaming |
-| ![](../assets/apps/overlay.webp){ .app-icon } [BC-250 System Overlay](overlay.md) | Utilities |
 | ![](../assets/apps/turing.webp){ .app-icon } [BC-250 Turing Screen](turing.md) | Utilities |
 | ![](../assets/apps/webcam.webp){ .app-icon } [BC-250 Webcam](webcam.md) | Utilities |
 | ![](../assets/apps/controller.webp){ .app-icon } [BC-250 Controller](controller.md) | Utilities |
 | ![](../assets/apps/bios.webp){ .app-icon } [BC-250 BIOS Reader](bios.md) | Utilities |
 | ![](../assets/apps/cec.webp){ .app-icon } [BC-250 CEC Manager](cec.md) | Utilities |
 | ![](../assets/apps/sftp.webp){ .app-icon } [BC-250 SFTP Tools](sftp.md) | Utilities |
-| ![](../assets/apps/ssd.webp){ .app-icon } [BC-250 SSD Check](ssd.md) | Utilities |
 | ![](../assets/apps/btpair.webp){ .app-icon } [BC-250 Bluetooth Pairing](btpair.md) | Utilities |
 | ![](../assets/apps/quickfix.webp){ .app-icon } [BC-250 Quickfix](quickfix.md) | Utilities |
 | ![](../assets/apps/password.webp){ .app-icon } [BC-250 Password Generator](password.md) | Utilities |

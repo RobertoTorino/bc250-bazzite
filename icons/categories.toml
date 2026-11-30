@@ -46,7 +46,7 @@ icons = ["apps/acpi/images/bc250-persistent-acpi"]
 tile = "portal/images/apps/acpi.webp"
 
 [overlay]
-category = "utilities"
+category = "sustainable"
 icons = ["apps/overlay/images/bc250-system-overlay"]
 tile = "portal/images/apps/overlay.webp"
 
@@ -146,7 +146,7 @@ icons = ["apps/vita3k/images/bc250-vita3k-manager"]
 tile = "portal/images/apps/vita3k.webp"
 
 [ssd]
-category = "utilities"
+category = "sustainable"
 icons = ["apps/ssd/images/bc250-ssd-check"]
 tile = "portal/images/apps/ssd.webp"
 
