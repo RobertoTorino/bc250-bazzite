@@ -488,8 +488,8 @@ launch = [["Open", "~/.local/bin/bc250-ssd-check"]]
 [apps.btpair]
 name = "BC-250 Bluetooth Pairing"
 summary = "Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed."
-tag = "bc250-btpair-v2.13.1"
-sha256 = "a77ea3577e20d64437787f9d14ae3f9a3c59d4ad521a467d6e939e9831de9e58"
+tag = "bc250-btpair-v2.13.2"
+sha256 = ""
 required = false
 changes_board = false
 category = "system"
@@ -501,8 +501,8 @@ launch = [["Open", "~/.local/bin/bc250-bluetooth-pairing"]]
 [apps.quickfix]
 name = "BC-250 Quickfix"
 summary = "Small quickfixes for one job each. They cover Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU and the CPU mitigations. Always installed."
-tag = "bc250-quickfix-v1.15.1"
-sha256 = "cc8d3bacec2ff834c195547c1b4886e35f423fa6119027b38e69a9ad54a5a4c3"
+tag = "bc250-quickfix-v1.15.2"
+sha256 = ""
 required = true
 changes_board = false
 category = "system"
@@ -627,8 +627,8 @@ are back from the next boot. Both need a restart, which the quickfix advises and
 [apps.password]
 name = "BC-250 Password Generator"
 summary = "Makes a random password of 8 or 15 characters, with a capital letter, a small letter, a number and a special character. It keeps the password nowhere."
-tag = "bc250-password-v1.12.1"
-sha256 = "18bb0bfed5c2fea88f2f3a48e8b432e7f4126572780e4690711ddab681a70f33"
+tag = "bc250-password-v1.12.2"
+sha256 = ""
 required = false
 changes_board = false
 category = "system"
