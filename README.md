@@ -61,13 +61,7 @@ This list follows the portal's categories.
 
 **System**: handy tools around the board.
 
-- <img src="portal/images/apps/turing.webp" width="20" height="20" alt=""/> **[BC-250 Turing Screen](apps/turing)**: CPU, GPU, memory, fan and temperatures on a Turzx USB IPS screen (Turing Smart Screen 3.5"). It also shows the time, the date and the weather, in your own theme and colors.
-- <img src="portal/images/apps/webcam.webp" width="20" height="20" alt=""/> **[BC-250 Webcam](apps/webcam)**: The PS5 HD Camera (CFI-ZEY1) as a webcam. It loads the camera's firmware at every plug-in. It shows the picture of one camera, or of two side by side.
-- <img src="portal/images/apps/controller.webp" width="20" height="20" alt=""/> **[BC-250 Controller](apps/controller)**: The DualSense and DualSense Edge. It shows the battery and installs firmware updates from the official server over USB. It also handles the Edge's profiles, with a backup.
 - <img src="portal/images/apps/bios.webp" width="20" height="20" alt=""/> **[BC-250 BIOS Reader](apps/bios)**: The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only.
-- <img src="portal/images/apps/cec.webp" width="20" height="20" alt=""/> **[BC-250 CEC Manager](apps/cec)**: Turn the TV on and off with the board, switch its input and use its remote, over HDMI-CEC.
-- <img src="portal/images/apps/sftp.webp" width="20" height="20" alt=""/> **[BC-250 SFTP Tools](apps/sftp)**: Move files between computers over SFTP, and manage the SSH server of a Bazzite host.
-- <img src="portal/images/apps/btpair.webp" width="20" height="20" alt=""/> **[BC-250 Bluetooth Pairing](apps/btpair)**: Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed.
 - <img src="portal/images/apps/quickfix.webp" width="20" height="20" alt=""/> **[BC-250 Quickfix](apps/quickfix)**: Small quickfixes for one job each. Always installed. The quickfixes cover these:
   - Board Test's optional tools
   - MangoHud's config
@@ -78,7 +72,16 @@ This list follows the portal's categories.
   - the journal
   - the IOMMU
   - the CPU mitigations
-- <img src="portal/images/apps/password.webp" width="20" height="20" alt=""/> **[BC-250 Password Generator](apps/password)**: Makes a random password of 8 or 15 characters and keeps it nowhere. The password has a capital letter, a small letter, a number and a special character.
+
+**Management**: managing what goes with the board.
+
+- <img src="portal/images/apps/turing.webp" width="20" height="20" alt=""/> **[BC-250 Screen Manager](apps/turing)**: CPU, GPU, memory, fan and temperatures on a Turzx USB IPS screen (Turing Smart Screen 3.5"). It also shows the time, the date and the weather, in your own theme and colors.
+- <img src="portal/images/apps/webcam.webp" width="20" height="20" alt=""/> **[BC-250 Webcam Manager](apps/webcam)**: The PS5 HD Camera (CFI-ZEY1) as a webcam. It loads the camera's firmware at every plug-in. It shows the picture of one camera, or of two side by side.
+- <img src="portal/images/apps/controller.webp" width="20" height="20" alt=""/> **[BC-250 Controller Manager](apps/controller)**: The DualSense and DualSense Edge. It shows the battery and installs firmware updates from the official server over USB. It also handles the Edge's profiles, with a backup.
+- <img src="portal/images/apps/cec.webp" width="20" height="20" alt=""/> **[BC-250 CEC Manager](apps/cec)**: Turn the TV on and off with the board, switch its input and use its remote, over HDMI-CEC.
+- <img src="portal/images/apps/sftp.webp" width="20" height="20" alt=""/> **[BC-250 SFTP Manager](apps/sftp)**: Move files between computers over SFTP, and manage the SSH server of a Bazzite host.
+- <img src="portal/images/apps/btpair.webp" width="20" height="20" alt=""/> **[BC-250 Bluetooth Manager](apps/btpair)**: Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed.
+- <img src="portal/images/apps/password.webp" width="20" height="20" alt=""/> **[BC-250 Password Manager](apps/password)**: Makes a random password of 8 or 15 characters and keeps it nowhere. The password has a capital letter, a small letter, a number and a special character.
 
 **Gaming**: apps for playing.
 

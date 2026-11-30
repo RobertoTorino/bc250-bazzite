@@ -1,3 +1,9 @@
+Changelog: 30-11-2026 23:23:48
+
+Fixed. The app is called BC-250 Bluetooth Manager now, before BC-250 Bluetooth Pairing. The window, the menu entry,
+the services' descriptions and the wiki use that name. The app key btpair, its folder, file names and settings stay.
+The app is in the new Management category and has its icon.
+
 Changelog: 30-11-2026 22:27:59
 
 Release 2.13.2.

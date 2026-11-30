@@ -2,7 +2,7 @@
 """SFTP tools for the BC-250: browse and transfer files over SFTP, and manage the OpenSSH server (sshd) of a
 Bazzite host from another computer."""
 
-APP_NAME = "BC-250 SFTP Tools"
+APP_NAME = "BC-250 SFTP Manager"
 APP_ID = "bc250-sftp-tools"
 __version__ = "5.0.1"
 

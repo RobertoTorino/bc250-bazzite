@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed."""
 
-APP_NAME = "BC-250 Bluetooth Pairing"
+APP_NAME = "BC-250 Bluetooth Manager"
 APP_ID = "bc250-bluetooth-pairing"
 __version__ = "2.13.2"
 

@@ -5,16 +5,16 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 ![Platform: BC-250 · Bazzite](https://img.shields.io/badge/platform-BC--250%20%C2%B7%20Bazzite-8b4fd8)
 
-# BC-250 Controller
+# BC-250 Controller Manager
 
-BC-250 Controller is for the **DualSense** and **DualSense Edge** controllers on **Bazzite**. The window shows the
+BC-250 Controller Manager is for the **DualSense** and **DualSense Edge** controllers on **Bazzite**. The window shows the
 controller's connection, battery and firmware. It updates the firmware from the official update server over a USB
 cable. Officially, you get that update only on a PS5 and in an app for Windows. The window also shows the DualSense
 Edge's four profiles, creates and edits them, and keeps a backup of them. A small service switches a controller on
 Bluetooth off when you do not use it, as a PS5 does. Linux's own driver keeps driving the controller. The app needs no
 root.
 
-How to install and use it: [BC-250 Controller in the wiki](https://robertotorino.github.io/bc250-bazzite/apps/controller/).
+How to install and use it: [BC-250 Controller Manager in the wiki](https://robertotorino.github.io/bc250-bazzite/apps/controller/).
 
 ## License
 

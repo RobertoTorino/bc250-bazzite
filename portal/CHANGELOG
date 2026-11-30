@@ -1,3 +1,15 @@
+Changelog: 01-12-2026 00:35:44
+
+Release 32.1.0.
+
+Changelog: 30-11-2026 23:23:48
+
+Added. A Management tab follows System, with the category key management and the picture
+images/categories/management.webp. CEC Manager, SFTP Manager, Screen Manager, Webcam Manager, Controller Manager,
+Bluetooth Manager and Password Manager moved there. Six apps have their new names in apps.toml, and SFTP Manager's tile
+says SFTP Manager. The System tab's hints name its BIOS settings and quickfixes. They no longer name the overlay and
+the SSD check, which are on Sustainable.
+
 Changelog: 30-11-2026 22:27:59
 
 Release 32.0.0. Pins bc250-quickfix-v1.15.2, bc250-btpair-v2.13.2, bc250-password-v1.12.2.

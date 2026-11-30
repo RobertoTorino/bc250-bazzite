@@ -5,7 +5,7 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 ![Platform: BC-250 · Bazzite](https://img.shields.io/badge/platform-BC--250%20%C2%B7%20Bazzite-8b4fd8)
 
-# BC-250 Bluetooth Pairing
+# BC-250 Bluetooth Manager
 
 Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed.
 
@@ -13,7 +13,7 @@ After every boot a small system service searches for the devices you listed. It 
 the login screen. The app can also show PlayStation controller batteries in the Bluetooth icon. And it can have Plasma
 switch Bluetooth on at every login.
 
-How to install and use it: [BC-250 Bluetooth Pairing in the wiki](https://robertotorino.github.io/bc250-bazzite/apps/btpair/).
+How to install and use it: [BC-250 Bluetooth Manager in the wiki](https://robertotorino.github.io/bc250-bazzite/apps/btpair/).
 
 ## License
 

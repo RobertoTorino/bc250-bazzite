@@ -761,8 +761,8 @@ def test_tiles_flow_in_file_order(window, qapp):
 
 def test_a_category_per_tab_in_order(window):
     assert [window.big.bar.tabText(i) for i in range(window.big.bar.count())] == [
-        "Sustainable", "Graphics", "System", "Gaming"]                   # no Development, no action tab
-    assert window.big.categories == ["sustainable", "graphics", "system", "gaming"]
+        "Sustainable", "Graphics", "System", "Management", "Gaming"]     # no Development, no action tab
+    assert window.big.categories == ["sustainable", "graphics", "system", "management", "gaming"]
     for key, tile in window.big.tiles.items():
         inside = [c for c, grid in window.big.grids.items() if grid.indexOf(tile) >= 0]
         assert inside in ([window.states[key].entry.category], []), key    # laid out once its category opens
@@ -809,7 +809,7 @@ def test_the_tools_of_the_development_tab_are_in_system(window):
 def test_no_category_without_its_apps(qapp, home, settings_dir, tmp_path, launched):
     entries = [e for e in load(MANIFEST) if e.category != "gaming"]
     w = mw.MainWindow(entries, FakeSources(tmp_path / "work"), Records(tmp_path / "installed.json"))
-    assert w.big.categories == ["sustainable", "graphics", "system"]
+    assert w.big.categories == ["sustainable", "graphics", "system", "management"]
     w.close()
 
 

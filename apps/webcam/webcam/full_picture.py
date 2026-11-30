@@ -31,7 +31,7 @@ class FullPicture(QWidget):
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent, Qt.WindowType.Window)
-        self.setWindowTitle("BC-250 Webcam")
+        self.setWindowTitle("BC-250 Webcam Manager")
         column = QVBoxLayout(self)
         column.setContentsMargins(0, 0, 0, 0)
         column.setSpacing(6)

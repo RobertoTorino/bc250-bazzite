@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-![BC-250 Webcam](../assets/webcam/bc250-webcam.webp){ .app-logo }
+![BC-250 Webcam Manager](../assets/webcam/bc250-webcam.webp){ .app-logo }
 
-# BC-250 Webcam
+# BC-250 Webcam Manager
 
-BC-250 Webcam makes the **PS5 HD Camera (CFI-ZEY1)** a webcam on **Bazzite**. After that, OBS, a browser, Discord
+BC-250 Webcam Manager makes the **PS5 HD Camera (CFI-ZEY1)** a webcam on **Bazzite**. After that, OBS, a browser, Discord
 or any other app can use it like any USB camera. The app changes nothing on the board.
 
 ## How the camera works

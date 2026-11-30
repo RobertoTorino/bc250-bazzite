@@ -28,7 +28,7 @@ SERVICE = "bc250-webcam-load.service"        # written by install.sh in the user
 
 
 def rule_text() -> str:
-    return ("# BC250 Bazzite Suite, BC-250 Webcam: the logged-in user may load the PlayStation HD Camera's firmware,\n"
+    return ("# BC250 Bazzite Suite, BC-250 Webcam Manager: the logged-in user may load the PlayStation HD Camera's firmware,\n"
             "# and the user's load service does so when the camera is plugged in.\n"
             f'SUBSYSTEM=="usb", ENV{{DEVTYPE}}=="usb_device", ATTR{{idVendor}}=="{VENDOR}", '
             f'ATTR{{idProduct}}=="{PRODUCT}", TAG+="uaccess", TAG+="systemd", '

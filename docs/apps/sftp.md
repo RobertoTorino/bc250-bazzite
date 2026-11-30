@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-![BC-250 SFTP Tools](../assets/sftp/bc250-sftp-tools.webp){ .app-logo }
+![BC-250 SFTP Manager](../assets/sftp/bc250-sftp-tools.webp){ .app-logo }
 
-# BC-250 SFTP Tools
+# BC-250 SFTP Manager
 
-SFTP Tools moves files between your computer and another one over SSH. It also manages the SSH server (`sshd`) of a
+SFTP Manager moves files between your computer and another one over SSH. It also manages the SSH server (`sshd`) of a
 **BC-250** running **Bazzite**. It has two tabs:
 
 - **SFTP Client:** your folders on the left, the server's on the right. You upload and download files and whole
@@ -120,11 +120,6 @@ ssh-copy-id yourusername@HOST_ADDRESS
 
 Then give the key's path in the app (`~/.ssh/id_ed25519`). Or leave the field empty to use your SSH agent and the
 default keys.
-
-## On Windows
-
-SFTP Tools for Windows is an app of its own. It reaches the board from a Windows computer. Its download, its
-documentation and its releases are at [github.com/RobertoTorino/sftp-tool](https://github.com/RobertoTorino/sftp-tool).
 
 ## Settings
 

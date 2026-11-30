@@ -183,7 +183,7 @@
       "apps": [
         {
           "app": "controller",
-          "name": "BC-250 Controller",
+          "name": "BC-250 Controller Manager",
           "launcher": "~/.local/bin/bc250-controller"
         }
       ],

@@ -2,7 +2,7 @@
 """The PS5 HD Camera (CFI-ZEY1) on Bazzite: it starts as a boot loader without firmware, which the
 app uploads; then it is an ordinary USB video camera (uvcvideo)."""
 
-APP_NAME = "BC-250 Webcam"
+APP_NAME = "BC-250 Webcam Manager"
 APP_ID = "bc250-webcam"
 __version__ = "2.13.1"
 

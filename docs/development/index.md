@@ -608,7 +608,7 @@ reads libva's latest release. It reports these:
 - a newer FFmpeg branch, a bigger move that touches the decoder calls of the native core
 - a newer libva, which only matters for its headers, as the libraries stay the system's
 
-BC-250 Webcam downloads each camera's firmware from one commit of a GitHub repository (`PINNED` in
+BC-250 Webcam Manager downloads each camera's firmware from one commit of a GitHub repository (`PINNED` in
 `apps/webcam/webcam/firmware.py`). The tool downloads the file at that commit, which must still have the pinned
 SHA-256. It also downloads the same file on the repository's default branch. It reports the file when it changed
 there or is gone.
@@ -660,7 +660,7 @@ as its `AppInfo`.
 | `steam_art` | `draw_icon_art()`, which draws a shortcut's four pictures from an app's icon, in the icon's color | consoles |
 | `processes` | `find(match)` gives a program's processes in `/proc`, without zombies. `end(pids)` sends SIGKILL to them and every process under them, for Exit &lt;emulator&gt; in the game managers. It uses the standard library only |
 | `upstream` | `publish()` / `read_all()`, the updates outside the suite an app can install now, for the portal's notice. It uses the standard library only. HelixSR carries a copy | new: helixsr, pcsx2, portal |
-| `sensors` | `Sensors.read()`, `Reading`, `Fan`, `Rail`. `Sensors.read()` gives the board's live values from `/proc` and `/sys` without root. They are the CPU, GPU, the governor's range, VRAM, RAM, temperatures, network, disk and fans. They also include the CPU and GPU rails of the `bc250_vrm` module | System Overlay. BC-250 Turing Screen uses it too |
+| `sensors` | `Sensors.read()`, `Reading`, `Fan`, `Rail`. `Sensors.read()` gives the board's live values from `/proc` and `/sys` without root. They are the CPU, GPU, the governor's range, VRAM, RAM, temperatures, network, disk and fans. They also include the CPU and GPU rails of the `bc250_vrm` module | System Overlay. BC-250 Screen Manager uses it too |
 | `nexus` | The development apps' design, with the theme `NEXUS`. It also holds their header, `header()`, which shows the checkout's last commit and its time in place of a version |
 | `wifi` | The Wi-Fi adapters and whether the running kernel has a driver and firmware for them, `report()`. It uses the standard library only. Run it with `python3 -m bc250_core.wifi` | new: check's test 53 |
 

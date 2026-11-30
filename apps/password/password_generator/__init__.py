@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Makes a random password of 8 or 15 characters with a capital letter, a small letter, a number and a special character, and keeps it nowhere."""
 
-APP_NAME = "BC-250 Password Generator"
+APP_NAME = "BC-250 Password Manager"
 APP_ID = "bc250-password"
 __version__ = "1.12.2"
 

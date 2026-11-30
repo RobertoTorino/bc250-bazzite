@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-![BC-250 Password Generator](../assets/password/bc250-password.webp){ .app-logo }
+![BC-250 Password Manager](../assets/password/bc250-password.webp){ .app-logo }
 
-# BC-250 Password Generator
+# BC-250 Password Manager
 
-BC-250 Password Generator makes a random password of **8 or 15 characters**. Each password has at least one capital
+BC-250 Password Manager makes a random password of **8 or 15 characters**. Each password has at least one capital
 letter, one small letter, one number and one special character. The rules meet the minimum of NIST SP 800-63B and
 OWASP. NIST accepts 8 characters only for an account that also has a second sign-in step. It asks for 15 characters
 where the password is the only step.
@@ -14,7 +14,7 @@ make a new one or close the app. Then it is gone for good. The app uses no netwo
 
 ## Install
 
-Install it from the portal (the **System** tab), or from a checkout of the repository:
+Install it from the portal (the **Management** tab), or from a checkout of the repository:
 
 ```bash
 bc250-bazzite/apps/password/install.sh                         # the app, its launcher, a menu entry and a Desktop icon

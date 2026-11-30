@@ -74,8 +74,8 @@ shows its changes when the portal installed it from a release. The clock turns o
 portal or an app. It turns back when you open the changelog. The clock also starts orange the first time.
 
 **Board Test** and **Quickfix** are always installed with the portal. Every other app is optional. Below the header
-is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, System and Gaming. The
-notice of updates sits beside the strip. Each app is a large tile under its category. The tiles run left to right in
+is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, System, Management and
+Gaming. The notice of updates sits beside the strip. Each app is a large tile under its category. The tiles run left to right in
 the order of `apps.toml`, as many to a row as the screen fits. Board Test is always the first tile on Sustainable,
 and the quickfixes come first on System. The tile with the focus has a silver frame. Move the focus with the arrow
 keys, the d-pad or the stick, or point at a tile with the mouse. A tile has these parts:

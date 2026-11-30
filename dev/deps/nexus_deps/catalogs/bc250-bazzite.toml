@@ -52,15 +52,15 @@ name = "BC-250 System Overlay"
 launchers = ["~/.local/bin/bc250-system-overlay"]
 
 [app.turing]
-name = "BC-250 Turing Screen"
+name = "BC-250 Screen Manager"
 launchers = ["~/.local/bin/bc250-turing-screen"]
 
 [app.webcam]
-name = "BC-250 Webcam"
+name = "BC-250 Webcam Manager"
 launchers = ["~/.local/bin/bc250-webcam"]
 
 [app.controller]
-name = "BC-250 Controller"
+name = "BC-250 Controller Manager"
 launchers = ["~/.local/bin/bc250-controller"]
 
 [app.bios]
@@ -88,7 +88,7 @@ name = "BC-250 CEC Manager"
 launchers = ["~/.local/bin/bc250-hdmi-cec"]
 
 [app.sftp]
-name = "BC-250 SFTP Tools"
+name = "BC-250 SFTP Manager"
 launchers = ["~/.local/bin/bc250-sftp-tools"]
 
 [app.consoles]
@@ -132,7 +132,7 @@ name = "BC-250 SSD Check"
 launchers = ["~/.local/bin/bc250-ssd-check"]
 
 [app.btpair]
-name = "BC-250 Bluetooth Pairing"
+name = "BC-250 Bluetooth Manager"
 launchers = ["~/.local/bin/bc250-bluetooth-pairing"]
 
 [app.quickfix]
@@ -140,7 +140,7 @@ name = "BC-250 Quickfix"
 launchers = ["~/.local/bin/bc250-quickfix"]
 
 [app.password]
-name = "BC-250 Password Generator"
+name = "BC-250 Password Manager"
 launchers = ["~/.local/bin/bc250-password"]
 
 [app.kytyps5]
@@ -165,7 +165,7 @@ anchor = "reading-the-bios-flash-chip-optional"
 [[tool]]
 name = "bluetoothctl"
 rpm = "bluez"
-description = "BlueZ's command line for Bluetooth. BC-250 Controller uses it to end a controller's Bluetooth connection: so that Linux takes its USB cable instead, or to switch it off. Bluetooth Pairing searches for, pairs and connects the listed devices with it."
+description = "BlueZ's command line for Bluetooth. BC-250 Controller Manager uses it to end a controller's Bluetooth connection: so that Linux takes its USB cable instead, or to switch it off. Bluetooth Pairing searches for, pairs and connects the listed devices with it."
 executables = ["bluetoothctl"]
 
 [[tool.source]]
@@ -920,7 +920,7 @@ usage = "Read the CEC adapter for the HDMI-CEC check (test 51)."
 [[tool]]
 name = "dbus-python"
 rpm = "python3-dbus"
-description = "D-Bus for the system's own Python (part of Bazzite). Bluetooth Pairing's battery service runs on the system's Python as root and offers BlueZ the controllers' battery levels with it. Checked by its license file."
+description = "D-Bus for the system's own Python (part of Bazzite). Bluetooth Manager's battery service runs on the system's Python as root and offers BlueZ the controllers' battery levels with it. Checked by its license file."
 executables = []
 locations = ["/usr/share/licenses/python3-dbus/COPYING"]
 probe = "path"
@@ -933,7 +933,7 @@ usage = "The battery service: PlayStation controller batteries in the Bluetooth 
 [[tool]]
 name = "PyGObject"
 rpm = "python3-gobject-base"
-description = "GLib for the system's own Python (part of Bazzite): the event loop of Bluetooth Pairing's battery service. Checked by its license file."
+description = "GLib for the system's own Python (part of Bazzite): the event loop of Bluetooth Manager's battery service. Checked by its license file."
 executables = []
 locations = ["/usr/share/licenses/python3-gobject-base/COPYING"]
 probe = "path"
@@ -946,7 +946,7 @@ usage = "The battery service: PlayStation controller batteries in the Bluetooth 
 [[tool]]
 name = "kwriteconfig6"
 rpm = "kf6-kconfig"
-description = "Reads and writes KDE's settings files (with kreadconfig6). Bluetooth Pairing sets Plasma's Bluetooth to switch on at every login with it."
+description = "Reads and writes KDE's settings files (with kreadconfig6). Bluetooth Manager sets Plasma's Bluetooth to switch on at every login with it."
 executables = ["kwriteconfig6"]
 
 [[tool.source]]
@@ -967,7 +967,7 @@ usage = "Valve's CEC daemon (Bazzite's native CEC mode), for the TV with the boa
 [[tool]]
 name = "paplay"
 rpm = "pulseaudio-utils"
-description = "Plays a sound file through PulseAudio or PipeWire. SFTP Tools plays the desktop's \"complete\" sound with it when a transfer is done."
+description = "Plays a sound file through PulseAudio or PipeWire. SFTP Manager plays the desktop's \"complete\" sound with it when a transfer is done."
 executables = ["paplay"]
 
 [[tool.source]]
@@ -1860,7 +1860,7 @@ usage = "Reloads the udev rules after the boot part is installed or removed."
 
 [[dependency]]
 name = "paramiko"
-description = "An SSH and SFTP library for Python. BC-250 SFTP Tools connects to the host, transfers files and runs the sshd commands of the Server Manager with it."
+description = "An SSH and SFTP library for Python. BC-250 SFTP Manager connects to the host, transfers files and runs the sshd commands of the Server Manager with it."
 
 [[dependency.source]]
 owner = "sftp"

@@ -30,7 +30,7 @@ from . import APP_NAME, INFO, LOGO_PATH, __version__, bluez, boot, plasma, runne
 
 NAMES_KEY = "names"                     # the list while the system part is not installed
 
-ABOUT = ("<b>BC-250 Bluetooth Pairing</b> lets you use a board with a Bluetooth keyboard and mouse from the first "
+ABOUT = ("<b>BC-250 Bluetooth Manager</b> lets you use a board with a Bluetooth keyboard and mouse from the first "
          "boot. You need no USB ones.<br><br>"
          "<b>Pair after boot:</b> for 5 minutes after every boot, a small system service searches for the devices "
          "listed here. Put one in pairing mode. To do that, hold its connect button until the light blinks fast. "

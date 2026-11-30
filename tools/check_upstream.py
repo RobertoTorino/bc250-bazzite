@@ -56,7 +56,7 @@ LIBVA_VERSION in apps/consoles/native/ffmpeg/build.sh). Against FFmpeg's release
 mirror) and libva's latest release: a newer FFmpeg on the pinned branch (its fixes), a newer branch (a bigger move),
 a newer libva.
 
-BC-250 Webcam downloads each camera's firmware from one commit of a GitHub repository (PINNED in
+BC-250 Webcam Manager downloads each camera's firmware from one commit of a GitHub repository (PINNED in
 apps/webcam/webcam/firmware.py): the file there must still be the pinned one (SHA-256), and the file on the
 repository's default branch the same; changed or gone there means a new version of the app could follow it.
 
@@ -551,7 +551,7 @@ def check_ffmpeg(ffmpeg: str, libva: str, get: Fetch = fetch) -> Report:
 
 @dataclass
 class Firmware:
-    """One firmware file BC-250 Webcam downloads, pinned at a commit of a GitHub repository (firmware.PINNED)."""
+    """One firmware file BC-250 Webcam Manager downloads, pinned at a commit of a GitHub repository (firmware.PINNED)."""
     model: str
     repo: str
     commit: str
@@ -579,7 +579,7 @@ def load_firmware(path: Path = WEBCAM_FIRMWARE) -> list[Firmware]:
 def check_webcam(pins: list[Firmware], get: Fetch = fetch) -> Report:
     """Each pinned firmware file: still there at the pinned commit with its SHA-256, and the same on the repository's
     default branch (a changed or removed file there means a new version of the app could follow it)."""
-    report = Report(", ".join(f"{p.model} {p.commit[:7]}" for p in pins), name="BC-250 Webcam's firmware",
+    report = Report(", ".join(f"{p.model} {p.commit[:7]}" for p in pins), name="BC-250 Webcam Manager's firmware",
                     short="The firmware", newest="default branch")
     moved = []
     for pin in pins:
@@ -589,7 +589,7 @@ def check_webcam(pins: list[Firmware], get: Fetch = fetch) -> Report:
         except CheckError as error:
             if ": GitHub answered 404" not in str(error):
                 raise
-            report.drift.append(f"{pin.model}'s {pin.path} is gone from {pin.repo} at {pin.commit[:7]}: BC-250 Webcam "
+            report.drift.append(f"{pin.model}'s {pin.path} is gone from {pin.repo} at {pin.commit[:7]}: BC-250 Webcam Manager "
                                 f"cannot download it anymore.")
             continue
         if pinned != pin.sha256:
@@ -609,7 +609,7 @@ def check_webcam(pins: list[Firmware], get: Fetch = fetch) -> Report:
         if head != pin.sha256:
             moved.append(pin.model)
             report.drift.append(f"{pin.model}'s {pin.path} changed on {pin.repo}'s default branch: a new version of "
-                                f"BC-250 Webcam could pin it (PINNED in apps/webcam/webcam/firmware.py), after it is tried "
+                                f"BC-250 Webcam Manager could pin it (PINNED in apps/webcam/webcam/firmware.py), after it is tried "
                                 f"with the camera. https://github.com/{pin.repo}/commits/HEAD/{pin.path}")
         else:
             report.fine.append(f"{pin.model}'s file is the same on the default branch")
@@ -672,7 +672,7 @@ CHECKS = {"shadps4": ("shadPS4", lambda: check_shadps4(load_shadps4_pin())),
                                               ACE_PATCH.read_text(encoding="utf-8"))),
           "ffmpeg": ("FFmpeg and libva", lambda: check_ffmpeg(shell_value(FFMPEG_BUILD, "FFMPEG_VERSION"),
                                                              shell_value(FFMPEG_BUILD, "LIBVA_VERSION"))),
-          "webcam": ("BC-250 Webcam's firmware", lambda: check_webcam(load_firmware())),
+          "webcam": ("BC-250 Webcam Manager's firmware", lambda: check_webcam(load_firmware())),
           "speedtest": ("speedtest CLI", lambda: check_speedtest(shell_value(SPEEDTEST_TOOL, "SPEEDTEST_VERSION"))),
           "vrm": ("bc250_vrm module", lambda: check_vrm(_string_constants(QUICKFIX_SYSTEM)))}
 

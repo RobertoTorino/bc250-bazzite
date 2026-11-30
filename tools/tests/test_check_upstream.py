@@ -313,7 +313,7 @@ def test_the_pinned_appimage(name):
     assert "is gone from GitHub" in check_upstream.check_build(pin, build_github(pin, *same, gone=True)).drift[0]
 
 
-# --- Mesa, FFmpeg and libva, BC-250 Webcam's firmware, the speedtest CLI (Bazzite/Windows 2, 05-11-2026) ---------------
+# --- Mesa, FFmpeg and libva, BC-250 Webcam Manager's firmware, the speedtest CLI (Bazzite/Windows 2, 05-11-2026) ---------------
 
 def test_the_new_pins_are_read_from_the_apps():
     assert check_upstream.shell_value(check_upstream.MESH, "MESA_VER").count(".") == 2
@@ -401,7 +401,7 @@ def test_webcam_firmware():
     same = check_upstream.check_webcam(firmware, raw(b"fw"))
     assert same.drift == [] and same.latest == "the same files"
     [line] = check_upstream.check_webcam(firmware, raw(b"new")).drift
-    assert line.startswith("cam's fw/cam.bin changed on someone/fw's default branch: a new version of BC-250 Webcam")
+    assert line.startswith("cam's fw/cam.bin changed on someone/fw's default branch: a new version of BC-250 Webcam Manager")
     [line] = check_upstream.check_webcam(firmware, raw(None)).drift
     assert "is gone from someone/fw's default branch" in line
     replaced = check_upstream.check_webcam(firmware, raw(b"fw", pinned=b"other")).drift

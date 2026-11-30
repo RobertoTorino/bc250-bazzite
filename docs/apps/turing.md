@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-![BC-250 Turing Screen](../assets/turing/bc250-turing-screen.webp){ .app-logo }
+![BC-250 Screen Manager](../assets/turing/bc250-turing-screen.webp){ .app-logo }
 
-# BC-250 Turing Screen
+# BC-250 Screen Manager
 
-BC-250 Turing Screen shows the live system values of the **AMD BC-250** on a small **Turzx USB IPS screen** on
+BC-250 Screen Manager shows the live system values of the **AMD BC-250** on a small **Turzx USB IPS screen** on
 **Bazzite**. It shows the CPU, GPU, memory, fan, temperatures, network and disk, and the weather if you want it. It
 reads the same sensors as [BC-250 System Overlay](overlay.md), without root. It changes nothing on the board.
 

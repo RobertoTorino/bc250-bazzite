@@ -234,7 +234,7 @@ def test_defaults():
     assert (suite.name, suite.app_id, suite.prefix, suite.core) == ("BC250 Bazzite Suite", "bc250-bazzite-suite",
                                                                    "bc250", "bc250_core")
     assert suite.wiki == "https://robertotorino.github.io/bc250-bazzite/"
-    assert suite.categories == ("sustainable", "graphics", "system", "gaming")      # no Development tab
+    assert suite.categories == ("sustainable", "graphics", "system", "management", "gaming")      # no Development tab
     assert suite.tag_prefix == "bc250-"
 
 

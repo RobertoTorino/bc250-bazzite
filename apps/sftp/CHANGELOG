@@ -1,3 +1,14 @@
+Changelog: 30-11-2026 23:29:22
+
+Fixed. The wiki chapter no longer has its On Windows part. SFTP Tools for Windows is a separate project, not part
+of the suite.
+
+Changelog: 30-11-2026 23:23:48
+
+Fixed. The app is called BC-250 SFTP Manager now, before BC-250 SFTP Tools. The window, the menu entry and the wiki
+use that name. The app key sftp, its folder, file names and settings stay. The app is in the new Management category
+and has its icon.
+
 Changelog: 30-11-2026 15:27:40
 
 Release 5.0.1.

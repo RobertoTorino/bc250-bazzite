@@ -293,60 +293,60 @@ tag = "bc250-cec-v4.13.1"
 sha256 = "f0f35a8db5e881776fa449abedd4b72e728283b60b67cb90f2b6dc148a32b836"
 required = false
 changes_board = false
-category = "system"
+category = "management"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-hdmi-cec"]
 launch = [["Open", "~/.local/bin/bc250-hdmi-cec"]]
 
 [apps.sftp]
-name = "BC-250 SFTP Tools"
-short = "SFTP Tools"
+name = "BC-250 SFTP Manager"
+short = "SFTP Manager"
 summary = "Move files between computers over SFTP, and manage the SSH server of a Bazzite host."
 tag = "bc250-sftp-v5.0.1"
 sha256 = "549f58481987b048a18f5d605ada162836654359a427a8d1a8a7cb4f88233cad"
 required = false
 changes_board = false
-category = "system"
+category = "management"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-sftp-tools"]
 launch = [["Open", "~/.local/bin/bc250-sftp-tools"]]
 
 [apps.turing]
-name = "BC-250 Turing Screen"
+name = "BC-250 Screen Manager"
 summary = "CPU, GPU, memory, fan and temperatures on a Turzx USB IPS screen (Turing Smart Screen 3.5\")."
 tag = "bc250-turing-v2.13.1"
 sha256 = "fe8560866556dc4fc4e2b45c69c49612a1c642b19d2b34e0121e907b00f3cb9f"
 required = false
 changes_board = false
-category = "system"
+category = "management"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-turing-screen"]
 launch = [["Open", "~/.local/bin/bc250-turing-screen"]]
 
 [apps.webcam]
-name = "BC-250 Webcam"
+name = "BC-250 Webcam Manager"
 summary = "The PS5 HD Camera (CFI-ZEY1) as a webcam. It loads its firmware at every plug-in and shows its picture."
 tag = "bc250-webcam-v2.13.1"
 sha256 = "dd42aef17eb2547f38061df360e975e2129049feeb3465875a3c3edb6554ddf3"
 required = false
 changes_board = false
-category = "system"
+category = "management"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-webcam"]
 launch = [["Open", "~/.local/bin/bc250-webcam"]]
 
 [apps.controller]
-name = "BC-250 Controller"
+name = "BC-250 Controller Manager"
 summary = "The DualSense and DualSense Edge on the board, with battery, firmware updates from the official server and the Edge's profiles."
 tag = "bc250-controller-v2.13.1"
 sha256 = "a61e2d66bd4df5b533ebea9bdfcec58bbf2776a5bc1d2d61bceeac10013063d2"
 required = false
 changes_board = false
-category = "system"
+category = "management"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-controller"]
@@ -486,13 +486,13 @@ detect = ["~/.local/bin/bc250-ssd-check"]
 launch = [["Open", "~/.local/bin/bc250-ssd-check"]]
 
 [apps.btpair]
-name = "BC-250 Bluetooth Pairing"
+name = "BC-250 Bluetooth Manager"
 summary = "Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed."
 tag = "bc250-btpair-v2.13.2"
 sha256 = "fb18d6e49f7f5162b4f382b429731cc3d1fd959be7446c658e9bbd3eb56d1a7a"
 required = false
 changes_board = false
-category = "system"
+category = "management"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-bluetooth-pairing"]
@@ -625,13 +625,13 @@ are back from the next boot. Both need a restart, which the quickfix advises and
 """
 
 [apps.password]
-name = "BC-250 Password Generator"
+name = "BC-250 Password Manager"
 summary = "Makes a random password of 8 or 15 characters, with a capital letter, a small letter, a number and a special character. It keeps the password nowhere."
 tag = "bc250-password-v1.12.2"
 sha256 = "8207c0dc2d48fcd2c5392b93e173aead2bffe083118766d2047e8e342c28d6b3"
 required = false
 changes_board = false
-category = "system"
+category = "management"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-password"]

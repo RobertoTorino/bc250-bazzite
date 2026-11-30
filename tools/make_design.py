@@ -244,7 +244,7 @@ other.
   A second tint of a hue is a deviation.
 - **Brand and hardware colors stay what they are.** These are:
   - PlayStation blue and the face-button colors in the PlayStation apps
-  - the pure colors of the light bar and the color wheel in BC-250 Controller
+  - the pure colors of the light bar and the color wheel in BC-250 Controller Manager
   - a game's own artwork
   - the gaming blue `#0a55b0` of the gaming apps, in the emulator managers
 
@@ -276,7 +276,7 @@ FAMILIES = [
         ("#e57373", "tint", "Red text on a dark surface. The check app uses it for findings, the log, in-game checks, "
                             "history and scores. ACPI, CU Unlock and Core Unlock use it for error labels. SFTP "
                             "Tools uses it for password advice not followed."),
-        ("#e8505b", "brand", "PlayStation's circle, for BC-250 Controller's circle button and DatStation's circle "
+        ("#e8505b", "brand", "PlayStation's circle, for BC-250 Controller Manager's circle button and DatStation's circle "
                              "symbol."),
         ("#ff2020", "hardware", "The light bar's red. The color wheel's red is `#ff0000`."),
     ]),
@@ -284,7 +284,7 @@ FAMILIES = [
         ("#ef6c00", "family", "Warn."),
         ("#fdd835", "family", "Running."),
         ("#ffb74d", "tint", "Orange text on a dark surface. The check app uses it for warnings, the log, in-game "
-                            "checks and middle scores. SFTP Tools uses it for its password warning."),
+                            "checks and middle scores. SFTP Manager uses it for its password warning."),
         ("#ffd166", "brand", "DatStation's PS News symbol."),
         ("#ffd700", "brand", "DatStation's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze "
                              "`#cd7f32`."),
@@ -294,9 +294,9 @@ FAMILIES = [
         ("#2e7d32", "family", "Ok: passed, valid, unlocked and a pressed controller button. It also marks a right "
                               "answer."),
         ("#81c784", "tint", "Green text on a dark surface. The check app uses it for log success, in-game ok, a better "
-                            "result in its history and full scores. SFTP Tools uses it for password advice "
+                            "result in its history and full scores. SFTP Manager uses it for password advice "
                             "followed."),
-        ("#3dbf9c", "brand", "PlayStation's triangle, for BC-250 Controller's triangle button and DatStation's "
+        ("#3dbf9c", "brand", "PlayStation's triangle, for BC-250 Controller Manager's triangle button and DatStation's "
                              "triangle symbol."),
         ("#10d040", "hardware", "The light bar's green. The color wheel's green is `#00ff00`."),
     ]),
@@ -309,7 +309,7 @@ FAMILIES = [
                              "`#5b93da`."),
         ("#003791", "brand", "PlayStation blue, in DatStation. Its light blue is `#0072ce`. It is `#1a85e0` under the "
                              "pointer and `#00589f` pressed. Its links are `#4da3ef`."),
-        ("#6f9fe8", "brand", "PlayStation's cross, for BC-250 Controller's cross button and DatStation's cross symbol. "
+        ("#6f9fe8", "brand", "PlayStation's cross, for BC-250 Controller Manager's cross button and DatStation's cross symbol. "
                              "The square is `#e48fc0` in both."),
         ("#1f3e9c", "brand", "BIOS Reader's bar and selection, with `#0b2a8a` and `#10205a`. Together they look like a "
                              "classic BIOS screen."),
@@ -361,7 +361,7 @@ STYLESHEETS = {
 
 GAMING_TEXT = [
     ("#5b93da", "Links on a dark window in PS Remote Play, XB Remote Play, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K "
-                "and Xenia. BC-250 Controller uses it for its lit parts."),
+                "and Xenia. BC-250 Controller Manager uses it for its lit parts."),
     ("#ffffff", "Text on the blue primary button and on the shortcut artwork."),
 ]
 GAMING_BLOCKS = [
@@ -372,7 +372,7 @@ GAMING_BLOCKS = [
     ("#0a55b01a", "Blue tint at 10 %. It colors hover and every other table row."),
     ("#0a55b059", "Blue line at 35 %. It colors outlines and a pressed button."),
     ("#80808080", "Disabled (50 % gray)."),
-    ("#5b93da", "BC-250 Controller: lit parts of the controller, the chosen card."),
+    ("#5b93da", "BC-250 Controller Manager: lit parts of the controller, the chosen card."),
     ("#0b1d3a", "shadPS4 shortcut artwork, top of the gradient."),
     ("#030810", "shadPS4 shortcut artwork, bottom."),
     ("#16123a", "RPCS3 shortcut artwork, top."),
@@ -387,7 +387,7 @@ GAMING_BLOCKS = [
 DAT_TEXT = [
     ("#4da3ef", "Links on a dark window."),
     ("#0072ce", "Links on a light window."),
-    ("#3dbf9c", "Triangle: the Quiz symbol. The symbols take the face-button colors, as BC-250 Controller draws them."),
+    ("#3dbf9c", "Triangle: the Quiz symbol. The symbols take the face-button colors, as BC-250 Controller Manager draws them."),
     ("#e8505b", "Circle: the History symbol."),
     ("#6f9fe8", "Cross: the System Version History symbol."),
     ("#e48fc0", "Square: the Region Codes symbol."),
@@ -477,15 +477,15 @@ OTHER_BLOCKS = [
     ("#1f3e9c", "BIOS Reader: the bar and the selection."),
     ("#c6c6c6", "BIOS Reader: the screen."),
     ("#1565c0", "HDMI-CEC: the adapter and display boxes."),
-    ("#000000", "BC-250 Controller: the light bar off."),
+    ("#000000", "BC-250 Controller Manager: the light bar off."),
     ("#c62828", "SFTP: the errors button."),
     ("#5f6368", "VRAM: firmware in the memory map."),
     ("#00838f", "VRAM: zswap in the memory map."),
-    ("#3dbf9c", "BC-250 Controller: the triangle button."),
-    ("#e8505b", "BC-250 Controller: the circle button."),
-    ("#6f9fe8", "BC-250 Controller: the cross button."),
-    ("#e48fc0", "BC-250 Controller: the square button."),
-    ("#0050ff", "BC-250 Controller: the light bar's blue, the default."),
+    ("#3dbf9c", "BC-250 Controller Manager: the triangle button."),
+    ("#e8505b", "BC-250 Controller Manager: the circle button."),
+    ("#6f9fe8", "BC-250 Controller Manager: the cross button."),
+    ("#e48fc0", "BC-250 Controller Manager: the square button."),
+    ("#0050ff", "BC-250 Controller Manager: the light bar's blue, the default."),
     ("#ff2020", "Light bar: red."),
     ("#10d040", "Light bar: green."),
     ("#a020f0", "Light bar: purple."),
@@ -558,7 +558,7 @@ Gunmetal, Silver and Warm.
                        NEXUS_APP_TEXT, NEXUS_APP_BLOCKS))
     out.append("## The apps' own colors\n\nThese colors come on top of the theme. They are in each app's "
                "`style.py` or in the code that uses them.\n")
-    out.append(section("Gaming apps", "PS Remote Play, XB Remote Play, BC-250 Controller, "
+    out.append(section("Gaming apps", "PS Remote Play, XB Remote Play, BC-250 Controller Manager, "
                        "PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia.", GAMING_TEXT, GAMING_BLOCKS))
     out.append(section("DatStation", "", DAT_TEXT, DAT_BLOCKS))
     out.append(section("Upscaler", "", UPSCALER_TEXT, UPSCALER_BLOCKS))

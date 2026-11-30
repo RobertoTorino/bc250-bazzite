@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-![BC-250 Bluetooth Pairing](../assets/btpair/bc250-bluetooth-pairing.webp){ .app-logo }
+![BC-250 Bluetooth Manager](../assets/btpair/bc250-bluetooth-pairing.webp){ .app-logo }
 
-# BC-250 Bluetooth Pairing
+# BC-250 Bluetooth Manager
 
-BC-250 Bluetooth Pairing lets you use the board with only a Bluetooth keyboard, mouse and controllers. You need no
+BC-250 Bluetooth Manager lets you use the board with only a Bluetooth keyboard, mouse and controllers. You need no
 USB ones, also on a new board and after a fresh install. The app installs a small system service, a background
 program that runs before anyone logs in. After every boot the service looks for the devices you listed. It pairs the
 ones in pairing mode, on the login screen.
@@ -94,7 +94,7 @@ it, and keep the two as far apart as you can.
 
 ## Install
 
-Install it from the portal (the **System** tab), or from a checkout of the repository:
+Install it from the portal (the **Management** tab), or from a checkout of the repository:
 
 ```bash
 apps/btpair/install.sh                         # the app, its launcher, a menu entry and a Desktop icon

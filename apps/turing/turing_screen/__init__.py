@@ -2,7 +2,7 @@
 """The BC-250's live system values on a Turzx USB IPS screen (the Turing Smart Screen 3.5" and its family): CPU, GPU,
 memory, fan, temperatures, network and disk."""
 
-APP_NAME = "BC-250 Turing Screen"
+APP_NAME = "BC-250 Screen Manager"
 APP_ID = "bc250-turing-screen"
 __version__ = "2.13.1"
 

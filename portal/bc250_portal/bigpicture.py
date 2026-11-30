@@ -57,7 +57,8 @@ LOGO_SHARE = 0.26               # the intro's icon: this part of the screen's sh
 SHORT_HINTS = {
     "sustainable": "Test, tune, unlock and cool the board.",
     "graphics": "Upscaling, async compute and mesh shaders.",
-    "system": "Overlay, BIOS, HDMI-CEC, file transfer.",
+    "system": "BIOS settings and quickfixes.",
+    "management": "HDMI-CEC, files, controllers, Bluetooth.",
     "gaming": "Emulators, Remote Play, PlayStation trivia.",
 }
 KEYS = {Qt.Key.Key_Up: "up", Qt.Key.Key_Down: "down", Qt.Key.Key_Left: "left", Qt.Key.Key_Right: "right"}

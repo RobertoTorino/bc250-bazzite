@@ -30,7 +30,7 @@ hide:
 [Quickfix](apps/quickfix.md) sets up Board Test's optional tools, MangoHud's FPS log, the GPU metrics, the sensors
 and the journal. [BIOS Reader](apps/bios.md) shows every BIOS setting, hidden menus too.
 [BC-250 System Overlay](apps/overlay.md) shows CPU, GPU, fan and temperatures in a window that stays on top.
-[Turing Screen](apps/turing.md) shows them on a small USB screen.
+[Screen Manager](apps/turing.md) shows them on a small USB screen.
 [Fan Control](apps/fan.md) guards the board against overheating.
 </div>
 <div class="home-card" markdown>
@@ -56,12 +56,12 @@ They work beside the system Mesa.
 #### :material-television: Living room
 
 [BC-250 CEC Manager](apps/cec.md) turns the TV on and off with the board.
-[SFTP Tools](apps/sftp.md) moves files between computers.
+[SFTP Manager](apps/sftp.md) moves files between computers.
 [Webcam](apps/webcam.md) makes the PS5 HD Camera a webcam.
 [Controller](apps/controller.md) updates the DualSense's firmware.
-[Bluetooth Pairing](apps/btpair.md) pairs your Bluetooth keyboard, mouse and controllers at every boot.
+[Bluetooth Manager](apps/btpair.md) pairs your Bluetooth keyboard, mouse and controllers at every boot.
 [SSD Check](apps/ssd.md) checks a drive's health and speed.
-[Password Generator](apps/password.md) makes a random password and keeps it nowhere.
+[Password Manager](apps/password.md) makes a random password and keeps it nowhere.
 </div>
 <div class="home-card" markdown>
 #### :material-gamepad-variant: Gaming

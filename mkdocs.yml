@@ -81,14 +81,15 @@ nav:
           - BC-250 Upscaler Manager: apps/upscaler.md
       - System:
           - BC-250 BIOS Reader: apps/bios.md
-          - BC-250 Bluetooth Pairing: apps/btpair.md
-          - BC-250 CEC Manager: apps/cec.md
-          - BC-250 Controller: apps/controller.md
-          - BC-250 Password Generator: apps/password.md
           - BC-250 Quickfix: apps/quickfix.md
-          - BC-250 SFTP Tools: apps/sftp.md
-          - BC-250 Turing Screen: apps/turing.md
-          - BC-250 Webcam: apps/webcam.md
+      - Management:
+          - BC-250 Bluetooth Manager: apps/btpair.md
+          - BC-250 CEC Manager: apps/cec.md
+          - BC-250 Controller Manager: apps/controller.md
+          - BC-250 Password Manager: apps/password.md
+          - BC-250 Screen Manager: apps/turing.md
+          - BC-250 SFTP Manager: apps/sftp.md
+          - BC-250 Webcam Manager: apps/webcam.md
       - Gaming:
           - Bazzite DatStation: apps/datstation.md
           - BC-250 KytyPS5 Manager: apps/kytyps5.md

@@ -13,7 +13,8 @@ _TAG = re.compile(r"^bc250-(?P<app>[a-z0-9-]+)-v(?P<version>\d+\.\d+\.\d+)$")
 _SHA256 = re.compile(r"^([0-9a-f]{64})?$")
 _QUICKFIX = re.compile(r"^[a-z][a-z0-9-]*$")
 # category = "<key>": the app's category (its icon, icons/categories.toml) and the portal's tab for it, in this order.
-CATEGORIES = {"sustainable": "Sustainable", "graphics": "Graphics", "system": "System", "gaming": "Gaming"}
+CATEGORIES = {"sustainable": "Sustainable", "graphics": "Graphics", "system": "System", "management": "Management",
+              "gaming": "Gaming"}
 # Categories of earlier portal releases, still read in their manifests (the tools compare with the last portal
 # release): development, the tab dropped with the checkout-only apps ([checkout.*]) on 27-10-2026 (owner). Its apps
 # have no tab here; tools/check_manifest.py refuses it in the current manifest.

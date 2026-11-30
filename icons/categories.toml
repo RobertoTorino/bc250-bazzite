@@ -76,27 +76,27 @@ icons = ["apps/fan/images/bc250-fan-control"]
 tile = "portal/images/apps/fan.webp"
 
 [cec]
-category = "system"
+category = "management"
 icons = ["apps/cec/images/bc250-hdmi-cec"]
 tile = "portal/images/apps/cec.webp"
 
 [sftp]
-category = "system"
+category = "management"
 icons = ["apps/sftp/images/bc250-sftp-tools"]
 tile = "portal/images/apps/sftp.webp"
 
 [turing]
-category = "system"
+category = "management"
 icons = ["apps/turing/images/bc250-turing-screen"]
 tile = "portal/images/apps/turing.webp"
 
 [webcam]
-category = "system"
+category = "management"
 icons = ["apps/webcam/images/bc250-webcam"]
 tile = "portal/images/apps/webcam.webp"
 
 [controller]
-category = "system"
+category = "management"
 icons = ["apps/controller/images/bc250-controller"]
 tile = "portal/images/apps/controller.webp"
 
@@ -151,7 +151,7 @@ icons = ["apps/ssd/images/bc250-ssd-check"]
 tile = "portal/images/apps/ssd.webp"
 
 [btpair]
-category = "system"
+category = "management"
 icons = ["apps/btpair/images/bc250-bluetooth-pairing"]
 tile = "portal/images/apps/btpair.webp"
 
@@ -161,7 +161,7 @@ icons = ["apps/quickfix/images/bc250-quickfix"]
 tile = "portal/images/apps/quickfix.webp"
 
 [password]
-category = "system"
+category = "management"
 icons = ["apps/password/images/bc250-password"]
 tile = "portal/images/apps/password.webp"
 

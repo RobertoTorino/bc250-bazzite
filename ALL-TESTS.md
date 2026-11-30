@@ -2777,7 +2777,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_preview.py` | `test_the_zoomed_part_moves_within_the_picture` |  |  | The zoomed part moves within the picture. |
 | `test_preview.py` | `test_shown_cuts_and_grays` |  |  | Shown cuts and grays. |
 | `test_preview.py` | `test_a_drag_is_a_part_of_the_picture_drawn` |  |  | A drag is a part of the picture drawn. |
-| `test_record.py` | `test_a_new_file_is_named_after_the_app_and_the_time` |  |  | A new file is named after the app and the time. |
+| `test_record.py` | `test_a_new_file_is_named_bc250_webcam_and_the_time` |  |  | BC-250 Webcam, the app's name before Webcam Manager: the folders and files keep it (owner, 30-11-2026). |
 | `test_record.py` | `test_the_folders_are_the_users_pictures_and_videos` |  |  | The folders are the users pictures and videos. |
 | `test_record.py` | `test_a_screenshot_is_a_png_in_a_new_folder` |  |  | A screenshot is a png in a new folder. |
 | `test_record.py` | `test_a_screenshot_that_cannot_be_written_says_so` |  |  | A screenshot that cannot be written says so. |

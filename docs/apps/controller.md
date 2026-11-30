@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-![BC-250 Controller](../assets/controller/bc250-controller.webp){ .app-logo }
+![BC-250 Controller Manager](../assets/controller/bc250-controller.webp){ .app-logo }
 
-# BC-250 Controller
+# BC-250 Controller Manager
 
-BC-250 Controller is for the **DualSense** and **DualSense Edge** controllers on **Bazzite**. It shows their battery,
+BC-250 Controller Manager is for the **DualSense** and **DualSense Edge** controllers on **Bazzite**. It shows their battery,
 their firmware and the Edge's profiles. It also updates the controllers' firmware. Officially, you can update that
 firmware only on a PS5 and in an app for Windows. This app sends the same firmware, from the official update server,
 over a USB cable. The app changes nothing on the board.

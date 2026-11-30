@@ -28,7 +28,7 @@ website you open does.
   [GPU Manager](apps/gpu.md) look for a newer release of what they install at start. You can turn this off in each
   app's settings.
 
-**Sony** (`fwupdater.dl.playstation.net`): [BC-250 Controller](apps/controller.md#the-firmware-update) asks Sony's
+**Sony** (`fwupdater.dl.playstation.net`): [BC-250 Controller Manager](apps/controller.md#the-firmware-update) asks Sony's
 update server for the controllers' latest firmware when its window opens. It asks at most once a day, and you can
 turn this off. It downloads the firmware when you update a controller.
 
@@ -57,7 +57,7 @@ Installing an app downloads its Python packages from PyPI.
 - [BC-250 shadPS4 Manager](apps/shadps4.md#shadnet) lets shadPS4 sign in to the shadNet server you set, with the account
   you set. shadPS4 keeps the password unchanged, and shadNet sends it unencrypted. Use a password you use nowhere
   else.
-- [BC-250 SFTP Tools](apps/sftp.md) connects only to the host you enter.
+- [BC-250 SFTP Manager](apps/sftp.md) connects only to the host you enter.
 - The emulator managers take the games' pictures for Steam from SteamGridDB (`www.steamgriddb.com`). They do this
   only with an API key you enter. [Covers from SteamGridDB](apps/covers.md) has the details.
 - [BC-250 Quickfix](apps/quickfix.md) downloads mprime from mersenne.org when you use its **Prime95** pill.
@@ -69,10 +69,10 @@ Installing an app downloads its Python packages from PyPI.
   place's coordinates go there every 30 minutes while the portal is not minimized. Open-Meteo needs no account.
   When you click the weather, Brave Browser opens the place's forecast at `wttr.in`. That sends the place's
   coordinates to wttr.in.
-- [BC-250 Turing Screen](apps/turing.md#settings) shows the weather only for a place you choose. The name you search
+- [BC-250 Screen Manager](apps/turing.md#settings) shows the weather only for a place you choose. The name you search
   for goes to Open-Meteo (`geocoding-api.open-meteo.com`, `api.open-meteo.com`). After that, the place's
   coordinates go there every 30 minutes while the screen shows its Weather tile. Open-Meteo needs no account.
-- [BC-250 Webcam](apps/webcam.md#the-firmware) downloads the camera's firmware from GitHub
+- [BC-250 Webcam Manager](apps/webcam.md#the-firmware) downloads the camera's firmware from GitHub
   (`raw.githubusercontent.com`) only when you click Download.
 - [BC-250 ACE Queues](apps/ace.md) and [BC-250 Mesh Shaders](apps/mesh.md) download Mesa's source
   from `archive.mesa3d.org` when they build their driver.
