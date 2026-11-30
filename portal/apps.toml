@@ -19,7 +19,7 @@
 #                   off, what it never touches and how it is undone, in a few plain sentences (no Markdown). The
 #                   tile's tooltip shows it, and the app's wiki chapter opens with the same text in a
 #                   "Changes the board" box (check_manifest.py keeps them the same)
-#   category        sustainable, graphics, gaming or utilities: the app's tab in the portal; the same
+#   category        sustainable, graphics, system or gaming: the app's tab in the portal; the same
 #                   category as its icon in icons/categories.toml (tools/tests/test_icons.py)
 #   withdrawn       optional: "<reason>" when the pinned release was withdrawn; the portal removes the app
 #   install         shell commands run in a terminal from the extracted release folder, in order
@@ -176,7 +176,7 @@ tag = "bc250-bios-v4.13.1"
 sha256 = "4ba869bd9ced1eeda7fa2dad96cb060263729eff701faef492c7a47a8542bc5e"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-bios-reader"]
@@ -293,7 +293,7 @@ tag = "bc250-cec-v4.13.1"
 sha256 = "f0f35a8db5e881776fa449abedd4b72e728283b60b67cb90f2b6dc148a32b836"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-hdmi-cec"]
@@ -307,7 +307,7 @@ tag = "bc250-sftp-v5.0.1"
 sha256 = "549f58481987b048a18f5d605ada162836654359a427a8d1a8a7cb4f88233cad"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-sftp-tools"]
@@ -320,7 +320,7 @@ tag = "bc250-turing-v2.13.1"
 sha256 = "fe8560866556dc4fc4e2b45c69c49612a1c642b19d2b34e0121e907b00f3cb9f"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-turing-screen"]
@@ -333,7 +333,7 @@ tag = "bc250-webcam-v2.13.1"
 sha256 = "dd42aef17eb2547f38061df360e975e2129049feeb3465875a3c3edb6554ddf3"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-webcam"]
@@ -346,7 +346,7 @@ tag = "bc250-controller-v2.13.1"
 sha256 = "a61e2d66bd4df5b533ebea9bdfcec58bbf2776a5bc1d2d61bceeac10013063d2"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-controller"]
@@ -492,7 +492,7 @@ tag = "bc250-btpair-v2.13.1"
 sha256 = "a77ea3577e20d64437787f9d14ae3f9a3c59d4ad521a467d6e939e9831de9e58"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-bluetooth-pairing"]
@@ -505,7 +505,7 @@ tag = "bc250-quickfix-v1.15.1"
 sha256 = "cc8d3bacec2ff834c195547c1b4886e35f423fa6119027b38e69a9ad54a5a4c3"
 required = true
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-quickfix"]
@@ -631,7 +631,7 @@ tag = "bc250-password-v1.12.1"
 sha256 = "18bb0bfed5c2fea88f2f3a48e8b432e7f4126572780e4690711ddab681a70f33"
 required = false
 changes_board = false
-category = "utilities"
+category = "system"
 install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-password"]

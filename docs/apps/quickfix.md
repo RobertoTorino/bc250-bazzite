@@ -5,7 +5,7 @@
 # BC-250 Quickfix
 
 BC-250 Quickfix gives you quickfixes, small windows for one job each. They come with the suite. The portal installs
-them together with itself and Board Test, and keeps them. In the portal's **Utilities** tab, each quickfix is a tile of
+them together with itself and Board Test, and keeps them. In the portal's **System** tab, each quickfix is a tile of
 its own. The app's menu entry, **BC-250 Quickfix**, lists them all in one window.
 
 Every quickfix's window has the suite's header. It shows the quickfix's name with the version, and its state.

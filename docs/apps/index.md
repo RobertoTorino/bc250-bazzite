@@ -52,6 +52,20 @@ never acts in it. The same apps as above leave the controller to what they do.
 | ![](../assets/apps/ace.webp){ .app-icon } [BC-250 ACE Queues](ace.md) | Async compute for games: a patched RADV beside the system Mesa, built on the board and tested before use. **Changes the board.** |
 | ![](../assets/apps/mesh.webp){ .app-icon } [BC-250 Mesh Shaders](mesh.md) | Mesh shaders for games: RADV with DirectMesh beside the system Mesa, built on the board and tested before use. **Changes the board.** |
 
+**System**: handy tools around the board.
+
+| App | What it does |
+|---|---|
+| ![](../assets/apps/turing.webp){ .app-icon } [BC-250 Turing Screen](turing.md) | CPU, GPU, memory, fan and temperatures on a Turzx USB IPS screen (Turing Smart Screen 3.5"), with the time, the date and the weather, in your own theme and colors. |
+| ![](../assets/apps/webcam.webp){ .app-icon } [BC-250 Webcam](webcam.md) | The PS5 HD Camera (CFI-ZEY1) as a webcam: loads its firmware at every plug-in and shows its picture, one camera or both side by side. |
+| ![](../assets/apps/controller.webp){ .app-icon } [BC-250 Controller](controller.md) | The DualSense and DualSense Edge: battery, firmware updates from the official server over USB, and the Edge's profiles with a backup. |
+| ![](../assets/apps/bios.webp){ .app-icon } [BC-250 BIOS Reader](bios.md) | The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only. |
+| ![](../assets/apps/cec.webp){ .app-icon } [BC-250 CEC Manager](cec.md) | Turn the TV on and off with the board, switch its input and use its remote, over HDMI-CEC. |
+| ![](../assets/apps/sftp.webp){ .app-icon } [BC-250 SFTP Tools](sftp.md) | Move files between computers over SFTP, and manage the SSH server of a Bazzite host. |
+| ![](../assets/apps/btpair.webp){ .app-icon } [BC-250 Bluetooth Pairing](btpair.md) | Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed. |
+| ![](../assets/apps/quickfix.webp){ .app-icon } [BC-250 Quickfix](quickfix.md) | Small quickfixes for one job each: Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU and the CPU mitigations. Always installed. |
+| ![](../assets/apps/password.webp){ .app-icon } [BC-250 Password Generator](password.md) | Makes a random password of 8 or 15 characters with a capital letter, a small letter, a number and a special character, and keeps it nowhere. |
+
 **Gaming**: apps for playing.
 
 | App | What it does |
@@ -66,20 +80,6 @@ never acts in it. The same apps as above leave the controller to what they do.
 | ![](../assets/apps/xenia.webp){ .app-icon } [BC-250 Xenia Manager](xenia.md) | XBOX 360 games with the Xenia emulator (experimental on Linux): a tested Xenia build, your games found and added to Steam. |
 | ![](../assets/apps/datstation.webp){ .app-icon } [Bazzite DatStation](datstation.md) | PlayStation quiz, console history, system versions, region codes, user guides and news, with your scores. |
 | ![](../assets/apps/kytyps5.webp){ .app-icon } [BC-250 KytyPS5 Manager](kytyps5.md) | PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam. |
-
-**Utilities**: handy tools around the board.
-
-| App | What it does |
-|---|---|
-| ![](../assets/apps/turing.webp){ .app-icon } [BC-250 Turing Screen](turing.md) | CPU, GPU, memory, fan and temperatures on a Turzx USB IPS screen (Turing Smart Screen 3.5"), with the time, the date and the weather, in your own theme and colors. |
-| ![](../assets/apps/webcam.webp){ .app-icon } [BC-250 Webcam](webcam.md) | The PS5 HD Camera (CFI-ZEY1) as a webcam: loads its firmware at every plug-in and shows its picture, one camera or both side by side. |
-| ![](../assets/apps/controller.webp){ .app-icon } [BC-250 Controller](controller.md) | The DualSense and DualSense Edge: battery, firmware updates from the official server over USB, and the Edge's profiles with a backup. |
-| ![](../assets/apps/bios.webp){ .app-icon } [BC-250 BIOS Reader](bios.md) | The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only. |
-| ![](../assets/apps/cec.webp){ .app-icon } [BC-250 CEC Manager](cec.md) | Turn the TV on and off with the board, switch its input and use its remote, over HDMI-CEC. |
-| ![](../assets/apps/sftp.webp){ .app-icon } [BC-250 SFTP Tools](sftp.md) | Move files between computers over SFTP, and manage the SSH server of a Bazzite host. |
-| ![](../assets/apps/btpair.webp){ .app-icon } [BC-250 Bluetooth Pairing](btpair.md) | Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed. |
-| ![](../assets/apps/quickfix.webp){ .app-icon } [BC-250 Quickfix](quickfix.md) | Small quickfixes for one job each: Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU and the CPU mitigations. Always installed. |
-| ![](../assets/apps/password.webp){ .app-icon } [BC-250 Password Generator](password.md) | Makes a random password of 8 or 15 characters with a capital letter, a small letter, a number and a special character, and keeps it nowhere. |
 
 The tools for working on the suite run from a checkout of the repository and are not in the portal:
 [Nexus Dashboard for BC-250](../development/dashboard.md) opens them all (Nexus Release Tool, Nexus Dependencies for BC-250,

@@ -14,7 +14,7 @@ make a new one or close the app. Then it is gone for good. The app uses no netwo
 
 ## Install
 
-Install it from the portal (the **Utilities** tab), or from a checkout of the repository:
+Install it from the portal (the **System** tab), or from a checkout of the repository:
 
 ```bash
 bc250-bazzite/apps/password/install.sh                         # the app, its launcher, a menu entry and a Desktop icon

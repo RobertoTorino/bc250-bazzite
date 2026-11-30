@@ -1,3 +1,8 @@
+Changelog: 30-11-2026 21:38:33
+
+Fixed. The article's category line for Utilities is now the System line, before Gaming. The portal's still of that tab
+is images/shots/system.webp. Take the screenshots again for the new tab name.
+
 Changelog: 30-11-2026 19:04:42
 
 Fixed. Publish showed Up to date when the article's files were written into the website's folder but not pushed. An Export into that folder left them so. Publish now counts the article's files that are not committed or not pushed too, and sends them. When the commit is there already, Publish only pushes.

@@ -1,3 +1,12 @@
+Changelog: 30-11-2026 22:24:45
+
+Release 32.0.0.
+
+Changelog: 30-11-2026 21:38:33
+
+Breaking. The Utilities tab is now System, and the Gaming tab is the last one. The tabs are Sustainable, Graphics, System
+and Gaming. The category key in apps.toml is system. The category picture is images/categories/system.webp.
+
 Changelog: 30-11-2026 20:43:13
 
 Release 31.0.3. Pins bc250-vram-v6.0.3.

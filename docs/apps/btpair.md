@@ -94,7 +94,7 @@ it, and keep the two as far apart as you can.
 
 ## Install
 
-Install it from the portal (the **Utilities** tab), or from a checkout of the repository:
+Install it from the portal (the **System** tab), or from a checkout of the repository:
 
 ```bash
 apps/btpair/install.sh                         # the app, its launcher, a menu entry and a Desktop icon

@@ -53,6 +53,17 @@ unstable unlock. [Memory Manager](apps/vram.md) sets the VRAM split.
 They work beside the system Mesa.
 </div>
 <div class="home-card" markdown>
+#### :material-television: Living room
+
+[BC-250 CEC Manager](apps/cec.md) turns the TV on and off with the board.
+[SFTP Tools](apps/sftp.md) moves files between computers.
+[Webcam](apps/webcam.md) makes the PS5 HD Camera a webcam.
+[Controller](apps/controller.md) updates the DualSense's firmware.
+[Bluetooth Pairing](apps/btpair.md) pairs your Bluetooth keyboard, mouse and controllers at every boot.
+[SSD Check](apps/ssd.md) checks a drive's health and speed.
+[Password Generator](apps/password.md) makes a random password and keeps it nowhere.
+</div>
+<div class="home-card" markdown>
 #### :material-gamepad-variant: Gaming
 
 [BC-250 shadPS4 Manager](apps/shadps4.md) plays PS4 games with the shadPS4 emulator.
@@ -63,17 +74,6 @@ They work beside the system Mesa.
 [BC-250 PS Remote Play](apps/consoles.md) finds, wakes and registers PS4 and PS5 consoles for Remote Play.
 [BC-250 XB Remote Play](apps/clb.md) streams from an Xbox.
 [Bazzite DatStation](apps/datstation.md) is a PlayStation reference.
-</div>
-<div class="home-card" markdown>
-#### :material-television: Living room
-
-[BC-250 CEC Manager](apps/cec.md) turns the TV on and off with the board.
-[SFTP Tools](apps/sftp.md) moves files between computers.
-[Webcam](apps/webcam.md) makes the PS5 HD Camera a webcam.
-[Controller](apps/controller.md) updates the DualSense's firmware.
-[Bluetooth Pairing](apps/btpair.md) pairs your Bluetooth keyboard, mouse and controllers at every boot.
-[SSD Check](apps/ssd.md) checks a drive's health and speed.
-[Password Generator](apps/password.md) makes a random password and keeps it nowhere.
 </div>
 </div>
 
@@ -104,7 +104,7 @@ opens them.
 Ready to set up your BC-250 board? Download the newest portal on the board.
 It is the latest release on GitHub.
 Check it with SHA256 and run its installer. The installer also installs BC-250 Board Test and BC-250 Quickfix. Each
-fix of Quickfix, such as MangoHud Config, Fix GPU Metrics or Sensors Module, is a tile on Utilities. Every other app
+fix of Quickfix, such as MangoHud Config, Fix GPU Metrics or Sensors Module, is a tile on System. Every other app
 installs from the portal.
 
 [:material-download: Download](https://github.com/RobertoTorino/bc250-bazzite/releases/latest){ .md-button .md-button--primary }

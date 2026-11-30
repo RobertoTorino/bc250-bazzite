@@ -74,10 +74,10 @@ shows its changes when the portal installed it from a release. The clock turns o
 portal or an app. It turns back when you open the changelog. The clock also starts orange the first time.
 
 **Board Test** and **Quickfix** are always installed with the portal. Every other app is optional. Below the header
-is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, Gaming and Utilities. The
+is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, System and Gaming. The
 notice of updates sits beside the strip. Each app is a large tile under its category. The tiles run left to right in
 the order of `apps.toml`, as many to a row as the screen fits. Board Test is always the first tile on Sustainable,
-and the quickfixes come first on Utilities. The tile with the focus has a silver frame. Move the focus with the arrow
+and the quickfixes come first on System. The tile with the focus has a silver frame. Move the focus with the arrow
 keys, the d-pad or the stick, or point at a tile with the mouse. A tile has these parts:
 
 - **The icon** is its category's. The portal draws it from a 512 px picture, so it stays sharp on a 4K screen. The
@@ -97,7 +97,7 @@ keys, the d-pad or the stick, or point at a tile with the mouse. A tile has thes
   waiting. It reads **Reinstall** for an installed app, in red with a circular arrow when its version is unknown.
   Last comes **Uninstall**, a bin. What you cannot do now is grayed out. Board Test and the quickfixes have no
   Uninstall. The portal's own uninstall removes them.
-- **A quickfix** is a tile of its own on Utilities, such as Quickfix, MangoHud Config and Fix GPU Metrics.
+- **A quickfix** is a tile of its own on System, such as Quickfix, MangoHud Config and Fix GPU Metrics.
   [BC-250 Quickfix](apps/quickfix.md) is an app of small quickfixes, each for one job. Pressing a quickfix's tile
   opens that quickfix's window. A quickfix that changes the board says so under its name and asks first. Reinstall
   in its menu reinstalls the whole app, since every quickfix's tile shows the app's state.

@@ -71,8 +71,8 @@ asks before it installs or opens them. Every change is software-only, and you ca
 |---|---|
 | sustainable | Test it, tune it, unlock it and keep it cool. |
 | graphics | Upscaling, async compute and mesh shaders for your games. |
+| system | Handy tools around the board, from the TV remote to file transfer. |
 | gaming | Classic consoles, Remote Play and PlayStation trivia with DatStation. |
-| utilities | Handy tools around the board, from the TV remote to file transfer. |
 
 ## Apps
 

@@ -59,20 +59,7 @@ This list follows the portal's categories.
 - <img src="portal/images/apps/ace.webp" width="20" height="20" alt=""/> **[BC-250 ACE Queues](apps/ace)**: Async compute for games. It puts a patched RADV beside the system Mesa, built on the board and tested before use.
 - <img src="portal/images/apps/mesh.webp" width="20" height="20" alt=""/> **[BC-250 Mesh Shaders](apps/mesh)**: Mesh shaders for games. It puts RADV with DirectMesh beside the system Mesa, built on the board and tested before use.
 
-**Gaming**: apps for playing.
-
-- <img src="portal/images/apps/consoles.webp" width="20" height="20" alt=""/> **[BC-250 PS Remote Play](apps/consoles)**: Find, wake and register PS4 and PS5 consoles on the network, and start a Remote Play session.
-- <img src="portal/images/apps/clb.webp" width="20" height="20" alt=""/> **[BC-250 XB Remote Play](apps/clb)**: Stream your XBOX (Remote Play) or games from XBOX Cloud Gaming to the board, signed in with your Microsoft account.
-- <img src="portal/images/apps/shadps4.webp" width="20" height="20" alt=""/> **[BC-250 shadPS4 Manager](apps/shadps4)**: PS4 games with the shadPS4 emulator. It gets a tested shadPS4 release. It finds your games, or unpacks them from .pkg files, and adds them to Steam.
-- <img src="portal/images/apps/rpcs3.webp" width="20" height="20" alt=""/> **[BC-250 RPCS3 Manager](apps/rpcs3)**: PS3 games with the RPCS3 emulator. It gets a tested RPCS3 build and the firmware. It finds your games and adds them to Steam.
-- <img src="portal/images/apps/datstation.webp" width="20" height="20" alt=""/> **[Bazzite DatStation](apps/datstation)**: PlayStation quiz, console history, system versions, region codes, user guides and news, with your scores.
-- <img src="portal/images/apps/ppsspp.webp" width="20" height="20" alt=""/> **[BC-250 PPSSPP Manager](apps/ppsspp)**: PSP games with the PPSSPP emulator. It gets a tested PPSSPP release. It finds your games and adds them to Steam.
-- <img src="portal/images/apps/pcsx2.webp" width="20" height="20" alt=""/> **[BC-250 PCSX2 Manager](apps/pcsx2)**: PS2 games with the PCSX2 emulator. It gets a tested PCSX2 release and your PS2 BIOS. It finds your games and adds them to Steam.
-- <img src="portal/images/apps/vita3k.webp" width="20" height="20" alt=""/> **[BC-250 Vita3K Manager](apps/vita3k)**: PS Vita games with the Vita3K emulator. It gets a tested Vita3K build. You install the firmware and your games through it, and it adds the games to Steam.
-- <img src="portal/images/apps/xenia.webp" width="20" height="20" alt=""/> **[BC-250 Xenia Manager](apps/xenia)**: XBOX 360 games with the Xenia emulator, which is experimental on Linux. It gets a tested Xenia build. It finds your games and adds them to Steam.
-- <img src="portal/images/apps/kytyps5.webp" width="20" height="20" alt=""/> **[BC-250 KytyPS5 Manager](apps/kytyps5)**: PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam.
-
-**Utilities**: handy tools around the board.
+**System**: handy tools around the board.
 
 - <img src="portal/images/apps/turing.webp" width="20" height="20" alt=""/> **[BC-250 Turing Screen](apps/turing)**: CPU, GPU, memory, fan and temperatures on a Turzx USB IPS screen (Turing Smart Screen 3.5"). It also shows the time, the date and the weather, in your own theme and colors.
 - <img src="portal/images/apps/webcam.webp" width="20" height="20" alt=""/> **[BC-250 Webcam](apps/webcam)**: The PS5 HD Camera (CFI-ZEY1) as a webcam. It loads the camera's firmware at every plug-in. It shows the picture of one camera, or of two side by side.
@@ -92,6 +79,19 @@ This list follows the portal's categories.
   - the IOMMU
   - the CPU mitigations
 - <img src="portal/images/apps/password.webp" width="20" height="20" alt=""/> **[BC-250 Password Generator](apps/password)**: Makes a random password of 8 or 15 characters and keeps it nowhere. The password has a capital letter, a small letter, a number and a special character.
+
+**Gaming**: apps for playing.
+
+- <img src="portal/images/apps/consoles.webp" width="20" height="20" alt=""/> **[BC-250 PS Remote Play](apps/consoles)**: Find, wake and register PS4 and PS5 consoles on the network, and start a Remote Play session.
+- <img src="portal/images/apps/clb.webp" width="20" height="20" alt=""/> **[BC-250 XB Remote Play](apps/clb)**: Stream your XBOX (Remote Play) or games from XBOX Cloud Gaming to the board, signed in with your Microsoft account.
+- <img src="portal/images/apps/shadps4.webp" width="20" height="20" alt=""/> **[BC-250 shadPS4 Manager](apps/shadps4)**: PS4 games with the shadPS4 emulator. It gets a tested shadPS4 release. It finds your games, or unpacks them from .pkg files, and adds them to Steam.
+- <img src="portal/images/apps/rpcs3.webp" width="20" height="20" alt=""/> **[BC-250 RPCS3 Manager](apps/rpcs3)**: PS3 games with the RPCS3 emulator. It gets a tested RPCS3 build and the firmware. It finds your games and adds them to Steam.
+- <img src="portal/images/apps/datstation.webp" width="20" height="20" alt=""/> **[Bazzite DatStation](apps/datstation)**: PlayStation quiz, console history, system versions, region codes, user guides and news, with your scores.
+- <img src="portal/images/apps/ppsspp.webp" width="20" height="20" alt=""/> **[BC-250 PPSSPP Manager](apps/ppsspp)**: PSP games with the PPSSPP emulator. It gets a tested PPSSPP release. It finds your games and adds them to Steam.
+- <img src="portal/images/apps/pcsx2.webp" width="20" height="20" alt=""/> **[BC-250 PCSX2 Manager](apps/pcsx2)**: PS2 games with the PCSX2 emulator. It gets a tested PCSX2 release and your PS2 BIOS. It finds your games and adds them to Steam.
+- <img src="portal/images/apps/vita3k.webp" width="20" height="20" alt=""/> **[BC-250 Vita3K Manager](apps/vita3k)**: PS Vita games with the Vita3K emulator. It gets a tested Vita3K build. You install the firmware and your games through it, and it adds the games to Steam.
+- <img src="portal/images/apps/xenia.webp" width="20" height="20" alt=""/> **[BC-250 Xenia Manager](apps/xenia)**: XBOX 360 games with the Xenia emulator, which is experimental on Linux. It gets a tested Xenia build. It finds your games and adds them to Steam.
+- <img src="portal/images/apps/kytyps5.webp" width="20" height="20" alt=""/> **[BC-250 KytyPS5 Manager](apps/kytyps5)**: PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam.
 
 The tools for working on the suite are not in the portal. They run from a checkout of the repository.
 **[Nexus Dashboard for BC-250](dev/dash)** opens them all:
