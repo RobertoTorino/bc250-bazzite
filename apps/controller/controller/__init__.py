@@ -5,7 +5,7 @@ talks to it through its hidraw node, with the standard library only."""
 
 APP_NAME = "BC-250 Controller Manager"
 APP_ID = "bc250-controller"
-__version__ = "2.13.1"
+__version__ = "2.13.2"
 
 from pathlib import Path
 
