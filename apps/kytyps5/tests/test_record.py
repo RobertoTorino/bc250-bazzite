@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The recording command (F8, F9 and F10): the game that runs found in the emulator's command line, the video's name
-from the game's title, what start and stop say, and the notification. Never a real ffmpeg, window or notification."""
+"""The recording command (F8, F9, F10 and F11): the game that runs found in the emulator's command line, the video's name
+from the game's title, what start, stop and screenshot say, and the notification. Never a real ffmpeg, window or notification."""
 
 from __future__ import annotations
 
@@ -42,10 +42,10 @@ def test_the_title_is_the_games_own_else_its_folders_name(tmp_path):
 
 def test_the_windows_line_names_the_installers_keys():
     """The line in the window and install.sh give the same keys; the line is for the KDE desktop only."""
-    assert record.HINT == "Press F8 to record at 30 fps, F9 at 60 fps and F10 to stop."
+    assert record.HINT == "Press F8 to record at 30 fps, F9 at 60 fps and F10 to stop.\nF11 takes a screenshot."
     installer = (Path(record.__file__).resolve().parents[1] / "install.sh").read_text()
     for name, key in (("KEY_START", record.KEY_START), ("KEY_START_60", record.KEY_START_HIGH),
-                      ("KEY_STOP", record.KEY_STOP)):
+                      ("KEY_STOP", record.KEY_STOP), ("KEY_SHOT", record.KEY_SHOT)):
         assert f'{name}="{key}";' in installer
     assert record.keys_apply("KDE") and not record.keys_apply("GNOME") and not record.keys_apply("gamescope")
     assert not record.keys_apply("")
@@ -57,7 +57,8 @@ def _start(tmp_path, monkeypatch, alive: bool = True, game=(20, None), window=Tr
     calls: list = []
     running: list = []
 
-    def fake(window_id, path, log, state, watched, title, fps):
+    def fake(window_id, path, log, state, watched, title, fps, app):
+        assert app == APP_NAME                                                 # a cut-off recording's notification
         if error:
             raise recording.RecordingError(error)
         calls.append((window_id, path, log, state, watched, title, fps))
@@ -114,6 +115,32 @@ def test_stop_says_where_the_video_is(tmp_path):
     assert ok and text.startswith("The recording was saved as ") and text.endswith("a.mkv.")
 
 
+def _shot(tmp_path, game=True, window=True, error=""):
+    make_game(tmp_path / "PPSA01325", "ASTRO's PLAYROOM")
+    calls: list = []
+
+    def take(window_id, path):
+        if error:
+            raise recording.RecordingError(error)
+        calls.append((window_id, path))
+    done = record.shot(pictures=tmp_path / "Pictures", game=lambda: (20, tmp_path / "PPSA01325") if game else None,
+                       window=lambda name: recording.Window("0xe0002f", name, name, 1280, 720) if window else None,
+                       take=take)
+    return done, calls
+
+
+def test_the_screenshot_goes_to_pictures_named_after_the_game(tmp_path):
+    """With or without a recording: only the game and its window are asked."""
+    (ok, text), ((window_id, path),) = _shot(tmp_path)
+    assert ok and window_id == "0xe0002f" and path.parent == tmp_path / "Pictures"
+    assert path.name.startswith("ASTRO's PLAYROOM ") and path.suffix == ".png"
+    assert text.startswith("The screenshot was saved as ") and text.endswith(".png.")
+    assert _shot(tmp_path / "a", game=False) == ((False, record.NO_GAME_SHOT), [])
+    assert _shot(tmp_path / "b", window=False) == ((False, record.NO_WINDOW), [])
+    assert _shot(tmp_path / "c", error="ffmpeg saved no picture.") == (
+        (False, "The screenshot was not saved. ffmpeg saved no picture."), [])
+
+
 def test_the_command_says_it_in_a_notification_and_the_log(tmp_path, monkeypatch, capsys):
     told: list = []
     tell = lambda *args: told.append(args)                                     # noqa: E731
@@ -131,5 +158,12 @@ def test_the_command_says_it_in_a_notification_and_the_log(tmp_path, monkeypatch
     monkeypatch.setattr(record, "stop", lambda: (True, "The recording was saved as ~/Videos/One.mkv."))
     assert record.main(["stop"], tell) == 0 and told[-1][1] == "Recording saved"
     assert record.main(["start", "60"], tell) == 0 and told[-1][1] == "Recording started" and rates == [30, 60]
+    monkeypatch.setattr(record, "shot", lambda: (True, "The screenshot was saved as ~/Pictures/One.png."))
+    assert record.main(["screenshot"], tell) == 0
+    assert told[-1] == (APP_NAME, "Screenshot saved", "The screenshot was saved as ~/Pictures/One.png.", "camera-photo")
+    monkeypatch.setattr(record, "shot", lambda: (False, record.NO_GAME_SHOT))
+    assert record.main(["screenshot"], tell) == 1
+    assert told[-1] == (APP_NAME, "Screenshot", record.NO_GAME_SHOT, "dialog-warning")
+    assert record.main(["screenshot", "60"], tell) == 2
     log = (tmp_path / "data" / "bc250-kytyps5" / "bc250-kytyps5.log").read_text()
     assert "INFO Recording One to ~/Videos/One.mkv." in log and "ERROR No recording is running." in log

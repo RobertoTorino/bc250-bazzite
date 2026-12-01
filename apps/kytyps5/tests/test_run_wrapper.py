@@ -51,7 +51,7 @@ def _printed(log: Path) -> dict[str, str]:
     """What the fake emulator printed (its key=value lines), from the app's emulator log, where the wrapper writes
     it with the time and a level: the wrapper's own lines left out. The log is removed, so the next start has its
     own."""
-    found = [re.fullmatch(r"\d\d-\d\d-\d{4} \d\d:\d\d:\d\d INFO (args|ignore|except|video)=(.*)", line)
+    found = [re.fullmatch(r"\d\d-\d\d-\d{4} \d\d:\d\d:\d\d INFO (args|ignore|except|video|background)=(.*)", line)
              for line in log.read_text().splitlines()]
     log.unlink()
     return {match[1]: match[2] for match in found if match}
@@ -63,7 +63,8 @@ def run(tmp_path):
     shad.parent.mkdir(parents=True)
     shad.write_text('#!/bin/sh\necho "args=$*"\necho "ignore=${SDL_GAMECONTROLLER_IGNORE_DEVICES-unset}"\n'
                     'echo "except=${SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT-unset}"\n'
-                    'echo "video=${SDL_VIDEO_DRIVER-unset}"\n')
+                    'echo "video=${SDL_VIDEO_DRIVER-unset}"\n'
+                    'echo "background=${SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS-unset}"\n')
     shad.chmod(0o755)
     devices = tmp_path / "devices"
 
@@ -83,7 +84,7 @@ def test_started_by_steam_with_a_real_controller(run):
     out = run(DS4_AND_STEAM, "--fullscreen", "--game", f"{_GAMES}/a b", SDL_GAMECONTROLLER_IGNORE_DEVICES=STEAM_LIST,
               SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT="0x28DE/0x1205")
     assert out == {"args": f"--fullscreen --game {_GAMES}/a b", "ignore": "0x28DE/0x11FF", "except": "unset",
-                   "video": "unset"}
+                   "video": "unset", "background": "1"}
 
 
 def test_started_by_steam_with_only_steams_controller(run):
@@ -95,7 +96,7 @@ def test_started_outside_steam(run):
     out = run(DS4_AND_STEAM, "--game", f"{_GAMES}/x")
     assert out == {"args": f"--game {_GAMES}/x --fullscreen",       # no KytyPS5-Native settings: full screen
                    "ignore": "unset", "except": "unset",                # SDL leaves Steam's controller out itself
-                   "video": "unset"}
+                   "video": "unset", "background": "1"}
 
 
 def test_started_on_a_wayland_desktop(run):
@@ -107,6 +108,13 @@ def test_started_on_a_wayland_desktop(run):
     assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", WAYLAND_DISPLAY="wayland-0")["video"] == "unset"    # no XWayland
     assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", SteamGameId="1", SDL_VIDEO_DRIVER="wayland",
                **desktop)["video"] == "wayland"                                             # a choice of the user's
+
+
+def test_the_controller_works_without_the_focus(run):
+    """The emulator's SDL passes the controller on while another window has the focus; a value set stands."""
+    assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x")["background"] == "1"
+    assert run(DS4_AND_STEAM)["background"] == "1"                                          # its own window
+    assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS="0")["background"] == "0"
 
 
 def test_the_game_started_goes_to_the_apps_log(run, tmp_path):

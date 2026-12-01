@@ -299,7 +299,8 @@ class MainWindow(QMainWindow):
         self.record_hint = hint_label(record.HINT)
         self.record_hint.setWordWrap(False)
         self.record_hint.setToolTip("The keys record the game that runs to a video in your Videos folder, with its "
-                                    "sound. They also work while this window is closed")
+                                    "sound. A screenshot goes to your Pictures folder. The keys also work while "
+                                    "this window is closed")
         self.record_hint.setVisible(record.keys_apply())
         buttons.addWidget(self.record_hint)
         buttons.addStretch(1)

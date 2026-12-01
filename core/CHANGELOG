@@ -1,3 +1,29 @@
+Changelog: 01-12-2026 04:06:30
+
+Added. recording.screenshot saves one picture of a game's X11 window as a PNG file, with one ffmpeg frame.
+pictures_home gives the Pictures folder, and file_name takes the file's extension. On the board a screenshot took
+under a second and about 80 MB of memory for that moment. The owner asked for it on 01-12-2026, because the desktop's
+own screenshot program takes too much memory beside a game.
+
+Changelog: 01-12-2026 04:06:30
+
+Fixed. A recording that the system ended kept a video without its length, and a video editor warned about it. On
+01-12-2026 the kernel ended ffmpeg when memory ran out, 39 seconds after Spectacle started beside TEKKEN 8. The
+recording's shell now copies such a video into a file with its length, without encoding it again. A desktop
+notification says that the recording was cut off and names the video. recording.start takes the app's name for it.
+The copy of the owner's 70 MB video took 0.3 seconds.
+
+Changelog: 01-12-2026 04:06:30
+
+Fixed. A recording is encoded at quality 18 (libx264's CRF), where it was 23. The video is sharper and larger. The
+owner asked to try it on 01-12-2026.
+
+Changelog: 01-12-2026 03:39:39
+
+Fixed. A recording's colors played back shifted and less vivid. ffmpeg converted the picture with BT.601 and wrote
+no color label, and a player takes BT.709 for a video of this size. The recording module now converts to BT.709 and
+labels the video with it. The owner compared a labeled copy of a recording with the original on 01-12-2026.
+
 Changelog: 01-12-2026 02:42:26
 
 Version 6.13.0.

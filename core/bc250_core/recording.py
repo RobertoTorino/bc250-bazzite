@@ -19,7 +19,12 @@ A recording runs by itself, so the program that started it can end: start() leav
 a state file that names it, and stop(), from any program, reads that file. ffmpeg does not end when the game does
 (the picture stops and the sound goes on), so the shell watches the game's process and stops ffmpeg with it. The
 file is Matroska (.mkv), which stays playable when ffmpeg is cut off. ffmpeg is the first the kernel ends when
-memory runs out (oom_score_adj), before the game. Standard library only."""
+memory runs out (oom_score_adj), before the game. A video cut off so has no length in it, which an editor warns
+about (owner, 01-12-2026: the kernel ended ffmpeg 39 seconds after Spectacle started beside TEKKEN 8), so the shell
+then copies the video into a file with one and says so in a notification.
+
+screenshot() saves one picture of the same window, with one ffmpeg frame (owner, 01-12-2026: the desktop's own
+screenshot program takes too much memory beside a game). Standard library only."""
 
 from __future__ import annotations
 
@@ -39,10 +44,15 @@ from .platform import data_home
 FPS = 30                                # frames a second in the video
 FPS_HIGH = 60                           # and for a smoother video, at about twice the CPU time (owner, 01-12-2026)
 THREADS = 4                             # the encoder's, so the game keeps the other CPUs
-CRF = 23                                # libx264's quality, its own default
+CRF = 18                                # libx264's quality: lower is sharper and larger; its own default is 23
+# The picture's filters: cut to even sizes, then to the colors a player takes for a video of this size (BT.709) and
+# labeled as such. Without it ffmpeg converts with BT.601 and writes no label, and the colors play back shifted.
+PICTURE = ("crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_color_matrix=bt709:out_range=tv,"
+           "setparams=color_primaries=bt709:color_trc=bt709")
 SOUND_BITRATE = "160k"
 EXTENSION = ".mkv"
-TIMEOUT = 10                            # s, for one xwininfo, pactl or xdg-user-dir call
+PICTURE_EXTENSION = ".png"              # a screenshot: nothing of the picture is lost
+TIMEOUT = 10                            # s, for one xwininfo, pactl or xdg-user-dir call, and for a screenshot
 STOP_WAIT = 10                          # s ffmpeg gets to close the file (it took under 3 on the board)
 POLL = 0.1                              # s between two looks at a recording that is stopping
 UNSAFE = re.compile(r'[<>:"/\\|?*\x00-\x1f]')       # not in a file's name, also not on a FAT or NTFS drive
@@ -98,30 +108,40 @@ def sound_source(run: Run = subprocess.run) -> str:
     return f"{sink}.monitor" if sink else ""
 
 
-def videos_home(run: Run = subprocess.run) -> Path:
-    """The user's Videos folder, as the desktop names it (xdg-user-dir), else Videos in the home folder."""
-    folder = _output(["xdg-user-dir", "VIDEOS"], run).strip()
+def _user_folder(key: str, name: str, run: Run) -> Path:
+    """One of the user's folders, as the desktop names it (xdg-user-dir), else *name* in the home folder."""
+    folder = _output(["xdg-user-dir", key], run).strip()
     if folder and Path(folder) != Path.home():      # xdg-user-dir gives the home folder when none is set
         return Path(folder)
-    return Path.home() / "Videos"
+    return Path.home() / name
 
 
-def file_name(title: str, when: time.struct_time | None = None) -> str:
-    """A video's name: the game's title, the date and the time, as "ASTRO's PLAYROOM 01-12-2026 01.41.07.mkv".
-    What a file's name cannot hold is left out of the title."""
+def videos_home(run: Run = subprocess.run) -> Path:
+    """The user's Videos folder, as the desktop names it (xdg-user-dir), else Videos in the home folder."""
+    return _user_folder("VIDEOS", "Videos", run)
+
+
+def pictures_home(run: Run = subprocess.run) -> Path:
+    """The user's Pictures folder, as the desktop names it, else Pictures in the home folder."""
+    return _user_folder("PICTURES", "Pictures", run)
+
+
+def file_name(title: str, when: time.struct_time | None = None, extension: str = EXTENSION) -> str:
+    """A video's name: the game's title, the date and the time, as "ASTRO's PLAYROOM 01-12-2026 01.41.07.mkv"
+    (a screenshot's with *extension*). What a file's name cannot hold is left out of the title."""
     clean = " ".join(UNSAFE.sub(" ", title).split()).strip(". ") or "Game"
-    return f"{clean} {time.strftime('%d-%m-%Y %H.%M.%S', when or time.localtime())}{EXTENSION}"
+    return f"{clean} {time.strftime('%d-%m-%Y %H.%M.%S', when or time.localtime())}{extension}"
 
 
 def command(window: str, path: Path, display: str, sound: str = "", fps: int = FPS) -> list[str]:
     """The ffmpeg line: the window *window* on the X11 display *display*, with the sound source *sound* when there
-    is one, into *path*, at *fps* frames a second. The picture is cut to even sizes, which the encoder asks."""
+    is one, into *path*, at *fps* frames a second. The picture is cut to even sizes, which the encoder asks, and its colors are BT.709."""
     line = ["ffmpeg", "-hide_banner", "-loglevel", "warning", "-nostdin", "-n",
             "-f", "x11grab", "-framerate", str(fps), "-draw_mouse", "0", "-thread_queue_size", "64",
             "-window_id", window, "-i", display]
     if sound:
         line += ["-f", "pulse", "-thread_queue_size", "1024", "-i", sound]
-    line += ["-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "ultrafast", "-crf", str(CRF),
+    line += ["-vf", PICTURE, "-c:v", "libx264", "-preset", "ultrafast", "-crf", str(CRF),
              "-pix_fmt", "yuv420p", "-threads", str(THREADS)]
     if sound:
         line += ["-c:a", "aac", "-b:a", SOUND_BITRATE]
@@ -131,7 +151,10 @@ def command(window: str, path: Path, display: str, sound: str = "", fps: int = F
 # The shell beside ffmpeg: it starts ffmpeg (what it says goes to the log), marks it as the first to go when memory
 # runs out, and stops it when the watched process (the game) is gone. SIGINT is ignored here and in sleep, so a
 # SIGINT to the whole group reaches ffmpeg alone, which closes the file on it. The state file goes at the end.
-SUPERVISOR = """state=$1; watched=$2; log=$3; shift 3
+# An ffmpeg that closed the file ends with 0 or 255. One that was killed (137 when memory ran out) left a video
+# without its length: a copy of it gets one (0.3 s and 84 MB for a 70 MB video on the board, 01-12-2026) and takes
+# its place, and a notification from *app* says the recording was cut off. The video is the line's last word.
+SUPERVISOR = """state=$1; watched=$2; log=$3; app=$4; shift 4
 trap '' INT
 "$@" 2>"$log" &
 recorder=$!
@@ -139,6 +162,17 @@ echo 1000 >"/proc/$recorder/oom_score_adj" 2>/dev/null
 while kill -0 "$recorder" 2>/dev/null && [ -d "/proc/$watched" ]; do sleep 1; done
 kill -INT "$recorder" 2>/dev/null
 wait "$recorder"
+status=$?
+for video in "$@"; do :; done
+if [ "$status" -gt 128 ] && [ "$status" -ne 255 ] && [ -s "$video" ]; then
+    echo "ffmpeg was ended from outside (status $status), so the video was cut off." >>"$log"
+    if ffmpeg -hide_banner -loglevel error -nostdin -y -i "$video" -map 0 -c copy -f matroska "$video.part" 2>>"$log"
+    then mv -f "$video.part" "$video"
+    else rm -f "$video.part"
+    fi
+    notify-send -a "$app" -i dialog-warning "Recording cut off" \
+        "The system ended the recording. The video up to that moment was saved as ${video##*/}." 2>/dev/null
+fi
 rm -f "$state"
 """
 
@@ -191,11 +225,12 @@ def said(log: Path) -> str:
 def start(window: str, path: Path, log: Path, state: Path, watched: int, title: str = "",
           fps: int = FPS, display: str | None = None, sound: str | None = None,
           popen: Callable[..., object] = subprocess.Popen,
-          which: Callable[[str], str | None] = shutil.which) -> Recording:
+          which: Callable[[str], str | None] = shutil.which, app: str = "") -> Recording:
     """Starts recording the X11 window *window* into *path*, until stop() or until the process *watched* (the
     game) is gone, at *fps* frames a second; what ffmpeg says goes to *log*, and *state* names the recording for
     stop(). *display*: the X11
-    display (None: this session's); *sound*: the sound source (None: the default output's monitor, "" for none).
+    display (None: this session's); *sound*: the sound source (None: the default output's monitor, "" for none);
+    *app*: the name a notification about a recording that was cut off comes from.
     RecordingError when ffmpeg is missing, there is no X11 display or a folder cannot be made."""
     if not which("ffmpeg"):
         raise RecordingError("ffmpeg is not installed.")
@@ -204,7 +239,8 @@ def start(window: str, path: Path, log: Path, state: Path, watched: int, title: 
         raise RecordingError("This session has no X11 display.")
     if sound is None:
         sound = sound_source()
-    line = ["sh", "-c", SUPERVISOR, "sh", str(state), str(watched), str(log), *command(window, path, display, sound, fps)]
+    line = ["sh", "-c", SUPERVISOR, "sh", str(state), str(watched), str(log), app or title,
+            *command(window, path, display, sound, fps)]
     try:
         for folder in (path.parent, log.parent, state.parent):
             folder.mkdir(parents=True, exist_ok=True)
@@ -238,3 +274,32 @@ def stop(state: Path, wait: float = STOP_WAIT, proc: Path = Path("/proc"),
         pass
     state.unlink(missing_ok=True)
     return taken
+
+
+def screenshot_command(window: str, path: Path, display: str) -> list[str]:
+    """The line for one picture of the X11 window *window* into *path*: one ffmpeg frame, without the mouse
+    pointer. ffmpeg is the first the kernel ends when memory runs out, as a recording's is."""
+    return ["sh", "-c", 'echo 1000 >"/proc/$$/oom_score_adj" 2>/dev/null; exec "$@"', "sh",
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-n", "-f", "x11grab", "-draw_mouse", "0",
+            "-window_id", window, "-i", display, "-frames:v", "1", "-update", "1", str(path)]
+
+
+def screenshot(window: str, path: Path, display: str | None = None, run: Run = subprocess.run,
+               which: Callable[[str], str | None] = shutil.which) -> None:
+    """Saves one picture of the X11 window *window* as *path* (tried on the board on 01-12-2026: 0.7 s and 79 MB
+    of memory for that moment). RecordingError when ffmpeg is missing, there is no X11 display, the folder cannot
+    be made or ffmpeg saved nothing, with what ffmpeg said."""
+    if not which("ffmpeg"):
+        raise RecordingError("ffmpeg is not installed.")
+    display = display or os.environ.get("DISPLAY", "")
+    if not display:
+        raise RecordingError("This session has no X11 display.")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        done = run(screenshot_command(window, path, display), stdin=subprocess.DEVNULL, capture_output=True,
+                   text=True, timeout=TIMEOUT, check=False)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise RecordingError(str(error)) from error
+    if done.returncode != 0 or not saved(path):
+        said_last = next((line.strip() for line in reversed((done.stderr or "").splitlines()) if line.strip()), "")
+        raise RecordingError(said_last or "ffmpeg saved no picture.")

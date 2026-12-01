@@ -1,3 +1,26 @@
+Changelog: 01-12-2026 04:06:30
+
+Added. F11 saves a screenshot of the game that runs, with or without a recording. The picture goes to your Pictures
+folder as a PNG file, named after the game's title, the date and the time. The new form bc250-kytyps5-record
+screenshot takes it, through core's new recording.screenshot. The installer writes a fourth hidden menu entry and
+gives F11 to KDE. A desktop notification says where the picture was saved. The line under the games names the key
+too. The owner chose F11 on 01-12-2026. The wiki chapter has the new section Take a screenshot.
+
+Changelog: 01-12-2026 04:06:30
+
+Fixed. The controller keeps working in the game while another window has the focus. The run wrapper sets
+SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 for the emulator, and a value that is set already stands. Before, the owner
+had to click the game's window to get the controller back. The board's log shows that Spectacle started during
+that recording. A recording key and its notification left the focus with a test window. The wiki chapter has the
+new section The controller and other windows.
+
+Changelog: 01-12-2026 04:06:30
+
+Fixed. A recording that the system ended is kept with its length, and a notification says that it was cut off. The
+video is encoded at quality 18, where it was 23. Both come from core's recording module. The wiki corrects the size
+of a video. It said about 30 MB a minute, which held for one game's title screen. Two recordings of TEKKEN 8 took
+about 104 MB a minute at 30 frames a second and about 169 MB at 60.
+
 Changelog: 01-12-2026 02:42:26
 
 Release 0.7.0.

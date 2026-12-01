@@ -2,14 +2,17 @@
 """Recording the game that runs, without the app's window (owner, 01-12-2026: hotkeys, because an open window takes
 memory the game needs):
 
-    python -m kytyps5_manager.record start     # record the game that runs, at 30 frames a second (F8)
-    python -m kytyps5_manager.record start 60  # the same at 60 frames a second, for about twice the CPU time (F9)
-    python -m kytyps5_manager.record stop      # stop and save the video (F10)
+    python -m kytyps5_manager.record start       # record the game that runs, at 30 frames a second (F8)
+    python -m kytyps5_manager.record start 60    # the same at 60 frames a second, for about twice the CPU time (F9)
+    python -m kytyps5_manager.record stop        # stop and save the video (F10)
+    python -m kytyps5_manager.record screenshot  # save a picture of the game that runs (F11)
 
-The installer writes ~/.local/bin/bc250-kytyps5-record for it and gives the three forms a hotkey on the KDE desktop.
+The installer writes ~/.local/bin/bc250-kytyps5-record for it and gives the four forms a hotkey on the KDE desktop.
 start finds the game in the emulator's own command line (--game) and its X11 window, and starts ffmpeg on it
 (core's recording). The video goes to the Videos folder, named after the game's title, the date and the time. The
-recording stops with stop and when the game ends. What happened is said in a desktop notification, here and in the
+recording stops with stop and when the game ends. screenshot saves one picture of the same window in the Pictures
+folder, named the same way, with or without a recording (owner, 01-12-2026: the desktop's own screenshot program
+takes too much memory beside a game). What happened is said in a desktop notification, here and in the
 app's log. No Qt is loaded, so a hotkey answers at once."""
 
 from __future__ import annotations
@@ -31,12 +34,13 @@ START_WAIT = 1.5                        # s after the start before it is said: a
 NO_GAME = "No game is running. Start a game first, then start the recording."
 NO_WINDOW = ("The game's window was not found among the X11 windows. End the game and start it again from the app "
              "or from Steam.")
-USAGE = "Usage: bc250-kytyps5-record start [60] | stop"
-# The hotkeys install.sh gives the three forms on the KDE desktop (its KEY_START, KEY_START_60 and KEY_STOP), and
-# the line the app's window shows for them (owner, 01-12-2026)
-KEY_START, KEY_START_HIGH, KEY_STOP = "F8", "F9", "F10"
+NO_GAME_SHOT = "No game is running. Start a game first, then take the screenshot."
+USAGE = "Usage: bc250-kytyps5-record start [60] | stop | screenshot"
+# The hotkeys install.sh gives the four forms on the KDE desktop (its KEY_START, KEY_START_60, KEY_STOP and
+# KEY_SHOT), and the line the app's window shows for them (owner, 01-12-2026)
+KEY_START, KEY_START_HIGH, KEY_STOP, KEY_SHOT = "F8", "F9", "F10", "F11"
 HINT = (f"Press {KEY_START} to record at {recording.FPS} fps, {KEY_START_HIGH} at {recording.FPS_HIGH} fps "
-        f"and {KEY_STOP} to stop.")
+        f"and {KEY_STOP} to stop.\n{KEY_SHOT} takes a screenshot.")
 
 
 def keys_apply(desktop: str | None = None) -> bool:
@@ -93,7 +97,7 @@ def start(state: Path | None = None, videos: Path | None = None, game: Callable[
     title = game_title(folder)
     path = (videos or recording.videos_home()) / recording.file_name(title)
     try:
-        taken = record(target.id, path, log, state, pid, title, fps)
+        taken = record(target.id, path, log, state, pid, title, fps, app=APP_NAME)
     except recording.RecordingError as error:
         return False, f"The recording was not started. {private(str(error))}"
     sleep(START_WAIT)
@@ -113,17 +117,40 @@ def stop(state: Path | None = None, end=recording.stop, log: Path | None = None)
     return False, f"The recording was not saved. ffmpeg said: {private(recording.said(log or log_file()) or 'nothing')}"
 
 
+def shot(pictures: Path | None = None, game: Callable[[], tuple[int, Path] | None] = running_game,
+         window=recording.find_window, take=recording.screenshot) -> tuple[bool, str]:
+    """Saves a picture of the game that runs: (whether it was saved, what to say)."""
+    found = game()
+    if found is None:
+        return False, NO_GAME_SHOT
+    target = window(MEMBER)
+    if target is None:
+        return False, NO_WINDOW
+    name = recording.file_name(game_title(found[1]), extension=recording.PICTURE_EXTENSION)
+    path = (pictures or recording.pictures_home()) / name
+    try:
+        take(target.id, path)
+    except recording.RecordingError as error:
+        return False, f"The screenshot was not saved. {private(str(error))}"
+    return True, f"The screenshot was saved as {private(path)}."
+
+
 def main(argv: list[str] | None = None, tell=notify) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    if argv not in (["start"], ["start", str(recording.FPS_HIGH)], ["stop"]):
+    if argv not in (["start"], ["start", str(recording.FPS_HIGH)], ["stop"], ["screenshot"]):
         print(USAGE, file=sys.stderr)
         return 2
     applog.setup(APP_ID, private=True)
-    ok, text = stop() if argv == ["stop"] else start(fps=int(argv[1]) if argv[1:] else recording.FPS)
+    if argv == ["screenshot"]:
+        ok, text = shot()
+        title, icon = ("Screenshot saved" if ok else "Screenshot"), "camera-photo"
+    else:
+        ok, text = stop() if argv == ["stop"] else start(fps=int(argv[1]) if argv[1:] else recording.FPS)
+        title = ("Recording saved" if argv == ["stop"] else "Recording started") if ok else "Recording"
+        icon = "media-record"
     (applog.logger(APP_ID).info if ok else applog.logger(APP_ID).error)(text)
     print(text, file=sys.stdout if ok else sys.stderr)
-    title = ("Recording saved" if argv == ["stop"] else "Recording started") if ok else "Recording"
-    tell(APP_NAME, title, text, "media-record" if ok else "dialog-warning")
+    tell(APP_NAME, title, text, icon if ok else "dialog-warning")
     return 0 if ok else 1
 
 

@@ -49,6 +49,7 @@ check "recording command uses shared venv, from the app" "grep -qF 'bc250-bazzit
 check "hidden entries for start and stop, with their keys" "grep -qx 'Exec=$RECORD start' $D/applications/$APP-record-start.desktop && grep -qx 'X-KDE-Shortcuts=F8' $D/applications/$APP-record-start.desktop && grep -qx 'Exec=$RECORD stop' $D/applications/$APP-record-stop.desktop && grep -qx 'X-KDE-Shortcuts=F10' $D/applications/$APP-record-stop.desktop && grep -qx 'NoDisplay=true' $D/applications/$APP-record-stop.desktop"
 check "F9 starts at 60 frames a second" "grep -qx 'Exec=$RECORD start 60' $D/applications/$APP-record-start-60.desktop && grep -qx 'X-KDE-Shortcuts=F9' $D/applications/$APP-record-start-60.desktop && grep -qF -- \"\$K setShortcut asaiu 4 $APP-record-start-60.desktop _launch BC-250 KytyPS5 Manager start recording at 60 frames a second 1 16777272 2\" $T/busctl.log"
 check "F8 and F10 given to KDE, a key the user set kept (flag 2)" "grep -qF -- \"\$K setShortcut asaiu 4 $APP-record-start.desktop _launch BC-250 KytyPS5 Manager start recording 1 16777271 2\" $T/busctl.log && grep -qF -- \"\$K setShortcut asaiu 4 $APP-record-stop.desktop _launch BC-250 KytyPS5 Manager stop recording 1 16777273 2\" $T/busctl.log"
+check "F11 takes a screenshot" "grep -qx 'Exec=$RECORD screenshot' $D/applications/$APP-record-screenshot.desktop && grep -qx 'X-KDE-Shortcuts=F11' $D/applications/$APP-record-screenshot.desktop && grep -qx 'NoDisplay=true' $D/applications/$APP-record-screenshot.desktop && grep -qF -- \"\$K setShortcut asaiu 4 $APP-record-screenshot.desktop _launch BC-250 KytyPS5 Manager take a screenshot 1 16777274 2\" $T/busctl.log"
 check "core imports from the app copy" "(cd $A && /usr/bin/python3 -c 'import importlib.util as u, sys; s=u.find_spec(\"bc250_core\"); sys.exit(0 if s and s.origin.startswith(\"$A\") else 1)')"
 
 echo "== 2. the run wrapper"
@@ -94,7 +95,7 @@ bash "$T/stage/install.sh" --uninstall > "$T/log5" 2>&1; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
 check "app and installed KytyPS5-Native gone" "[ ! -e $A ] && [ ! -e $D/$APP/emulator ]"
 check "launchers and menu entry gone" "[ ! -e $HOME/.local/bin/$APP ] && [ ! -e $RUN ] && [ ! -e $D/applications/$APP.desktop ]"
-check "recording command, its entries and its hotkeys gone" "[ ! -e $RECORD ] && ! ls $D/applications | grep -q record && grep -qF -- \"\$K unregister ss $APP-record-start.desktop _launch\" $T/busctl.log && grep -qF -- \"\$K unregister ss $APP-record-start-60.desktop _launch\" $T/busctl.log && grep -qF -- \"\$K unregister ss $APP-record-stop.desktop _launch\" $T/busctl.log"
+check "recording command, its entries and its hotkeys gone" "[ ! -e $RECORD ] && ! ls $D/applications | grep -q record && grep -qF -- \"\$K unregister ss $APP-record-start.desktop _launch\" $T/busctl.log && grep -qF -- \"\$K unregister ss $APP-record-start-60.desktop _launch\" $T/busctl.log && grep -qF -- \"\$K unregister ss $APP-record-stop.desktop _launch\" $T/busctl.log && grep -qF -- \"\$K unregister ss $APP-record-screenshot.desktop _launch\" $T/busctl.log"
 check "KytyPS5-Native's own folders and the settings kept" "[ -f $XDG_CONFIG_HOME/Kyty/Kyty.ini ] && [ -f $D/KytyPS5-Native/data/save ] && [ -f $XDG_CONFIG_HOME/$APP/$APP.ini ]"
 check "venv kept, own marker gone" "[ -x $D/bc250-bazzite-suite/venv/bin/python ] && [ ! -e $D/bc250-bazzite-suite/venv-users/$APP ]"
 

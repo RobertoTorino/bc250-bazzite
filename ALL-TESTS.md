@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3883 test functions (4445 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3890 test functions (4452 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
 
 ## Summary
 
@@ -24,7 +24,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/datstation](#appsdatstation) | 7 | 40 | 2.5 s |
 | [apps/fan](#appsfan) | 2 | 38 | 0.5 s |
 | [apps/gpu](#appsgpu) | 15 | 73 | 5.8 s |
-| [apps/kytyps5](#appskytyps5) | 8 | 85 |  |
+| [apps/kytyps5](#appskytyps5) | 8 | 87 |  |
 | [apps/mesh](#appsmesh) | 5 | 49 | 3.1 s |
 | [apps/overlay](#appsoverlay) | 1 | 14 | 0.3 s |
 | [apps/password](#appspassword) | 2 | 22 | 0.6 s |
@@ -41,7 +41,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 12 | 106 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 8 | 86 | 4.5 s |
-| [core](#core) | 34 | 270 | 4.6 s |
+| [core](#core) | 34 | 275 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 50 | 3.3 s |
 | [dev/demo](#devdemo) | 3 | 32 | 0.4 s |
 | [dev/deps](#devdeps) | 6 | 107 | 7.4 s |
@@ -56,7 +56,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 238 | 29.0 s |
 | [tools](#tools) | 43 | 260 | 11.1 s |
-| **All** | | **3883** | **182 s** |
+| **All** | | **3890** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -1299,7 +1299,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/kytyps5
 
-85 tests in 8 files.
+87 tests in 8 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1360,11 +1360,13 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_record.py` | `test_start_says_what_is_missing` |  |  | Start says what is missing. |
 | `test_record.py` | `test_a_second_start_leaves_the_recording_that_runs` |  |  | A second start leaves the recording that runs. |
 | `test_record.py` | `test_stop_says_where_the_video_is` |  |  | Stop says where the video is. |
+| `test_record.py` | `test_the_screenshot_goes_to_pictures_named_after_the_game` |  |  | With or without a recording: only the game and its window are asked. |
 | `test_record.py` | `test_the_command_says_it_in_a_notification_and_the_log` |  |  | The command says it in a notification and the log. |
 | `test_run_wrapper.py` | `test_started_by_steam_with_a_real_controller` |  |  | Started by steam with a real controller. |
 | `test_run_wrapper.py` | `test_started_by_steam_with_only_steams_controller` |  |  | Started by steam with only steams controller. |
 | `test_run_wrapper.py` | `test_started_outside_steam` |  |  | Started outside steam. |
 | `test_run_wrapper.py` | `test_started_on_a_wayland_desktop` |  |  | Through XWayland from Steam (its overlay) and directly (the app's Recording reads the X11 window). |
+| `test_run_wrapper.py` | `test_the_controller_works_without_the_focus` |  |  | The emulator's SDL passes the controller on while another window has the focus; a value set stands. |
 | `test_run_wrapper.py` | `test_the_game_started_goes_to_the_apps_log` |  |  | One line in the app's log file, in its form, with the game's folder name (not its path) and from where; a start without a game says nothing. |
 | `test_run_wrapper.py` | `test_a_game_that_is_gone_is_not_started` |  |  | A shortcut to a game renamed, moved or deleted: the emulator is not started, the wrapper says so and ends with 1, so Steam sees the game end; without the app's Python, the words go to stderr alone. |
 | `test_run_wrapper.py` | `test_what_the_emulator_prints_goes_to_its_log` |  |  | Its output and errors in the app's emulator log (the View logs tab shows it), between a started and an ended line, every line in the app's form (the time and a level), with the home folder written as ~; a last line without a newline is ended before the wrapper's own. |
@@ -2897,7 +2899,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-270 tests in 34 files, 4.6 s in a local run.
+275 tests in 34 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3040,6 +3042,11 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_recording.py` | `test_stop_removes_a_state_file_left_behind` |  |  | Stop removes a state file left behind. |
 | `test_recording.py` | `test_saved_and_what_ffmpeg_said` |  |  | Saved and what ffmpeg said. |
 | `test_recording.py` | `test_the_state_file_is_in_the_sessions_runtime_folder` |  |  | The state file is in the sessions runtime folder. |
+| `test_recording.py` | `test_a_video_that_was_cut_off_gets_its_length_and_is_said` |  |  | ffmpeg killed while it records (as the kernel does when memory runs out): the shell copies the video with ffmpeg, the copy takes its place and a notification names the video without its folder. |
+| `test_recording.py` | `test_a_video_that_cannot_be_copied_stays_as_it_is` |  |  | A video that cannot be copied stays as it is. |
+| `test_recording.py` | `test_a_recording_that_closed_its_file_is_left_alone` |  |  | ffmpeg ends with 255 after SIGINT and with 0 by itself: no copy and no notification. |
+| `test_recording.py` | `test_the_screenshot_is_one_frame_of_the_window` |  |  | The screenshot is one frame of the window. |
+| `test_recording.py` | `test_the_screenshot_says_what_went_wrong` |  |  | The screenshot says what went wrong. |
 | `test_renamed.py` | `test_a_game_is_its_code_else_its_size` |  |  | A game is its code else its size. |
 | `test_renamed.py` | `test_the_games_in_steam_are_kept_and_the_ones_no_longer_in_steam_forgotten` |  |  | The games in steam are kept and the ones no longer in steam forgotten. |
 | `test_renamed.py` | `test_a_game_found_again_takes_the_mark_when_it_is_the_only_match` |  |  | A game found again takes the mark when it is the only match. |

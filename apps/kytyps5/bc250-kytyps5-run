@@ -57,6 +57,10 @@ fi
 if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${DISPLAY:-}" ] && [ -z "${SDL_VIDEO_DRIVER:-}" ]; then
     export SDL_VIDEO_DRIVER=x11
 fi
+# SDL passes on a controller's buttons only while the program's window has the focus. A window that opens over the
+# game then leaves the controller dead until the game's window is clicked (owner, 01-12-2026, while recording). So
+# the emulator's SDL is told to pass them on without the focus too. A value set already stands.
+export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS="${SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS:-1}"
 # The game started goes to the app's log (the View logs tab), in the app's own form, by its folder's name and from
 # where (Steam sets SteamGameId); nothing else is known here. As BC-250 shadPS4 Manager's wrapper does.
 LOG="${XDG_DATA_HOME:-$HOME/.local/share}/bc250-kytyps5/bc250-kytyps5.log"

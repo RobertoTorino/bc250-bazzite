@@ -70,6 +70,9 @@ def test_the_videos_folder(tmp_path, monkeypatch):
     assert recording.videos_home(_run({"xdg-user-dir": f"{tmp_path}/Films\n"})) == tmp_path / "Films"
     assert recording.videos_home(_run({"xdg-user-dir": f"{tmp_path}\n"})) == tmp_path / "Videos"   # none set
     assert recording.videos_home(_run({})) == tmp_path / "Videos"
+    calls: list = []
+    assert recording.pictures_home(_run({"xdg-user-dir": f"{tmp_path}/Foto\n"}, calls)) == tmp_path / "Foto"
+    assert calls == [["xdg-user-dir", "PICTURES"]] and recording.pictures_home(_run({})) == tmp_path / "Pictures"
 
 
 def test_the_name_is_the_title_the_date_and_the_time():
@@ -78,6 +81,7 @@ def test_the_name_is_the_title_the_date_and_the_time():
     assert recording.file_name('TEKKEN™8: a/b\\c "x" <y>|?*', when) == "TEKKEN™8 a b c x y 01-12-2026 01.41.07.mkv"
     assert recording.file_name("..", when) == "Game 01-12-2026 01.41.07.mkv"
     assert recording.file_name("").startswith("Game ") and recording.file_name("").endswith(".mkv")
+    assert recording.file_name("A", when, recording.PICTURE_EXTENSION) == "A 01-12-2026 01.41.07.png"
 
 
 def test_the_ffmpeg_line_with_and_without_sound(tmp_path):
@@ -87,8 +91,9 @@ def test_the_ffmpeg_line_with_and_without_sound(tmp_path):
                     "-f", "x11grab", "-framerate", "30", "-draw_mouse", "0", "-thread_queue_size", "64",
                     "-window_id", "0xe0002f", "-i", ":0",
                     "-f", "pulse", "-thread_queue_size", "1024", "-i", "sink.monitor",
-                    "-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "ultrafast",
-                    "-crf", "23", "-pix_fmt", "yuv420p", "-threads", "4", "-c:a", "aac", "-b:a", "160k", str(out)]
+                    "-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_color_matrix=bt709:out_range=tv,"
+                    "setparams=color_primaries=bt709:color_trc=bt709", "-c:v", "libx264", "-preset", "ultrafast",
+                    "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "4", "-c:a", "aac", "-b:a", "160k", str(out)]
     smooth = recording.command("0xe0002f", out, ":0", "sink.monitor", fps=60)
     assert smooth[smooth.index("-framerate") + 1] == "60" and [a for a, b in zip(line, smooth) if a != b] == ["30"]
     silent = recording.command("0x1", out, ":1")
@@ -126,13 +131,15 @@ def test_start_leaves_a_shell_that_watches_the_game_and_a_state_file(tmp_path):
     taken, calls = _start(tmp_path)
     line, kw = calls[0]
     assert line[:4] == ["sh", "-c", recording.SUPERVISOR, "sh"]
-    assert line[4:7] == [str(tmp_path / "run" / "state.json"), "777", str(tmp_path / "data" / "recording.log")]
-    assert line[7:] == recording.command("0xe0002f", tmp_path / "Videos" / "a.mkv", ":0", "sink.monitor")
+    assert line[4:8] == [str(tmp_path / "run" / "state.json"), "777", str(tmp_path / "data" / "recording.log"),
+                         "A Game"]                                             # no app named: the title
+    assert line[8:] == recording.command("0xe0002f", tmp_path / "Videos" / "a.mkv", ":0", "sink.monitor")
     assert kw["stdin"] == subprocess.DEVNULL and kw["start_new_session"]       # a group of its own, for stop()
     assert (tmp_path / "Videos").is_dir() and (tmp_path / "data").is_dir()
     assert taken == recording.Recording(4242, tmp_path / "Videos" / "a.mkv", "A Game", True)
     _taken, calls = _start(tmp_path, fps=recording.FPS_HIGH)
-    assert calls[0][0][7:] == recording.command("0xe0002f", tmp_path / "Videos" / "a.mkv", ":0", "sink.monitor", 60)
+    assert calls[0][0][8:] == recording.command("0xe0002f", tmp_path / "Videos" / "a.mkv", ":0", "sink.monitor", 60)
+    assert _start(tmp_path, app="An App")[1][0][0][7] == "An App"
     assert recording.active(tmp_path / "run" / "state.json", _alive(tmp_path)) == taken
 
 
@@ -215,3 +222,85 @@ def test_the_state_file_is_in_the_sessions_runtime_folder(tmp_path, monkeypatch)
     monkeypatch.delenv("XDG_RUNTIME_DIR")
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
     assert recording.state_file("bc250-x") == tmp_path / "data" / "bc250-x" / "bc250-x-recording.json"
+
+
+def _killed(tmp_path, ffmpeg: str) -> tuple[Path, Path, str]:
+    """The real shell with a fake ffmpeg (*ffmpeg*: its script) and notify-send: the video, the log and what was
+    notified, after a recording whose ffmpeg writes a video and ends as the script says."""
+    tools = tmp_path / "bin"
+    tools.mkdir()
+    (tools / "ffmpeg").write_text("#!/bin/sh\n" + ffmpeg)
+    (tools / "notify-send").write_text(f'#!/bin/sh\necho "$*" >>"{tmp_path}/told"\n')
+    for tool in tools.iterdir():
+        tool.chmod(0o755)
+    video, log, state = tmp_path / "a b.mkv", tmp_path / "recording.log", tmp_path / "state.json"
+    state.write_text("{}")
+    subprocess.run(["sh", "-c", recording.SUPERVISOR, "sh", str(state), "1", str(log), "An App", "ffmpeg", str(video)],
+                   env={"PATH": f"{tools}:/usr/bin:/bin"}, timeout=20, check=True)
+    assert not state.exists()
+    told = (tmp_path / "told").read_text() if (tmp_path / "told").exists() else ""
+    return video, log, told
+
+
+def test_a_video_that_was_cut_off_gets_its_length_and_is_said(tmp_path):
+    """ffmpeg killed while it records (as the kernel does when memory runs out): the shell copies the video with
+    ffmpeg, the copy takes its place and a notification names the video without its folder."""
+    video, log, told = _killed(tmp_path, 'for last; do :; done\n'
+                               'case " $* " in *" -c copy "*) echo repaired >"$last"; exit 0 ;; esac\n'
+                               'echo cut >"$last"; kill -KILL $$\n')
+    assert video.read_text() == "repaired\n" and not Path(f"{video}.part").exists()
+    assert "status 137" in log.read_text()
+    assert told.startswith("-a An App -i dialog-warning Recording cut off ") and told.strip().endswith("as a b.mkv.")
+    assert str(tmp_path) not in told
+
+
+def test_a_video_that_cannot_be_copied_stays_as_it_is(tmp_path):
+    video, _log, told = _killed(tmp_path, 'for last; do :; done\n'
+                                'case " $* " in *" -c copy "*) echo half >"$last"; exit 1 ;; esac\n'
+                                'echo cut >"$last"; kill -KILL $$\n')
+    assert video.read_text() == "cut\n" and not Path(f"{video}.part").exists() and "Recording cut off" in told
+
+
+def test_a_recording_that_closed_its_file_is_left_alone(tmp_path):
+    """ffmpeg ends with 255 after SIGINT and with 0 by itself: no copy and no notification."""
+    for number, status in enumerate((255, 0)):
+        video, log, told = _killed(tmp_path / str(number) if (tmp_path / str(number)).mkdir() is None else tmp_path,
+                                   f'for last; do :; done\necho whole >"$last"; exit {status}\n')
+        assert video.read_text() == "whole\n" and told == "" and log.read_text() == ""
+
+
+def test_the_screenshot_is_one_frame_of_the_window(tmp_path):
+    out = tmp_path / "Pictures" / "a.png"
+    calls: list = []
+
+    def run(command, **kwargs):
+        calls.append((command, kwargs))
+        out.write_bytes(b"png")
+        return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+    recording.screenshot("0xe0002f", out, ":0", run, which=lambda name: f"/usr/bin/{name}")
+    (line, kwargs), = calls
+    assert line[:4] == ["sh", "-c", 'echo 1000 >"/proc/$$/oom_score_adj" 2>/dev/null; exec "$@"', "sh"]
+    assert line[4:] == ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-n", "-f", "x11grab",
+                        "-draw_mouse", "0", "-window_id", "0xe0002f", "-i", ":0", "-frames:v", "1", "-update", "1",
+                        str(out)]
+    assert kwargs["timeout"] == recording.TIMEOUT and kwargs["stdin"] == subprocess.DEVNULL
+
+
+def test_the_screenshot_says_what_went_wrong(tmp_path, monkeypatch):
+    out = tmp_path / "a.png"
+    failed = lambda command, **kw: subprocess.CompletedProcess(command, 1, "", "x\nCannot open display :9\n\n")  # noqa: E731
+    with pytest.raises(recording.RecordingError, match="Cannot open display :9"):
+        recording.screenshot("0x1", out, ":9", failed, which=lambda name: "/usr/bin/ffmpeg")
+    nothing = lambda command, **kw: subprocess.CompletedProcess(command, 0, "", "")                       # noqa: E731
+    with pytest.raises(recording.RecordingError, match="ffmpeg saved no picture"):
+        recording.screenshot("0x1", out, ":0", nothing, which=lambda name: "/usr/bin/ffmpeg")
+    with pytest.raises(recording.RecordingError, match="ffmpeg is not installed"):
+        recording.screenshot("0x1", out, ":0", nothing, which=lambda name: None)
+
+    def slow(command, **kw):
+        raise subprocess.TimeoutExpired(command, 10)
+    with pytest.raises(recording.RecordingError):
+        recording.screenshot("0x1", out, ":0", slow, which=lambda name: "/usr/bin/ffmpeg")
+    monkeypatch.delenv("DISPLAY", raising=False)
+    with pytest.raises(recording.RecordingError, match="no X11 display"):
+        recording.screenshot("0x1", out, None, nothing, which=lambda name: "/usr/bin/ffmpeg")

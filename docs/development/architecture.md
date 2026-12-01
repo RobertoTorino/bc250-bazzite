@@ -385,7 +385,8 @@ with `systemd-run --user --scope` and nothing as the game's input.
 BC-250 KytyPS5 Manager records a game with core's `recording`. Its `find_window()` finds the emulator's X11
 window by its class. Its `start()` starts `ffmpeg` on that window and leaves a state file. Its `stop()` reads that
 file, so another program can stop the recording. The processor encodes the video, so the recording takes no video
-memory. The app's `record` module is the command behind the recording keys.
+memory. The app's `record` module is the command behind the recording keys. `screenshot()` saves one picture of the
+same window, for the screenshot key.
 [BC-250 KytyPS5 Manager](../apps/kytyps5.md#recording) has the details.
 
 `steam_art.draw_icon_art()` is for an app with no pictures of its own. It draws the pictures like this:

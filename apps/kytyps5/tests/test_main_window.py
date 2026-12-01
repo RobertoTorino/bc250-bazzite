@@ -539,7 +539,8 @@ def test_the_layout_follows_shadps4_managers(qapp, folders):
     assert [window.tabs.tabText(n) for n in range(window.tabs.count())] == [
         "Your games", "Start game", "Start in Steam", "Memory cards", "View logs", "Clear logs"]
     assert isinstance(window.emulator_box, Pill)                                    # the version manager's menu
-    assert window.record_hint.text() == "Press F8 to record at 30 fps, F9 at 60 fps and F10 to stop."
+    assert window.record_hint.text() == ("Press F8 to record at 30 fps, F9 at 60 fps and F10 to stop.\n"
+                                         "F11 takes a screenshot.")
     assert window.record_hint.isVisible()                                           # a KDE desktop (conftest)
     assert style.BLUE in window.styleSheet()
     window.close()
