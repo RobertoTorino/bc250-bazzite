@@ -16,10 +16,12 @@ none.
 
 **The header** holds these parts:
 
-- The suite's icon, as large as a tile's. Click it to watch the [Portal Tour](portal-tour.md) over the whole screen.
-  **A** or Space pauses the tour, and **B** or Esc closes it. Without a connection, the tour opens in the browser.
+- The suite's icon, as high as the name and the line under it. Click it to watch the
+  [Portal Tour](portal-tour.md) over the whole screen. **A** or Space pauses the tour, and **B** or Esc closes it.
+  Without a connection, the tour opens in the browser.
 - The suite's name, with the **Beta** stage in orange.
-- Four white symbols beside the name, described below.
+- Two white boxes beside the name, the **i** and the number of installed apps. They are described below.
+- The red notice of updates, after the boxes. It shows only when an app has an update or needs a reinstall.
 - A line that says in a few words what the open category is for.
 - **☰ Settings** at the top right, then **– Minimize** and **✕ Exit** in the corner. **– Minimize** hides the
   portal in the system tray. **✕ Exit** closes the portal.
@@ -27,7 +29,14 @@ none.
   or a headset. The level is under it, and the fill turns red at 20 % or less. A yellow bolt means the device is
   charging. Hover a battery to see the device's name. Without such a device, no battery shows.
 
-Under them is a row of fourteen big symbols. Four act on the apps:
+Under them is the status, one line:
+
+- The weather in the place you chose on the Settings page, after its symbol, as in **Amsterdam 8°C Partly cloudy**
+- The CPU's and the GPU's load and temperature, as in **CPU 12% 54°C | GPU 3% 61°C**
+- The date and the time, as in **Thursday 11/5/26 | 07:44 PM CEST**
+
+Under the status is a row of seventeen big symbols. It starts with **Wiki** and **Website** and ends with
+**Changelog**. These three are described below. Four act on the apps:
 
 - **Refresh**, two circling arrows, looks again at which apps are installed
 - **Sys info**, a chip
@@ -51,31 +60,27 @@ Each one is described below. Hover over a symbol to see what it does. The symbol
 as a tile does. A symbol that has nothing to do is grayed out. On a screen 1280 pixels wide, the portal draws the
 symbols smaller when the row would not fit otherwise.
 
-On the right of the symbols, you see how many apps are installed. Under that is the status, with a line for each of
-these:
-
-- The CPU's and the GPU's load and temperature, as in **CPU 12% 54°C | GPU 3% 61°C**
-- The date and the time, as in **Thursday 11/5/26 | 07:44 PM CEST**
-- The weather in the place you chose on the Settings page, after its symbol, as in **Amsterdam 8°C Partly cloudy**
-
 The line at the bottom says what the keys and the controller's buttons do.
 
-**Beside the name** are four white symbols:
+**Beside the name** are two white boxes, as high as the **Beta** box:
 
 - **i**: the portal's version with the date and time of its release, the core's version, and where the apps
   install from
-- **Wiki** (a book): opens this wiki in the browser
-- **Website** (a globe): opens the suite's website in the browser
-- **Changelog** (a clock): opens the changelog window
+- The number of installed apps, for example **12/27 installed**
+
+**In the row of symbols**, three open something to read:
+
+- **Wiki**, a book, is the first symbol. It opens this wiki in the browser.
+- **Website**, a globe, is the second symbol. It opens the suite's website in the browser.
+- **Changelog**, an orange clock, is the last symbol. It opens the changelog window.
 
 The changelog window lists what changed in the portal and in each installed app. It shows the entries that start
 with Added, Fixed or Breaking. The portal comes first, then the apps, the one with the newest change first. An app
-shows its changes when the portal installed it from a release. The clock turns orange after an update of the
-portal or an app. It turns back when you open the changelog. The clock also starts orange the first time.
+shows its changes when the portal installed it from a release.
 
 **Board Test** and **Quickfix** are always installed with the portal. Every other app is optional. Below the header
 is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, System, Management and
-Gaming. The notice of updates sits beside the strip. Each app is a large tile under its category. The tiles run left to right in
+Gaming. Each app is a large tile under its category. The tiles run left to right in
 the order of `apps.toml`, as many to a row as the screen fits. Board Test is always the first tile on Sustainable,
 and the quickfixes come first on System. The tile with the focus has a silver frame. Move the focus with the arrow
 keys, the d-pad or the stick, or point at a tile with the mouse. A tile has these parts:
@@ -123,8 +128,8 @@ or Page Up and Page Down on the keyboard. The portal always opens on the first o
 
 | Keyboard | Controller | Mouse | Does |
 |---|---|---|---|
-| Arrow keys | D-pad or left stick | Point | Move the focus between the tiles, the symbols and the notices |
-| Enter | A | Click | Open the app, press a symbol, open a notice |
+| Arrow keys | D-pad or left stick | Point | Move the focus between the tiles, the symbols and the notice |
+| Enter | A | Click | Open the app, press a symbol, open the notice |
 | U | Y | Right click | Update or reinstall the tile's app. While a newer portal is out, update the portal |
 | Menu key, M | X, or Square on a PlayStation controller | | The tile's menu with Open, Install, Update, Reinstall and Uninstall |
 | Page Up, Page Down (or Q, E) | LB, RB | Click a name | The category before and after |
@@ -228,7 +233,7 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
 - **Updates:** a red dot marks every app whose installed version differs from the one this portal pins. Update in its
   menu installs the pinned version. An app installed from a checkout of the repository counts as well. The portal
   records the checkout's version of it and compares that with the one it pins. A portal that runs from a checkout
-  shows what it installed from there as installed, whatever it pins. The red notice beside the category strip counts
+  shows what it installed from there as installed, whatever it pins. The red notice beside the name counts
   these apps and the apps that need a reinstall, for example **● 2 updates, 1 reinstall**. Press it to list each one
   with its category and versions. Choose one to go to its tile. A category with such an app shows their number in red
   after its name. So you see them also when their category is not open. To install an update, press Y or right-click
@@ -252,29 +257,28 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
     offered a newer version. The unpacked release stays in `~/.local/share/bc250-bazzite-suite/state/portal-update/`
     until the next one. Its tarball and `SHA256SUMS` are removed once it is installed.
 
-- **Outside the suite**, in orange beside the red notice, names newer releases of programs outside the suite. Each is
-  a program that an installed app installs in its newest version, so the app can install it now. Press the notice to
-  list them, for example **Upscaler Manager (Graphics): HelixSR 1.9.3 is out**. Each line says what to do in the
-  app. Choose one to go to its tile. The tile says it too, under the name. This covers HelixSR, in the BC-250
-  Upscaler Manager. The portal shows what the app found the last time it looked, so open the app now and then. When
-  you come back to the portal, the notice follows. The notice leaves out the programs an app pins. These are
-  shadPS4, PPSSPP, RPCS3, Vita3K, PCSX2's stable release, Xenia and DirectMesh. A newer one of those comes with a new
-  version of the app, as an update above.
+- **Outside the suite:** a tile says in orange under the name when a program outside the suite has a newer
+  release, for example **HelixSR 1.9.3 is out**. Each is a program that an installed app installs in its newest
+  version, so the app can install it now. This covers HelixSR, in the BC-250 Upscaler Manager. The portal shows
+  what the app found the last time it looked, so open the app now and then. When you come back to the portal, the
+  tile follows. The tile leaves out the programs an app pins. These are shadPS4, PPSSPP, RPCS3, Vita3K, PCSX2's
+  stable release, Xenia and DirectMesh. A newer one of those comes with a new version of the app, as an update
+  above.
 - **Restart: portal x.y.z is installed** is a red button. You may install a newer portal by hand while a portal
   window is open, with its `install.sh` in a terminal. That window keeps running the old portal, with its old app
   versions. Starting the portal again only brings that window to the front. When you come back to the window, it
   sees the newer portal and shows this button. Click it to restart into the new portal. The new portal then shows the
   red dot on the apps it updates. While an app installs or uninstalls, the button waits for it to end.
-- **Installed apps**, on the right of the symbols, says how many of the portal's apps are installed, for example
-  **12/27 installed**. An app that is not available anymore is not counted.
-- **The status**, under it, has three lines:
+- **Installed apps**, in the white box beside the **i**, says how many of the portal's apps are installed, for
+  example **12/27 installed**. An app that is not available anymore is not counted.
+- **The status**, the line over the symbols, has three parts:
 
-    - The first line shows the CPU's load and temperature and the GPU's load and temperature. The portal reads them
-      every two seconds. The load is the share of the last two seconds.
-    - The second line shows the day, the date (month/day/year) and the time with its time zone. The portal reads
+    - The first part shows the weather's symbol, the place, the temperature and the sky. It needs a place chosen
+      under **Weather** on the Settings page. Without a place, the line starts with the second part.
+    - The second part shows the CPU's load and temperature and the GPU's load and temperature. The portal reads
+      them every two seconds. The load is the share of the last two seconds.
+    - The third part shows the day, the date (month/day/year) and the time with its time zone. The portal reads
       them every second. **Clock** on the Settings page sets how the time reads.
-    - The third line shows the weather's symbol, the place, the temperature and the sky. It needs a place chosen
-      under **Weather** on the Settings page. Without a place, there are two lines.
 
     Nothing is read while the portal is minimized. The GPU's load comes from the kernel's load sensor where there is
     one. The BC-250's stock kernel has none. Then the portal adds up the GPU time of your own programs, the games and
@@ -406,9 +410,9 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
     3. Press **Search**.
     4. Pick the right place from the list, then press **Use this place**.
 
-    The status' third line then shows the weather, under the date and the time. It shows a symbol, the place's
+    The status then starts with the weather, before the loads. It shows a symbol, the place's
     name, the temperature and the sky. The symbol is a sun or moon, clouds, fog, rain, snow or thunder. Hover over
-    the line to see the wind and the humidity too. Click the line to open the forecast for the place at
+    the weather to see the wind and the humidity too. Click the weather to open the forecast for the place at
     [wttr.in](https://wttr.in/), a page without ads, in Brave Browser. Brave Browser must be installed as a Flatpak.
     Without it, the portal says so. The portal gets the weather again every 30 minutes while it is
     not minimized. **Update the weather now** asks at once. When Open-Meteo cannot be reached, the last weather
@@ -456,7 +460,7 @@ What it installs:
 | BC-250 Board Test, bundled in the portal release | `/opt/bc250-board-test`, through its own installer, which asks for the sudo password | Its test engine runs as root and must be root-owned |
 | BC-250 Quickfix, bundled in the portal release | `~/.local/share/bc250-quickfix/app`, through its own installer | An app of your own. A quickfix asks for your password when it changes the board |
 | The suite's shared venv with PyQt6 and pygame-ce | `~/.local/share/bc250-bazzite-suite/venv` | One copy of the ~100 MB of Qt for all suite apps. The last app that uses it removes it (`venv-users/`) |
-| What the apps found outside the suite, one file per app | `~/.local/share/bc250-bazzite-suite/upstream/` | For **Outside the suite** in the notice. The apps write it, and the portal reads it |
+| What the apps found outside the suite, one file per app | `~/.local/share/bc250-bazzite-suite/upstream/` | For **Outside the suite** on the tiles. The apps write it, and the portal reads it |
 | Launcher, menu entry, Desktop icon | `~/.local/bin/bc250-bazzite-suite`, `~/.local/share/applications/`, the Desktop | The portal's icon is the one way in. The apps' own icons are optional, with **Icons on Desktop** |
 
 To uninstall, run `~/.local/share/bc250-bazzite-suite/portal/install.sh --uninstall`. This removes the portal,

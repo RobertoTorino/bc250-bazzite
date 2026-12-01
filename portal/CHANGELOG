@@ -1,3 +1,13 @@
+Changelog: 02-12-2026 00:07:33
+
+Added. The portal's header has a new layout. The suite's icon is as high as the name and the line under it. The "i"
+is a white box as high as the Beta box. The installed count follows it in a white box of its own, then the red notice
+of updates. The status is one line under the icon, with the weather first, then the loads, the date and the time. The
+row of symbols starts at the left edge with the wiki and the website and ends with the changelog. The changelog's
+clock is always orange, so the settings key portal/changelog_seen is no longer written. The orange notice "outside
+the suite" beside the category strip is gone. A tile still says when such a program has a newer release. The Portal
+Tour's script says the same. The wiki's chapter The portal describes the new header.
+
 Changelog: 01-12-2026 04:22:36
 
 Release 32.3.0. Pins bc250-check-v5.2.0, bc250-quickfix-v1.17.0, bc250-upscaler-v6.2.0, bc250-overlay-v5.2.0, bc250-bios-v4.15.0, bc250-ace-v4.15.0, bc250-mesh-v4.16.0, bc250-vram-v6.2.0, bc250-fan-v4.15.0, bc250-cec-v4.15.0, bc250-sftp-v5.2.0, bc250-turing-v2.15.0, bc250-webcam-v2.15.0, bc250-controller-v2.15.0, bc250-rpcs3-v9.2.0, bc250-consoles-v5.15.0, bc250-clb-v4.15.0, bc250-shadps4-v9.2.0, bc250-datstation-v6.15.0, bc250-ppsspp-v7.2.0, bc250-pcsx2-v9.2.0, bc250-vita3k-v7.2.0, bc250-xenia-v7.2.0, bc250-ssd-v4.2.0, bc250-btpair-v2.15.0, bc250-password-v1.14.0, bc250-kytyps5-v0.8.0.
