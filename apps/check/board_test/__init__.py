@@ -3,7 +3,7 @@
 
 APP_NAME = "BC-250 Board Test"
 APP_ID = "bc250-board-test"
-__version__ = "5.0.2"
+__version__ = "5.1.0"
 
 from pathlib import Path
 
