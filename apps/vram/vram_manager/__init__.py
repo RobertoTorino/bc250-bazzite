@@ -7,7 +7,7 @@ reboot."""
 
 APP_NAME = "BC-250 Memory Manager"
 APP_ID = "bc250-memory-manager"
-__version__ = "6.1.0"
+__version__ = "6.2.0"
 
 from pathlib import Path
 

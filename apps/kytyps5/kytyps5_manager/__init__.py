@@ -3,7 +3,7 @@
 
 APP_NAME = "BC-250 KytyPS5 Manager"
 APP_ID = "bc250-kytyps5"
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 from pathlib import Path
 
