@@ -32,6 +32,11 @@ def test_the_launch_line_and_whose_shortcut_it_is():
     assert shlex.split(options) == ["--game", "/games/My Game"]
     odd = Game(Path('/games/A "B" $C/eboot.bin'), "Odd")
     assert shlex.split(shortcuts.launch_options(odd))[-1] == str(odd.folder)      # single quotes then
+    assert shortcuts.launch_options(game, "settings") == options                 # KytyPS5-Native's settings: no more
+    assert shortcuts.launch_options(game, "window") == options + " --screen-width 1280 --screen-height 720"
+    assert shortcuts.launch_options(game, "full") == options + " --fullscreen"
+    full = shortcuts.entry(game, "My Game", RUN, LOGO_PATH, "full")
+    assert full["LaunchOptions"] == options + " --fullscreen" and shortcuts.for_game(game)(full)
     item = shortcuts.entry(game, "My Game", RUN, LOGO_PATH)
     assert item["Exe"] == f'"{RUN}"' and item["StartDir"] == f'"{RUN.parent}/"' and item["icon"] == str(PNG_ICON)
     assert item["tags"] == {"0": "PS5", "1": "KytyPS5 Manager"}
@@ -55,6 +60,12 @@ def test_an_older_launch_line_is_found(tmp_path):
     values["shortcuts"]["2"] = {**shortcuts.entry(other, "[PS5] Two", RUN, LOGO_PATH), "LaunchOptions": "--game x"}
     path.write_bytes(steam.write_vdf(values))
     assert shortcuts.old_lines(folder, [game]) == {str(game.eboot)}
+    values["shortcuts"]["1"] = shortcuts.entry(game, "[PS5] One", RUN, LOGO_PATH, "full")
+    path.write_bytes(steam.write_vdf(values))
+    assert shortcuts.old_lines(folder, [game], lambda g: "full") == set()       # the line of its Screen setting
+    assert shortcuts.old_lines(folder, [game]) == {str(game.eboot)}             # and not of another one
+    change = shortcuts.changes([game], [], RUN, LOGO_PATH, {}, art=False, screen_of=lambda g: "window")[0]
+    assert change.entry["LaunchOptions"] == '--game "/games/One" --screen-width 1280 --screen-height 720'
 
 
 def test_names_are_unique():

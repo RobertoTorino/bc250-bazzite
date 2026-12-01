@@ -21,7 +21,7 @@ from bc250_core import steam
 from bc250_core.theme import GREEN, RED
 from bc250_core.updates import ReleaseInfo
 from bc250_core.widgets import Pill
-from kytyps5_manager import APP_ID, INFO, LOGO_PATH, ROOT, __version__, emulator, shortcuts, style
+from kytyps5_manager import APP_ID, INFO, LOGO_PATH, ROOT, __version__, emulator, screen, shortcuts, style
 from kytyps5_manager.main_window import HEIGHT, WIDTH, MainWindow
 
 
@@ -327,8 +327,8 @@ def test_start_in_steam_starts_the_chosen_game_through_steam(qapp, folders, monk
 def test_start_game_starts_the_chosen_game_directly(qapp, folders):
     """Start game runs the run wrapper with the game's folder, not through Steam, and waits until KytyPS5-Native
     runs; a game need not be in Steam."""
-    started: list[tuple[Path, Path]] = []
-    window = _window(folders, game_start=lambda run, folder: started.append((run, folder)))
+    started: list[tuple] = []
+    window = _window(folders, game_start=lambda run, folder, options: started.append((run, folder, options)))
     window.on_start_game()
     assert window.running.text() == "Choose a game under Your games first: Start game starts the chosen one."
     window.table.selectRow(0)
@@ -340,7 +340,7 @@ def test_start_game_starts_the_chosen_game_directly(qapp, folders):
     window.kyty_running = lambda: bool(started)
     window.on_start_game()
     _wait(window, qapp)
-    assert started == [(folders["run"], window.games[0].folder)]
+    assert started == [(folders["run"], window.games[0].folder, [])]         # as KytyPS5-Native's settings say
     assert window.running.text() == "One runs, started directly."
     window.on_start_game()
     assert window.running.text() == "KytyPS5-Native is running. Close it first, then start the game."
@@ -400,6 +400,46 @@ def test_games_uninstall_asks_what_to_keep(qapp, folders, monkeypatch, tmp_path)
     assert not target.exists() and window.running.text() == "One: deleted one (the game's folder)."
     assert [window.table.item(r, 1).text() for r in range(window.table.rowCount())] == ["Two"]
     window.close()
+
+
+def test_the_screen_setting_of_each_game(qapp, folders, monkeypatch):
+    """The Screen setting column (owner, 01-12-2026): KytyPS5-Native's settings until one is chosen, a window of
+    1280x720 or full screen; kept per game in the app's settings, put on Start game's line and, with Update Steam,
+    on the game's line in Steam."""
+    _install(folders["home"])
+    _yes(monkeypatch)
+    started: list[tuple] = []
+    window = _window(folders, game_start=lambda run, folder, options: started.append(options))
+    assert window.table.horizontalHeaderItem(5).text() == "Screen setting"
+    box = window.table.cellWidget(0, 5)
+    assert [box.itemText(i) for i in range(box.count())] == ["KytyPS5 settings", "Window 1280x720", "Full screen"]
+    assert box.currentData() == screen.SETTINGS and window.screen_of(window.games[0]) == screen.SETTINGS
+    window.table.item(0, 0).setCheckState(Qt.CheckState.Checked)
+    window.on_update_steam()
+    _wait(window, qapp)
+    assert not window.steam_button.isEnabled()
+    box = window.table.cellWidget(0, 5)                                     # the table was filled again
+    box.setCurrentIndex(box.findData(screen.FULL))
+    assert window.running.text() == "One: Full screen. Click Update Steam to give the game in Steam the same."
+    assert window.steam_button.isEnabled()                                  # the line in Steam is not the setting's
+    window.on_update_steam()
+    _wait(window, qapp)
+    item = next(i for i in steam.shortcuts(folders["steam_dir"]) if shortcuts.ours(i))
+    assert steam.field(item, "LaunchOptions") == f'--game "{folders["user_home"] / "Games/PS5/one"}" --fullscreen'
+    assert not window.steam_button.isEnabled() and shortcuts.in_steam(folders["steam_dir"])
+    assert window.table.cellWidget(0, 5).currentData() == screen.FULL       # kept over a refresh
+    other = window.table.cellWidget(1, 5)                                   # a game that is not in Steam
+    other.setCurrentIndex(other.findData(screen.WINDOW))
+    assert window.running.text() == "Two: Window 1280x720." and not window.steam_button.isEnabled()
+    window.kyty_running = lambda: bool(started)
+    window.table.selectRow(1)
+    window.on_start_game()
+    _wait(window, qapp)
+    assert started == [["--screen-width", "1280", "--screen-height", "720"]]
+    window.close()
+    again = _window(folders)                                                # kept for the next time the app opens
+    assert [again.table.cellWidget(row, 5).currentData() for row in (0, 1)] == [screen.FULL, screen.WINDOW]
+    again.close()
 
 
 def test_exit_kytyps5_is_on_while_it_runs_and_ends_it_at_once(qapp, folders):
@@ -499,6 +539,8 @@ def test_the_layout_follows_shadps4_managers(qapp, folders):
     assert [window.tabs.tabText(n) for n in range(window.tabs.count())] == [
         "Your games", "Start game", "Start in Steam", "Memory cards", "View logs", "Clear logs"]
     assert isinstance(window.emulator_box, Pill)                                    # the version manager's menu
+    assert window.record_hint.text() == "Press F8 to record at 30 fps, F9 at 60 fps and F10 to stop."
+    assert window.record_hint.isVisible()                                           # a KDE desktop (conftest)
     assert style.BLUE in window.styleSheet()
     window.close()
 

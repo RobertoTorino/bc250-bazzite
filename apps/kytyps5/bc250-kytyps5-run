@@ -51,10 +51,10 @@ if [ -n "${SDL_GAMECONTROLLER_IGNORE_DEVICES:-}${SDL_GAMECONTROLLER_IGNORE_DEVIC
     export SDL_GAMECONTROLLER_IGNORE_DEVICES=0x28DE/0x11FF
 fi
 # On a Wayland desktop an SDL program opens its window through Wayland itself, and Steam sees only X11 windows: no
-# overlay (Shift+Tab, the PS button) over a game it started. A game Steam starts there opens its window through
-# XWayland, as BC-250 shadPS4 Manager's wrapper does. Game Mode is X11 already.
-if [ -n "${SteamGameId:-}" ] && [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${DISPLAY:-}" ] &&
-   [ -z "${SDL_VIDEO_DRIVER:-}" ]; then
+# overlay (Shift+Tab, the PS button) over a game it started. The app's Recording reads the game's picture from its
+# X11 window too (core's recording: a grab of the Wayland screen is black). So every game there opens its window
+# through XWayland (owner, 01-12-2026: recording; before, only a game Steam started). Game Mode is X11 already.
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${DISPLAY:-}" ] && [ -z "${SDL_VIDEO_DRIVER:-}" ]; then
     export SDL_VIDEO_DRIVER=x11
 fi
 # The game started goes to the app's log (the View logs tab), in the app's own form, by its folder's name and from
@@ -206,6 +206,8 @@ gamelog_details() {
         note INFO "Game size: ${width:+${width}x${height} }$SETTINGS_SIZE."
     elif [ -n "$width$height" ]; then
         note INFO "Game size: ${width:-not given}x${height:-not given}, from --screen-width and --screen-height."
+    elif [ -n "$fullscreen" ]; then
+        note INFO "Game size: full screen, from --fullscreen."
     else
         note INFO "Game size: not given, so KytyPS5-Native's own default applies."
     fi

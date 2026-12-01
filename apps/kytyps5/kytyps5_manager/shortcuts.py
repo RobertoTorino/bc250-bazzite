@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A Steam shortcut per game, as BC-250 shadPS4 Manager's: a non-Steam game that runs the run wrapper with KytyPS5-Native's
 launch line (bc250-kytyps5-run --game "<game folder>"), with the game's own pictures as its artwork. The wrapper
-gives the game the size and full screen set in KytyPS5-Native's own settings.
+gives the game the size and full screen set in KytyPS5-Native's own settings, unless the game's Screen setting
+(screen.py) put a size or --fullscreen on the line.
 
 The file and its format are core's (bc250_core.steam). The shortcut runs the wrapper, not the emulator, so its
 Steam number (from the program and the name) stays the same when the app brings another KytyPS5-Native. The artwork
@@ -17,6 +18,7 @@ from pathlib import Path
 
 from bc250_core import covers, steam
 
+from . import screen as screens
 from .games import Game
 
 RUN = "~/.local/bin/bc250-kytyps5-run"
@@ -25,13 +27,19 @@ TAGS = ("PS5", "KytyPS5 Manager")
 PREFIX = f"[{TAGS[0]}] "    # before each name, so the same title on another system or on Steam itself is told apart
 COVERS = covers.PORTRAIT    # from SteamGridDB: the portrait alone, the game's own pictures are the rest
 
+ScreenOf = Callable[[Game], str]        # a game's Screen setting (screen.py)
 
-def launch_options(game: Game) -> str:
+
+def _as_settings(_game: Game) -> str:
+    return screens.SETTINGS
+
+
+def launch_options(game: Game, screen: str = screens.SETTINGS) -> str:
     """Steam's usual form, the path in double quotes; a path with a character that is special inside them gets
-    single quotes instead."""
+    single quotes instead. Then what the game's Screen setting adds."""
     path = str(game.folder)
     quoted = f'"{path}"' if not any(c in path for c in '"$`\\') else shlex.quote(path)
-    return f"--game {quoted}"
+    return " ".join([f"--game {quoted}", *screens.options(screen)])
 
 
 def _eboot(item: dict) -> str:
@@ -66,9 +74,9 @@ def names(games: Iterable[Game]) -> dict[Path, str]:
             for g in games}
 
 
-def entry(game: Game, name: str, run: Path, logo: Path) -> dict:
+def entry(game: Game, name: str, run: Path, logo: Path, screen: str = screens.SETTINGS) -> dict:
     icon = game.picture("icon0.png") or steam.shortcut_icon(logo)
-    return steam.shortcut_entry(f'"{run}"', name, f'"{run.parent}/"', str(icon), launch_options(game), TAGS)
+    return steam.shortcut_entry(f'"{run}"', name, f'"{run.parent}/"', str(icon), launch_options(game, screen), TAGS)
 
 
 def in_steam(folder: Path) -> dict[str, str]:
@@ -76,10 +84,11 @@ def in_steam(folder: Path) -> dict[str, str]:
     return {_eboot(item): str(steam.field(item, "AppName")) for item in steam.shortcuts(folder) if ours(item)}
 
 
-def old_lines(folder: Path, games: Iterable[Game]) -> set[str]:
+def old_lines(folder: Path, games: Iterable[Game], screen_of: ScreenOf = _as_settings) -> set[str]:
     """The eboot.bin paths of *games* with a shortcut whose launch line is not this version's, such as the full
-    screen one made before (--fullscreen): Update Steam brings them up to date."""
-    wanted = {str(g.eboot): launch_options(g) for g in games}
+    screen one made before (--fullscreen), or not the game's Screen setting's (*screen_of*): Update Steam brings
+    them up to date."""
+    wanted = {str(g.eboot): launch_options(g, screen_of(g)) for g in games}
     return {eboot for item in steam.shortcuts(folder) if ours(item)
             and (eboot := _eboot(item)) in wanted and str(steam.field(item, "LaunchOptions")) != wanted[eboot]}
 
@@ -105,14 +114,15 @@ def logo_missing(folder: Path, game: Game, name: str, run: Path) -> bool:
 
 
 def changes(add: Iterable[Game], remove: Iterable[Game], run: Path, logo: Path, existing: dict[str, str],
-            art: bool = True, found: Callable[[Game], dict[str, bytes]] = lambda _game: {}) -> list[steam.Change]:
+            art: bool = True, found: Callable[[Game], dict[str, bytes]] = lambda _game: {},
+            screen_of: ScreenOf = _as_settings) -> list[steam.Change]:
     """The changes for core's write_shortcuts: the games to add (or bring up to date) and to take out. The names
     are made unique over the games added; a shortcut taken out is named as in Steam (*existing*, from in_steam()),
     so its artwork, numbered by the name, goes too. *found*: a game's pictures from SteamGridDB, in place of the
-    drawn ones."""
+    drawn ones. *screen_of*: each added game's Screen setting, for its launch line."""
     add, remove = list(add), list(remove)
     named = names(add)
-    result = [steam.Change(entry(g, named[g.eboot], run, logo), for_game(g),
+    result = [steam.Change(entry(g, named[g.eboot], run, logo, screen_of(g)), for_game(g),
                            {**draw_art(g, logo), **found(g)} if art else {})
               for g in add]
     result += [steam.Change(entry(g, existing.get(str(g.eboot), g.title), run, logo), for_game(g), remove=True)

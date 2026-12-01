@@ -98,11 +98,13 @@ def test_started_outside_steam(run):
                    "video": "unset"}
 
 
-def test_started_by_steam_on_a_wayland_desktop(run):
+def test_started_on_a_wayland_desktop(run):
+    """Through XWayland from Steam (its overlay) and directly (the app's Recording reads the X11 window)."""
     desktop = {"WAYLAND_DISPLAY": "wayland-0", "DISPLAY": ":0"}
     assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", SteamGameId="3710761059", **desktop)["video"] == "x11"
-    assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", **desktop)["video"] == "unset"                     # Play, outside Steam
+    assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", **desktop)["video"] == "x11"                       # Start game
     assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", SteamGameId="1", DISPLAY=":0")["video"] == "unset"  # X11 only
+    assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", WAYLAND_DISPLAY="wayland-0")["video"] == "unset"    # no XWayland
     assert run(DS4_AND_STEAM, "--game", f"{_GAMES}/x", SteamGameId="1", SDL_VIDEO_DRIVER="wayland",
                **desktop)["video"] == "wayland"                                             # a choice of the user's
 
@@ -327,10 +329,10 @@ def test_the_log_says_what_a_game_ran_with_and_how_it_ended(tmp_path):
         "INFO Game: game, from ~/game.",                                    # no param.json: the folder's name
         "INFO Controller: Sony Interactive Entertainment Wireless Controller (054c:09cc).",
         "INFO Controller: Microsoft X-Box 360 pad 0 (28de:11ff), Steam's virtual controller.",
-        "INFO Session: wayland, desktop KDE, SDL video driver not set.",
+        "INFO Session: wayland, desktop KDE, SDL video driver x11.",        # a Wayland desktop: through XWayland
         "INFO Display card1-DP-1: Mi TV (XMD), preferred mode 3840x2160.",
         "INFO Desktop mode: DP-1 1920x1080 at 119.93 Hz.",
-        "INFO Game size: not given, so KytyPS5-Native's own default applies.",
+        "INFO Game size: full screen, from --fullscreen.",
         "INFO GPU helper kyty-lodhw: not installed.",
         "INFO Memory at the start: 11315 MiB of 15192 MiB available, swap 6510 MiB of 7595 MiB free."]
     assert lines[13] == "INFO playing"
@@ -434,7 +436,7 @@ def test_a_game_gets_the_size_and_full_screen_of_kytys_own_settings(tmp_path):
         "INFO Game size: full screen, from KytyPS5-Native's settings: screen_resolution=odd, "
         "fullscreen_enabled=not set.")
     assert started("--fullscreen", "--game", str(game)) == (
-        f"INFO args=--fullscreen --game {game}", "INFO Game size: not given, so KytyPS5-Native's own default applies.")
+        f"INFO args=--fullscreen --game {game}", "INFO Game size: full screen, from --fullscreen.")
     assert started("--screen-width", "800", "--screen-height", "600", "--game", str(game))[0] == (
         f"INFO args=--screen-width 800 --screen-height 600 --game {game}")
 

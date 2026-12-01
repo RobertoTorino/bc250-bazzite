@@ -156,6 +156,8 @@ def test_a_game_starts_in_a_scope_of_its_own_with_nothing_as_its_input(monkeypat
     monkeypatch.setattr(processes.shutil, "which", lambda name: None)
     emulator.start_game(tmp_path / "run", tmp_path / "game")
     assert calls[1][0] == [str(tmp_path / "run"), "--game", str(tmp_path / "game")]
+    emulator.start_game(tmp_path / "run", tmp_path / "game", ["--fullscreen"])      # the game's Screen setting
+    assert calls[2][0] == [str(tmp_path / "run"), "--game", str(tmp_path / "game"), "--fullscreen"]
 
 
 def test_the_pin_names_one_release():

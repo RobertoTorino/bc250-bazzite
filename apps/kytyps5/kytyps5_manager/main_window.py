@@ -3,7 +3,8 @@
 are the emulator's (its version, Install, Uninstall) and Refresh; the row under them the games' Uninstall, Available
 in Steam, the emulator's optional GPU helper and what the board has of what the emulator asks; then two columns, the
 state of each (KytyPS5-Native, the board, the game folders, the GPU helper) in a short line and the installed version
-beside them; then the tabs: the games found, each with a box for Steam, Start game (directly, without Steam),
+beside them; then the tabs: the games found, each with a box for Steam and its Screen setting (screen.py; owner,
+01-12-2026: the column the other managers have), Start game (directly, without Steam),
 Start in Steam, Memory cards (the save folder), and the app's log (View logs), with Clear logs beside it. The version
 is a pill: its menu puts another installed build in use or opens the version manager (core's builds_dialog). The look is the gaming apps' blue (style.py).
 
@@ -21,7 +22,7 @@ from pathlib import Path
 
 from PyQt6.QtCore import QProcess, Qt, QTimer
 from PyQt6.QtGui import QCloseEvent, QResizeEvent
-from PyQt6.QtWidgets import (QAbstractItemView, QDialog, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QMainWindow,
+from PyQt6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QMainWindow,
                              QMenu, QMessageBox, QPushButton, QSizePolicy, QTabWidget, QTableWidget, QTableWidgetItem,
                              QVBoxLayout, QWidget)
 
@@ -39,7 +40,7 @@ from bc250_core.updates import ReleaseInfo, UpdateChecker, failure_text
 from bc250_core.widgets import AppHeader, InfoButton, MetricBox, StatusText, WrappedLabel, hint_label
 
 from . import (APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__, board, controllers, emulator, library,
-               shortcuts, style)
+               record, screen, shortcuts, style)
 from .games import MAX_DEPTH, Game, scan
 
 MANUAL_URL = f"{SUITE_MANUAL_URL}apps/kytyps5/"
@@ -53,7 +54,7 @@ CLEAR_TIP = "Empty the app's log file, the older ones beside it and the View log
 STEAM_ON = "Steam runs and is signed in. The games in Steam can start."
 STEAM_OFF = "Steam does not run or is not signed in. Start Steam and sign in before you start a game."
 STEAM_URL = "steam://open/games"        # Steam's library; Steam starts when it does not run
-STEAM, GAME, SERIAL, VERSION, FOLDER = range(5)             # the table's columns
+STEAM, GAME, SERIAL, VERSION, FOLDER, SCREEN = range(6)     # the table's columns
 WIDTH = 900                             # as BC-250 shadPS4 Manager's window
 HEIGHT = 606
 NOT_INSTALLED = "Not installed. Install it with the Install button."
@@ -125,7 +126,7 @@ class MainWindow(QMainWindow):
         its Steam address and waits until it runs; *sys_root*: the kernel's /sys, for the board's figures;
         *helper_unit*: the GPU helper's service file; *helper_run*: runs the emulator's install-helper.sh as root
         (tests never touch the real ones); *game_start*: starts a game directly, without Steam (run wrapper, game
-        folder)."""
+        folder, what its Screen setting adds to the line)."""
         super().__init__()
         self.setMinimumWidth(WIDTH)
         self.resize(WIDTH, HEIGHT)
@@ -255,8 +256,8 @@ class MainWindow(QMainWindow):
         columns.addLayout(grid, 1)
         columns.addLayout(second, 1)
 
-        self.table = QTableWidget(0, 5)
-        self.table.setHorizontalHeaderLabels(["In Steam", "Game title", "ID", "Version", "Folder"])
+        self.table = QTableWidget(0, 6)
+        self.table.setHorizontalHeaderLabels(["In Steam", "Game title", "ID", "Version", "Folder", "Screen setting"])
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
@@ -267,7 +268,8 @@ class MainWindow(QMainWindow):
         head = self.table.horizontalHeader()
         for column, mode in enumerate((QHeaderView.ResizeMode.ResizeToContents, QHeaderView.ResizeMode.Stretch,
                                        QHeaderView.ResizeMode.ResizeToContents,
-                                       QHeaderView.ResizeMode.ResizeToContents, QHeaderView.ResizeMode.Stretch)):
+                                       QHeaderView.ResizeMode.ResizeToContents, QHeaderView.ResizeMode.Stretch,
+                                       QHeaderView.ResizeMode.ResizeToContents)):
             head.setSectionResizeMode(column, mode)
         self.table.itemChanged.connect(lambda _item: self._update_buttons())
 
@@ -286,12 +288,20 @@ class MainWindow(QMainWindow):
         self.steam_button = style.primary_button("Update Steam", STEAM_TIP)
         self.steam_button.clicked.connect(self.on_update_steam)
         buttons = QHBoxLayout()
-        self.steam_info = InfoButton("A checkmark before a game adds the game to Steam. When you click Start in "
+        self.steam_info = InfoButton("A checkmark before a game adds the game to Steam. Screen setting sets how it "
+                                     "fills the screen. When you click Start in "
                                      f"Steam, the game starts from {style.link(self, STEAM_URL, 'Steam')}. Start "
                                      "game starts it directly, without Steam.",
                                      "About the games and Steam")
         self.steam_info.opens = lambda _url: self.open_steam()      # the app opens Steam itself (open_steam)
         buttons.addWidget(self.steam_info)
+        # The recording's hotkeys (owner, 01-12-2026: a line in the window), where they are there: the KDE desktop
+        self.record_hint = hint_label(record.HINT)
+        self.record_hint.setWordWrap(False)
+        self.record_hint.setToolTip("The keys record the game that runs to a video in your Videos folder, with its "
+                                    "sound. They also work while this window is closed")
+        self.record_hint.setVisible(record.keys_apply())
+        buttons.addWidget(self.record_hint)
         buttons.addStretch(1)
         buttons.addWidget(self.exit_button)
         buttons.addWidget(self.kyty_button)
@@ -370,7 +380,8 @@ class MainWindow(QMainWindow):
         try:
             self.in_steam = shortcuts.in_steam(self.steam_dir) if self.steam_dir else {}
             self.doubles = shortcuts.doubles(self.steam_dir) if self.steam_dir else {}
-            self.old_lines = shortcuts.old_lines(self.steam_dir, self.games) if self.steam_dir else set()
+            self.old_lines = (shortcuts.old_lines(self.steam_dir, self.games, self.screen_of)
+                              if self.steam_dir else set())
             self.no_cover = ({str(g.eboot) for g in self.games if str(g.eboot) in self.in_steam
                               and not covers.known(self.covers_home, shortcuts.cover_name(g))}
                              if covers.read_key(self.covers_key) else set())
@@ -496,7 +507,41 @@ class MainWindow(QMainWindow):
                                  (FOLDER, game.folder.name or str(game.folder))):
                 self.table.setItem(row, column, QTableWidgetItem(text))
             self.table.item(row, FOLDER).setToolTip(str(game.folder))     # the folder's name; the path as the tip
+            self.table.setCellWidget(row, SCREEN, self._screen_box(game))
         self.table.blockSignals(False)
+        self._update_buttons()
+
+    def screen_of(self, game: Game) -> str:
+        """The game's Screen setting, as kept in the app's settings; KytyPS5-Native's own settings until one is
+        chosen."""
+        kept = str(self.settings.qsettings.value(screen.key(game), screen.SETTINGS))
+        return kept if kept in screen.SCREENS else screen.SETTINGS
+
+    def _screen_box(self, game: Game) -> QComboBox:
+        """How the game fills the screen (owner, 01-12-2026): as KytyPS5-Native's own settings say, in a window of
+        1280x720 or full screen; kept in the app's settings and put on the line that starts the game."""
+        box = QComboBox()
+        for name, text in screen.SCREENS.items():
+            box.addItem(text, name)
+        box.setCurrentIndex(max(box.findData(self.screen_of(game)), 0))
+        box.setToolTip(screen.TIP)
+        box.currentIndexChanged.connect(lambda _index, g=game, b=box: self.set_screen(g, b.currentData()))
+        return box
+
+    def set_screen(self, game: Game, chosen: str) -> None:
+        """The Screen setting chosen for *game*: kept, and said. It counts from the game's next start; a game in
+        Steam gets it with Update Steam, which lights up for it."""
+        self.settings.qsettings.setValue(screen.key(game), chosen)
+        self.settings.sync()
+        text = f"{game.title}: {screen.SCREENS[chosen]}."
+        if str(game.eboot) in self.in_steam and self.steam_dir is not None:
+            try:
+                self.old_lines = shortcuts.old_lines(self.steam_dir, self.games, self.screen_of)
+            except OSError:
+                pass
+            if str(game.eboot) in self.old_lines:
+                text += " Click Update Steam to give the game in Steam the same."
+        self.say(text)
         self._update_buttons()
 
     def chosen(self) -> Game | None:
@@ -747,10 +792,11 @@ class MainWindow(QMainWindow):
             return
         run = self.run_path if self.run_path.is_file() else ROOT / shortcuts.RUN_NAME
         start, started, title, folder = self.game_start, self.kyty_running, game.title, game.folder
+        options = screen.options(self.screen_of(game))
 
         def job() -> tuple[bool, str]:
             try:
-                start(run, folder)
+                start(run, folder, options)
             except OSError as error:
                 return False, f"{title} was not started: {error}"
             for _ in range(START_WAIT):
@@ -852,13 +898,15 @@ class MainWindow(QMainWindow):
             return
         folder, closed, run, existing = self.steam_dir, self.steam_closed, self.run_path, self.in_steam
         key, home, get = covers.read_key(self.covers_key), self.covers_home, self.covers_get
+        chosen = {g.eboot: self.screen_of(g) for g in add}      # read here: the job runs off the window's thread
 
         def job() -> tuple[bool, str]:
             # The covers first, off the GUI thread; the artwork is drawn here too, on QImage only.
             notes = (covers.fetch([(shortcuts.cover_name(g), g.title) for g in add], shortcuts.COVERS, key, home,
                                   get) if key else [])
             changes = shortcuts.changes(add, remove, run, LOGO_PATH, existing,
-                                        found=lambda g: covers.art(home, shortcuts.cover_name(g), shortcuts.COVERS))
+                                        found=lambda g: covers.art(home, shortcuts.cover_name(g), shortcuts.COVERS),
+                                        screen_of=lambda g: chosen.get(g.eboot, screen.SETTINGS))
             found: dict[str, str] | None = {}
             extra: list[str] = []
 

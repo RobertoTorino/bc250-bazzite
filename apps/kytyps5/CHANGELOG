@@ -1,3 +1,24 @@
+Changelog: 01-12-2026 02:26:10
+
+Added. Three keys record the game that runs to a video, with its sound. F8 starts at 30 frames a second, F9 starts
+at 60 and F10 stops and saves. The keys are KDE desktop shortcuts, so they work while the app is closed. The open
+app window took about 80 MB of memory on the board. The installer writes the new command bc250-kytyps5-record, three
+hidden menu entries and gives their keys to KDE. A key that another shortcut has is left alone. The video goes to
+your Videos folder, named after the game's title, the date and the time, such as
+"ASTRO's PLAYROOM 01-12-2026 01.41.07.mkv". A desktop notification and the app's log say what happened. The
+recording runs ffmpeg through core's new recording module. It reads the picture from the game's X11 window and
+encodes it on the processor, so it takes no video memory. On the board with ASTRO's PLAYROOM, the video memory in
+use stayed the same and the game kept 60 frames a second, in a 1280x720 window and full screen. The recording stops
+by itself when the game ends. On a Wayland desktop, the run wrapper now opens every game's window through XWayland,
+because ffmpeg can only read an X11 window there. Before, only a game Steam started went through XWayland.
+The new Screen setting column under Your games sets how each game fills the screen. The choices are KytyPS5
+settings, Window 1280x720 and Full screen. Every game starts with KytyPS5 settings, which is how it started before.
+The choice is kept in the app's settings and goes on the line that starts the game. Update Steam turns on for a
+game in Steam whose line differs. The emulator log now says "full screen, from --fullscreen" for a line with
+--fullscreen and no size. Before, it said that no size was given. A line under the games names the three recording
+keys. It shows on the KDE desktop only, where the keys are. The wiki chapter has the new sections Screen
+setting, Record a game and Recording.
+
 Changelog: 29-11-2026 21:20:06
 
 Release 0.6.0.

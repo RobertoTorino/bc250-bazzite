@@ -20,7 +20,7 @@ import shutil
 import tarfile
 import urllib.error
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from bc250_core import builds, processes
@@ -201,12 +201,13 @@ def add_custom(home: Path, source: Path, member: str = MEMBER) -> Build:
     return build
 
 
-def start_game(run: Path, folder: Path) -> None:
+def start_game(run: Path, folder: Path, options: Sequence[str] = ()) -> None:
     """A game started directly, not through Steam (owner, 28-11-2026): the run wrapper with --game, in a session
     scope of its own (systemd-run --user --scope), with nothing as its input. Started from a terminal, with the
     terminal as its input, the game ran out of video memory within seconds on the owner's board (8 of 10 starts,
-    28-11-2026); without one it ran (6 of 6), as from Steam. Core's processes.start does it."""
-    processes.start([run, "--game", folder])
+    28-11-2026); without one it ran (6 of 6), as from Steam. Core's processes.start does it. *options*: what the
+    game's Screen setting adds to the line (screen.py)."""
+    processes.start([run, "--game", folder, *options])
 
 
 def remove(home: Path) -> None:
