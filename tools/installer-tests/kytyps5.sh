@@ -29,6 +29,7 @@ case "\$*" in *" action i "*) echo "as 0" ;; esac
 X
 chmod +x "$T/shims/busctl"
 RECORD=$HOME/.local/bin/bc250-kytyps5-record
+# shellcheck disable=SC2034  # the checks below name it, in the text check() evaluates
 K="--user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel"
 
 echo "== 1. install from the suite checkout"

@@ -316,6 +316,7 @@ def test_the_log_says_what_a_game_ran_with_and_how_it_ended(tmp_path):
     (tmp_path / "home").mkdir()
     (tmp_path / "home" / "game").mkdir()
     environ.update(_tools(tmp_path, OOM, XRANDR))
+    environ.update(WAYLAND_DISPLAY="wayland-0", DISPLAY=":0")       # a Wayland desktop, whatever runs the test
     (tmp_path / "none").write_text(DS4_AND_STEAM)
     done = subprocess.run(["/bin/bash", str(WRAPPER), "--fullscreen", "--game", str(tmp_path / "home" / "game")],
                           capture_output=True, text=True, env=environ)
