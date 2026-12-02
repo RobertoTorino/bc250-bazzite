@@ -1868,7 +1868,11 @@ specifier = ">=5.0,<6"
 
 [[dependency]]
 name = "cryptography"
-description = "Cryptographic recipes and primitives for Python, on OpenSSL. BC-250 PS Remote Play encrypts registration and the control connection of a Remote Play session with its AES and HMAC; the BC-250 shadPS4 Manager's Extract PKG decrypts packages with its AES-CBC and AES-XTS."
+description = "Cryptographic recipes and primitives for Python, on OpenSSL. BC-250 PS Remote Play encrypts registration and the control connection of a Remote Play session with its AES and HMAC; the BC-250 shadPS4 Manager's Extract PKG decrypts packages with its AES-CBC and AES-XTS. BC-250 XB Remote Play's stream uses it through aiortc."
+
+[[dependency.source]]
+owner = "clb"
+specifier = ">=44,<51"
 
 [[dependency.source]]
 owner = "consoles"

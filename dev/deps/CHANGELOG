@@ -1,3 +1,7 @@
+Changelog: 02-12-2026 11:17:36
+
+Fixed. The BC-250 catalog lists cryptography for BC-250 XB Remote Play too, below version 51.
+
 Changelog: 30-11-2026 23:23:48
 
 Fixed. The BC-250 catalog names BC-250 SFTP Manager, BC-250 Screen Manager, BC-250 Webcam Manager, BC-250

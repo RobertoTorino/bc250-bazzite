@@ -1,3 +1,8 @@
+Changelog: 02-12-2026 11:17:36
+
+Fixed. The installer keeps cryptography below version 51. With cryptography 51.0.0 the DTLS handshake fails in the
+test with a stand-in streaming service.
+
 Changelog: 01-12-2026 04:22:36
 
 Release 4.15.0.
