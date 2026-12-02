@@ -1,3 +1,11 @@
+Changelog: 02-12-2026 19:13:00
+
+Breaking. The quiz and Scores & Trophies moved to a new app, BC-250 PlayStation Quiz. DatStation keeps PlayStation
+History, System Version History, Region Codes Explained, PlayStation User Guides and PS News. Their tiles now fill
+the front page from the first place. --page takes history, versions, regions, guides or news, no longer quiz or
+scores. An install removes ~/.local/share/bazzite-datstation/scores.json, the scores of the old quiz. The Menu has
+no Scores & Trophies anymore. The questions and the quiz music are gone from the app.
+
 Changelog: 02-12-2026 18:44:45
 
 Release 6.16.0.

@@ -409,7 +409,7 @@ launch = [["Open", "~/.local/bin/bc250-shadps4-manager"]]
 [apps.datstation]
 name = "Bazzite DatStation"
 short = "DatStation"
-summary = "PlayStation quiz, console history, system versions, region codes, user guides and news, with your scores."
+summary = "PlayStation console history, system versions, region codes, user guides and news."
 tag = "bc250-datstation-v6.16.0"
 sha256 = ""
 required = false
@@ -419,6 +419,19 @@ install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bazzite-datstation"]
 launch = [["Open", "~/.local/bin/bazzite-datstation"]]
+
+[apps.quiz]
+name = "BC-250 PlayStation Quiz"
+summary = "Play a PlayStation quiz against the clock, and keep your scores and trophies."
+tag = "bc250-quiz-v0.1.0"
+sha256 = ""
+required = false
+changes_board = false
+category = "gaming"
+install = ["bash install.sh"]
+uninstall = ["bash install.sh --uninstall"]
+detect = ["~/.local/bin/bc250-playstation-quiz"]
+launch = [["Open", "~/.local/bin/bc250-playstation-quiz"]]
 
 [apps.ppsspp]
 name = "BC-250 PPSSPP Manager"

@@ -77,7 +77,7 @@ asks before it installs or opens them. Every change is software-only, and you ca
 | graphics | Upscaling, async compute and mesh shaders for your games. |
 | system | The BIOS settings and quickfixes for the board's system. |
 | management | Manage what goes with the board, from the TV remote to file transfer. |
-| gaming | Classic consoles, Remote Play and PlayStation trivia with DatStation. |
+| gaming | Classic consoles, Remote Play, PlayStation history and a PlayStation quiz. |
 
 ## Apps
 
@@ -98,7 +98,8 @@ asks before it installs or opens them. Every change is software-only, and you ca
 | shadps4 | PS4 games in Steam. It sets up shadPS4's newest nightly build, finds your games and unpacks .pkg files. |
 | kytyps5 | PS5 games in Steam. It sets up a tested KytyPS5-Native release, checks the board's memory settings and finds your games. |
 | rpcs3 | PS3 classics in Steam. It sets up a tested RPCS3 build and the firmware, then finds your games. |
-| datstation | Test your PlayStation knowledge. A quiz, console history, region codes, user guides and news. |
+| datstation | Know your PlayStation. Console history, system versions, region codes, user guides and news. |
+| quiz | Test your PlayStation knowledge. A quiz against the clock, where perfect rounds earn trophies. |
 | ppsspp | PSP games in Steam. It sets up a tested PPSSPP release and finds your games. |
 | pcsx2 | PS2 favorites in Steam. It sets up a tested PCSX2 nightly build and your PS2 BIOS, then finds your games. |
 | vita3k | PS Vita games in Steam. It sets up a tested Vita3K build, then installs the firmware and your games. |

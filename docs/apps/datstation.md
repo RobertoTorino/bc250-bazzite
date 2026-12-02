@@ -5,9 +5,9 @@
 # Bazzite DatStation
 
 Bazzite DatStation is the PlayStation knowledge part of the DatStation Android app, on **Bazzite** or any other
-Linux desktop. A front page of tiles opens a PlayStation quiz against the clock, the history of every PlayStation
-console, every system software release, the region codes explained, Sony's user guides and the latest PlayStation
-news, and keeps your quiz scores and trophies.
+Linux desktop. A front page of tiles opens the history of every PlayStation console, every system software release,
+the region codes explained, Sony's user guides and the latest PlayStation news. The quiz is an app of its own,
+[BC-250 PlayStation Quiz](quiz.md).
 
 The app does not change how the board runs. Nothing is installed system-wide and nothing is layered with
 `rpm-ostree`.
@@ -15,9 +15,9 @@ The app does not change how the board runs. Nothing is installed system-wide and
 ## What it needs
 
 - Python 3.10 or newer: Bazzite ships `python3`. The installer makes the app's own virtual environment with PyQt6
-  in it (the wheel bundles Qt, with Qt Multimedia for the quiz music), so nothing else is needed.
+  in it (the wheel bundles Qt), so nothing else is needed.
 - A network connection for PS News and for the links to PlayStation's pages. Everything else works offline: the
-  questions, the history, the system versions and the region codes ship with the app.
+  history, the system versions and the region codes ship with the app.
 - For Game Mode: Steam, for the non-Steam game the app adds.
 
 ## Install
@@ -37,46 +37,26 @@ It installs:
 - An app menu entry ("Bazzite DatStation", under Games) and an icon on the Desktop.
   `./install.sh --no-desktop-shortcut` leaves the Desktop icon out.
 
-Install it again to update. Uninstall it in the portal, or with `./install.sh --uninstall`: that removes the app,
-the venv, the launcher and the menu entry, and keeps your settings and scores; `./install.sh --uninstall --purge`
-removes those too.
+Install it again to update. Each install removes `~/.local/share/bazzite-datstation/scores.json`, the quiz scores
+of an older DatStation. They are not carried over to BC-250 PlayStation Quiz.
+
+Uninstall it in the portal, or with `./install.sh --uninstall`. That removes the app, the venv, the launcher and the
+menu entry, and keeps your settings. `./install.sh --uninstall --purge` removes the settings too.
 
 **Steam Game Mode:** in the app, open the **Menu** beside the title and choose **Add to Steam (Game Mode)**. It adds the app
 as a non-Steam game for every Steam user on the board, with artwork drawn from the app's icon, and the title line
-shows **In Steam**. Steam closes while its shortcut file changes and starts again afterwards, so do this from Desktop
-Mode; from Game Mode the app asks you to switch. **Remove from Steam** takes it out again, artwork included.
+shows **In Steam**. Steam closes while its shortcut file changes and starts again afterward, so do this from Desktop
+Mode. From Game Mode the app asks you to switch. **Remove from Steam** takes it out again, artwork included.
 
 ## Using it
 
 The first line shows the logo, the name and version, whether the app is in Steam, and the **Menu** (Add to Steam,
-Remove from Steam, Scores & Trophies, the project page, About). Under it the front page: four rows of four tiles,
+Remove from Steam, the project page, About). Under it the front page: four rows of four tiles,
 one per feature; the others say Coming Soon and are grayed out. A tile opens its page; **Back** or Escape returns
 to the tiles.
 
 With a controller in Game Mode, Steam Input's default desktop layout does the work: the D-pad or the left stick
-moves between the tiles and the buttons, A (cross) presses one, B (circle) is Escape and goes back. The keys 1
-to 4 answer a quiz question when the layout has them.
-
-### PlayStation Quiz
-
-Pick a category (ALL, TRUE/FALSE, PS1 to PS5, PSVITA, PSP, CONTROLLER, GENERAL, DIALOGUE, APPS; the tooltip says
-how many questions it has), or the **Quick Quiz**: 6 questions, nothing saved.
-
-A round starts with 42 seconds on the clock. A right answer adds 5 seconds and the question's points (10); a
-wrong answer or **Skip (-5s)** takes 5 seconds. The clock stops while an answer is shown and while the game is paused
-(**Pause**, then **Resume**). The right answer turns green, a wrong choice red, and for a wrong answer the right
-one is named, with an explanation where the question has one. A question is not asked twice in one game until
-the category's questions are used up.
-
-The round ends when all its questions are answered, or when the clock runs out. The results show the right and
-wrong answers, the time left, the total score with the share of right answers and, for a complete round, a review
-with a bronze (50 % and more), silver (75 %) or gold (95 %) star. A round with every answer right is a **Perfect
-round**: **Next round** then asks five questions more, with the score and the clock kept. Otherwise **Retry**
-starts the category again from zero. **Change** picks another category.
-
-Every finished round of a saved game adds a score to Scores & Trophies; a perfect round adds a Perfect trophy. The
-quick quiz adds nothing. The music can be turned off with **Music on / Music off** beside the title; the choice
-is kept.
+moves between the tiles and the buttons, A (cross) presses one, B (circle) is Escape and goes back.
 
 ### PlayStation History
 
@@ -107,11 +87,6 @@ your browser. **Upcoming Games** and **New Releases** open PlayStation's pages. 
 Only links to PlayStation's own sites (`playstation.com`, `blog.playstation.com`, `store.playstation.com`) are
 opened; anything else in the feed is blocked and said so in the status line.
 
-### Scores & Trophies
-
-Your best score, the top ten rounds with their category, round and time, and the trophies. **Clear scores** removes
-them all, after asking.
-
 ## From the terminal
 
 ```bash
@@ -123,12 +98,11 @@ bazzite-datstation --page news  # the window on the PS News page
 The window opens once: a second launch (the menu entry, the Desktop icon, the Steam shortcut) brings the open
 window to the front. A second launch with `--page` also opens that page.
 
-`--page` takes a tile's name: `quiz`, `history`, `versions`, `regions`, `guides`, `news` or `scores`.
+`--page` takes a tile's name: `history`, `versions`, `regions`, `guides` or `news`.
 
 ## Files
 
-- `~/.local/share/bazzite-datstation/scores.json`: the quiz scores and trophies.
-- `~/.config/bazzite-datstation/bazzite-datstation.ini`: the window size and the music setting.
+- `~/.config/bazzite-datstation/bazzite-datstation.ini`: the window size.
 - Steam's `userdata/<user>/config/shortcuts.vdf` and `grid/`: the non-Steam game and its artwork, only when you
   choose Add to Steam, and removed again with Remove from Steam.
 
@@ -137,8 +111,8 @@ window to the front. A second launch with `--page` also opens that page.
 The app collects no personal data and sends none. It has no accounts, no analytics and no crash reporting. The
 only network requests it makes are the ones you ask for: loading the PlayStation.Blog feed on the PS News page
 (a plain HTTPS request to `blog.playstation.com`, identified as `bazzite-datstation/<version>`), and opening a
-PlayStation page or a picture search in your browser when you click a link. Your scores, trophies and settings
-stay in the files above, in your home folder, and go with `--uninstall --purge`.
+PlayStation page or a picture search in your browser when you click a link. Your settings
+stay in the file above, in your home folder, and go with `--uninstall --purge`.
 
 ## When something does not work
 
@@ -146,8 +120,6 @@ stay in the files above, in your home folder, and go with `--uninstall --purge`.
   **Refresh** tries again.
 - **"Blocked unexpected link":** a link in the feed points outside PlayStation's sites, which the app does not
   open.
-- **No music:** the music needs an audio output and Qt Multimedia, which the PyQt6 wheel brings. Check that
-  **Music on** shows beside the quiz title; the quiz plays the same without it.
 - **"The launcher ... does not exist" from Add to Steam:** the app runs from a checkout; run `install.sh` first,
   so Steam has a program to start.
 - **"Steam did not close":** Steam was asked to close for the change and did not within 30 seconds; nothing was
@@ -160,21 +132,18 @@ stay in the files above, in your home folder, and go with `--uninstall --purge`.
 ## Development
 
 The app follows the suite's [architecture](../development/architecture.md): the package `datstation/` at
-the app root (its data in `data/`, the music in `sounds/`), `images/` (the icon),
+the app root (its data in `data/`), `images/` (the icon),
 `tests/`, `install.sh`, `VERSION`, `CHANGELOG`, `LICENSE` and `.gitignore`, on `bc250_core` (the header, the
-settings, the Steam shortcuts, the one-instance socket). The quiz engine (`quiz.py`) and the feed reader
-(`news.py`) have no Qt in them, so their tests run without a display; the pages are tested offscreen.
+settings, the Steam shortcuts, the one-instance socket). The feed reader (`news.py`) has no Qt in it, so its
+tests run without a display; the pages are tested offscreen.
 
 ```bash
 ./test.sh                                                  # every test suite of the checkout, offscreen
 .venv-linux/bin/python -m pytest apps/datstation/tests   # this app's only
 ```
 
-**How the data got here.** The questions are the Android app's `questions.dat`, decrypted once and shipped as
-plain JSON (`data/questions.json`): the key was in the Android repository, so the encryption protected nothing.
-True/false questions whose answer carried its explanation after a colon were split into the answer and an
-`explanation` field. The system software versions are the Android app's JSON files, unchanged; the music its
-`sea_breeze.ogg`.
+**How the data got here.** The system software versions are the Android app's JSON files, unchanged. The questions
+and the music moved to [BC-250 PlayStation Quiz](quiz.md#development).
 
 **Security around the build.**
 

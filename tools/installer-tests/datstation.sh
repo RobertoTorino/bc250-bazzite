@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Exercise apps/datstation/install.sh: install from the checkout (the app's own venv, the launcher, core
-# bundled, no sudo), a staged release replacing it, the refusals, uninstall (settings and scores kept) and --purge.
+# bundled, no sudo, the old quiz scores removed), a staged release replacing it, the refusals, uninstall (settings
+# kept) and --purge.
 # Runs with the shims from shims.sh (CI).
 set -u
 SUITE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -30,12 +31,14 @@ probe_launcher() {   # probe_launcher <launcher> <module file under $A> <package
     printf '%s\n' "$out"
 }
 
-echo "== 1. install from the suite checkout"
+echo "== 1. install from the suite checkout, over the scores an older DatStation kept"
+mkdir -p "$D/$APP" && echo '{"scores": [], "trophies": []}' > "$D/$APP/scores.json"
 bash "$SUITE/apps/datstation/install.sh" > "$T/log1" 2>&1; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
+check "old quiz scores removed" "[ ! -e $D/$APP/scores.json ]"
 check "no sudo used" "! grep -q 'sudo called' $T/log1 && [ -z \"\$(ls -A $T/opt)\" ]"
 check "app copied" "[ -f $A/datstation/main_window.py ] && [ -f $A/images/$APP.webp ] && [ -f $A/images/$APP-128.png ]"
-check "data and music copied" "[ -f $A/datstation/data/questions.json ] && [ -f $A/datstation/sounds/sea_breeze.ogg ]"
+check "data copied, no quiz" "[ -f $A/datstation/data/ps5_systemsoftware.json ] && [ ! -e $A/datstation/data/questions.json ]"
 check "core bundled from checkout" "[ -f $A/bc250_core/widgets.py ] && [ ! -d $A/bc250_core/__pycache__ ]"
 check "no tests or caches copied" "[ ! -d $A/tests ] && ! find $A -name __pycache__ | grep -q ."
 check "own venv, not the suite's" "[ -x $D/$APP/venv/bin/python ] && [ ! -e $D/bc250-bazzite-suite/venv ]"
@@ -70,19 +73,19 @@ check "--purge alone refused" "[ $rc -ne 0 ] && grep -q 'only goes with --uninst
 bash "$T/stage/install.sh" --bogus > "$T/log3" 2>&1; rc=$?
 check "unknown option refused" "[ $rc -ne 0 ] && grep -q 'Unknown option: --bogus' $T/log3"
 
-echo "== 4. uninstall keeps the settings and the scores"
-mkdir -p "$XDG_CONFIG_HOME/$APP" && touch "$XDG_CONFIG_HOME/$APP/$APP.ini" && echo '{}' > "$D/$APP/scores.json"
+echo "== 4. uninstall keeps the settings"
+mkdir -p "$XDG_CONFIG_HOME/$APP" && touch "$XDG_CONFIG_HOME/$APP/$APP.ini"
 bash "$T/stage/install.sh" --uninstall > "$T/log4" 2>&1; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
 check "app and venv gone" "[ ! -e $A ] && [ ! -e $D/$APP/venv ]"
-check "settings and scores kept" "[ -f $XDG_CONFIG_HOME/$APP/$APP.ini ] && [ -f $D/$APP/scores.json ]"
+check "settings kept" "[ -f $XDG_CONFIG_HOME/$APP/$APP.ini ]"
 check "launcher and menu entry gone" "[ ! -e $HOME/.local/bin/$APP ] && [ ! -e $D/applications/$APP.desktop ]"
 
 echo "== 5. reinstall, then uninstall --purge"
 bash "$T/stage/install.sh" > "$T/log5" 2>&1 && bash "$T/stage/install.sh" --uninstall --purge >> "$T/log5" 2>&1; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
 check "desktop icon removed" "[ ! -e $HOME/Desktop/$APP.desktop ]"
-check "settings and scores removed" "[ ! -e $XDG_CONFIG_HOME/$APP ] && [ ! -e $D/$APP ]"
+check "settings removed" "[ ! -e $XDG_CONFIG_HOME/$APP ] && [ ! -e $D/$APP ]"
 
 [ $fail -eq 0 ] && echo "ALL OK" || for n in 1 2 3 4 5; do echo "--- log$n"; cat "$T/log$n"; done
 exit $fail

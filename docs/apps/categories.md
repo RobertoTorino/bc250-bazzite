@@ -73,3 +73,4 @@ Every app with its icon and its category.
 | ![](../assets/apps/xenia.webp){ .app-icon } [BC-250 Xenia Manager](xenia.md) | Gaming |
 | ![](../assets/apps/datstation.webp){ .app-icon } [Bazzite DatStation](datstation.md) | Gaming |
 | ![](../assets/apps/kytyps5.webp){ .app-icon } [BC-250 KytyPS5 Manager](kytyps5.md) | Gaming |
+| ![](../assets/apps/quiz.webp){ .app-icon } [BC-250 PlayStation Quiz](quiz.md) | Gaming |

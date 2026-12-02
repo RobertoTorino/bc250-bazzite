@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3920 test functions (4482 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3930 test functions (4485 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -21,7 +21,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/consoles](#appsconsoles) | 25 | 239 | 10.1 s |
 | [apps/controller](#appscontroller) | 13 | 165 | 6.3 s |
 | [apps/cores](#appscores) | 9 | 63 | 0.3 s |
-| [apps/datstation](#appsdatstation) | 7 | 40 | 2.5 s |
+| [apps/datstation](#appsdatstation) | 5 | 25 | 2.5 s |
 | [apps/fan](#appsfan) | 2 | 38 | 0.5 s |
 | [apps/gpu](#appsgpu) | 15 | 73 | 5.8 s |
 | [apps/kytyps5](#appskytyps5) | 8 | 81 |  |
@@ -31,6 +31,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/pcsx2](#appspcsx2) | 14 | 155 | 21.5 s |
 | [apps/ppsspp](#appsppsspp) | 11 | 106 | 4.9 s |
 | [apps/quickfix](#appsquickfix) | 6 | 47 |  |
+| [apps/quiz](#appsquiz) | 4 | 25 |  |
 | [apps/rpcs3](#appsrpcs3) | 11 | 123 | 6.4 s |
 | [apps/sftp](#appssftp) | 11 | 84 | 0.9 s |
 | [apps/shadps4](#appsshadps4) | 18 | 168 | 8.0 s |
@@ -56,7 +57,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 241 | 29.0 s |
 | [tools](#tools) | 43 | 260 | 11.1 s |
-| **All** | | **3920** | **182 s** |
+| **All** | | **3930** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -97,6 +98,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `portal.sh` | Exercise portal/install.sh. |
 | `ppsspp.sh` | Exercise apps/ppsspp/install.sh. |
 | `quickfix.sh` | Exercise apps/quickfix/install.sh. |
+| `quiz.sh` | Exercise apps/quiz/install.sh. |
 | `release-check.sh` | tools/check-release.sh. |
 | `release.sh` | End to end from release tarballs. |
 | `rpcs3.sh` | Exercise apps/rpcs3/install.sh. |
@@ -1127,7 +1129,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/datstation
 
-40 tests in 7 files, 2.5 s in a local run.
+25 tests in 5 files, 2.5 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1140,30 +1142,15 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_the_menu_looks_like_back_and_the_state_stands_on_the_titles_baseline` |  |  | The menu looks like back and the state stands on the titles baseline. |
 | `test_main_window.py` | `test_the_steam_state_and_adding_to_steam` |  | 0.5 s | The steam state and adding to steam. |
 | `test_main_window.py` | `test_adding_is_refused_in_game_mode` |  |  | Adding is refused in game mode. |
-| `test_main_window.py` | `test_the_quiz_page_plays_a_round` |  |  | The quiz page plays a round. |
-| `test_main_window.py` | `test_a_perfect_quick_quiz_and_the_mute_setting` |  |  | A perfect quick quiz and the mute setting. |
-| `test_main_window.py` | `test_the_scores_page_shows_the_store` |  |  | The scores page shows the store. |
 | `test_main_window.py` | `test_the_news_page_with_a_test_feed` |  | 0.1 s | The news page with a test feed. |
 | `test_main_window.py` | `test_a_launch_with_page_opens_that_page` |  |  | The portal's PlayStation News symbol starts DatStation with --page news; the open window takes it too. |
 | `test_main_window.py` | `test_the_history_page_links` |  | 0.1 s | The history page links. |
 | `test_main_window.py` | `test_the_versions_page_switches_systems` |  | 0.1 s | The versions page switches systems. |
-| `test_main_window.py` | `test_the_quiz_tile_counts_the_shipped_questions` |  |  | The quiz tile counts the shipped questions. |
 | `test_news.py` | `test_the_feed_parses` |  |  | The feed parses. |
 | `test_news.py` | `test_cleaning_and_dates` |  |  | Cleaning and dates. |
 | `test_news.py` | `test_only_playstation_links_are_allowed` | 9 |  | Only playstation links are allowed. |
 | `test_news.py` | `test_errors_are_sentences` |  |  | Errors are sentences. |
 | `test_news.py` | `test_the_page_html` |  |  | The page html. |
-| `test_quiz.py` | `test_the_shipped_questions_are_complete_and_answerable` |  |  | The shipped questions are complete and answerable. |
-| `test_quiz.py` | `test_matching_categories` |  |  | Matching categories. |
-| `test_quiz.py` | `test_a_round_scores_and_keeps_time` |  |  | A round scores and keeps time. |
-| `test_quiz.py` | `test_skip_pause_and_running_out_of_time` |  |  | Skip pause and running out of time. |
-| `test_quiz.py` | `test_a_category_runs_out_of_questions` |  |  | A category runs out of questions. |
-| `test_quiz.py` | `test_a_perfect_round_then_the_next_and_the_results` |  |  | A perfect round then the next and the results. |
-| `test_quiz.py` | `test_the_quick_quiz_is_short_and_not_saved` |  |  | The quick quiz is short and not saved. |
-| `test_quiz.py` | `test_the_review_by_percentage` | 8 |  | The review by percentage. |
-| `test_scores.py` | `test_rounds_add_scores_and_perfect_rounds_trophies` |  |  | Rounds add scores and perfect rounds trophies. |
-| `test_scores.py` | `test_a_damaged_or_missing_file_is_an_empty_store` |  |  | A damaged or missing file is an empty store. |
-| `test_scores.py` | `test_the_default_path_is_under_the_data_home` |  |  | The default path is under the data home. |
 | `test_steam_shortcut.py` | `test_the_entry_and_recognising_it` |  |  | The entry and recognising it. |
 | `test_steam_shortcut.py` | `test_add_update_and_remove_for_every_user` |  | 0.6 s | Add update and remove for every user. |
 | `test_steam_shortcut.py` | `test_the_artwork_has_steams_sizes` |  | 0.3 s | The artwork has steams sizes. |
@@ -1819,6 +1806,38 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_windows.py` | `test_a_canceled_password_says_so` |  |  | A canceled password says so. |
 | `test_windows.py` | `test_every_window_says_what_it_does` |  |  | Every window says what it does. |
 | `test_windows.py` | `test_the_system_part_runs_from_the_app` |  |  | The system part runs from the app. |
+
+## apps/quiz
+
+25 tests in 4 files.
+
+| File | Test | Cases | Time | What it checks |
+|---|---|---|---|---|
+| `test_main_window.py` | `test_it_opens_on_the_quiz_and_the_scores_return_to_it` |  |  | It opens on the quiz and the scores return to it. |
+| `test_main_window.py` | `test_escape_in_a_round_returns_to_the_categories` |  |  | Escape in a round returns to the categories. |
+| `test_main_window.py` | `test_the_menu_looks_like_back_and_the_state_stands_on_the_titles_baseline` |  |  | The menu looks like back and the state stands on the titles baseline. |
+| `test_main_window.py` | `test_the_steam_state_and_adding_to_steam` |  |  | The steam state and adding to steam. |
+| `test_main_window.py` | `test_adding_is_refused_in_game_mode` |  |  | Adding is refused in game mode. |
+| `test_main_window.py` | `test_the_quiz_page_plays_a_round` |  |  | The quiz page plays a round. |
+| `test_main_window.py` | `test_a_perfect_quick_quiz_and_the_mute_setting` |  |  | A perfect quick quiz and the mute setting. |
+| `test_main_window.py` | `test_the_scores_page_shows_the_store` |  |  | The scores page shows the store. |
+| `test_main_window.py` | `test_version_is_the_single_source` |  |  | Version is the single source. |
+| `test_main_window.py` | `test_icons_are_beside_the_package` |  |  | Icons are beside the package. |
+| `test_quiz.py` | `test_the_shipped_questions_are_complete_and_answerable` |  |  | The shipped questions are complete and answerable. |
+| `test_quiz.py` | `test_matching_categories` |  |  | Matching categories. |
+| `test_quiz.py` | `test_a_round_scores_and_keeps_time` |  |  | A round scores and keeps time. |
+| `test_quiz.py` | `test_skip_pause_and_running_out_of_time` |  |  | Skip pause and running out of time. |
+| `test_quiz.py` | `test_a_category_runs_out_of_questions` |  |  | A category runs out of questions. |
+| `test_quiz.py` | `test_a_perfect_round_then_the_next_and_the_results` |  |  | A perfect round then the next and the results. |
+| `test_quiz.py` | `test_the_quick_quiz_is_short_and_not_saved` |  |  | The quick quiz is short and not saved. |
+| `test_quiz.py` | `test_the_review_by_percentage` |  |  | The review by percentage. |
+| `test_scores.py` | `test_rounds_add_scores_and_perfect_rounds_trophies` |  |  | Rounds add scores and perfect rounds trophies. |
+| `test_scores.py` | `test_a_damaged_or_missing_file_is_an_empty_store` |  |  | A damaged or missing file is an empty store. |
+| `test_scores.py` | `test_the_default_path_is_under_the_data_home` |  |  | The default path is under the data home. |
+| `test_steam_shortcut.py` | `test_the_entry_and_recognising_it` |  |  | The entry and recognising it. |
+| `test_steam_shortcut.py` | `test_add_update_and_remove_for_every_user` |  |  | Add update and remove for every user. |
+| `test_steam_shortcut.py` | `test_the_artwork_has_steams_sizes` |  |  | The artwork has steams sizes. |
+| `test_steam_shortcut.py` | `test_refusals` |  |  | Refusals. |
 
 ## apps/rpcs3
 

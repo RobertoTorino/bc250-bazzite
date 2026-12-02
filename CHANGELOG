@@ -1,3 +1,11 @@
+Changelog: 02-12-2026 19:13:00
+
+Added. BC-250 PlayStation Quiz (apps/quiz) is a new app in Gaming, with the quiz and the scores that were in Bazzite
+DatStation. It is listed in the wiki, the README, the bug report's App list and the Dependency catalog. The wiki has
+a chapter for it, and DatStation's chapter, the home page and the development chapter follow the move. The README
+and the home page credit the quiz music to the new app. DESIGN.md lists the quiz's colors under BC-250 PlayStation
+Quiz, and DESIGN.md and ALL-TESTS.md are written again.
+
 Changelog: 02-12-2026 18:13:41
 
 Added. The wiki has a new page, Recording and screenshots, for the keys every emulator manager shares. The

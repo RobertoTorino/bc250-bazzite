@@ -1,3 +1,7 @@
+Changelog: 02-12-2026 19:13:00
+
+Added. The BC-250 catalog lists BC-250 PlayStation Quiz, with PyQt6 and Steam as DatStation has them.
+
 Changelog: 02-12-2026 11:17:36
 
 Fixed. The BC-250 catalog lists cryptography for BC-250 XB Remote Play too, below version 51.

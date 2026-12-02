@@ -74,6 +74,7 @@ They work beside the system Mesa.
 [BC-250 PS Remote Play](apps/consoles.md) finds, wakes and registers PS4 and PS5 consoles for Remote Play.
 [BC-250 XB Remote Play](apps/clb.md) streams from an Xbox.
 [Bazzite DatStation](apps/datstation.md) is a PlayStation reference.
+[BC-250 PlayStation Quiz](apps/quiz.md) is a PlayStation quiz against the clock.
 </div>
 </div>
 
@@ -185,7 +186,7 @@ generated. The other sounds were made without AI:
 
 - the portal's intro sound, which its own code makes from arithmetic alone
 - the portal's sound on a controller action, made by hand in Audacity
-- DatStation's quiz music, made by hand in Audacity
+- BC-250 PlayStation Quiz's music, made by hand in Audacity
 
 They are all under the license of the app or tool they come with, like its code.
 

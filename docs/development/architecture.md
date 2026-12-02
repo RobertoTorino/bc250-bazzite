@@ -67,9 +67,9 @@ apps/<name>/
   DatStation. The two names may be the same word, as in DatStation.
 - The short name may also differ from the app's name. BC-250 Board Test lives in `apps/check/board_test/`, so that
   no folder is called test.
-- **Data** the package reads ships inside the package, such as DatStation's `data/questions.json`. It may also sit
-  next to the package in the app folder, such as acpi's `tables/`. It never sits one folder up from where the
-  installer copies the app.
+- **Data** the package reads ships inside the package, such as BC-250 PlayStation Quiz's `data/questions.json`. It
+  may also sit next to the package in the app folder, such as acpi's `tables/`. It never sits one folder up from
+  where the installer copies the app.
 - An app with a shell script as its engine keeps that script in the app folder too
   (`apps/cores/bc250-cores-bisect.sh`).
 - **No placeholder folders** for future work. Plans and status stay out of the app and the wiki.
@@ -368,6 +368,7 @@ Where the pictures come from depends on what the app has:
 | BC-250 PS Remote Play | Drawn from the app's icon (`steam_art`), with the console's name and model |
 | BC-250 PCSX2 Manager | Drawn from the app's icon (`steam_art`), with the game's title, because a PS2 disc has no pictures |
 | Bazzite DatStation | Drawn from the app's icon (`steam_art`), with the app's name |
+| BC-250 PlayStation Quiz | Drawn from the app's icon (`steam_art`), with the app's name |
 | BC-250 shadPS4 Manager | The game's own pictures (`icon0.png`, `pic1.png`), with its icon as the logo |
 | BC-250 RPCS3 Manager | The game's own pictures (`ICON0.PNG`, `PIC1.PNG`), with its icon as the logo |
 | BC-250 Xenia Manager | Drawn from the app's icon (`steam_art`), with the game's title |

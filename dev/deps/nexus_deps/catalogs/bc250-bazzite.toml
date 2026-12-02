@@ -147,6 +147,10 @@ launchers = ["~/.local/bin/bc250-password"]
 name = "BC-250 KytyPS5 Manager"
 launchers = ["~/.local/bin/bc250-kytyps5"]
 
+[app.quiz]
+name = "BC-250 PlayStation Quiz"
+launchers = ["~/.local/bin/bc250-playstation-quiz"]
+
 [[tool]]
 name = "flashrom"
 rpm = "flashrom"
@@ -1071,6 +1075,12 @@ usage = "Add to Steam and Remove from Steam (the app's own shortcut) close Steam
 anchor = "install"
 
 [[tool.source]]
+owner = "quiz"
+need = "optional"
+usage = "Add to Steam and Remove from Steam (the app's own shortcut) close Steam with steam -shutdown and start it again with bazzite-steam."
+anchor = "install"
+
+[[tool.source]]
 owner = "check"
 need = "optional"
 usage = "Reports how Steam is installed."
@@ -1809,6 +1819,10 @@ specifier = ">=6.11,<7"
 
 [[dependency.source]]
 owner = "kytyps5"
+specifier = ">=6.11,<7"
+
+[[dependency.source]]
+owner = "quiz"
 specifier = ">=6.11,<7"
 
 [[dependency]]

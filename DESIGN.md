@@ -106,7 +106,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | ![#fdd835](design/colors/block-fdd835.svg) | `#fdd835` | the family | Running. |
 | ![#ffb74d](design/colors/block-ffb74d.svg) | `#ffb74d` | text tint | Orange text on a dark surface. The check app uses it for warnings, the log, in-game checks and middle scores. SFTP Manager uses it for its password warning. |
 | ![#ffd166](design/colors/block-ffd166.svg) | `#ffd166` | brand or icon | DatStation's PS News symbol. |
-| ![#ffd700](design/colors/block-ffd700.svg) | `#ffd700` | brand or icon | DatStation's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze `#cd7f32`. |
+| ![#ffd700](design/colors/block-ffd700.svg) | `#ffd700` | brand or icon | BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze `#cd7f32`. |
 | ![#ffff00](design/colors/block-ffff00.svg) | `#ffff00` | hardware | The color wheel's yellow. |
 
 ### Green
@@ -115,7 +115,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | --- | --- | --- | --- |
 | ![#2e7d32](design/colors/block-2e7d32.svg) | `#2e7d32` | the family | Ok: passed, valid, unlocked and a pressed controller button. It also marks a right answer. |
 | ![#81c784](design/colors/block-81c784.svg) | `#81c784` | text tint | Green text on a dark surface. The check app uses it for log success, in-game ok, a better result in its history and full scores. SFTP Manager uses it for password advice followed. |
-| ![#3dbf9c](design/colors/block-3dbf9c.svg) | `#3dbf9c` | brand or icon | PlayStation's triangle, for BC-250 Controller Manager's triangle button and DatStation's triangle symbol. |
+| ![#3dbf9c](design/colors/block-3dbf9c.svg) | `#3dbf9c` | brand or icon | PlayStation's triangle, for BC-250 Controller Manager's triangle button. |
 | ![#10d040](design/colors/block-10d040.svg) | `#10d040` | hardware | The light bar's green. The color wheel's green is `#00ff00`. |
 
 ### Blue
@@ -125,7 +125,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | ![#1565c0](design/colors/block-1565c0.svg) | `#1565c0` | the family | Info. It also colors the check app's GPU score box and HDMI CEC's adapter and display boxes. |
 | ![#64b5f6](design/colors/block-64b5f6.svg) | `#64b5f6` | text tint | Blue text on a dark surface, for the check app's info and hint findings. |
 | ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | brand or icon | Gaming blue, the gaming apps' color. It is the emulator managers' primary button. The button is `#2a6cc4` under the pointer and `#08448d` pressed. Their links are `#5b93da`. |
-| ![#003791](design/colors/block-003791.svg) | `#003791` | brand or icon | PlayStation blue, in DatStation. Its light blue is `#0072ce`. It is `#1a85e0` under the pointer and `#00589f` pressed. Its links are `#4da3ef`. |
+| ![#003791](design/colors/block-003791.svg) | `#003791` | brand or icon | PlayStation blue, in DatStation and BC-250 PlayStation Quiz. Its light blue is `#0072ce`. It is `#1a85e0` under the pointer and `#00589f` pressed. Its links are `#4da3ef`. |
 | ![#6f9fe8](design/colors/block-6f9fe8.svg) | `#6f9fe8` | brand or icon | PlayStation's cross, for BC-250 Controller Manager's cross button and DatStation's cross symbol. The square is `#e48fc0` in both. |
 | ![#1f3e9c](design/colors/block-1f3e9c.svg) | `#1f3e9c` | brand or icon | BIOS Reader's bar and selection, with `#0b2a8a` and `#10205a`. Together they look like a classic BIOS screen. |
 | ![#0050ff](design/colors/block-0050ff.svg) | `#0050ff` | hardware | The light bar's blue, the default. The color wheel's blue is `#0000ff`. |
@@ -415,11 +415,7 @@ Text colors:
 
   ![Sample text in #0072ce](design/colors/text-0072ce.svg)
 
-- `#3dbf9c` Triangle: the Quiz symbol. The symbols take the face-button colors, as BC-250 Controller Manager draws them.
-
-  ![Sample text in #3dbf9c](design/colors/text-3dbf9c.svg)
-
-- `#e8505b` Circle: the History symbol.
+- `#e8505b` Circle: the History symbol. The symbols take the face-button colors, as BC-250 Controller Manager draws them.
 
   ![Sample text in #e8505b](design/colors/text-e8505b.svg)
 
@@ -435,7 +431,30 @@ Text colors:
 
   ![Sample text in #ffd166](design/colors/text-ffd166.svg)
 
-- `#ffd700` Gold: the Scores & Trophies symbol, a perfect quiz, gold stars.
+Background colors:
+
+| Color | Hex | Used for |
+| --- | --- | --- |
+| ![#003791](design/colors/block-003791.svg) | `#003791` | PlayStation blue. |
+| ![#0072ce](design/colors/block-0072ce.svg) | `#0072ce` | PlayStation light blue: hover borders. |
+| ![#1a85e0](design/colors/block-1a85e0.svg) | `#1a85e0` | Blue on hover. |
+| ![#00589f](design/colors/block-00589f.svg) | `#00589f` | Blue while pressed. |
+
+### BC-250 PlayStation Quiz
+
+The PlayStation blue of DatStation, where the quiz came from.
+
+Text colors:
+
+- `#4da3ef` Links on a dark window.
+
+  ![Sample text in #4da3ef](design/colors/text-4da3ef.svg)
+
+- `#0072ce` Links on a light window.
+
+  ![Sample text in #0072ce](design/colors/text-0072ce.svg)
+
+- `#ffd700` Gold: a perfect round, gold stars.
 
   ![Sample text in #ffd700](design/colors/text-ffd700.svg)
 
@@ -715,7 +734,7 @@ Every app has the icon of its category. `icons/categories.toml` assigns them, an
 
 | Icon | Category | Apps |
 | --- | --- | --- |
-| <img src="icons/gaming/gaming-128.png" width="64" alt=""> | Gaming | BC-250 KytyPS5 Manager (`kytyps5`)<br>BC-250 PCSX2 Manager (`pcsx2`)<br>BC-250 PPSSPP Manager (`ppsspp`)<br>BC-250 PS Remote Play (`consoles`)<br>BC-250 RPCS3 Manager (`rpcs3`)<br>BC-250 Vita3K Manager (`vita3k`)<br>BC-250 XB Remote Play (`clb`)<br>BC-250 Xenia Manager (`xenia`)<br>BC-250 shadPS4 Manager (`shadps4`)<br>Bazzite DatStation (`datstation`) |
+| <img src="icons/gaming/gaming-128.png" width="64" alt=""> | Gaming | BC-250 KytyPS5 Manager (`kytyps5`)<br>BC-250 PCSX2 Manager (`pcsx2`)<br>BC-250 PPSSPP Manager (`ppsspp`)<br>BC-250 PS Remote Play (`consoles`)<br>BC-250 PlayStation Quiz (`quiz`)<br>BC-250 RPCS3 Manager (`rpcs3`)<br>BC-250 Vita3K Manager (`vita3k`)<br>BC-250 XB Remote Play (`clb`)<br>BC-250 Xenia Manager (`xenia`)<br>BC-250 shadPS4 Manager (`shadps4`)<br>Bazzite DatStation (`datstation`) |
 | <img src="icons/graphics/graphics-128.png" width="64" alt=""> | Graphics | BC-250 ACE Queues (`ace`)<br>BC-250 Mesh Shaders (`mesh`)<br>BC-250 Upscaler Manager (`upscaler`) |
 | <img src="icons/management/management-128.png" width="64" alt=""> | Management | BC-250 Bluetooth Manager (`btpair`)<br>BC-250 CEC Manager (`cec`)<br>BC-250 Controller Manager (`controller`)<br>BC-250 Password Manager (`password`)<br>BC-250 SFTP Manager (`sftp`)<br>BC-250 Screen Manager (`turing`)<br>BC-250 Webcam Manager (`webcam`) |
 | <img src="icons/sustainable/sustainable-128.png" width="64" alt=""> | Sustainable | BC-250 Board Test (`check`)<br>BC-250 CU Unlock (`compute`)<br>BC-250 Core Unlock (`cores`)<br>BC-250 Fan Control (`fan`)<br>BC-250 GPU Manager (`gpu`)<br>BC-250 Memory Manager (`vram`)<br>BC-250 Persistent ACPI (`acpi`)<br>BC-250 SSD Check (`ssd`)<br>BC-250 System Overlay (`overlay`) |
@@ -813,12 +832,13 @@ Characters of the font that the apps use as icons in labels and buttons.
 | BC-250 Memory Manager | ✔ ✖ ▶ ■ |
 | BC-250 PS Remote Play | ✓ ✗ |
 | BC-250 Persistent ACPI | ● |
+| BC-250 PlayStation Quiz | ← ★ |
 | BC-250 Quickfix | ● ○ |
 | BC-250 SFTP Manager | ✓ ✗ ⚠ ↓ ↑ ← |
 | BC-250 Screen Manager | ↓ ↑ |
 | BC-250 System Overlay | ↓ ↑ |
 | BC-250 Webcam Manager | ✓ ● |
-| Bazzite DatStation | ← △ ○ □ ◇ ◆ ★ |
+| Bazzite DatStation | ← ○ □ ◇ ◆ |
 | Every app on core | ✓ ● ↻ |
 | Nexus Dependencies for BC-250 | ✓ ✗ |
 | Nexus Installer Tests | ✓ ✗ |

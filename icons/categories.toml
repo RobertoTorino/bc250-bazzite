@@ -169,3 +169,8 @@ tile = "portal/images/apps/password.webp"
 category = "gaming"
 icons = ["apps/kytyps5/images/bc250-kytyps5"]
 tile = "portal/images/apps/kytyps5.webp"
+
+[quiz]
+category = "gaming"
+icons = ["apps/quiz/images/bc250-playstation-quiz"]
+tile = "portal/images/apps/quiz.webp"

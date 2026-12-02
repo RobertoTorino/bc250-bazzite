@@ -286,7 +286,7 @@ FAMILIES = [
         ("#ffb74d", "tint", "Orange text on a dark surface. The check app uses it for warnings, the log, in-game "
                             "checks and middle scores. SFTP Manager uses it for its password warning."),
         ("#ffd166", "brand", "DatStation's PS News symbol."),
-        ("#ffd700", "brand", "DatStation's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze "
+        ("#ffd700", "brand", "BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze "
                              "`#cd7f32`."),
         ("#ffff00", "hardware", "The color wheel's yellow."),
     ]),
@@ -296,8 +296,7 @@ FAMILIES = [
         ("#81c784", "tint", "Green text on a dark surface. The check app uses it for log success, in-game ok, a better "
                             "result in its history and full scores. SFTP Manager uses it for password advice "
                             "followed."),
-        ("#3dbf9c", "brand", "PlayStation's triangle, for BC-250 Controller Manager's triangle button and DatStation's "
-                             "triangle symbol."),
+        ("#3dbf9c", "brand", "PlayStation's triangle, for BC-250 Controller Manager's triangle button."),
         ("#10d040", "hardware", "The light bar's green. The color wheel's green is `#00ff00`."),
     ]),
     ("Blue", [
@@ -307,7 +306,7 @@ FAMILIES = [
         ("#0a55b0", "brand", "Gaming blue, the gaming apps' color. It is the emulator managers' primary button. The "
                              "button is `#2a6cc4` under the pointer and `#08448d` pressed. Their links are "
                              "`#5b93da`."),
-        ("#003791", "brand", "PlayStation blue, in DatStation. Its light blue is `#0072ce`. It is `#1a85e0` under the "
+        ("#003791", "brand", "PlayStation blue, in DatStation and BC-250 PlayStation Quiz. Its light blue is `#0072ce`. It is `#1a85e0` under the "
                              "pointer and `#00589f` pressed. Its links are `#4da3ef`."),
         ("#6f9fe8", "brand", "PlayStation's cross, for BC-250 Controller Manager's cross button and DatStation's cross symbol. "
                              "The square is `#e48fc0` in both."),
@@ -387,18 +386,29 @@ GAMING_BLOCKS = [
 DAT_TEXT = [
     ("#4da3ef", "Links on a dark window."),
     ("#0072ce", "Links on a light window."),
-    ("#3dbf9c", "Triangle: the Quiz symbol. The symbols take the face-button colors, as BC-250 Controller Manager draws them."),
-    ("#e8505b", "Circle: the History symbol."),
+    ("#e8505b", "Circle: the History symbol. The symbols take the face-button colors, as BC-250 Controller Manager "
+                "draws them."),
     ("#6f9fe8", "Cross: the System Version History symbol."),
     ("#e48fc0", "Square: the Region Codes symbol."),
     ("#ffd166", "The PS News symbol."),
-    ("#ffd700", "Gold: the Scores & Trophies symbol, a perfect quiz, gold stars."),
+]
+DAT_BLOCKS = [
+    ("#003791", "PlayStation blue."),
+    ("#0072ce", "PlayStation light blue: hover borders."),
+    ("#1a85e0", "Blue on hover."),
+    ("#00589f", "Blue while pressed."),
+]
+
+QUIZ_TEXT = [
+    ("#4da3ef", "Links on a dark window."),
+    ("#0072ce", "Links on a light window."),
+    ("#ffd700", "Gold: a perfect round, gold stars."),
     ("#c0c0c0", "Silver stars."),
     ("#cd7f32", "Bronze stars."),
     ("#2e7d32", "Right answers: the count and the feedback."),
     ("#c62828", "Wrong answers: the count. It also shows that little time is left."),
 ]
-DAT_BLOCKS = [
+QUIZ_BLOCKS = [
     ("#003791", "PlayStation blue."),
     ("#0072ce", "PlayStation light blue: hover borders."),
     ("#1a85e0", "Blue on hover."),
@@ -561,6 +571,8 @@ Gunmetal, Silver and Warm.
     out.append(section("Gaming apps", "PS Remote Play, XB Remote Play, BC-250 Controller Manager, "
                        "PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia.", GAMING_TEXT, GAMING_BLOCKS))
     out.append(section("DatStation", "", DAT_TEXT, DAT_BLOCKS))
+    out.append(section("BC-250 PlayStation Quiz", "The PlayStation blue of DatStation, where the quiz came from.",
+                       QUIZ_TEXT, QUIZ_BLOCKS))
     out.append(section("Upscaler", "", UPSCALER_TEXT, UPSCALER_BLOCKS))
     out.append(section("BC-250 Board Test (check)", "", CHECK_TEXT, CHECK_BLOCKS))
     out.append(section("Other apps", "", OTHER_TEXT, OTHER_BLOCKS))
