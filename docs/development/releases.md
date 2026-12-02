@@ -429,9 +429,11 @@ The release workflow (**Release**, `release.yml`) builds and publishes a release
 Every push and pull request starts **CI** (`ci.yml`). On the Actions page, each run is titled with the push's commit
 message.
 
-A release builds only a commit that CI passed (`tools/ci_state.py`). The release commit is the exception, which
-saves a second CI run on the same code. This holds when it changes nothing but what a release writes
-(`tools/release_commit.py`):
+A release builds only a commit that CI passed (`tools/ci_state.py`). GitHub's search by commit can miss a new CI
+run for a while. When it finds none, `ci_state.py` reads the newest CI runs and picks the commit's run itself.
+
+The release commit is the exception, which saves a second CI run on the same code. This holds when it changes
+nothing but what a release writes (`tools/release_commit.py`):
 
 - `VERSION` files and their copies
 - `Release x.y.z.` and `Version x.y.z.` entries on top of the CHANGELOGs

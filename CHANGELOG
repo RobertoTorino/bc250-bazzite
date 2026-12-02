@@ -1,3 +1,9 @@
+Changelog: 02-12-2026 21:24:56
+
+Fixed. The release workflow stopped twice because tools/ci_state.py found no CI run on a commit whose CI had passed.
+GitHub's search by commit gave no runs for those minutes. When that search finds none, ci_state.py now reads the
+newest runs of the workflow and matches the commit itself. The wiki's Releases page says so.
+
 Changelog: 02-12-2026 19:13:00
 
 Added. BC-250 PlayStation Quiz (apps/quiz) is a new app in Gaming, with the quiz and the scores that were in Bazzite
