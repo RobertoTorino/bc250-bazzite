@@ -39,6 +39,36 @@ def test_no_menu_or_desktop_folder(tmp_path):
     assert desktop_icons.add(tmp_path / "no-desktop", menu_with(tmp_path, "bc250-hdmi-cec.desktop")) == []
 
 
+def test_remove_leaves_the_shortcuts_the_user_chose(tmp_path, desktop):
+    menu = menu_with(tmp_path, "bc250-hdmi-cec.desktop", "bc250-cu-unlock.desktop")
+    desktop_icons.add(desktop, menu)
+    assert desktop_icons.remove(desktop, menu, ("bc250-hdmi-cec.desktop",)) == ["bc250-cu-unlock.desktop"]
+    assert [p.name for p in desktop.iterdir()] == ["bc250-hdmi-cec.desktop"]
+
+
+def test_a_shortcut_is_the_menu_entry_that_starts_the_tiles_program(tmp_path, desktop, monkeypatch):
+    """Found by the Exec line, as the entry's name may differ from the launcher's (owner, 02-12-2026). A quickfix's
+    tile gets a copy that passes its argument, under its own name."""
+    monkeypatch.setattr(desktop_icons.shutil, "which", lambda name: None)
+    menu = tmp_path / "applications"
+    menu.mkdir()
+    home = Path.home()
+    (menu / "bc250-persistent-acpi.desktop").write_text(
+        f"[Desktop Entry]\nName=BC-250 Persistent ACPI\nExec={home}/.local/bin/bc250-persistent-acpi-gui\n")
+    (menu / "bc250-quickfix.desktop").write_text(
+        f"[Desktop Entry]\nName=BC-250 Quickfix\nGenericName=BC-250 Quickfix\nExec={home}/.local/bin/bc250-quickfix\n")
+    name, text = desktop_icons.shortcut("~/.local/bin/bc250-persistent-acpi-gui", menu)
+    assert name == "bc250-persistent-acpi.desktop" and text == (menu / name).read_text()
+    name, text = desktop_icons.shortcut("~/.local/bin/bc250-quickfix mangohud", menu)
+    assert name == "bc250-quickfix-mangohud.desktop"
+    assert f"Exec={home}/.local/bin/bc250-quickfix mangohud" in text
+    icon = desktop_icons.add_shortcut(desktop, name, text, "MangoHud Config")
+    assert icon == desktop / name and icon.stat().st_mode & 0o111
+    lines = icon.read_text().splitlines()
+    assert "Name=MangoHud Config" in lines and "GenericName=BC-250 Quickfix" in lines
+    assert desktop_icons.shortcut("~/.local/bin/bc250-not-installed", menu) is None
+
+
 def test_the_apps_not_named_bc250_are_the_suites_too(tmp_path, desktop):
     menu = menu_with(tmp_path, "media-tool.desktop", "bazzite-datstation.desktop", "bazzite-other.desktop")
     assert desktop_icons.add(desktop, menu) == ["bazzite-datstation.desktop", "media-tool.desktop"]

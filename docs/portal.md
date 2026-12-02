@@ -35,7 +35,7 @@ Under them is the status, one line:
 - The CPU's and the GPU's load and temperature, as in **CPU 12% 54°C | GPU 3% 61°C**
 - The date and the time, as in **Thursday 11/5/26 | 07:44 PM CEST**
 
-Under the status is a row of seventeen big symbols. It starts with **Wiki** and **Website** and ends with
+Under the status is a row of eighteen big symbols. It starts with **Wiki** and **Website** and ends with
 **Changelog**. These three are described below. Four act on the apps:
 
 - **Refresh**, two circling arrows, looks again at which apps are installed
@@ -43,7 +43,7 @@ Under the status is a row of seventeen big symbols. It starts with **Wiki** and 
 - **Install all apps**, a grid of apps with an arrow down
 - **Install all updates**, a circular arrow around an arrow down
 
-Ten are shortcuts to what is outside the suite:
+Eleven are shortcuts to what is outside the suite:
 
 - **Files**, a folder
 - **Steam**
@@ -55,10 +55,11 @@ Ten are shortcuts to what is outside the suite:
 - **Network**
 - **Volume**, a loudspeaker
 - **Screen**, a screen on its foot
+- **Screenshot**, a camera
 
 Each one is described below. Hover over a symbol to see what it does. The symbol with the focus has a silver frame,
 as a tile does. A symbol that has nothing to do is grayed out. On a screen 1280 pixels wide, the portal draws the
-symbols smaller when the row would not fit otherwise.
+symbols smaller when the row would not fit otherwise. A thin white line runs under the row.
 
 The line at the bottom says what the keys and the controller's buttons do.
 
@@ -80,7 +81,8 @@ shows its changes when the portal installed it from a release.
 
 **Board Test** and **Quickfix** are always installed with the portal. Every other app is optional. Below the header
 is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, System, Management and
-Gaming. Each app is a large tile under its category. The tiles run left to right in
+Gaming. The open category's name has a white frame with rounded top corners. Each app is a large tile under its
+category. The tiles run left to right in
 the order of `apps.toml`, as many to a row as the screen fits. Board Test is always the first tile on Sustainable,
 and the quickfixes come first on System. The tile with the focus has a silver frame. Move the focus with the arrow
 keys, the d-pad or the stick, or point at a tile with the mouse. A tile has these parts:
@@ -93,15 +95,16 @@ keys, the d-pad or the stick, or point at a tile with the mouse. A tile has thes
   window asks which one. Pressing a tile that is not installed offers to install it. An app that is open already
   comes to the front instead, without the board warning again. This also works for an app behind the portal or
   minimized. It needs KDE's desktop (KWin), which Bazzite's desktop is.
-- **Update** installs the tile's update or reinstall at once. Right-click the tile, or press Y on the controller. An
-  app that changes the board asks first. While a newer portal is out, these update the portal instead, as
-  **Updates** below describes. A right click on a tile with nothing to update opens its menu.
-- **The tile's menu** holds every action. Open it with the Menu key or M. On the controller, press the left button
-  of the four. That is X on an XBOX controller and Square on a PlayStation one. The menu has **Open**, or the app's
+- **Update** installs the tile's update or reinstall at once. Press Y on the controller, or U on the keyboard. An
+  app that changes the board asks first. While a newer portal is out, Y updates the portal instead, as
+  **Updates** below describes.
+- **The tile's menu** holds every action. Right-click the tile, or press the Menu key or M. On the controller, press
+  the left button of the four. That is X on an XBOX controller and Square on a PlayStation one. The menu has **Open**, or the app's
   two windows. It has **Install**, an arrow into a tray. That entry reads **Update**, in red, when an update is
   waiting. It reads **Reinstall** for an installed app, in red with a circular arrow when its version is unknown.
-  Last comes **Uninstall**, a bin. What you cannot do now is grayed out. Board Test and the quickfixes have no
-  Uninstall. The portal's own uninstall removes them.
+  Then comes **Uninstall**, a bin. Last comes **Shortcut to Desktop**, which puts this one app's icon on the
+  Desktop. What you cannot do now is grayed out, such as a shortcut that is on the Desktop already. Board Test and
+  the quickfixes have no Uninstall. The portal's own uninstall removes them.
 - **A quickfix** is a tile of its own on System, such as Quickfix, MangoHud Config and Fix GPU Metrics.
   [BC-250 Quickfix](apps/quickfix.md) is an app of small quickfixes, each for one job. Pressing a quickfix's tile
   opens that quickfix's window. A quickfix that changes the board says so under its name and asks first. Reinstall
@@ -130,8 +133,8 @@ or Page Up and Page Down on the keyboard. The portal always opens on the first o
 |---|---|---|---|
 | Arrow keys | D-pad or left stick | Point | Move the focus between the tiles, the symbols and the notice |
 | Enter | A | Click | Open the app, press a symbol, open the notice |
-| U | Y | Right click | Update or reinstall the tile's app. While a newer portal is out, update the portal |
-| Menu key, M | X, or Square on a PlayStation controller | | The tile's menu with Open, Install, Update, Reinstall and Uninstall |
+| U | Y | | Update or reinstall the tile's app. While a newer portal is out, update the portal |
+| Menu key, M | X, or Square on a PlayStation controller | Right click | The tile's menu with Open, Install, Update, Reinstall, Uninstall and Shortcut to Desktop |
 | Page Up, Page Down (or Q, E) | LB, RB | Click a name | The category before and after |
 | S | ☰ (Start) | Click ☰ | The Settings page, and back from it |
 | K | R3 (the right stick pressed) | | Show or hide Bazzite's on-screen keyboard, Plasma Keyboard. R3 also works in a question or the file dialog |
@@ -236,13 +239,13 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   shows what it installed from there as installed, whatever it pins. The red notice beside the name counts
   these apps and the apps that need a reinstall, for example **● 2 updates, 1 reinstall**. Press it to list each one
   with its category and versions. Choose one to go to its tile. A category with such an app shows their number in red
-  after its name. So you see them also when their category is not open. To install an update, press Y or right-click
-  its tile.
+  after its name. So you see them also when their category is not open. To install an update, press Y on its tile.
+  You can also choose **Update** in its menu.
 - **Portal updates:** newer app versions come with a newer portal release. At start, the portal looks for one on
   GitHub. When there is one, an orange **PORTAL UPDATE AVAILABLE** shows under the name on the intro. An orange
   **UPDATE AVAILABLE, PRESS Y TO UPDATE** shows beside the category strip. Its tooltip says what the release brings,
   with each app's old and new version. An example is **Portal 0.9.1: updates ACE Queues and Memory Manager**. To
-  update, press Y, right-click a tile, or click the banner. With the focus on the banner, Enter or A clicks it too.
+  update, press Y or click the banner. With the focus on the banner, Enter or A clicks it too.
   The portal downloads the release and checks it against the release's `SHA256SUMS`. Then it runs the release's
   `install.sh` in a terminal. The installer asks for your sudo password for Board Test's copy to `/opt`. The banner
   says **DOWNLOADING THE UPDATE…** and then **INSTALLING THE UPDATE…**. When the installer has ended well, the portal
@@ -322,6 +325,10 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
 
     On KDE Plasma, that is System Settings on that page. On GNOME, it is GNOME's Settings.
 
+- **Screenshot**, a camera, is the last symbol before **Changelog**. It opens the desktop's screenshot app. On KDE
+  Plasma, that is Spectacle. On GNOME, it is GNOME's Screenshot. Without either, the portal says so and opens
+  nothing.
+
 - **✕ Exit**, the symbol in the top right corner, closes the portal, as B and Escape do. See **Exiting** above.
 - **– Minimize**, left of **✕ Exit**, hides the portal in the system tray, next to the clock on the taskbar.
   The portal's icon shows there while it is hidden. Click that icon to bring the portal back. Starting the
@@ -339,6 +346,8 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   them. The first time the portal starts with app icons on the Desktop, it asks whether to keep them. While the
   switch is off, the portal removes the icons that the apps' installers put there. It does so at start and after
   each install. It only touches the icons of the suite's apps, never its own or anything else on the Desktop.
+  A shortcut you put there with **Shortcut to Desktop** in a tile's menu stays, also while the switch is off.
+  Removing the app removes its shortcut.
 - **Sound**, on the Settings page, says Yes or No. Click it to switch. With Sound on, the intro plays its sound when
   the portal opens, and the welcome sound follows it. Every action also gives a short sound:
 
