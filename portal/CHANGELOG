@@ -1,3 +1,7 @@
+Changelog: 02-12-2026 16:36:55
+
+Fixed. The white frame of the open category's name has 4 rounded corners. It had only its top corners rounded.
+
 Changelog: 02-12-2026 15:51:59
 
 Release 33.0.0.

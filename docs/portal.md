@@ -81,7 +81,7 @@ shows its changes when the portal installed it from a release.
 
 **Board Test** and **Quickfix** are always installed with the portal. Every other app is optional. Below the header
 is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, System, Management and
-Gaming. The open category's name has a white frame with rounded top corners. Each app is a large tile under its
+Gaming. The open category's name has a white frame with 4 rounded corners. Each app is a large tile under its
 category. The tiles run left to right in
 the order of `apps.toml`, as many to a row as the screen fits. Board Test is always the first tile on Sustainable,
 and the quickfixes come first on System. The tile with the focus has a silver frame. Move the focus with the arrow
