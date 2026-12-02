@@ -303,10 +303,11 @@ FAMILIES = [
         ("#1565c0", "family", "Info. It also colors the check app's GPU score box and HDMI CEC's adapter and display "
                               "boxes."),
         ("#64b5f6", "tint", "Blue text on a dark surface, for the check app's info and hint findings."),
-        ("#0a55b0", "brand", "Gaming blue, the gaming apps' color. It is the emulator managers' primary button. The "
+        ("#0a55b0", "brand", "Gaming blue, the gaming apps' color. It is the emulator managers' primary button and "
+                             "BC-250 PlayStation Quiz's blue. The "
                              "button is `#2a6cc4` under the pointer and `#08448d` pressed. Their links are "
                              "`#5b93da`."),
-        ("#003791", "brand", "PlayStation blue, in DatStation and BC-250 PlayStation Quiz. Its light blue is `#0072ce`. It is `#1a85e0` under the "
+        ("#003791", "brand", "PlayStation blue, in DatStation. Its light blue is `#0072ce`. It is `#1a85e0` under the "
                              "pointer and `#00589f` pressed. Its links are `#4da3ef`."),
         ("#6f9fe8", "brand", "PlayStation's cross, for BC-250 Controller Manager's cross button and DatStation's cross symbol. "
                              "The square is `#e48fc0` in both."),
@@ -400,8 +401,12 @@ DAT_BLOCKS = [
 ]
 
 QUIZ_TEXT = [
-    ("#4da3ef", "Links on a dark window."),
-    ("#0072ce", "Links on a light window."),
+    ("#5b93da", "Links on the black window."),
+    ("#3dbf9c", "Triangle: the Quick Quiz symbol. The symbols take the face-button colors, as BC-250 Controller "
+                "Manager draws them."),
+    ("#e8505b", "Circle: the Scores & Trophies symbol."),
+    ("#6f9fe8", "Cross: the Music symbol."),
+    ("#e48fc0", "Square: the Menu symbol."),
     ("#ffd700", "Gold: a perfect round, gold stars."),
     ("#c0c0c0", "Silver stars."),
     ("#cd7f32", "Bronze stars."),
@@ -409,10 +414,16 @@ QUIZ_TEXT = [
     ("#c62828", "Wrong answers: the count. It also shows that little time is left."),
 ]
 QUIZ_BLOCKS = [
-    ("#003791", "PlayStation blue."),
-    ("#0072ce", "PlayStation light blue: hover borders."),
-    ("#1a85e0", "Blue on hover."),
-    ("#00589f", "Blue while pressed."),
+    ("#000000", "The window's background."),
+    ("#111418", "Tiles, cards and the menu."),
+    ("#1a1e25", "The top of a button's gradient, which ends in the tile color."),
+    ("#262b33", "The edge of tiles and cards."),
+    ("#0b0d10", "Lists, tables and a pressed button."),
+    ("#0a55b0", "Gaming blue: a tile's left edge, the primary button, the time bar and the selection."),
+    ("#2a6cc4", "Blue on hover."),
+    ("#08448d", "Blue while pressed."),
+    ("#0a55b01a", "Blue tint at 10 %, under the pointer."),
+    ("#0a55b059", "Blue line at 35 %, the outline of a button."),
     ("#2e7d32", "A right answer's button."),
     ("#c62828", "A wrong answer's button."),
 ]
@@ -571,7 +582,7 @@ Gunmetal, Silver and Warm.
     out.append(section("Gaming apps", "PS Remote Play, XB Remote Play, BC-250 Controller Manager, "
                        "PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia.", GAMING_TEXT, GAMING_BLOCKS))
     out.append(section("DatStation", "", DAT_TEXT, DAT_BLOCKS))
-    out.append(section("BC-250 PlayStation Quiz", "The PlayStation blue of DatStation, where the quiz came from.",
+    out.append(section("BC-250 PlayStation Quiz", "A black window with the gaming blue of the emulator managers.",
                        QUIZ_TEXT, QUIZ_BLOCKS))
     out.append(section("Upscaler", "", UPSCALER_TEXT, UPSCALER_BLOCKS))
     out.append(section("BC-250 Board Test (check)", "", CHECK_TEXT, CHECK_BLOCKS))

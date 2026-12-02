@@ -124,8 +124,8 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | --- | --- | --- | --- |
 | ![#1565c0](design/colors/block-1565c0.svg) | `#1565c0` | the family | Info. It also colors the check app's GPU score box and HDMI CEC's adapter and display boxes. |
 | ![#64b5f6](design/colors/block-64b5f6.svg) | `#64b5f6` | text tint | Blue text on a dark surface, for the check app's info and hint findings. |
-| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | brand or icon | Gaming blue, the gaming apps' color. It is the emulator managers' primary button. The button is `#2a6cc4` under the pointer and `#08448d` pressed. Their links are `#5b93da`. |
-| ![#003791](design/colors/block-003791.svg) | `#003791` | brand or icon | PlayStation blue, in DatStation and BC-250 PlayStation Quiz. Its light blue is `#0072ce`. It is `#1a85e0` under the pointer and `#00589f` pressed. Its links are `#4da3ef`. |
+| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | brand or icon | Gaming blue, the gaming apps' color. It is the emulator managers' primary button and BC-250 PlayStation Quiz's blue. The button is `#2a6cc4` under the pointer and `#08448d` pressed. Their links are `#5b93da`. |
+| ![#003791](design/colors/block-003791.svg) | `#003791` | brand or icon | PlayStation blue, in DatStation. Its light blue is `#0072ce`. It is `#1a85e0` under the pointer and `#00589f` pressed. Its links are `#4da3ef`. |
 | ![#6f9fe8](design/colors/block-6f9fe8.svg) | `#6f9fe8` | brand or icon | PlayStation's cross, for BC-250 Controller Manager's cross button and DatStation's cross symbol. The square is `#e48fc0` in both. |
 | ![#1f3e9c](design/colors/block-1f3e9c.svg) | `#1f3e9c` | brand or icon | BIOS Reader's bar and selection, with `#0b2a8a` and `#10205a`. Together they look like a classic BIOS screen. |
 | ![#0050ff](design/colors/block-0050ff.svg) | `#0050ff` | hardware | The light bar's blue, the default. The color wheel's blue is `#0000ff`. |
@@ -442,17 +442,29 @@ Background colors:
 
 ### BC-250 PlayStation Quiz
 
-The PlayStation blue of DatStation, where the quiz came from.
+A black window with the gaming blue of the emulator managers.
 
 Text colors:
 
-- `#4da3ef` Links on a dark window.
+- `#5b93da` Links on the black window.
 
-  ![Sample text in #4da3ef](design/colors/text-4da3ef.svg)
+  ![Sample text in #5b93da](design/colors/text-5b93da.svg)
 
-- `#0072ce` Links on a light window.
+- `#3dbf9c` Triangle: the Quick Quiz symbol. The symbols take the face-button colors, as BC-250 Controller Manager draws them.
 
-  ![Sample text in #0072ce](design/colors/text-0072ce.svg)
+  ![Sample text in #3dbf9c](design/colors/text-3dbf9c.svg)
+
+- `#e8505b` Circle: the Scores & Trophies symbol.
+
+  ![Sample text in #e8505b](design/colors/text-e8505b.svg)
+
+- `#6f9fe8` Cross: the Music symbol.
+
+  ![Sample text in #6f9fe8](design/colors/text-6f9fe8.svg)
+
+- `#e48fc0` Square: the Menu symbol.
+
+  ![Sample text in #e48fc0](design/colors/text-e48fc0.svg)
 
 - `#ffd700` Gold: a perfect round, gold stars.
 
@@ -478,10 +490,16 @@ Background colors:
 
 | Color | Hex | Used for |
 | --- | --- | --- |
-| ![#003791](design/colors/block-003791.svg) | `#003791` | PlayStation blue. |
-| ![#0072ce](design/colors/block-0072ce.svg) | `#0072ce` | PlayStation light blue: hover borders. |
-| ![#1a85e0](design/colors/block-1a85e0.svg) | `#1a85e0` | Blue on hover. |
-| ![#00589f](design/colors/block-00589f.svg) | `#00589f` | Blue while pressed. |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | The window's background. |
+| ![#111418](design/colors/block-111418.svg) | `#111418` | Tiles, cards and the menu. |
+| ![#1a1e25](design/colors/block-1a1e25.svg) | `#1a1e25` | The top of a button's gradient, which ends in the tile color. |
+| ![#262b33](design/colors/block-262b33.svg) | `#262b33` | The edge of tiles and cards. |
+| ![#0b0d10](design/colors/block-0b0d10.svg) | `#0b0d10` | Lists, tables and a pressed button. |
+| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: a tile's left edge, the primary button, the time bar and the selection. |
+| ![#2a6cc4](design/colors/block-2a6cc4.svg) | `#2a6cc4` | Blue on hover. |
+| ![#08448d](design/colors/block-08448d.svg) | `#08448d` | Blue while pressed. |
+| ![#0a55b01a](design/colors/block-0a55b01a.svg) | `#0a55b01a` | Blue tint at 10 %, under the pointer. |
+| ![#0a55b059](design/colors/block-0a55b059.svg) | `#0a55b059` | Blue line at 35 %, the outline of a button. |
 | ![#2e7d32](design/colors/block-2e7d32.svg) | `#2e7d32` | A right answer's button. |
 | ![#c62828](design/colors/block-c62828.svg) | `#c62828` | A wrong answer's button. |
 
@@ -832,7 +850,7 @@ Characters of the font that the apps use as icons in labels and buttons.
 | BC-250 Memory Manager | ✔ ✖ ▶ ■ |
 | BC-250 PS Remote Play | ✓ ✗ |
 | BC-250 Persistent ACPI | ● |
-| BC-250 PlayStation Quiz | ← ★ |
+| BC-250 PlayStation Quiz | ← △ ○ □ ★ |
 | BC-250 Quickfix | ● ○ |
 | BC-250 SFTP Manager | ✓ ✗ ⚠ ↓ ↑ ← |
 | BC-250 Screen Manager | ↓ ↑ |

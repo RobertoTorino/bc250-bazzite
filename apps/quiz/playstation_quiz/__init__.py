@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""BC-250 PlayStation Quiz: the quiz of the DatStation Android app, on Bazzite. Rounds against the clock in a category,
-the scores and the trophies of perfect rounds. A Python + Qt port of github.com/RobertoTorino/DatStation, built the
-way the BC250 Bazzite Suite builds its apps (bc250_core, the same installer and launcher)."""
+"""BC-250 PlayStation Quiz: PlayStation questions on Bazzite. Rounds against the clock in a category, the scores and
+the trophies of perfect rounds. A Python + Qt port of an Android quiz, built the way the BC250 Bazzite Suite builds
+its apps (bc250_core, the same installer and launcher)."""
 
 APP_NAME = "BC-250 PlayStation Quiz"
 APP_ID = "bc250-playstation-quiz"

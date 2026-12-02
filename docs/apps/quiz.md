@@ -4,9 +4,9 @@
 
 # BC-250 PlayStation Quiz
 
-BC-250 PlayStation Quiz is the quiz of the DatStation Android app, on **Bazzite** or any other Linux desktop. You
-play rounds of PlayStation questions against the clock, in a category you choose. The app keeps your scores and the
-trophies of perfect rounds. The rest of DatStation is in [Bazzite DatStation](datstation.md).
+BC-250 PlayStation Quiz is a PlayStation quiz on **Bazzite** or any other Linux desktop. You play rounds of
+PlayStation questions against the clock, in a category you choose. The app keeps your scores and the trophies of
+perfect rounds.
 
 The app does not change how the board runs. Nothing is installed system-wide and nothing is layered with
 `rpm-ostree`.
@@ -39,16 +39,22 @@ Install it again to update. Uninstall it in the portal, or with `./install.sh --
 the venv, the launcher and the menu entry, and keeps your settings and scores. `./install.sh --uninstall --purge`
 removes those too.
 
-**Steam Game Mode:** in the app, open the **Menu** beside the title and choose **Add to Steam (Game Mode)**. It adds the app
-as a non-Steam game for every Steam user on the board, with artwork drawn from the app's icon, and the title line
-shows **In Steam**. Steam closes while its shortcut file changes and starts again afterward, so do this from Desktop
-Mode. From Game Mode the app asks you to switch. **Remove from Steam** takes it out again, artwork included.
+**Steam Game Mode:** in the app, click the **Menu** tile and choose **Add to Steam (Game Mode)**. It adds the app as a
+non-Steam game for every Steam user on the board, with artwork drawn from the app's icon. Steam closes while its
+shortcut file changes and starts again afterward, so do this from Desktop Mode. From Game Mode the app asks you to
+switch. **Remove from Steam** takes it out again, artwork included. You can choose it only while the app is in Steam.
 
 ## Using it
 
-The first line shows the logo, the name and version, whether the app is in Steam, and the **Menu**. The Menu holds
-Add to Steam, Remove from Steam, Scores & Trophies, the project page and About. Under it the quiz opens on its
-categories.
+The window opens with the **PlayStation Quiz** heading on a black background. Under it is a row of four tiles:
+
+- **Quick Quiz** starts a quick round, also from Scores & Trophies.
+- **Scores & Trophies** opens your scores.
+- **Music On** or **Music Off** turns the music on or off.
+- **Menu** holds Add to Steam, Remove from Steam, the project page and About.
+
+Under the tiles the quiz opens on its categories. The tiles stay at the top on every page. You play one quiz at a
+time. Quick Quiz is off during a round and on its results. Exit quiz, Change or Escape turn it on again.
 
 Escape leaves a round for the categories and goes back from Scores & Trophies. On the categories it closes the
 window. With a controller in Game Mode, Steam Input's default desktop layout does the work. The D-pad or the left
@@ -58,7 +64,7 @@ when the layout has them.
 ### PlayStation Quiz
 
 Pick a category (ALL, TRUE/FALSE, PS1 to PS5, PSVITA, PSP, CONTROLLER, GENERAL, DIALOGUE, APPS; the tooltip says
-how many questions it has), or the **Quick Quiz**: 6 questions, nothing saved.
+how many questions it has), or the **Quick Quiz** tile: 6 questions, nothing saved.
 
 A round starts with 42 seconds on the clock. A right answer adds 5 seconds and the question's points (10); a
 wrong answer or **Skip (-5s)** takes 5 seconds. The clock stops while an answer is shown and while the game is paused
@@ -73,12 +79,12 @@ round**: **Next round** then asks five questions more, with the score and the cl
 starts the category again from zero. **Change** picks another category.
 
 Every finished round of a saved game adds a score to Scores & Trophies; a perfect round adds a Perfect trophy. The
-quick quiz adds nothing. The music can be turned off with **Music on / Music off** beside the title; the choice
+quick quiz adds nothing. The music can be turned off with the **Music On / Music Off** tile, and the choice
 is kept.
 
 ### Scores & Trophies
 
-Open it with the **Scores & Trophies** button beside the quiz title, or from the Menu. It shows your best score, the
+Open it with the **Scores & Trophies** tile. It shows your best score, the
 top ten rounds with their category, round and time, and the trophies. **Clear scores** removes them all, after
 asking. **Back** returns to the quiz.
 
@@ -107,8 +113,8 @@ trophies and settings stay in the files above, in your home folder, and go with 
 
 ## When something does not work
 
-- **No music:** the music needs an audio output and Qt Multimedia, which the PyQt6 wheel brings. Check that
-  **Music on** shows beside the quiz title; the quiz plays the same without it.
+- **No music:** the music needs an audio output and Qt Multimedia, which the PyQt6 wheel brings. Check that the
+  music tile shows **Music On**. The quiz plays the same without music.
 - **"The launcher ... does not exist" from Add to Steam:** the app runs from a checkout; run `install.sh` first,
   so Steam has a program to start.
 - **"Steam did not close":** Steam was asked to close for the change and did not within 30 seconds; nothing was
@@ -122,8 +128,8 @@ trophies and settings stay in the files above, in your home folder, and go with 
 
 The app follows the suite's [architecture](../development/architecture.md): the package `playstation_quiz/` at
 the app root (the questions in `data/`, the music in `sounds/`), `images/` (the icon),
-`tests/`, `install.sh`, `VERSION`, `CHANGELOG`, `LICENSE` and `.gitignore`, on `bc250_core` (the header, the
-settings, the Steam shortcuts, the one-instance socket). The quiz engine (`quiz.py`) has no Qt in it, so its tests
+`tests/`, `install.sh`, `VERSION`, `CHANGELOG`, `LICENSE` and `.gitignore`, on `bc250_core` (the
+settings, the Steam shortcuts, the one-instance socket). The window's tiles are in `tiles.py`. The quiz engine (`quiz.py`) has no Qt in it, so its tests
 run without a display; the pages are tested offscreen.
 
 ```bash
@@ -131,10 +137,11 @@ run without a display; the pages are tested offscreen.
 .venv-linux/bin/python -m pytest apps/quiz/tests      # this app's only
 ```
 
-**How the data got here.** The questions are the Android app's `questions.dat`, decrypted once and shipped as
-plain JSON (`data/questions.json`): the key was in the Android repository, so the encryption protected nothing.
+**How the data got here.** The questions come from the Android quiz this app was ported from. Its `questions.dat`
+was decrypted once and ships as plain JSON (`data/questions.json`). The key was in the Android repository, so the
+encryption protected nothing.
 True/false questions whose answer carried its explanation after a colon were split into the answer and an
-`explanation` field. The music is the Android app's `sea_breeze.ogg`.
+`explanation` field. The music is that app's `sea_breeze.ogg`.
 
 **Security around the build.**
 
