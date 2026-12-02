@@ -34,6 +34,7 @@ shows what others found.
   the installed games and the saves. It is in `~/.local/share/Vita3K/Vita3K`.
 - **fusermount** (FUSE), which Bazzite has. Vita3K comes as an AppImage, which mounts itself with fusermount.
   Without it, the AppImage unpacks itself to a temporary folder on every start. That takes longer.
+- A recording needs `ffmpeg`, `xwininfo` and `pactl`. Bazzite brings all three.
 
 ## Using it
 
@@ -69,6 +70,8 @@ The tooltip of **Play time** shows each game's time.
 
 Below the pills are two columns. The first column has three short lines, **Vita3K:**, **Firmware:** and **Game
 folder:**. Their tooltips say more. The second column shows the **Installed version:** of Vita3K.
+Under it, **Recording** and **Screenshot** name the keys of [Record a game](#record-a-game) and
+[Take a screenshot](#take-a-screenshot). They show on the KDE desktop only.
 
 Then comes a row of six tabs:
 
@@ -244,6 +247,20 @@ the game. While Vita3K already runs, the app starts no second game. The tab you 
 The app does not start a game that is not in Steam yet. The line under the tabs then says to check it and press
 **Update Steam** first.
 
+#### Record a game
+
+**F8** and **F9** record the game that runs to a video, with its sound. **F10** stops the recording and saves the
+video. The keys work on the KDE desktop, also while the app is closed. Every emulator manager has the same keys.
+[Recording and screenshots](recording.md) says what each key does, where the video goes and how to choose other
+keys.
+
+Start the game from Steam or with **Start game**. A game that Vita3K opened from its own window cannot be recorded.
+
+#### Take a screenshot
+
+**F11** saves a picture of the game that runs in your **Pictures** folder. It works with or without a recording.
+[Recording and screenshots](recording.md#take-a-screenshot) has the details.
+
 ### Memory cards
 
 A PS Vita game keeps its save as a folder, not on a card file. This tab lists the saves on Vita3K's storage. They
@@ -378,9 +395,16 @@ The KDE desktop of Bazzite is a Wayland session. Vita3K opens its windows throug
 the desktop only sees windows that go through X11. These go through XWayland, the X11 server within the Wayland
 session. A game window Steam cannot see has no overlay. **Shift+Tab** and the **PS button** then do nothing.
 
-So when Steam starts a game on the Wayland desktop, the run wrapper has Vita3K open its windows through XWayland.
-It sets `SDL_VIDEO_DRIVER=x11`, and `QT_QPA_PLATFORM=xcb` for Vita3K's own window. Steam's overlay then works as in
-any other game. Game Mode runs every game through X11 already.
+So on the Wayland desktop, the run wrapper has Vita3K open its windows through XWayland. It sets
+`SDL_VIDEO_DRIVER=x11`, and `QT_QPA_PLATFORM=xcb` for Vita3K's own window. That goes for every game, started from
+Steam or with **Start game**. A recording reads the game's picture from that window too. Steam's overlay then works
+as in any other game. Game Mode runs every game through X11 already.
+
+### Recording
+
+The keys run `bc250-record`, which gives them to `bc250-vita3k-manager-record` when Vita3K has the game. The command
+finds the game after `-r` in Vita3K's command line, and its window by the class `Vita3K`. [Recording and
+screenshots](recording.md#how-it-works) has the details.
 
 ## What goes where
 
@@ -395,9 +419,13 @@ any other game. Game Mode runs every game through X11 already.
 | The app's settings | `~/.config/bc250-vita3k-manager` |
 | The app's log | `~/.local/share/bc250-vita3k-manager/bc250-vita3k-manager.log` |
 | What Vita3K printed while a game ran | `~/.local/share/bc250-vita3k-manager/emulator.log` |
+| Your recordings | Your **Videos** folder, usually `~/Videos` |
+| Your screenshots | Your **Pictures** folder, usually `~/Pictures` |
+| What `ffmpeg` said during the last recording | `~/.local/share/bc250-vita3k-manager/recording.log` |
+| The recording and screenshot keys' menu entries | `~/.local/share/applications/bc250-record-*.desktop`, shared by the emulator managers |
 | The Steam shortcuts | Steam's `shortcuts.vdf` and `grid` folder, per Steam user |
 | The covers found on SteamGridDB | `~/.local/share/bc250-vita3k-manager/covers` |
-| Launchers | `~/.local/bin/bc250-vita3k-manager`, `~/.local/bin/bc250-vita3k-run` |
+| Launchers | `~/.local/bin/bc250-vita3k-manager`, `~/.local/bin/bc250-vita3k-run`, `~/.local/bin/bc250-vita3k-manager-record` |
 
 Vita3K can keep its storage elsewhere. You set that in its **Settings**, as the storage folder. The app reads where
 the storage is.

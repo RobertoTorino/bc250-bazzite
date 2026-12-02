@@ -784,6 +784,7 @@ Drawn by MkDocs Material in the wiki's colors.
 | <img src="https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/lock-open-variant.svg" width="24" alt=""> | `material-lock-open-variant` | Tools for every part of the board. { .home-hero__lead } |
 | <img src="https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/memory.svg" width="24" alt=""> | `material-memory` | Memory Manager internals |
 | <img src="https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/play-circle-outline.svg" width="24" alt=""> | `material-play-circle-outline` | Portal Tour |
+| <img src="https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/record-rec.svg" width="24" alt=""> | `material-record-rec` | Recording and screenshots |
 | <img src="https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/shape-outline.svg" width="24" alt=""> | `material-shape-outline` | App categories |
 | <img src="https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/shield-lock-outline.svg" width="24" alt=""> | `material-shield-lock-outline` | Security |
 | <img src="https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/sitemap-outline.svg" width="24" alt=""> | `material-sitemap-outline` | Architecture and consistency |

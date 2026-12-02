@@ -34,6 +34,7 @@ found.
 - About 60 MB for PCSX2 itself. Its BIOS, memory cards, saves and settings go in `~/.config/PCSX2`.
 - **fusermount** (FUSE), which Bazzite has. PCSX2 comes as an AppImage, which mounts itself with fusermount. Without
   it, PCSX2 unpacks itself to a temporary folder on every start, which takes longer.
+- A recording needs `ffmpeg`, `xwininfo` and `pactl`. Bazzite brings all three.
 
 ## Using it
 
@@ -73,6 +74,8 @@ never choose or browse to a folder.
 Below the pills are two columns. The first column has three lines: **PCSX2:**, **BIOS:** and **Game folder:**. Each
 line says in short where that part stands, with more in its tooltip. The second column shows the **Installed
 version:** of PCSX2.
+Under it, **Recording** and **Screenshot** name the keys of [Record a game](#record-a-game) and
+[Take a screenshot](#take-a-screenshot). They show on the KDE desktop only.
 
 Then comes a row of six tabs:
 
@@ -283,6 +286,20 @@ game starts through Steam, as its shortcut in Steam starts it.
 - The app does not start a game that is not in Steam yet. The line under the tabs then says to check it and press
   **Update Steam** first.
 
+#### Record a game
+
+**F8** and **F9** record the game that runs to a video, with its sound. **F10** stops the recording and saves the
+video. The keys work on the KDE desktop, also while the app is closed. Every emulator manager has the same keys.
+[Recording and screenshots](recording.md) says what each key does, where the video goes and how to choose other
+keys.
+
+Start the game from Steam or with **Start game**. A game that PCSX2 opened from its own window cannot be recorded.
+
+#### Take a screenshot
+
+**F11** saves a picture of the game that runs in your **Pictures** folder. It works with or without a recording.
+[Recording and screenshots](recording.md#take-a-screenshot) has the details.
+
 ### Memory cards
 
 The **Memory cards** tab shows the memory cards in PCSX2's memory card folder. That is `~/.config/PCSX2/memcards`, or
@@ -474,9 +491,16 @@ can. But Steam on the desktop only sees windows that go through X11. These are X
 within the Wayland session. A game window Steam cannot see has no overlay. Then **Shift+Tab** and the **PS button**
 do nothing.
 
-So when Steam starts a game on the Wayland desktop, the run wrapper has PCSX2 open its windows through XWayland
-(`QT_QPA_PLATFORM=xcb`). Steam's overlay then works as in any other game. A handheld's Game Mode runs every game
-through X11 already.
+So on the Wayland desktop, the run wrapper has PCSX2 open its windows through XWayland (`QT_QPA_PLATFORM=xcb`). That
+goes for every game, started from Steam or with **Start game**. A recording reads the game's picture from that
+window too. Steam's overlay then works as in any other game. A handheld's Game Mode runs every game through X11
+already.
+
+### Recording
+
+The keys run `bc250-record`, which gives them to `bc250-pcsx2-manager-record` when PCSX2 has the game. The command
+finds the game after `--` in PCSX2's command line, and its window by the class `pcsx2.AppImage`. [Recording and
+screenshots](recording.md#how-it-works) has the details.
 
 ## What goes where
 
@@ -492,9 +516,13 @@ through X11 already.
 | The app's settings | `~/.config/bc250-pcsx2-manager` |
 | The app's log | `~/.local/share/bc250-pcsx2-manager/bc250-pcsx2-manager.log` |
 | What PCSX2 printed while a game ran | `~/.local/share/bc250-pcsx2-manager/emulator.log` |
+| Your recordings | Your **Videos** folder, usually `~/Videos` |
+| Your screenshots | Your **Pictures** folder, usually `~/Pictures` |
+| What `ffmpeg` said during the last recording | `~/.local/share/bc250-pcsx2-manager/recording.log` |
+| The recording and screenshot keys' menu entries | `~/.local/share/applications/bc250-record-*.desktop`, shared by the emulator managers |
 | The Steam shortcuts | Steam's `shortcuts.vdf` and `grid` folder, per Steam user |
 | The pictures found on SteamGridDB | `~/.local/share/bc250-pcsx2-manager/covers` |
-| Launchers | `~/.local/bin/bc250-pcsx2-manager`, `~/.local/bin/bc250-pcsx2-run` |
+| Launchers | `~/.local/bin/bc250-pcsx2-manager`, `~/.local/bin/bc250-pcsx2-run`, `~/.local/bin/bc250-pcsx2-manager-record` |
 
 ## Install and remove
 

@@ -30,6 +30,7 @@ check "no tests or caches copied" "[ ! -d $A/tests ] && ! find $A -name __pycach
 check "shared venv and its user marker" "[ -x $D/bc250-bazzite-suite/venv/bin/python ] && [ -f $D/bc250-bazzite-suite/venv-users/$APP ]"
 check "launcher uses shared venv" "grep -qF 'bc250-bazzite-suite/venv/bin/python\" -m vita3k_manager' $HOME/.local/bin/$APP"
 check "launcher cds into the app" "grep -qF 'cd \"$A\"' $HOME/.local/bin/$APP"
+check "recording command from the app, with the suite's recording keys" "[ -x $HOME/.local/bin/$APP-record ] && grep -qF 'vita3k_manager.record' $HOME/.local/bin/$APP-record && [ -f $D/bc250-bazzite-suite/recorders/$APP ] && [ -x $HOME/.local/bin/bc250-record ] && grep -qx 'X-KDE-Shortcuts=F8' $D/applications/bc250-record-start.desktop && grep -qx 'X-KDE-Shortcuts=F11' $D/applications/bc250-record-screenshot.desktop && grep -q 'setShortcut.*bc250-record-start.desktop' $T/busctl.log"
 check "run wrapper installed, executable" "[ -x $RUN ] && cmp -s $RUN $SUITE/apps/vita3k/bc250-vita3k-run"
 check "menu entry" "grep -qx 'Exec=$HOME/.local/bin/$APP' $D/applications/$APP.desktop"
 check "desktop icon, executable" "[ -x $HOME/Desktop/$APP.desktop ]"
@@ -70,6 +71,7 @@ bash "$T/stage/install.sh" --uninstall > "$T/log5" 2>&1; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
 check "app and installed Vita3K gone" "[ ! -e $A ] && [ ! -e $D/$APP/emulator ]"
 check "launchers and menu entry gone" "[ ! -e $HOME/.local/bin/$APP ] && [ ! -e $RUN ] && [ ! -e $D/applications/$APP.desktop ]"
+check "recording command and the suite's keys gone with the last recording manager" "[ ! -e $HOME/.local/bin/$APP-record ] && [ ! -e $HOME/.local/bin/bc250-record ] && [ ! -e $D/bc250-bazzite-suite/recorders ] && ! ls $D/applications | grep -q record"
 check "Vita3K's own folders and the settings kept" "[ -f $XDG_CONFIG_HOME/Vita3K/config.yml ] && [ -d $D/Vita3K/Vita3K/ux0/app/PCSB00245 ] && [ -f $XDG_CONFIG_HOME/$APP/$APP.ini ]"
 check "venv kept, own marker gone" "[ -x $D/bc250-bazzite-suite/venv/bin/python ] && [ ! -e $D/bc250-bazzite-suite/venv-users/$APP ]"
 

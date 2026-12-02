@@ -28,7 +28,7 @@ from PyQt6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QGridLayout,
 
 from bc250_core import SUITE_MANUAL_URL, applog, covers, keep, steam, window_title
 from bc250_core import __version__ as CORE_VERSION
-from bc250_core import builds
+from bc250_core import builds, recorder
 from bc250_core.action_tab import ActionTab
 from bc250_core.builds_dialog import BuildsDialog, fill_menu
 from bc250_core.keep_dialog import KeepDialog
@@ -40,7 +40,7 @@ from bc250_core.updates import ReleaseInfo, UpdateChecker, failure_text
 from bc250_core.widgets import AppHeader, InfoButton, MetricBox, StatusText, WrappedLabel, hint_label
 
 from . import (APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__, board, controllers, emulator, library,
-               record, screen, shortcuts, style)
+               screen, shortcuts, style)
 from .games import MAX_DEPTH, Game, scan
 
 MANUAL_URL = f"{SUITE_MANUAL_URL}apps/kytyps5/"
@@ -255,13 +255,11 @@ class MainWindow(QMainWindow):
         second.addWidget(self._name_label("Installed version"), 0, 0)
         second.addWidget(self.version_state, 0, 1)
         # The recording's hotkeys (owner, 02-12-2026: under Installed version), where they are there: the KDE desktop
-        self.record_keys = [self._name_label("Recording"), QLabel(record.RECORD_KEYS),
-                            self._name_label("Screenshot"), QLabel(record.SHOT_KEYS)]
+        self.record_keys = [self._name_label("Recording"), QLabel(recorder.RECORD_KEYS),
+                            self._name_label("Screenshot"), QLabel(recorder.SHOT_KEYS)]
         for n, label in enumerate(self.record_keys):
-            label.setToolTip("The keys record the game that runs to a video in your Videos folder, with its sound. "
-                             "A screenshot goes to your Pictures folder. The keys also work while this window is "
-                             "closed")
-            label.setVisible(record.keys_apply())
+            label.setToolTip(recorder.KEYS_TIP)
+            label.setVisible(recorder.keys_apply())
             second.addWidget(label, 1 + n // 2, n % 2)
         second.setRowStretch(3, 1)
         columns = QHBoxLayout()

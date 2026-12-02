@@ -22,6 +22,7 @@ others found. The PSP is light work for the BC-250. Most games run at full speed
   Without it, the AppImage unpacks itself to a temporary folder on every start. That takes longer.
 
 You need no firmware. PPSSPP plays the PSP's system software itself.
+- A recording needs `ffmpeg`, `xwininfo` and `pactl`. Bazzite brings all three.
 
 ## Using it
 
@@ -57,6 +58,8 @@ The tooltip of **Play time** shows each game's time.
 
 Below the pills are two columns. The first column has two short lines, **PPSSPP:** and **Game folder:**. Their
 tooltips say more. The second column shows the **Installed version:** of PPSSPP.
+Under it, **Recording** and **Screenshot** name the keys of [Record a game](#record-a-game) and
+[Take a screenshot](#take-a-screenshot). They show on the KDE desktop only.
 
 Then comes a row of six tabs:
 
@@ -233,6 +236,20 @@ the game. While PPSSPP already runs, the app starts no second game. The tab you 
 The app does not start a game that is not in Steam yet. The line under the tabs then says to check it and press
 **Update Steam** first.
 
+#### Record a game
+
+**F8** and **F9** record the game that runs to a video, with its sound. **F10** stops the recording and saves the
+video. The keys work on the KDE desktop, also while the app is closed. Every emulator manager has the same keys.
+[Recording and screenshots](recording.md) says what each key does, where the video goes and how to choose other
+keys.
+
+Start the game from Steam or with **Start game**. A game that PPSSPP opened from its own window cannot be recorded.
+
+#### Take a screenshot
+
+**F11** saves a picture of the game that runs in your **Pictures** folder. It works with or without a recording.
+[Recording and screenshots](recording.md#take-a-screenshot) has the details.
+
 ### Memory cards
 
 A PSP game keeps each save as a folder on the memory stick, not on a card file. This tab lists the saves on
@@ -384,9 +401,15 @@ The KDE desktop of Bazzite is a Wayland session. PPSSPP, an SDL program, may ope
 Steam on the desktop only sees windows that go through X11. XWayland is the X11 server within the Wayland session.
 A game window Steam cannot see has no overlay. **Shift+Tab** and the **PS button** then do nothing.
 
-So when Steam starts a game on the Wayland desktop, the run wrapper has PPSSPP open its window through XWayland
-(`SDL_VIDEODRIVER=x11`). Steam's overlay then works as in any other game. Game Mode runs every game through X11
-already.
+So on the Wayland desktop, the run wrapper has PPSSPP open its window through XWayland (`SDL_VIDEODRIVER=x11`). That
+goes for every game, started from Steam or with **Start game**. A recording reads the game's picture from that
+window too. Steam's overlay then works as in any other game. Game Mode runs every game through X11 already.
+
+### Recording
+
+The keys run `bc250-record`, which gives them to `bc250-ppsspp-manager-record` when PPSSPP has the game. The command
+finds the game at the end of PPSSPP's command line, and its window by the class `PPSSPPSDL`. [Recording and
+screenshots](recording.md#how-it-works) has the details.
 
 ## What goes where
 
@@ -399,9 +422,13 @@ already.
 | The app's settings | `~/.config/bc250-ppsspp-manager` |
 | The app's log | `~/.local/share/bc250-ppsspp-manager/bc250-ppsspp-manager.log` |
 | What PPSSPP printed while a game ran | `~/.local/share/bc250-ppsspp-manager/emulator.log` |
+| Your recordings | Your **Videos** folder, usually `~/Videos` |
+| Your screenshots | Your **Pictures** folder, usually `~/Pictures` |
+| What `ffmpeg` said during the last recording | `~/.local/share/bc250-ppsspp-manager/recording.log` |
+| The recording and screenshot keys' menu entries | `~/.local/share/applications/bc250-record-*.desktop`, shared by the emulator managers |
 | The Steam shortcuts | Steam's `shortcuts.vdf` and `grid` folder, per Steam user |
 | The pictures found on SteamGridDB | `~/.local/share/bc250-ppsspp-manager/covers` |
-| Launchers | `~/.local/bin/bc250-ppsspp-manager`, `~/.local/bin/bc250-ppsspp-run` |
+| Launchers | `~/.local/bin/bc250-ppsspp-manager`, `~/.local/bin/bc250-ppsspp-run`, `~/.local/bin/bc250-ppsspp-manager-record` |
 
 PPSSPP can keep its memory stick elsewhere, with its `--root` option and its settings. The app reads the standard
 place.

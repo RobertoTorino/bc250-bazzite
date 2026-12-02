@@ -28,6 +28,7 @@ shadPS4 decides whether a game runs, and how well. Its
 - About 35 MB for shadPS4 itself. Its saves, settings and shader cache go in `~/.local/share/shadPS4`.
 - **FUSE 2** (`libfuse.so.2`), which Bazzite has. shadPS4 comes as an AppImage, which mounts itself with FUSE 2.
   Without it, shadPS4 unpacks itself to a temporary folder on every start, which takes longer.
+- A recording needs `ffmpeg`, `xwininfo` and `pactl`. Bazzite brings all three.
 
 ## Using it
 
@@ -70,6 +71,8 @@ go](#where-your-games-go). You never choose or browse to a folder for them.
 Below the pills are two columns. The first column has four lines: **shadPS4:**, **Sys modules:**, **Game
 folders:** and **shadNet:**. Each line says in short where that part stands, with more in its tooltip. The second
 column shows the **Installed version:** of shadPS4.
+Under it, **Recording** and **Screenshot** name the keys of [Record a game](#record-a-game) and
+[Take a screenshot](#take-a-screenshot). They show on the KDE desktop only.
 
 Then comes a row of six tabs:
 
@@ -278,6 +281,20 @@ Steam started the game.
 
 A game started from Steam reads your controllers itself, such as a DualShock 4 or DualSense with its touchpad and
 motion sensors. [How it works](#how-it-works) explains both.
+
+#### Record a game
+
+**F8** and **F9** record the game that runs to a video, with its sound. **F10** stops the recording and saves the
+video. The keys work on the KDE desktop, also while the app is closed. Every emulator manager has the same keys.
+[Recording and screenshots](recording.md) says what each key does, where the video goes and how to choose other
+keys.
+
+Start the game from Steam or with **Start game**. A game that shadPS4 opened from its own window cannot be recorded.
+
+#### Take a screenshot
+
+**F11** saves a picture of the game that runs in your **Pictures** folder. It works with or without a recording.
+[Recording and screenshots](recording.md#take-a-screenshot) has the details.
 
 ### Packages
 
@@ -626,9 +643,16 @@ window that Steam cannot see has no overlay. **Shift+Tab** and the **PS button**
 way to the game's page, controller layout or settings while it runs. Steam also cannot tell that the game has the
 focus. That is why its desktop layout stays active, as described above.
 
-So when Steam starts a game on the Wayland desktop, the run wrapper has shadPS4 open its window through XWayland
-(`SDL_VIDEO_DRIVER=x11`). Steam's overlay then works as in any other game. A handheld's Game Mode runs every game
-through X11 already.
+So on the Wayland desktop, the run wrapper has shadPS4 open its window through XWayland (`SDL_VIDEO_DRIVER=x11`).
+That goes for every game, started from Steam or with **Start game**. A recording reads the game's picture from that
+window too. Steam's overlay then works as in any other game. A handheld's Game Mode runs every game through X11
+already.
+
+### Recording
+
+The keys run `bc250-record`, which gives them to `bc250-shadps4-manager-record` when shadPS4 has the game. The
+command finds the game after `-g` in shadPS4's command line, and its window by the class `shadps4`. [Recording and
+screenshots](recording.md#how-it-works) has the details.
 
 ## What goes where
 
@@ -645,12 +669,16 @@ through X11 already.
 | shadPS4's play time per game | `~/.local/share/shadPS4/play_time.txt`, shadPS4's own |
 | The app's log | `~/.local/share/bc250-shadps4-manager/bc250-shadps4-manager.log` |
 | What shadPS4 printed while a game ran | `~/.local/share/bc250-shadps4-manager/emulator.log` |
+| Your recordings | Your **Videos** folder, usually `~/Videos` |
+| Your screenshots | Your **Pictures** folder, usually `~/Pictures` |
+| What `ffmpeg` said during the last recording | `~/.local/share/bc250-shadps4-manager/recording.log` |
+| The recording and screenshot keys' menu entries | `~/.local/share/applications/bc250-record-*.desktop`, shared by the emulator managers |
 | Your shadNet account | `~/.local/share/shadPS4/users.json`, the server in its `config.json` |
 | The quit hotkeys | `~/.local/share/shadPS4/input_config/global.ini` |
 | The app's settings, with Extract PKG's last used folders | `~/.config/bc250-shadps4-manager` |
 | The Steam shortcuts | Steam's `shortcuts.vdf` and `grid` folder, per Steam user |
 | The covers found on SteamGridDB | `~/.local/share/bc250-shadps4-manager/covers` |
-| Launchers | `~/.local/bin/bc250-shadps4-manager`, `~/.local/bin/bc250-shadps4-run`, `~/.local/bin/bc250-shadps4-pkg-cli` |
+| Launchers | `~/.local/bin/bc250-shadps4-manager`, `~/.local/bin/bc250-shadps4-run`, `~/.local/bin/bc250-shadps4-pkg-cli`, `~/.local/bin/bc250-shadps4-manager-record` |
 
 ## Install and remove
 

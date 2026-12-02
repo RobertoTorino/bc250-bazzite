@@ -25,6 +25,7 @@ Whether a game runs, and how well, is up to Xenia. Its
 - **FUSE**, which Bazzite has. Xenia comes as an AppImage, which mounts itself with fusermount. Without
   fusermount, the AppImage unpacks itself to a temporary folder on every start.
 - No BIOS or firmware. Xenia does not need the console's.
+- A recording needs `ffmpeg`, `xwininfo` and `pactl`. Bazzite brings all three.
 
 ## Using it
 
@@ -56,6 +57,8 @@ Each pill shows what it is for on top and what it does under it:
 
 Below the pills are two columns. The first column has two short lines, **Xenia:** and **Game folder:**. Their
 tooltips say more. The second column shows the **Installed version:** of Xenia.
+Under it, **Recording** and **Screenshot** name the keys of [Record a game](#record-a-game) and
+[Take a screenshot](#take-a-screenshot). They show on the KDE desktop only.
 
 Then comes a row of six tabs:
 
@@ -229,6 +232,20 @@ the game. While Xenia already runs, the app starts no second game. The tab you w
 The app does not start a game that is not in Steam yet. The line under the tabs then says to check it and press
 **Update Steam** first.
 
+#### Record a game
+
+**F8** and **F9** record the game that runs to a video, with its sound. **F10** stops the recording and saves the
+video. The keys work on the KDE desktop, also while the app is closed. Every emulator manager has the same keys.
+[Recording and screenshots](recording.md) says what each key does, where the video goes and how to choose other
+keys.
+
+Start the game from Steam or with **Start game**. A game that Xenia opened from its own window cannot be recorded.
+
+#### Take a screenshot
+
+**F11** saves a picture of the game that runs in your **Pictures** folder. It works with or without a recording.
+[Recording and screenshots](recording.md#take-a-screenshot) has the details.
+
 ### More settings
 
 **More settings**, under the games, opens a window with the settings Xenia's own window does not have. The app writes
@@ -387,6 +404,13 @@ not in. A window then says which file is missing and what to do. It closes by it
 
 Xenia's window goes through X11 by itself. On the KDE desktop of Bazzite, that is XWayland. So Steam's overlay sees
 the window on the desktop too. The run wrapper has nothing to change for it.
+A recording reads the game's picture from that window too.
+
+### Recording
+
+The keys run `bc250-record`, which gives them to `bc250-xenia-manager-record` when Xenia has the game. The command
+finds the game at the end of Xenia's command line, and its window by the class `Xenia.AppImage`. [Recording and
+screenshots](recording.md#how-it-works) has the details.
 
 ## What goes where
 
@@ -399,9 +423,13 @@ the window on the desktop too. The run wrapper has nothing to change for it.
 | The app's settings | `~/.config/bc250-xenia-manager` |
 | The app's log | `~/.local/share/bc250-xenia-manager/bc250-xenia-manager.log` |
 | What Xenia printed while a game ran | `~/.local/share/bc250-xenia-manager/emulator.log` |
+| Your recordings | Your **Videos** folder, usually `~/Videos` |
+| Your screenshots | Your **Pictures** folder, usually `~/Pictures` |
+| What `ffmpeg` said during the last recording | `~/.local/share/bc250-xenia-manager/recording.log` |
+| The recording and screenshot keys' menu entries | `~/.local/share/applications/bc250-record-*.desktop`, shared by the emulator managers |
 | The Steam shortcuts | Steam's `shortcuts.vdf` and `grid` folder, per Steam user |
 | The pictures found on SteamGridDB | `~/.local/share/bc250-xenia-manager/covers` |
-| Launchers | `~/.local/bin/bc250-xenia-manager`, `~/.local/bin/bc250-xenia-run` |
+| Launchers | `~/.local/bin/bc250-xenia-manager`, `~/.local/bin/bc250-xenia-run`, `~/.local/bin/bc250-xenia-manager-record` |
 
 ## Install and remove
 

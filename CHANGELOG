@@ -1,3 +1,10 @@
+Changelog: 02-12-2026 18:13:41
+
+Added. The wiki has a new page, Recording and screenshots, for the keys every emulator manager shares. The
+emulator managers' chapters link to it, and the architecture page names core's recorder and record_keys.sh. The
+installer tests' shims bring a busctl that only writes a log, so no installer test changes the real session's keys.
+The installer tests of the seven emulator managers check the recording command and the suite's keys.
+
 Changelog: 30-11-2026 23:23:48
 
 Added. A new category, Management, follows System. It has the key management in portal/apps.toml and

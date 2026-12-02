@@ -66,6 +66,7 @@ check "CLI launcher imports the app's package, not the folder's" "printf '%s\n' 
 check "CLI launcher passes relative paths as given" "printf '%s\n' \"$out\" | grep -qxF 'args=game 1.pkg|sub/out'"
 check "launchers executable" "[ -x $HOME/.local/bin/$APP ] && [ -x $CLI ]"
 check "run wrapper installed, executable" "[ -x $RUN ] && cmp -s $RUN $SUITE/apps/shadps4/bc250-shadps4-run"
+check "recording command from the app, with the suite's recording keys" "[ -x $HOME/.local/bin/$APP-record ] && grep -qF 'shadps4_manager.record' $HOME/.local/bin/$APP-record && [ -f $D/bc250-bazzite-suite/recorders/$APP ] && [ -x $HOME/.local/bin/bc250-record ] && grep -qx 'X-KDE-Shortcuts=F8' $D/applications/bc250-record-start.desktop && grep -qx 'X-KDE-Shortcuts=F11' $D/applications/bc250-record-screenshot.desktop && grep -q 'setShortcut.*bc250-record-start.desktop' $T/busctl.log"
 check "menu entry opens packages" "grep -qx 'Exec=$HOME/.local/bin/$APP %F' $D/applications/$APP.desktop"
 check "desktop icon, executable" "[ -x $HOME/Desktop/$APP.desktop ]"
 check "core imports from the app copy" "(cd $A && /usr/bin/python3 -c 'import importlib.util as u, sys; s=u.find_spec(\"bc250_core\"); sys.exit(0 if s and s.origin.startswith(\"$A\") else 1)')"
@@ -116,6 +117,7 @@ bash "$T/stage/install.sh" --uninstall > "$T/log5" 2>&1; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
 check "app, venv and installed shadPS4 gone" "[ ! -e $A ] && [ ! -e $D/$APP/venv ] && [ ! -e $D/$APP/emulator ]"
 check "launchers and menu entry gone" "[ ! -e $HOME/.local/bin/$APP ] && [ ! -e $CLI ] && [ ! -e $RUN ] && [ ! -e $D/applications/$APP.desktop ]"
+check "recording command and the suite's keys gone with the last recording manager" "[ ! -e $HOME/.local/bin/$APP-record ] && [ ! -e $HOME/.local/bin/bc250-record ] && [ ! -e $D/bc250-bazzite-suite/recorders ] && ! ls $D/applications | grep -q record"
 check "shadPS4's own folder, the settings and the log kept" "[ -f $D/shadPS4/config.json ] && [ -d $D/shadPS4/sys_modules ] && [ -f $XDG_CONFIG_HOME/$APP/$APP.ini ] && [ -f $D/$APP/pkgxtractor.log ]"
 check "the shared venv untouched" "[ -e $SHARED/venv/bin/python ] && [ -e $SHARED/venv-users/bc250-board-test ]"
 

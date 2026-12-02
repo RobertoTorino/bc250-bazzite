@@ -34,7 +34,7 @@ from PyQt6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QFileDialog,
 
 from bc250_core import SUITE_MANUAL_URL, applog, covers, steam, window_title
 from bc250_core import __version__ as CORE_VERSION
-from bc250_core import builds, keep, processes
+from bc250_core import builds, keep, processes, recorder
 from bc250_core.action_tab import ActionTab
 from bc250_core.builds_dialog import BuildsDialog, fill_menu
 from bc250_core.keep_dialog import KeepDialog
@@ -265,7 +265,16 @@ class MainWindow(QMainWindow):
         second.setVerticalSpacing(6)
         second.addWidget(self._name_label("Installed version"), 0, 0)
         second.addWidget(self.version_state, 0, 1)
-        second.setRowStretch(1, 1)
+        # The recording's keys (owner, 02-12-2026: as BC-250 KytyPS5 Manager shows them), where they are there: the
+        # KDE desktop. The keys' line never widens the window: a long game folder beside it keeps the width.
+        self.record_keys = [self._name_label("Recording"), QLabel(recorder.RECORD_KEYS),
+                            self._name_label("Screenshot"), QLabel(recorder.SHOT_KEYS)]
+        for n, label in enumerate(self.record_keys):
+            label.setToolTip(recorder.KEYS_TIP)
+            label.setVisible(recorder.keys_apply())
+            second.addWidget(label, 1 + n // 2, n % 2)
+        self.record_keys[1].setMinimumWidth(1)
+        second.setRowStretch(3, 1)
         columns = QHBoxLayout()
         columns.setSpacing(14)
         columns.addLayout(grid, 1)
