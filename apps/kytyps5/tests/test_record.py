@@ -40,9 +40,9 @@ def test_the_title_is_the_games_own_else_its_folders_name(tmp_path):
     assert record.game_title(tmp_path / "bare") == "bare" and record.game_title(tmp_path / "gone") == "gone"
 
 
-def test_the_windows_line_names_the_installers_keys():
-    """The line in the window and install.sh give the same keys; the line is for the KDE desktop only."""
-    assert record.HINT == "Press F8 to record at 30 fps, F9 at 60 fps and F10 to stop.\nF11 takes a screenshot."
+def test_the_windows_lines_name_the_installers_keys():
+    """The lines in the window and install.sh give the same keys; the lines are for the KDE desktop only."""
+    assert record.RECORD_KEYS == "F8 = 30 fps. F9 = 60 fps. F10 = Stop." and record.SHOT_KEYS == "F11."
     installer = (Path(record.__file__).resolve().parents[1] / "install.sh").read_text()
     for name, key in (("KEY_START", record.KEY_START), ("KEY_START_60", record.KEY_START_HIGH),
                       ("KEY_STOP", record.KEY_STOP), ("KEY_SHOT", record.KEY_SHOT)):

@@ -37,10 +37,11 @@ NO_WINDOW = ("The game's window was not found among the X11 windows. End the gam
 NO_GAME_SHOT = "No game is running. Start a game first, then take the screenshot."
 USAGE = "Usage: bc250-kytyps5-record start [60] | stop | screenshot"
 # The hotkeys install.sh gives the four forms on the KDE desktop (its KEY_START, KEY_START_60, KEY_STOP and
-# KEY_SHOT), and the line the app's window shows for them (owner, 01-12-2026)
+# KEY_SHOT), and the two lines the app's window shows for them under Installed version (owner, 02-12-2026)
 KEY_START, KEY_START_HIGH, KEY_STOP, KEY_SHOT = "F8", "F9", "F10", "F11"
-HINT = (f"Press {KEY_START} to record at {recording.FPS} fps, {KEY_START_HIGH} at {recording.FPS_HIGH} fps "
-        f"and {KEY_STOP} to stop.\n{KEY_SHOT} takes a screenshot.")
+RECORD_KEYS = (f"{KEY_START} = {recording.FPS} fps. {KEY_START_HIGH} = {recording.FPS_HIGH} fps. "
+               f"{KEY_STOP} = Stop.")
+SHOT_KEYS = f"{KEY_SHOT}."
 
 
 def keys_apply(desktop: str | None = None) -> bool:

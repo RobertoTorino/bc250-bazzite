@@ -53,15 +53,17 @@ A game started from Steam reads the controller that is connected when it starts.
 start a game, or wake it. A game in Steam starts only while Steam is signed in.
 
 Under the header are links to **KytyPS5-Native's release notes** and to this wiki. Below them is a second row of
-four pills:
+five pills:
 
+- **Games Install**, which is off
 - **Games Uninstall**
 - **Available in Steam**, how many of your games are in Steam
 - **Board settings**, **Ok** or how many settings differ
 - **GPU helper**, **Install** or **Uninstall**
 
 Under the pills, four lines give the state of KytyPS5-Native, the board, the game folders and the GPU helper. The
-installed version is beside them.
+installed version is beside them. Under it, **Recording** and **Screenshot** name the keys of
+[Record a game](#record-a-game) and [Take a screenshot](#take-a-screenshot). They show on the KDE desktop only.
 
 ### Install KytyPS5-Native
 
@@ -98,7 +100,8 @@ with `--delete-if-present=` in place of `--append-if-missing=`.
 ### Where your games go
 
 Put your games in `~/Games/PS5`, each in a folder of its own. The app makes that folder when it opens. A USB drive
-or an SD card with a `Games/PS5` folder is checked too. The app looks up to five folders deep.
+or an SD card with a `Games/PS5` folder is checked too. The app looks up to five folders deep. **Games Install** is
+off, because KytyPS5-Native has no installer for a game.
 
 ### Your games
 
@@ -162,8 +165,8 @@ is closed. An open app window takes memory that the game needs. Close it before 
 | **F9** | Starts a recording at 60 frames a second |
 | **F10** | Stops the recording and saves the video |
 
-A desktop notification says that the recording started, and where the video was saved. A line under the games
-names the keys. It shows on the KDE desktop only.
+A desktop notification says that the recording started, and where the video was saved. **Recording** under the
+installed version names the keys. It shows on the KDE desktop only.
 
 The video goes to your **Videos** folder. Its name is the game's title, the date and the time, such as
 `ASTRO's PLAYROOM 01-12-2026 01.41.07.mkv`. Each recording gets a file of its own.
@@ -190,7 +193,8 @@ Recording takes no video memory, so the game keeps all of it. It takes processor
 #### Take a screenshot
 
 **F11** saves a picture of the game that runs. It works on the KDE desktop, with or without a recording, also while
-the app is closed. A desktop notification says where the picture was saved.
+the app is closed. A desktop notification says where the picture was saved. **Screenshot** under the installed
+version names the key.
 
 The picture goes to your **Pictures** folder as a PNG file. Its name is the game's title, the date and the time,
 such as `ASTRO's PLAYROOM 01-12-2026 01.41.07.png`.

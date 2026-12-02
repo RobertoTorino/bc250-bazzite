@@ -1355,7 +1355,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_a_window_without_a_controller_says_so_on_the_desktop_once` |  |  | Opened without a controller, the window sends one desktop notification (owner, 28-11-2026); a controller gone later, or a window opened with one, sends none. |
 | `test_record.py` | `test_the_game_that_runs_is_read_from_the_emulators_command_line` |  |  | The game that runs is read from the emulators command line. |
 | `test_record.py` | `test_the_title_is_the_games_own_else_its_folders_name` |  |  | The title is the games own else its folders name. |
-| `test_record.py` | `test_the_windows_line_names_the_installers_keys` |  |  | The line in the window and install.sh give the same keys; the line is for the KDE desktop only. |
+| `test_record.py` | `test_the_windows_lines_name_the_installers_keys` |  |  | The lines in the window and install.sh give the same keys; the lines are for the KDE desktop only. |
 | `test_record.py` | `test_start_records_the_game_that_runs_into_videos` |  |  | Start records the game that runs into videos. |
 | `test_record.py` | `test_start_says_what_is_missing` |  |  | Start says what is missing. |
 | `test_record.py` | `test_a_second_start_leaves_the_recording_that_runs` |  |  | A second start leaves the recording that runs. |
