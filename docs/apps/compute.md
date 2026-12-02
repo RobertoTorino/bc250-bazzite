@@ -583,6 +583,9 @@ later. Then boot, run `sudo ./bc250-cu-unlock.sh --uninstall`, and restart to go
 The window runs the CU test for you, step by step. You see which CUs are on, what is tested now and what comes next.
 It runs `bc250-cu-bisect.sh` and `bc250-cu-unlock.sh` itself, inside the window. No terminal opens.
 
+The window is black with silver text, and so is its share window. The theme you choose in the portal doesn't
+change them.
+
 Four boxes under the title show where you are:
 
 - **Active now** shows the CUs the GPU runs, from the last scan or from the boot service at this boot.
@@ -594,12 +597,13 @@ The info symbol says what the app does. The round symbol at the right end of the
 the boot unlock again.
 
 The share symbol beside it shares the test's results as one file. It stays gray until there are results. A click opens
-KDE's share list, with ways such as Google Drive, email or KDE Connect. When the system has no share list, the folder
-with the file opens. Send the file from there. The window writes the file in `~/.cache/bc250-cu-bisect/share/`.
+KDE's share list, with ways such as Google Drive, email or KDE Connect. **Google Drive** opens Google Drive in the
+browser. Upload and share the file there. When the system has no share list, the folder with the file opens. Send the
+file from there. The window writes the file in `~/.cache/bc250-cu-bisect/share/`.
 
 The file is `bc250-cu-unlock-results-<computer name>.json`, for example `bc250-cu-unlock-results-bc250-1.json`. The
-whole file is plain text. It holds every result file and log, and one sha256 of them all. The files tied to one boot
-stay out.
+whole file is plain text. It holds every result file and one sha256 of them all. The logs and the files tied to one boot
+stay out. A file shared earlier with its logs still loads.
 
 After a fresh install, step 1 has a **Load** pill while there are no results. It loads such a file back. A question
 names the file and this board's computer name. Results are only valid on the board that ran the test. Load only this

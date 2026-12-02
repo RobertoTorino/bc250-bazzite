@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3932 test functions (4487 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+3936 test functions (4491 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -17,10 +17,10 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
 | [apps/check](#appscheck) | 5 | 41 | 2.5 s |
 | [apps/clb](#appsclb) | 12 | 89 | 2.9 s |
-| [apps/compute](#appscompute) | 11 | 101 | 0.4 s |
+| [apps/compute](#appscompute) | 12 | 104 | 0.4 s |
 | [apps/consoles](#appsconsoles) | 25 | 239 | 10.1 s |
 | [apps/controller](#appscontroller) | 13 | 165 | 6.3 s |
-| [apps/cores](#appscores) | 9 | 63 | 0.3 s |
+| [apps/cores](#appscores) | 9 | 64 | 0.3 s |
 | [apps/datstation](#appsdatstation) | 5 | 25 | 2.5 s |
 | [apps/fan](#appsfan) | 2 | 38 | 0.5 s |
 | [apps/gpu](#appsgpu) | 15 | 73 | 5.8 s |
@@ -57,7 +57,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 241 | 29.0 s |
 | [tools](#tools) | 43 | 260 | 11.1 s |
-| **All** | | **3932** | **182 s** |
+| **All** | | **3936** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -533,13 +533,15 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/compute
 
-101 tests in 11 files, 0.4 s in a local run.
+104 tests in 12 files, 0.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
 | `test_busy.py` | `test_the_kernel_sensor_comes_first` |  |  | The kernel sensor comes first. |
 | `test_busy.py` | `test_engine_time_between_two_samples` |  |  | Engine time between two samples. |
 | `test_busy.py` | `test_the_busier_engine_counts_and_load_stops_at_100` |  |  | Also where the locale writes EPOCHREALTIME with a comma (24-11-2026: the result was 0 at random there). |
+| `test_design.py` | `test_black_and_silver` |  |  | Black and silver. |
+| `test_design.py` | `test_share_window_takes_the_colors` |  |  | Share window takes the colors. |
 | `test_gate.py` | `test_cu_counts_and_levels` |  |  | Cu counts and levels. |
 | `test_gate.py` | `test_no_results` |  |  | No results. |
 | `test_gate.py` | `test_a_fully_retested_mask_is_accepted` |  |  | A fully retested mask is accepted. |
@@ -614,6 +616,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_progress.py` | `test_the_speed_of_a_mask_follows_the_measured_scores` |  |  | 4 CUs for each WGP in the smaller shader engine: within 1 % of what the board scored. |
 | `test_progress.py` | `test_every_count_above_the_highest_level_is_offered_with_its_best_rows` |  |  | Every count above the highest level is offered with its best rows. |
 | `test_results.py` | `test_round_trip` |  |  | Round trip. |
+| `test_results.py` | `test_older_file_with_logs_loads` |  |  | A file shared before 02-12-2026 also holds the logs. |
 | `test_results.py` | `test_boot_files_and_folders_stay_out` |  |  | Boot files and folders stay out. |
 | `test_results.py` | `test_changed_file_loads_nothing` |  |  | Changed file loads nothing. |
 | `test_results.py` | `test_path_outside_the_folder_loads_nothing` |  |  | Path outside the folder loads nothing. |
@@ -1059,7 +1062,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/cores
 
-63 tests in 9 files, 0.3 s in a local run.
+64 tests in 9 files, 0.3 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1113,6 +1116,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_options.py` | `test_validation` |  |  | Validation. |
 | `test_options.py` | `test_load_tools` |  |  | Load tools. |
 | `test_results.py` | `test_round_trip` |  |  | Round trip. |
+| `test_results.py` | `test_older_file_with_logs_loads` |  |  | A file shared before 02-12-2026 also holds the logs. |
 | `test_results.py` | `test_boot_files_and_folders_stay_out` |  |  | Boot files and folders stay out. |
 | `test_results.py` | `test_changed_file_loads_nothing` |  |  | Changed file loads nothing. |
 | `test_results.py` | `test_path_outside_the_folder_loads_nothing` |  |  | Path outside the folder loads nothing. |

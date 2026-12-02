@@ -1,3 +1,15 @@
+Changelog: 02-12-2026 21:01:41
+
+Added. The window tries a new design. Its background is black and its text silver. The share window has the same
+colors, with its own Use buttons. The theme chosen in the portal doesn't change them.
+
+Changelog: 02-12-2026 20:50:21
+
+Fixed. A row in the Share window no longer loses its background and text under the mouse. The window now fits its
+text and buttons. **Google Drive** opens Google Drive in the browser, where you upload and share the file. The list
+leaves out KDE's own Google Drive upload. The shared file holds only the results, without the logs. A file shared
+earlier with its logs still loads.
+
 Changelog: 30-11-2026 15:27:40
 
 Release 2.4.2.

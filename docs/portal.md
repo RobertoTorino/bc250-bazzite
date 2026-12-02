@@ -372,8 +372,8 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   says why. **The portal's track** brings the portal's own back. The portal keeps a copy of your track in
   `~/.local/share/bc250-bazzite-suite/state/`, so you may move or delete the original. The portal's `--purge`
   removes the copy.
-- **Theme switcher**, on the Settings page, shows the theme, which is the look of every app in the suite. Click it
-  for the next one:
+- **Theme switcher**, on the Settings page, shows the theme, which is the look of every app in the suite. CU Unlock
+  keeps its own black design. Click the switcher for the next one:
 
     - **Gunmetal**, dark and cool blue-gray, the default
     - **Silver**, light

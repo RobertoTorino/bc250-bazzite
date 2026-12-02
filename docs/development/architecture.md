@@ -230,7 +230,9 @@ value. Secondary windows get their title from `window_title()`.
 
 Every app has the suite's theme. The theme is gunmetal (the default), silver or warm. You make one choice for all
 the apps, in the portal. The portal keeps it in `~/.config/bc250-bazzite-suite/theme`. `create_app()` applies it.
-An app not on core calls `apply_theme()` from its copy of `theme.py`. The theme gives their colors to these parts:
+An app not on core calls `apply_theme()` from its copy of `theme.py`. CU Unlock is the exception. Its own `design.py`
+gives it a black theme with silver text, and its copy of `theme.py` stays equal to core's. The theme gives their
+colors to these parts:
 
 - the window
 - the buttons
