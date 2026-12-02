@@ -597,6 +597,32 @@ class IommuWindow(KargWindow):
                       None if groups is None else groups == 0)
 
 
+ERTM_INFO = ("<b>Bluetooth ERTM On</b> turns on ERTM, a Bluetooth mode that sending files needs. Bazzite's hardware "
+             "setup turns ERTM off on every system, for controllers that need it. It adds "
+             "<code>bluetooth.disable_ertm=1</code> to the kernel arguments. Sending a file then fails with "
+             "\"Unable to find service record\".<br><br>Turn on puts "
+             f"<code>{system.KARGS['ertm']}</code> in its place with <code>rpm-ostree kargs</code>, which makes a "
+             f"new deployment. It notes in <code>/var/{system.KARGS_DIR}</code> what it replaced. Bazzite's hardware "
+             "setup leaves the changed argument alone. Turn off puts back what was there. Either applies from the "
+             "next boot. Restart the board with <code>systemctl reboot</code>. Check your Bluetooth controllers, "
+             "keyboard and mouse afterward.")
+
+
+class ErtmWindow(KargWindow):
+    CHANGE = "ertm"
+    BOXES = ("ERTM", "Now", "Next boot", "Added by")
+
+    def __init__(self, **kwargs) -> None:
+        super().__init__(BY_KEY["ertm"], ERTM_INFO, **kwargs)
+        self.refresh()
+
+    def show_more(self, k: state.Karg) -> None:
+        on = state.ertm(self.root)
+        self.show_box("ERTM", "—" if on is None else "On" if on else "Off",
+                      "No Bluetooth module" if on is None else
+                      f"/{system.ERTM_PARAMETER} is {'N' if on else 'Y'}", on)
+
+
 class MitigationsWindow(KargWindow):
     CHANGE = "mitigations"
 
@@ -608,4 +634,5 @@ class MitigationsWindow(KargWindow):
 WINDOWS: dict[str, Callable[..., QuickfixWindow]] = {
     "tools": ToolsWindow, "mangohud": MangoHudWindow, "metrics": MetricsWindow, "sensors": SensorsWindow,
     "vrm": VrmWindow, "mapcount": MapCountWindow, "journal": JournalWindow, "iommu": IommuWindow, "mitigations": MitigationsWindow,
+    "ertm": ErtmWindow,
 }

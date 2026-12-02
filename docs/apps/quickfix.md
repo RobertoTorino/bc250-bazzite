@@ -32,6 +32,7 @@ works like this:
 | [Persistent Journal](#persistent-journal) | Keeps the system journal on the disk. Then you can read the logs of a boot that crashed. | Yes |
 | [IOMMU Off](#iommu-off) | Keeps the kernel from using the board's IOMMU, which is broken on the BC-250 (`amd_iommu=off`). | Yes |
 | [CPU Mitigations Off](#cpu-mitigations-off) | Turns off the kernel's CPU mitigations, which cost speed in games (`mitigations=off`). | Yes |
+| [Bluetooth ERTM On](#bluetooth-ertm-on) | Turns on Bluetooth's ERTM mode, which sending files over Bluetooth needs (`bluetooth.disable_ertm=0`). | Yes |
 
 ## Quickfix
 
@@ -266,6 +267,33 @@ The boxes show you three things:
 (`systemctl reboot`). An argument `mitigations=off` that you or the image set counts too. **Turn off** removes only the
 one the quickfix added.
 
+## Bluetooth ERTM On
+
+!!! warning "Changes the board"
+    Turn on puts the kernel argument bluetooth.disable_ertm=0 in place of bluetooth.disable_ertm=1 with rpm-ostree kargs,
+    which makes a new deployment with it. Without such an argument it adds bluetooth.disable_ertm=0. It notes in
+    /var/lib/bc250-quickfix/ertm.karg what it replaced. From the next boot Bluetooth's ERTM mode is on, which sending
+    files over Bluetooth needs. The argument stays across reboots, power offs and Bazzite's updates. Bazzite's hardware
+    setup leaves it alone. Nothing is written to the BIOS or the firmware. Turn off works only on an argument this
+    quickfix added. It puts back what was there with rpm-ostree kargs. Both need a restart, which the quickfix advises
+    and never does.
+
+**Bluetooth ERTM On** lets the board send files over Bluetooth, for example from the share window of BC-250 CU
+Unlock. Sending a file needs ERTM, a Bluetooth mode. Bazzite's hardware setup turns ERTM off on every system, for
+controllers that need it. It adds `bluetooth.disable_ertm=1` to the kernel arguments. Sending then fails with "Unable to
+find service record".
+
+The boxes show you four things:
+
+- whether ERTM is on in the running kernel (`/sys/module/bluetooth/parameters/disable_ertm` is `N`)
+- whether `bluetooth.disable_ertm=0` is on the running kernel's command line
+- whether it is on the next boot's command line (`rpm-ostree kargs`)
+- who added it
+
+**Turn on** is offered when the next boot lacks `bluetooth.disable_ertm=0`. **Turn off** puts back what Turn on
+replaced. After a change, the window says **Reboot to apply** (`systemctl reboot`). After the restart, check your
+Bluetooth controllers, keyboard and mouse.
+
 ## Install
 
 The portal installs the quickfixes together with itself. When you remove the portal, it removes them too. The portal
@@ -280,7 +308,7 @@ apps/quickfix/install.sh --uninstall             # remove it; --purge removes it
 
 The launcher is `~/.local/bin/bc250-quickfix`. Without an argument, it opens the list. With a quickfix's key, it opens
 that quickfix's own window, for example `bc250-quickfix tools`. The keys are `tools`, `mangohud`, `metrics`,
-`sensors`, `vrm`, `mapcount`, `journal`, `iommu` and `mitigations`.
+`sensors`, `vrm`, `mapcount`, `journal`, `iommu`, `mitigations` and `ertm`.
 
 The app runs on the suite's shared Python environment.
 
@@ -298,6 +326,8 @@ The quickfixes use these files:
   module's source and build. Both are there while VRM Sensors is on.
 - `/var/lib/bc250-quickfix/iommu.karg` and `mitigations.karg` note that IOMMU Off and CPU Mitigations Off added their
   kernel argument. Each is there while its quickfix is on.
+- `/var/lib/bc250-quickfix/ertm.karg` notes that Bluetooth ERTM On added its kernel argument, and what it replaced. It
+  is there while the quickfix is on.
 
 Removing the app leaves all these files as they are. To undo a quickfix, turn it off first.
 

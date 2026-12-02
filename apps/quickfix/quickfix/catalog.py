@@ -40,6 +40,9 @@ QUICKFIXES: tuple[Quickfix, ...] = (
            changes_board=True),
     Quickfix("mitigations", "CPU Mitigations Off",
            "Turn off the kernel's CPU mitigations, which cost speed in games (mitigations=off).", changes_board=True),
+    Quickfix("ertm", "Bluetooth ERTM On",
+           "Turn on Bluetooth's ERTM mode, which sending files over Bluetooth needs (bluetooth.disable_ertm=0).",
+           changes_board=True),
 )
 
 BY_KEY = {quickfix.key: quickfix for quickfix in QUICKFIXES}

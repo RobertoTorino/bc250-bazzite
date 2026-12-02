@@ -9,6 +9,8 @@ in isolated mode (-I), one change per call, and it needs only the standard libra
     system.py journal on | off                  the journal kept on the disk, in /var/log/journal
     system.py iommu on | off                    the kernel argument amd_iommu=off, with rpm-ostree kargs
     system.py mitigations on | off              the kernel argument mitigations=off, with rpm-ostree kargs
+    system.py ertm on | off                     the kernel argument bluetooth.disable_ertm=0, in place of another
+                                                value of it (Bazzite's =1), with rpm-ostree kargs
     system.py vrm on | off                      the bc250_vrm module: built in /var/lib/bc250-quickfix/vrm and loaded
                                                 at every boot by a service of its own (VRM_UNIT)
 
@@ -39,7 +41,12 @@ MAPCOUNT_CONF = "sysctl.d/90-bc250-quickfix-max-map-count.conf"    # in /etc
 MAPCOUNT = 2147483642                                             # what SteamOS and Bazzite set
 JOURNAL_DIR = "log/journal"                                       # in /var
 JOURNAL_MARK = ".bc250-quickfix"                                   # in it: the quickfix made the folder
-KARGS = {"iommu": "amd_iommu=off", "mitigations": "mitigations=off"}  # the kernel arguments the quickfixes add
+KARGS = {"iommu": "amd_iommu=off", "mitigations": "mitigations=off",  # the kernel arguments the quickfixes add
+         "ertm": "bluetooth.disable_ertm=0"}
+# Quickfixes whose argument takes the place of another value of it: Bazzite's hardware setup adds
+# bluetooth.disable_ertm=1 to every system that has no disable_ertm argument yet (owner, 03-12-2026).
+REPLACES = ("ertm",)
+ERTM_PARAMETER = "sys/module/bluetooth/parameters/disable_ertm"    # Y or N: ERTM off or on in the running kernel
 KARGS_DIR = "lib/bc250-quickfix"                                   # in /var, shared by every deployment: <key>.karg
 REBOOT = "Restart the board with systemctl reboot to apply it"
 # VRM Sensors: the source of the bc250_vrm module comes with the app (vrm/, unchanged files of VRM_REPO at VRM_TAG;
@@ -182,7 +189,9 @@ def journal(var: Path, on: bool) -> int:
 
 def kargs(var: Path, key: str, on: bool) -> int:
     """Adds or removes the quickfix's kernel argument with rpm-ostree kargs: a new deployment, active after a reboot.
-    Turn on only adds what is not there yet; turn off only removes what the quickfix added (its note)."""
+    Turn on only adds what is not there yet; turn off only removes what the quickfix added (its note). For a quickfix
+    in REPLACES, turn on takes the other values of the argument out in the same deployment, and the note keeps them
+    (its lines after the first) for turn off to put back."""
     arg, mark = KARGS[key], karg_mark(var, key)
     current = next_kargs()
     if current is None:
@@ -192,22 +201,34 @@ def kargs(var: Path, key: str, on: bool) -> int:
         if arg in current:
             print(f"{arg} is on the kernel command line of the next boot already. There is nothing to do.")
             return 1
+        name = arg.split("=", 1)[0] + "="
+        others = [a for a in current if a.startswith(name)] if key in REPLACES else []
         mark.parent.mkdir(parents=True, exist_ok=True)
-        mark.write_text(f"{arg}\n", encoding="utf-8")           # first: a failure below removes it again
-        code = run(["rpm-ostree", "kargs", f"--append={arg}"])
+        mark.write_text("".join(f"{a}\n" for a in [arg, *others]), encoding="utf-8")  # first: a failure removes it
+        value = arg.split("=", 1)[1]
+        change = [*(f"--delete={a}" for a in others[1:]), f"--replace={others[0]}={value}"] if others \
+            else [f"--append={arg}"]
+        code = run(["rpm-ostree", "kargs", *change])
         if code:
             mark.unlink(missing_ok=True)
             return code
-        print(f"Added {arg}. {REBOOT}.")
+        print(f"Added {arg}" + (f" in place of {', '.join(others)}" if others else "") + f". {REBOOT}.")
         return 0
     if not mark.is_file():
         print(f"BC-250 Quickfix did not add {arg}, so it stays.")
         return 1
-    code = run(["rpm-ostree", "kargs", f"--delete-if-present={arg}"]) if arg in current else 0
+    back = mark.read_text(encoding="utf-8").split()[1:]       # the values turn on took out
+    if arg in current and back:
+        change = [f"--replace={arg}={back[0].split('=', 1)[1]}", *(f"--append={a}" for a in back[1:])]
+    elif arg in current:
+        change = [f"--delete-if-present={arg}"]
+    else:
+        change = [f"--append-if-missing={a}" for a in back]
+    code = run(["rpm-ostree", "kargs", *change]) if change else 0
     if code:
         return code
     mark.unlink()
-    print(f"Removed {arg}. {REBOOT}.")
+    print(f"Removed {arg}" + (f" and put back {', '.join(back)}" if back else "") + f". {REBOOT}.")
     return 0
 
 

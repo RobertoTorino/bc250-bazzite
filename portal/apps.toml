@@ -637,6 +637,22 @@ works only on an argument this quickfix added. It removes the argument with rpm-
 are back from the next boot. Both need a restart, which the quickfix advises and never does.
 """
 
+[[apps.quickfix.quickfixes]]
+key = "ertm"
+name = "Bluetooth ERTM On"
+summary = "Turn on Bluetooth's ERTM mode, which sending files over Bluetooth needs (bluetooth.disable_ertm=0)."
+launch = "~/.local/bin/bc250-quickfix ertm"
+changes_board = true
+board_change = """
+Turn on puts the kernel argument bluetooth.disable_ertm=0 in place of bluetooth.disable_ertm=1 with rpm-ostree kargs,
+which makes a new deployment with it. Without such an argument it adds bluetooth.disable_ertm=0. It notes in
+/var/lib/bc250-quickfix/ertm.karg what it replaced. From the next boot Bluetooth's ERTM mode is on, which sending
+files over Bluetooth needs. The argument stays across reboots, power offs and Bazzite's updates. Bazzite's hardware
+setup leaves it alone. Nothing is written to the BIOS or the firmware. Turn off works only on an argument this
+quickfix added. It puts back what was there with rpm-ostree kargs. Both need a restart, which the quickfix advises
+and never does.
+"""
+
 [apps.password]
 name = "BC-250 Password Manager"
 summary = "Makes a random password of 8 or 15 characters, with a capital letter, a small letter, a number and a special character. It keeps the password nowhere."

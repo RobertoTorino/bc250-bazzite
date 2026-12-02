@@ -213,6 +213,22 @@ def test_cpu_mitigations_set_by_hand_stay(qapp, root, asked):
     assert none.state.text() == "No rpm-ostree" and not none.on_button.isEnabled()
 
 
+def test_bluetooth_ertm_on_in_place_of_bazzites(qapp, root, asked):
+    put(root, "proc/cmdline", "rhgb quiet bluetooth.disable_ertm=1\n")           # board 1 as Bazzite starts it
+    put(root, system.ERTM_PARAMETER, "Y\n")
+    kargs = Kargs("rhgb", "quiet", "bluetooth.disable_ertm=1")
+    window = windows.ErtmWindow(root=root, run_root=asked, next_kargs=kargs)
+    assert window.boxes["ERTM"].value.text() == "Off" and window.state.text() == "Off"
+    assert window.on_button.isEnabled() and not window.off_button.isEnabled()
+    window.on_button.click()
+    assert change(asked) == [["ertm", "on"]]
+    kargs.args[-1] = "bluetooth.disable_ertm=0"
+    put(root, f"var/{system.KARGS_DIR}/ertm.karg", "bluetooth.disable_ertm=0\nbluetooth.disable_ertm=1\n")
+    window.refresh()
+    assert window.state.text() == "Reboot to apply" and window.off_button.isEnabled()
+    assert window.boxes["Added by"].value.text() == "This quickfix"
+
+
 def test_a_canceled_password_says_so(qapp, root, monkeypatch):
     shown = []
     monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: shown.append(a[2]))

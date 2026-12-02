@@ -87,6 +87,14 @@ def test_kernel_arguments(tmp_path):
     assert state.karg("iommu", tmp_path / "none", lambda: []).iommu_groups is None    # no /sys
 
 
+def test_bluetooth_ertm(tmp_path):
+    assert state.ertm(tmp_path) is None                                         # no Bluetooth module
+    put(tmp_path, system.ERTM_PARAMETER, "Y\n")                                # board 1 as Bazzite starts it
+    assert state.ertm(tmp_path) is False
+    put(tmp_path, system.ERTM_PARAMETER, "N\n")
+    assert state.ertm(tmp_path) is True
+
+
 def test_find_tool_where_the_tests_look(tmp_path, monkeypatch):
     monkeypatch.setattr(state, "BREW_BIN", tmp_path / "brew")
     tool = put(tmp_path, "home/.local/bin/vkpeak", "#!/bin/sh\n")

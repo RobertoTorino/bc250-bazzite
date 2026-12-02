@@ -278,10 +278,10 @@ def journal(root: Path = ROOT) -> Journal:
     return Journal(folder.is_dir(), (folder / system.JOURNAL_MARK).is_file())
 
 
-# ------------------------------------------------------------------------------- IOMMU Off, CPU Mitigations Off
+# -------------------------------------------------------------- IOMMU Off, CPU Mitigations Off, Bluetooth ERTM On
 @dataclass(frozen=True)
 class Karg:
-    arg: str                    # the kernel argument: amd_iommu=off, mitigations=off
+    arg: str                    # the kernel argument: amd_iommu=off, mitigations=off, bluetooth.disable_ertm=0
     now: bool                   # on the running kernel's command line (/proc/cmdline)
     next: bool | None           # on the next boot's (rpm-ostree kargs); None when rpm-ostree cannot tell
     ours: bool                  # the quickfix added it (its note in /var/lib/bc250-quickfix)
@@ -307,3 +307,12 @@ def karg(key: str, root: Path = ROOT, next_kargs: Callable[[], list[str] | None]
         groups = None
     return Karg(arg, now, None if following is None else arg in following,
                 system.karg_mark(root / "var", key).is_file(), groups)
+
+
+def ertm(root: Path = ROOT) -> bool | None:
+    """Whether the running kernel's Bluetooth has ERTM on (its disable_ertm is N); None without Bluetooth's module."""
+    try:
+        value = (root / system.ERTM_PARAMETER).read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    return value.upper() in ("N", "0")

@@ -1,3 +1,9 @@
+Changelog: 03-12-2026 00:36:35
+
+Added. The quickfix Bluetooth ERTM On turns on Bluetooth's ERTM mode, which sending files over Bluetooth needs. It
+puts the kernel argument bluetooth.disable_ertm=0 in place of Bazzite's bluetooth.disable_ertm=1 with rpm-ostree
+kargs. Turn off puts back what was there. Both apply after a restart.
+
 Changelog: 02-12-2026 18:44:45
 
 Release 1.18.0.

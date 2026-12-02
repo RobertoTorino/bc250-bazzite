@@ -100,7 +100,7 @@ def test_the_command_and_its_answer(tmp_path):
     assert system.answer(1, "it broke\n") == "it broke"
 
 
-@pytest.mark.parametrize("key", ["iommu", "mitigations"])
+@pytest.mark.parametrize("key", ["iommu", "mitigations", "ertm"])
 def test_kernel_argument_on_and_off_only_its_own(tmp_path, ran, monkeypatch, capsys, key):
     arg, mark = system.KARGS[key], system.karg_mark(tmp_path, key)
     args = ["rhgb", "quiet"]
@@ -113,6 +113,32 @@ def test_kernel_argument_on_and_off_only_its_own(tmp_path, ran, monkeypatch, cap
     assert system.main([key, "on"], var=tmp_path) == 1 and len(ran) == 1       # there already
     assert system.main([key, "off"], var=tmp_path) == 0 and not mark.exists()
     assert ran[-1] == ["rpm-ostree", "kargs", f"--delete-if-present={arg}"]
+
+
+def test_ertm_takes_the_place_of_bazzites_value(tmp_path, ran, monkeypatch, capsys):
+    """Bazzite's hardware setup adds bluetooth.disable_ertm=1 (owner, 03-12-2026: sending a file over Bluetooth then
+    fails). Turn on replaces it in one deployment, and turn off puts it back."""
+    args = ["rhgb", "quiet", "bluetooth.disable_ertm=1"]                       # board 1's
+    monkeypatch.setattr(system, "next_kargs", lambda: args)
+    mark = system.karg_mark(tmp_path, "ertm")
+    assert system.main(["ertm", "on"], var=tmp_path) == 0
+    assert ran == [["rpm-ostree", "kargs", "--replace=bluetooth.disable_ertm=1=0"]]
+    assert mark.read_text() == "bluetooth.disable_ertm=0\nbluetooth.disable_ertm=1\n"
+    assert "in place of bluetooth.disable_ertm=1" in capsys.readouterr().out
+    args[-1] = "bluetooth.disable_ertm=0"
+    assert system.main(["ertm", "off"], var=tmp_path) == 0 and not mark.exists()
+    assert ran[-1] == ["rpm-ostree", "kargs", "--replace=bluetooth.disable_ertm=0=1"]
+    assert "put back bluetooth.disable_ertm=1" in capsys.readouterr().out
+
+
+def test_ertm_off_after_the_argument_went_by_hand(tmp_path, ran, monkeypatch):
+    """The quickfix's argument was taken out by hand: turn off puts back only what turn on replaced."""
+    mark = system.karg_mark(tmp_path, "ertm")
+    mark.parent.mkdir(parents=True)
+    mark.write_text("bluetooth.disable_ertm=0\nbluetooth.disable_ertm=1\n")
+    monkeypatch.setattr(system, "next_kargs", lambda: ["rhgb"])
+    assert system.main(["ertm", "off"], var=tmp_path) == 0
+    assert ran == [["rpm-ostree", "kargs", "--append-if-missing=bluetooth.disable_ertm=1"]]
 
 
 def test_kernel_argument_set_by_hand_stays(tmp_path, ran, monkeypatch):

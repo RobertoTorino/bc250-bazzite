@@ -422,7 +422,7 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
     The status then starts with the weather, before the loads. It shows a symbol, the place's
     name, the temperature and the sky. The symbol is a sun or moon, clouds, fog, rain, snow or thunder. Hover over
     the weather to see the wind and the humidity too. Click the weather to open the forecast for the place at
-    [wttr.in](https://wttr.in/), a page without ads, in Brave Browser. Brave Browser must be installed as a Flatpak.
+    [Yr](https://www.yr.no/en) in Brave Browser. Brave Browser must be installed as a Flatpak.
     Without it, the portal says so. The portal gets the weather again every 30 minutes while it is
     not minimized. **Update the weather now** asks at once. When Open-Meteo cannot be reached, the last weather
     stays, and its tooltip says why. **No weather** removes it, and nothing goes to Open-Meteo anymore. Until you

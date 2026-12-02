@@ -1,3 +1,17 @@
+Changelog: 03-12-2026 00:56:59
+
+Release 33.3.0.
+
+Changelog: 03-12-2026 00:36:35
+
+Added. apps.toml lists BC-250 Quickfix's Bluetooth ERTM On, a tile of its own on System that changes the board, with
+what it changes.
+
+Changelog: 02-12-2026 23:19:29
+
+Fixed. A click on the weather opens the place's forecast at yr.no. The forecast at wttr.in showed only "weather
+data source not available".
+
 Changelog: 02-12-2026 22:27:20
 
 Release 33.2.0. Pins bc250-compute-v2.5.0, bc250-cores-v3.0.3.

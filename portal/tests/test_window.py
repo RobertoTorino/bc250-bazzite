@@ -1573,7 +1573,7 @@ def test_the_weather_shows_once_a_place_is_chosen(qapp, home, settings_dir, tmp_
 
 
 def test_a_click_on_the_weather_opens_its_forecast(window, monkeypatch):
-    """The place's forecast at wttr.in in Brave Browser (owner, 24-11-2026); without Brave the portal says so."""
+    """The place's forecast at yr.no in Brave Browser (owner, 02-12-2026); without Brave the portal says so."""
     from PyQt6.QtCore import QPointF, Qt
     from PyQt6.QtGui import QMouseEvent
     from PyQt6.QtWidgets import QApplication
@@ -1595,8 +1595,9 @@ def test_a_click_on_the_weather_opens_its_forecast(window, monkeypatch):
             QApplication.sendEvent(line, QMouseEvent(kind, QPointF(5, 5), QPointF(5, 5), Qt.MouseButton.LeftButton,
                                                      Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier))
     click()
-    assert started == [["flatpak", "run", "com.brave.Browser", "https://wttr.in/52.3700,4.8900"]] and said == []
-    assert "Click for the forecast at wttr.in in Brave Browser" in line.toolTip()
+    assert started == [["flatpak", "run", "com.brave.Browser", "https://www.yr.no/en/forecast/daily-table/52.3700,4.8900"]]
+    assert said == []
+    assert "Click for the forecast at yr.no in Brave Browser" in line.toolTip()
     installed[0] = 1                                                        # Brave Browser is not installed
     click()
     assert len(started) == 1 and "Brave Browser is required" in said[-1]

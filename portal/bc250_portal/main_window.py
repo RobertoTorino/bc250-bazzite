@@ -15,7 +15,7 @@ app; owner, 02-12-2026). On the right of the symbols
 how many apps are installed (installed / listed), and under it the status, a line each (owner, 12-11-2026): the
 CPU's and the GPU's load and temperature, the date and time (status.py: the loads every 2 s, the clock every
 second) and, with a place chosen, the weather (weather.py, from Open-Meteo every 30 minutes): its symbol, the
-place's name, the temperature and the sky; a click opens its forecast at wttr.in in Brave Browser. ☰ opens the Settings page (owner, 04-11-2026, as the Windows Portable Suite's portal;
+place's name, the temperature and the sky; a click opens its forecast at yr.no in Brave Browser. ☰ opens the Settings page (owner, 04-11-2026, as the Windows Portable Suite's portal;
 the ☰ button on the controller too, B back): the Desktop icons (Yes or No; a click switches), Sound, the theme (a
 click goes to the next one), the wallpaper, the clock (12 or 24 hours, the seconds, the board's time zone, CET or
 UTC), the weather's place and the touchpad's speed, each pill with a short line. Then a category strip (the category of the apps' icons, apps.toml) with the notice of updates beside it, and the tiles of
@@ -1642,7 +1642,7 @@ class MainWindow(QMainWindow):
         if self.weather_error:
             tip += f"\n\n{self.weather_error} Asked again in {weather.INTERVAL_S // 60} minutes."
         self.big.set_weather(name, detail, glyph, now is not None,
-                             tip + "\n\nClick for the forecast at wttr.in in Brave Browser. The Weather pill on the "
+                             tip + "\n\nClick for the forecast at yr.no in Brave Browser. The Weather pill on the "
                              "Settings page updates it or changes the place.")
 
     # ------------------------------------------------------------------------------------------- the touchpad
@@ -2288,7 +2288,7 @@ class MainWindow(QMainWindow):
         self.raiser.bring_to_front(start.app_ids)
 
     def open_weather(self) -> None:
-        """A click on the weather: the place's forecast at wttr.in in Brave Browser, or what is needed for it."""
+        """A click on the weather: the place's forecast at yr.no in Brave Browser, or what is needed for it."""
         if self.place is None:
             return
         try:

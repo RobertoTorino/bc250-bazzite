@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3939 test functions (4494 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+3943 test functions (4498 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -30,7 +30,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/password](#appspassword) | 2 | 22 | 0.6 s |
 | [apps/pcsx2](#appspcsx2) | 14 | 155 | 21.5 s |
 | [apps/ppsspp](#appsppsspp) | 11 | 106 | 4.9 s |
-| [apps/quickfix](#appsquickfix) | 6 | 47 |  |
+| [apps/quickfix](#appsquickfix) | 6 | 51 |  |
 | [apps/quiz](#appsquiz) | 4 | 27 |  |
 | [apps/rpcs3](#appsrpcs3) | 11 | 123 | 6.4 s |
 | [apps/sftp](#appssftp) | 11 | 84 | 0.9 s |
@@ -57,7 +57,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 241 | 29.0 s |
 | [tools](#tools) | 43 | 261 | 11.1 s |
-| **All** | | **3939** | **182 s** |
+| **All** | | **3943** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -1759,7 +1759,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/quickfix
 
-47 tests in 6 files.
+51 tests in 6 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1775,6 +1775,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_state.py` | `test_sensors_with_either_driver` |  |  | Sensors with either driver. |
 | `test_state.py` | `test_mapcount_and_journal` |  |  | Mapcount and journal. |
 | `test_state.py` | `test_kernel_arguments` |  |  | Kernel arguments. |
+| `test_state.py` | `test_bluetooth_ertm` |  |  | Bluetooth ertm. |
 | `test_state.py` | `test_find_tool_where_the_tests_look` |  |  | Find tool where the tests look. |
 | `test_state.py` | `test_board_tests_installer` |  |  | Board tests installer. |
 | `test_system.py` | `test_fix_metrics_changes_only_its_two_lines` |  |  | Fix metrics changes only its two lines. |
@@ -1786,6 +1787,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_system.py` | `test_journal_on_and_off_only_its_own` |  |  | Journal on and off only its own. |
 | `test_system.py` | `test_the_command_and_its_answer` |  |  | The command and its answer. |
 | `test_system.py` | `test_kernel_argument_on_and_off_only_its_own` |  |  | Kernel argument on and off only its own. |
+| `test_system.py` | `test_ertm_takes_the_place_of_bazzites_value` |  |  | Bazzite's hardware setup adds bluetooth.disable_ertm=1 (owner, 03-12-2026: sending a file over Bluetooth then fails). |
+| `test_system.py` | `test_ertm_off_after_the_argument_went_by_hand` |  |  | The quickfix's argument was taken out by hand: turn off puts back only what turn on replaced. |
 | `test_system.py` | `test_kernel_argument_set_by_hand_stays` |  |  | Kernel argument set by hand stays. |
 | `test_system.py` | `test_kernel_argument_failures` |  |  | Kernel argument failures. |
 | `test_system.py` | `test_next_kargs_reads_rpm_ostree` |  |  | Next kargs reads rpm ostree. |
@@ -1807,6 +1810,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_windows.py` | `test_iommu_off_from_the_next_boot` |  |  | Iommu off from the next boot. |
 | `test_windows.py` | `test_iommu_off_in_the_bios_needs_nothing` |  |  | Iommu off in the bios needs nothing. |
 | `test_windows.py` | `test_cpu_mitigations_set_by_hand_stay` |  |  | Cpu mitigations set by hand stay. |
+| `test_windows.py` | `test_bluetooth_ertm_on_in_place_of_bazzites` |  |  | Bluetooth ertm on in place of bazzites. |
 | `test_windows.py` | `test_a_canceled_password_says_so` |  |  | A canceled password says so. |
 | `test_windows.py` | `test_every_window_says_what_it_does` |  |  | Every window says what it does. |
 | `test_windows.py` | `test_the_system_part_runs_from_the_app` |  |  | The system part runs from the app. |
@@ -3982,7 +3986,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_shortcuts.py` | `test_youtube_needs_brave_browsers_flatpak` |  |  | Youtube needs brave browsers flatpak. |
 | `test_shortcuts.py` | `test_discord_opens_in_brave` |  |  | Discord (owner, 25-11-2026): its web app in a maximized window of Brave Browser, and a message while it is missing. |
 | `test_shortcuts.py` | `test_twitch_opens_in_brave` |  |  | Twitch (owner, 25-11-2026): in a maximized window of Brave Browser, and a message while it is missing. |
-| `test_shortcuts.py` | `test_the_weather_opens_its_forecast_in_brave` |  |  | A click on the weather (owner, 24-11-2026): the place's forecast at wttr.in, a page without ads, by its coordinates, in a window of Brave Browser. |
+| `test_shortcuts.py` | `test_the_weather_opens_its_forecast_in_brave` |  |  | A click on the weather (owner, 02-12-2026): the place's forecast at yr.no, by its coordinates, in a window of Brave Browser. |
 | `test_shortcuts.py` | `test_github_opens_in_the_desktops_own_browser` |  |  | github.com with xdg-open; the browser's window is the one KWin brings to the front, when it can be asked. |
 | `test_shortcuts.py` | `test_the_settings_of_the_desktop_that_is_there` | 4 |  | KDE Plasma's System Settings, else the module alone, else GNOME's Settings (not only the owner's desktop). |
 | `test_shortcuts.py` | `test_the_screenshot_app_is_the_desktops` |  |  | Spectacle on KDE Plasma, else GNOME's Screenshot (owner, 02-12-2026); neither says what is looked for. |
@@ -4109,7 +4113,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_the_clock_pill_sets_the_hours_the_seconds_and_the_zone` |  | 0.2 s | The clock pill sets the hours the seconds and the zone. |
 | `test_window.py` | `test_the_status_is_one_line` |  |  | One line (owner, 02-12-2026): the weather first with a place chosen (its symbol, the place, the temperature and the sky), then the loads and the date and time; without a place it starts with the loads. |
 | `test_window.py` | `test_the_weather_shows_once_a_place_is_chosen` |  |  | No place: no weather, nothing asked. |
-| `test_window.py` | `test_a_click_on_the_weather_opens_its_forecast` |  |  | The place's forecast at wttr.in in Brave Browser (owner, 24-11-2026); without Brave the portal says so. |
+| `test_window.py` | `test_a_click_on_the_weather_opens_its_forecast` |  |  | The place's forecast at yr.no in Brave Browser (owner, 02-12-2026); without Brave the portal says so. |
 | `test_window.py` | `test_a_long_place_name_ends_in_an_ellipsis_on_its_pill` |  | 0.3 s | A long place name ends in an ellipsis on its pill. |
 | `test_window.py` | `test_the_touchpad_moves_the_pointer_only_while_the_portal_has_the_focus` |  | 0.2 s | The touchpad moves the pointer only while the portal has the focus. |
 | `test_window.py` | `test_the_touchpad_pill_steps_through_the_speeds` |  | 0.2 s | The Touchpad pill (owner, 05-11-2026): a click for the next speed, at once and kept, round to the slowest. |
