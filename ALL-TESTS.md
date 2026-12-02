@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3937 test functions (4492 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+3939 test functions (4494 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -45,8 +45,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [core](#core) | 35 | 284 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 50 | 3.3 s |
 | [dev/demo](#devdemo) | 3 | 32 | 0.4 s |
-| [dev/deps](#devdeps) | 6 | 107 | 7.4 s |
-| [dev/flight](#devflight) | 3 | 21 |  |
+| [dev/deps](#devdeps) | 6 | 108 | 7.4 s |
+| [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
 | [dev/itests](#devitests) | 1 | 15 | 0.4 s |
 | [dev/marketing](#devmarketing) | 2 | 31 |  |
@@ -57,7 +57,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 241 | 29.0 s |
 | [tools](#tools) | 43 | 261 | 11.1 s |
-| **All** | | **3937** | **182 s** |
+| **All** | | **3939** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3329,7 +3329,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/deps
 
-107 tests in 6 files, 7.4 s in a local run.
+108 tests in 6 files, 7.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3404,6 +3404,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_system.py` | `test_mprime_is_checked_against_mersenne_orgs_page_and_updated_by_board_tests_installer` |  |  | Prime95's mprime, when Quickfix installed it: the release in ~/mprime/.release against the one the download page lists; Update runs Board Test's installer, which installs that release (owner, 20-11-2026). |
 | `test_system.py` | `test_xdm_is_checked_against_githubs_latest_release_and_updated_from_its_archive` |  |  | Xtreme Download Manager, unpacked into ~/.local/opt/xdm-app: the version its launcher was built as against GitHub's latest release; Update takes the release's Linux x64 archive with the SHA-256 GitHub lists. |
 | `test_system.py` | `test_xdms_update_puts_the_checked_archive_in_the_folders_place` |  |  | xdm_update.sh, run as Update runs it: the archive is checked against its SHA-256 and replaces the folder; a wrong SHA-256 changes nothing. |
+| `test_system.py` | `test_the_flight_recorder_card_says_when_the_installed_copy_is_another` |  |  | The service's copies against this checkout's recorder.py and core's sensors.py; owner, 02-12-2026: another suite's checkout had installed its recorder on this board, and only the recorder's own window said so. |
 | `test_upstreams.py` | `test_the_catalog_is_in_sync_with_the_apps` |  | 0.1 s | The apps' names and launchers are the portal's: dev/deps/run.sh --sync-upstreams fixes this. |
 | `test_upstreams.py` | `test_every_emulator_app_is_listed` |  |  | Every app with an emulator.py has its card, with its pins read from that file (owner, 28-11-2026). |
 | `test_upstreams.py` | `test_a_new_pin_makes_the_catalog_stale` |  |  | A new pin makes the catalog stale. |
@@ -3443,7 +3444,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/flight
 
-21 tests in 3 files.
+22 tests in 3 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3465,6 +3466,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_recorder.py` | `test_the_busiest_program_is_the_one_that_used_most_cpu_since_the_last_look` |  |  | The busiest program is the one that used most cpu since the last look. |
 | `test_recorder.py` | `test_a_new_day_gets_its_heading_and_the_oldest_days_go` |  |  | A new day gets its heading and the oldest days go. |
 | `test_recorder.py` | `test_the_helper_installs_switches_and_removes` |  |  | The helper installs switches and removes. |
+| `test_recorder.py` | `test_the_helpers_update_keeps_start_and_boot` |  |  | The helpers update keeps start and boot. |
 | `test_recorder.py` | `test_the_helpers_simple_actions` |  |  | The helpers simple actions. |
 | `test_recorder.py` | `test_the_helper_says_why_it_failed` |  |  | The helper says why it failed. |
 | `test_recorder.py` | `test_the_recorder_and_the_helper_need_only_the_standard_library` |  |  | The recorder and the helper need only the standard library. |

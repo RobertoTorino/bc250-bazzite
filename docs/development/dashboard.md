@@ -363,6 +363,7 @@ On top, it shows whether a Bazzite update waits for you. It also shows every upd
 - the development venv
 - Prime95's mprime, when it is in `~/mprime`
 - Xtreme Download Manager, when it is in `~/.local/opt/xdm-app`
+- Nexus Flight Recorder's service, when it is installed
 
 It runs from the checkout, like every development app. Its catalog of the suite is
 `dev/deps/nexus_deps/catalogs/bc250-bazzite.toml`. The catalog lists the programs that the portal, the apps and
@@ -408,11 +409,16 @@ installed → new.
 | Python venv (.venv-linux) | `pip list --outdated` and a dry run of `requirements-dev.txt` | `pip install --upgrade` of the outdated packages within `requirements-dev.txt` |
 | Prime95 (mprime), when it is in `~/mprime` | mersenne.org's download page, against `~/mprime/.release` | Board Test's `install-requirements.sh --mprime` |
 | Xtreme Download Manager, when it is in `~/.local/opt/xdm-app` | GitHub's latest release of `subhra74/xdm`, against the version in `lib/app/xdm-app.cfg` | `xdm_update.sh`: the release's Linux x64 archive, checked against GitHub's SHA-256, in place of the folder |
+| Nexus Flight Recorder, when its service is installed | the copies in `/usr/local/lib/nexus-flight-recorder`, against this checkout's `recorder.py` and core's `sensors.py` | `pkexec` with the recorder's `helper.py update`. A running recorder restarts. Start and At boot stay as they were. |
 
 Xtreme Download Manager (XDM) is no package. Its Linux release is one folder. Unpack the whole folder into
 `~/.local/opt/xdm-app` and link `~/.local/bin/xdm-app` to its `bin/xdm-app`. The card shows up when that folder is
 there. Quit XDM before **Update**, from its tray icon too. Update stops while XDM runs. XDM keeps its settings in
 `~/.local/share/xdm-app`, which Update leaves alone.
+
+The Flight Recorder's service runs copies of its files. A new commit in the checkout leaves the copies behind. Both
+Bazzite suites install their recorder as the same service. So the other suite's checkout can install its recorder on
+this board. The card then lists the files that differ. Its note also goes in the hourly notification.
 
 **Update** on a card asks first with its command. Then it runs the command in a window with its output. **Fix**
 runs every card's command, with the packages' and tools' fixes. A source whose tool is missing has no card. A card
@@ -592,7 +598,14 @@ last, lowest and highest between 5 minutes before and 5 minutes after that time.
 minutes, and says when the board restarted in them.
 
 The recorder reads the board's own sensors and files in `/proc`. It writes nowhere but its folder. It uses about
-2 percent of one thread. `dev/flight/install.sh --uninstall` removes the menu entry and says how to remove the
+2 percent of one thread.
+
+The service runs copies of `recorder.py` and core's `sensors.py`. When the copies are not this checkout's, the
+window says so. Nexus Dependencies says so too, in its hourly notification. Its **Nexus Flight Recorder** card
+installs this checkout's copies. Both Bazzite suites use the same service and folder. Start the recorder from the
+suite of the board it runs on.
+
+`dev/flight/install.sh --uninstall` removes the menu entry and says how to remove the
 service.
 
 ## Garbage Remover

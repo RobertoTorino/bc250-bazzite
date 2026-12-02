@@ -269,7 +269,8 @@ image takes effect after a restart. The venv is pip's and the Rust toolchain is 
 for you.
 
 [Nexus Dependencies](dashboard.md#deps) shows every source with a newer version at once: Bazzite's image, the Flatpaks,
-Homebrew's packages, the Rust toolchain, the packages of `.venv-linux` and Prime95's mprime in `~/mprime`.
+Homebrew's packages, the Rust toolchain, the packages of `.venv-linux` and Prime95's mprime in `~/mprime`. It also
+shows when Nexus Flight Recorder's installed service is not this checkout's.
 **Update** on a card installs that source's updates after it shows the command and asks. Its hourly notification
 says when something is newer.
 
