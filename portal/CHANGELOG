@@ -1,3 +1,7 @@
+Changelog: 02-12-2026 22:27:20
+
+Release 33.2.0. Pins bc250-compute-v2.5.0, bc250-cores-v3.0.3.
+
 Changelog: 02-12-2026 19:13:00
 
 Added. BC-250 PlayStation Quiz is in the portal's list (portal/apps.toml), in Gaming, after Bazzite DatStation.

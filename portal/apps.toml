@@ -89,8 +89,8 @@ launch = [["Open", "~/.local/bin/bc250-upscaler"]]
 [apps.compute]
 name = "BC-250 CU Unlock"
 summary = "Tell bad CUs apart from an unstable CU unlock, and apply a tested unlock."
-tag = "bc250-compute-v2.4.2"
-sha256 = "10e48f98f3bae38a6e80130cbeb8bb908efa573a7547cd1eeaeb6bedb4196ccb"
+tag = "bc250-compute-v2.5.0"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -114,8 +114,8 @@ launch = [["Open", "~/.local/bin/bc250-bisect-gui"]]
 [apps.cores]
 name = "BC-250 Core Unlock"
 summary = "Tell bad CPU cores apart from an unstable core unlock, before you persist the 8C/16T unlock."
-tag = "bc250-cores-v3.0.2"
-sha256 = "b3dff3744dfc0450f1d8844dcc42c83f9a5274d424632b1a76a4df503184e25d"
+tag = "bc250-cores-v3.0.3"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
