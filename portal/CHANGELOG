@@ -1,3 +1,7 @@
+Changelog: 02-12-2026 18:44:45
+
+Release 33.1.0. Pins bc250-check-v5.3.0, bc250-quickfix-v1.18.0, bc250-upscaler-v6.3.0, bc250-overlay-v5.3.0, bc250-bios-v4.16.0, bc250-ace-v4.16.0, bc250-mesh-v4.17.0, bc250-vram-v6.3.0, bc250-fan-v4.16.0, bc250-cec-v4.16.0, bc250-sftp-v5.3.0, bc250-turing-v2.16.0, bc250-webcam-v2.16.0, bc250-controller-v2.16.0, bc250-rpcs3-v9.3.0, bc250-consoles-v5.16.0, bc250-clb-v4.16.0, bc250-shadps4-v9.3.0, bc250-datstation-v6.16.0, bc250-ppsspp-v7.3.0, bc250-pcsx2-v9.3.0, bc250-vita3k-v7.3.0, bc250-xenia-v7.3.0, bc250-ssd-v4.3.0, bc250-btpair-v2.16.0, bc250-password-v1.15.0, bc250-kytyps5-v0.10.0.
+
 Changelog: 02-12-2026 16:51:12
 
 Release 33.0.1.
