@@ -89,8 +89,8 @@ launch = [["Open", "~/.local/bin/bc250-upscaler"]]
 [apps.compute]
 name = "BC-250 CU Unlock"
 summary = "Tell bad CUs apart from an unstable CU unlock, and apply a tested unlock."
-tag = "bc250-compute-v2.5.0"
-sha256 = "4f584100fb4c6f3af453f27ce826036b75270b4c6b89e1a96a0e4d794513314b"
+tag = "bc250-compute-v2.6.0"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -114,8 +114,8 @@ launch = [["Open", "~/.local/bin/bc250-bisect-gui"]]
 [apps.cores]
 name = "BC-250 Core Unlock"
 summary = "Tell bad CPU cores apart from an unstable core unlock, before you persist the 8C/16T unlock."
-tag = "bc250-cores-v3.0.3"
-sha256 = "c94a5a788b87c2eef61a26cd6e18d27341b84d40ae54e97ea34d1160757f8599"
+tag = "bc250-cores-v3.0.4"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -514,8 +514,8 @@ launch = [["Open", "~/.local/bin/bc250-bluetooth-pairing"]]
 [apps.quickfix]
 name = "BC-250 Quickfix"
 summary = "Small quickfixes for one job each. They cover Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU and the CPU mitigations. Always installed."
-tag = "bc250-quickfix-v1.18.0"
-sha256 = "f5a449b8ca08e6e034c1172c93072466ce945eb72fd8f9176c29d02fd25bfa31"
+tag = "bc250-quickfix-v1.19.0"
+sha256 = ""
 required = true
 changes_board = false
 category = "system"
