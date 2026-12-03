@@ -1,3 +1,7 @@
+Changelog: 03-12-2026 15:32:57
+
+Breaking. The Nexus Demo Recorder tile is gone: the app is dropped (owner, 3 December 2026).
+
 Changelog: 28-11-2026 12:09:08
 
 Added. A tile for Nexus Text Check for BC-250, which the dashboard finds by itself, and its line in the About text.

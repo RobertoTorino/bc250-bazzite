@@ -48,7 +48,6 @@ in a window of its own, which keeps running when the dashboard closes.
 | Tile | What it opens |
 |---|---|
 | **Nexus Release Tool** | The release front end for a release's versions, CHANGELOG entries, pins and portal bump, and the board checks ([Releases](releases.md)). |
-| **Nexus Demo Recorder** | A portal installation recorded with OBS ([below](#demo-recorder)). |
 | **Nexus Dependencies for BC-250** | The suite's Python packages and tools on this machine, what is missing or outdated, and Fix for it ([below](#deps)). |
 | **Nexus Flight Recorder** | What the board does, one line per second, kept for after a fault ([below](#flight-recorder)). |
 | **Nexus Garbage Remover** | The garbage on this machine, with its size, and Delete for it ([below](#garbage-remover)). |
@@ -149,46 +148,6 @@ copied to every app of the category, the portal's tiles and the wiki, as `icons/
 The dialog shows the current icons of the chosen category. **Convert and copy to the apps** runs
 `tools/sync_icons.py`, and its output shows in the dialog. The icons and their copies change in the checkout, for
 you to review and commit.
-
-## Demo Recorder
-
-The **Nexus Demo Recorder** (`dev/demo/`) records a demo of a portal installation with OBS. It uses a portal release
-extracted in Downloads, which it finds by itself. **Find in Downloads** looks again, and **Choose folder…** takes
-another folder. Without a release, it uses the suite in this checkout. Then the checkout's `portal/install.sh`
-installs the released apps from the checkout's source. `dev/demo/run.sh` and `dev/demo/install.sh` start and
-install the recorder on their own.
-
-Before you record, have these ready:
-
-- **The checkout's venv** with `requirements-dev.txt` installed. It brings the OBS WebSocket client (`obsws-python`)
-  and the desktop portal's client (`dbus-fast`).
-- **OBS Studio 30 or newer**, running. It has WebSocket 5.3 built in. The recorder sets the folder for the
-  recordings through it. On Bazzite, that is the flatpak `com.obsproject.Studio`, or the `obs` command on the PATH.
-  **Open OBS** starts it.
-- **In OBS, a scene with a screen-capture source** whose preview shows your desktop. On Wayland, the source is
-  Screen Capture through PipeWire.
-- **OBS's WebSocket server on.** In OBS, choose Tools, WebSocket Server Settings. Check **Enable WebSocket server**
-  and set a password. Note the port and the password for step 1.
-  The port is 4455 unless you changed it.
-- **A portal release**, extracted in Downloads, or the suite in this checkout. **Open the releases page** goes to
-  the releases.
-- **A clean system for a fresh install.** The portal must not be installed, and neither must the app you want to
-  show. The recorder checks both. It keeps **Start recording and install portal** off until they are gone.
-- **A terminal emulator** for the installer and its password prompts. Konsole, GNOME Terminal, Ptyxis, Xfce
-  Terminal, foot, Alacritty, kitty and xterm work, and so does the one `$TERMINAL` names.
-- **A desktop whose portal offers global shortcuts**, for the stop shortcut. KDE Plasma offers them, as on Bazzite.
-
-1. **OBS setup:** OBS needs a scene with a screen-capture source and its WebSocket server turned on. On Wayland, the
-   source is Screen Capture through PipeWire. The server is under Tools, WebSocket Server Settings. **Setup
-   instructions** has the steps. Enter the port and the password, and choose **Test connection**. The recordings go
-   to `~/Videos/demos`.
-2. **Portal release and app:** Choose the release and, if you like, an app to show. The demo is a fresh install. So
-   the portal and that app must not be installed yet.
-3. **Record:** **Start recording and install portal** starts the OBS recording. It also opens the portal's
-   installer in a terminal, for its output and its password prompts. The window hides. Once the installer is done,
-   the portal opens. Show BC-250 Board Test, then install the chosen app and open it. The global shortcut the window
-   named stops the recording and brings the window back. That shortcut is Ctrl+Alt+F12 by default. **Recent
-   recordings…** lists the videos and plays one.
 
 ## Installer tests
 

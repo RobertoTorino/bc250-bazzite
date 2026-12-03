@@ -105,7 +105,6 @@ The tools for working on the suite are not in the portal. They run from a checko
 - Nexus Garbage Remover
 - Nexus Installer Tests
 - Nexus Marketing for BC-250
-- Nexus Demo Recorder
 - Nexus Sound Lab
 - Nexus TTS
 - Nexus Text Check for BC-250

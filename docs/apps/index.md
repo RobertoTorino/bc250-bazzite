@@ -89,7 +89,7 @@ never acts in it. The same apps as above leave the controller to what they do.
 
 The tools for working on the suite run from a checkout of the repository and are not in the portal:
 [Nexus Dashboard for BC-250](../development/dashboard.md) opens them all (Nexus Release Tool, Nexus Dependencies for BC-250,
-Nexus Garbage Remover, Nexus Installer Tests, Nexus Demo Recorder, Nexus Sound Lab, Nexus TTS, Nexus Remix Studio, the video tours and the icons).
+Nexus Garbage Remover, Nexus Installer Tests, Nexus Sound Lab, Nexus TTS, Nexus Remix Studio, the video tours and the icons).
 
 Apps that **change the board** (unlocks, the GPU governor, GPU overclocking, the ACPI override, the VRAM split,
 a patched GPU driver) change how the BC-250 runs. They are software-only and can be undone; the portal asks before it installs or opens them. Read an

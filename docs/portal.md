@@ -212,7 +212,6 @@ checkout and have no release. [Nexus Dashboard for BC-250](development/dashboard
 - Nexus Dependencies for BC-250, for the suite's packages and tools on this machine
 - Nexus Garbage Remover, for crash dumps, the Trash and caches
 - Nexus Installer Tests, which runs the installer tests one at a time
-- Nexus Demo Recorder
 - Nexus Sound Lab, for short sound effects for the windows
 - Nexus TTS, which speaks a text aloud
 - Nexus Remix Studio, which mixes a voice with a synthesized background
