@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3944 test functions (4499 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+3946 test functions (4501 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -31,7 +31,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/pcsx2](#appspcsx2) | 14 | 155 | 21.5 s |
 | [apps/ppsspp](#appsppsspp) | 11 | 106 | 4.9 s |
 | [apps/quickfix](#appsquickfix) | 6 | 51 |  |
-| [apps/quiz](#appsquiz) | 4 | 27 |  |
+| [apps/quiz](#appsquiz) | 4 | 28 |  |
 | [apps/rpcs3](#appsrpcs3) | 11 | 123 | 6.4 s |
 | [apps/sftp](#appssftp) | 11 | 84 | 0.9 s |
 | [apps/shadps4](#appsshadps4) | 18 | 168 | 8.0 s |
@@ -55,9 +55,9 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/studio](#devstudio) | 6 | 65 |  |
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
-| [portal](#portal) | 18 | 241 | 29.0 s |
+| [portal](#portal) | 18 | 242 | 29.0 s |
 | [tools](#tools) | 43 | 261 | 11.1 s |
-| **All** | | **3944** | **182 s** |
+| **All** | | **3946** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -1818,13 +1818,14 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/quiz
 
-27 tests in 4 files.
+28 tests in 4 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
 | `test_main_window.py` | `test_it_opens_on_the_quiz_and_the_scores_return_to_it` |  |  | It opens on the quiz and the scores return to it. |
 | `test_main_window.py` | `test_escape_in_a_round_returns_to_the_categories` |  |  | Escape in a round returns to the categories. |
 | `test_main_window.py` | `test_the_headline_and_the_four_tiles` |  |  | No icon, no name and no Steam state at the top (owner, 02-12-2026): the headline, then the four tiles. |
+| `test_main_window.py` | `test_the_beta_banner_and_the_tiles_symbols` |  |  | An orange beta banner over the headline, and the four symbols drawn alike, as high as the tiles' names (owner, 03-12-2026). |
 | `test_main_window.py` | `test_the_quick_quiz_tile_starts_a_round_from_the_scores` |  |  | The quick quiz tile starts a round from the scores. |
 | `test_main_window.py` | `test_one_quiz_at_a_time` |  |  | The Quick Quiz tile is off from a round's start to its results, and on again on the categories and the scores (owner, 02-12-2026). |
 | `test_main_window.py` | `test_the_menu_tile_and_adding_to_steam` |  |  | The menu tile and adding to steam. |
@@ -3875,7 +3876,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## portal
 
-241 tests in 18 files, 29.0 s in a local run.
+242 tests in 18 files, 29.0 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4117,6 +4118,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_a_click_on_the_weather_opens_its_forecast` |  |  | The place's forecast at yr.no in Brave Browser (owner, 02-12-2026); without Brave the portal says so. |
 | `test_window.py` | `test_a_long_place_name_ends_in_an_ellipsis_on_its_pill` |  | 0.3 s | A long place name ends in an ellipsis on its pill. |
 | `test_window.py` | `test_the_touchpad_moves_the_pointer_only_while_the_portal_has_the_focus` |  | 0.2 s | The touchpad moves the pointer only while the portal has the focus. |
+| `test_window.py` | `test_r3_shows_the_keyboard_while_a_terminal_of_the_portal_runs` |  |  | The installer's terminal asks for the password and has the focus (owner, 03-12-2026): R3 still toggles the keyboard there, and only R3. |
 | `test_window.py` | `test_the_touchpad_pill_steps_through_the_speeds` |  | 0.2 s | The Touchpad pill (owner, 05-11-2026): a click for the next speed, at once and kept, round to the slowest. |
 | `test_window.py` | `test_minimize_hides_the_portal_in_the_tray` |  |  | The minimize symbol (owner, 25-11-2026): the portal hides and its icon shows in the system tray; a click on that icon, or a second launch, brings the portal back as it was, and the tray icon goes. |
 | `test_window.py` | `test_an_unexpected_error_while_preparing_frees_the_window` |  |  | An unexpected error while preparing frees the window. |

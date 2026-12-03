@@ -1631,6 +1631,29 @@ def test_the_touchpad_moves_the_pointer_only_while_the_portal_has_the_focus(qapp
     assert mouse.closed
 
 
+def test_r3_shows_the_keyboard_while_a_terminal_of_the_portal_runs(window, tmp_path, monkeypatch):
+    """The installer's terminal asks for the password and has the focus (owner, 03-12-2026): R3 still toggles the
+    keyboard there, and only R3. Without such a terminal a game has the focus, and R3 stays the game's."""
+    toggled, acted = [], []
+    monkeypatch.setattr(window, "toggle_keyboard", lambda: toggled.append(True))
+    monkeypatch.setattr(window, "act", acted.append)
+    monkeypatch.setattr(mw.QApplication, "activeWindow", staticmethod(lambda: None))
+    window._gamepad_action("keyboard")
+    assert toggled == []                                                # a game's R3
+    window.pending = mw.Pending(window.entries[0], "install", tmp_path / "app.exit", "v1")
+    window._gamepad_action("keyboard")
+    window._gamepad_action("update")
+    assert toggled == [True] and acted == []                            # Y stays ignored
+    window.pending = None
+    window.portal_stage = "download"
+    window._gamepad_action("keyboard")
+    assert toggled == [True]                                            # no terminal yet
+    window.portal_stage = "install"
+    window._gamepad_action("keyboard")
+    assert toggled == [True, True]
+    window.portal_stage = ""
+
+
 def test_the_touchpad_pill_steps_through_the_speeds(window):
     """The Touchpad pill (owner, 05-11-2026): a click for the next speed, at once and kept, round to the slowest."""
     assert window.touch_speed() == 100 and window.gamepad.touch_speed == mw.TOUCH_SPEED

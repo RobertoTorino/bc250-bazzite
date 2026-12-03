@@ -158,11 +158,13 @@ controller. You need it for a file name when you choose a wallpaper, for example
 after touch or pen input, which a controller is not. So while it shows, the portal sets it to show for any input. R3
 again hides it and sets your own choice back. Closing the portal does so too. When the desktop has no virtual
 keyboard chosen, R3 says where to choose it. That is System Settings, Keyboard, Virtual Keyboard, Plasma Keyboard.
+R3 also works while an app installs, an app is removed or the portal updates in a terminal.
+Type the password there with the keyboard.
 
 The portal reads the controller with [pygame-ce](https://pypi.org/project/pygame-ce/), which the portal's installer
 adds to the suite's venv. It takes any controller that SDL knows, such as XBOX, PlayStation and most others. The
-portal listens to the controller only while its own window has the focus, so a game's input never moves it. Without
-a controller, the keyboard and the mouse work as always.
+portal listens to the controller only while its own window has the focus, so a game's input never moves it. R3 in
+the portal's terminals is the only exception. Without a controller, the keyboard and the mouse work as always.
 
 **The touchpad as the mouse.** On a DualShock 4, a DualSense or a DualSense Edge, the touchpad moves the mouse
 pointer. Steam does the same for the Steam Controller. Slide a finger to move the pointer, and press the pad to

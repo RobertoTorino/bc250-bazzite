@@ -857,6 +857,10 @@ class MainWindow(QMainWindow):
     def downloading(self) -> bool:
         return self._job is not None or self.portal_stage == "download"
 
+    def terminal_open(self) -> bool:
+        """An install, uninstall or portal update runs in a terminal the portal opened."""
+        return self.pending is not None or self.portal_stage == "install"
+
     def refresh(self) -> None:
         marked: list[tuple[AppEntry, str]] = []
         for entry in self.entries:
@@ -1997,8 +2001,11 @@ class MainWindow(QMainWindow):
     def _gamepad_action(self, action: str) -> None:
         """What the controller does reaches the portal as the keys it would press: in a menu or a dialog the keys
         Qt knows, in the view its own moves. Only while the portal's window has the focus, and B only once it has
-        had it for a moment (BACK_GRACE_S)."""
+        had it for a moment (BACK_GRACE_S). R3 also while a terminal the portal opened still runs: its installer
+        may ask for the password there (owner, 03-12-2026)."""
         if QApplication.activeWindow() is None:
+            if action == "keyboard" and self.terminal_open():
+                self.toggle_keyboard()
             return
         if action == "back" and time.monotonic() - self.active_since < BACK_GRACE_S:
             return
