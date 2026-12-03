@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The setup screen: a tab row, the items of the open form on the left (prompt and [value]), help on the right and
-a key legend at the bottom, in the blue and gray of a classic BIOS setup screen. Read-only: Enter opens a submenu,
-Esc goes back, Left/Right switch tabs; nothing can be changed."""
+"""The setup screen: the app's own row (About, BIOS and the actions), the BIOS's tab row, the items of the open form
+on the left (prompt and [value]), help on the right and a key legend at the bottom, in the blue and gray of a classic
+BIOS setup screen. Read-only: Enter opens a submenu, Esc goes back, Left/Right switch tabs; nothing can be changed."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from html import escape
 
 from PyQt6.QtCore import QModelIndex, QRect, QSize, Qt, pyqtSignal
-from PyQt6.QtGui import QBrush, QColor, QKeyEvent, QResizeEvent
+from PyQt6.QtGui import QBrush, QColor, QFocusEvent, QKeyEvent, QResizeEvent
 from PyQt6.QtWidgets import (QAbstractItemView, QFrame, QHBoxLayout, QHeaderView, QLabel, QStyledItemDelegate,
                              QStyleOptionViewItem, QTabBar, QTextBrowser, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
                              QWidget)
@@ -26,6 +26,15 @@ UNLINKED, UNLINKED_FORM = "Not linked", 0x10000      # the extra tab; the id is 
 # Text items the BIOS fills in while it runs; the app shows the BIOS's own version data there.
 DMI_TEXTS = {"BIOS Vendor": "vendor", "Project Version": "version", "Build Date and Time": "date"}
 TITLE = 48                      # characters of a menu's title where it names a link
+# The app's own row: two pages, three actions and a switch.
+ABOUT, BIOS, BOARD, OPEN, READ, HIDDEN_ITEMS = range(6)
+MENU = ("About", "BIOS", "This board", "Open dump", "Read BIOS chip", "Show hidden items")
+MENU_TIPS = ("The app and its version", "The BIOS that is shown, and whether it is stock or modded",
+             "Show the settings of the running board", "Open a BIOS image file made earlier",
+             "Read the BIOS flash chip with flashrom (read-only)",
+             "Also list the menus and settings the BIOS does not show (H)")
+PLAIN = f"QTabBar::tab:selected {{ background: {BAR}; color: {WHITE}; }}"       # a row with no tab open
+Line = tuple[str, str | None]   # a line of an app page: a name and its value, or a text over both columns (None)
 
 
 def short(title: str, most: int = TITLE) -> str:
@@ -68,6 +77,44 @@ class _Wrapped(QStyledItemDelegate):
         return QSize(size.width(), size.height() + (lines - 1) * metrics.lineSpacing())
 
 
+class _Bar(QTabBar):
+    """A tab row without Qt's scroll buttons: a tab that does not fit is cut off at the edge, and the open one is
+    scrolled into view. Enter or Space on a tab is a click on it."""
+
+    activated = pyqtSignal(int)
+    focus_changed = pyqtSignal(bool)
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setExpanding(False)
+        self.setDrawBase(False)
+        self.setUsesScrollButtons(False)
+        self.tabBarClicked.connect(self._clicked)
+
+    def _clicked(self, index: int) -> None:
+        if index >= 0 and self.isTabEnabled(index):
+            self.activated.emit(index)
+
+    def minimumSizeHint(self) -> QSize:
+        hint = super().minimumSizeHint()               # without scroll buttons: as wide as all tabs together
+        hint.setWidth(0)
+        return hint
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
+            self._clicked(self.currentIndex())
+        else:
+            super().keyPressEvent(event)
+
+    def focusInEvent(self, event: QFocusEvent) -> None:
+        super().focusInEvent(event)
+        self.focus_changed.emit(True)
+
+    def focusOutEvent(self, event: QFocusEvent) -> None:
+        super().focusOutEvent(event)
+        self.focus_changed.emit(False)
+
+
 class _Items(QTreeWidget):
     back = pyqtSignal()
     tab_step = pyqtSignal(int)
@@ -91,9 +138,13 @@ class _Items(QTreeWidget):
 
 
 class BiosScreen(QFrame):
-    """Shows a Bios. set_bios() loads one; the show-hidden switch decides whether hidden items are listed."""
+    """Shows a Bios. set_bios() loads one; the show-hidden switch decides whether hidden items are listed. The
+    app's own row opens the About and BIOS pages (set_pages() gives their lines) and asks for the actions."""
 
     show_hidden_changed = pyqtSignal(bool)
+    board_requested = pyqtSignal()
+    open_requested = pyqtSignal()
+    read_requested = pyqtSignal()
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
@@ -103,6 +154,7 @@ class BiosScreen(QFrame):
             f"QTabBar {{ background: {BAR}; font-family: {MONO}; font-size: 11pt; }}"
             f"QTabBar::tab {{ background: {BAR}; color: {WHITE}; padding: 4px 12px; border: none; }}"
             f"QTabBar::tab:selected {{ background: {SCREEN}; color: {PROMPT}; }}"
+            f"QTabBar::tab:disabled {{ color: {LOCKED}; }}"
             f"QTreeWidget {{ background: {SCREEN}; border: none; font-family: {MONO}; font-size: 10.5pt;"
             f"  color: {PROMPT}; outline: none; }}"
             f"QTreeWidget::item {{ padding: 1px 0; }}"
@@ -115,11 +167,18 @@ class BiosScreen(QFrame):
         self._pages: list[Page] = []
         self._stack: list[tuple[FormSet, Form]] = []
         self._show_hidden = False
+        self._page: int | None = None                  # the app page that is open: ABOUT, BIOS or None
+        self._lines: dict[int, list[Line]] = {ABOUT: [], BIOS: []}
 
-        self.tabs = QTabBar()
-        self.tabs.setExpanding(False)
-        self.tabs.setDrawBase(False)
+        self.menu = _Bar()
+        for index, tip in enumerate(MENU_TIPS):
+            self.menu.addTab(MENU[index])
+            self.menu.setTabToolTip(index, tip)
+        self.menu.activated.connect(self._menu)
+        self.menu.focus_changed.connect(lambda _on: self._mark())
+        self.tabs = _Bar()
         self.tabs.currentChanged.connect(self._open_tab)
+        self.tabs.activated.connect(self._tab_clicked)
         self.crumbs = QLabel()
         self.crumbs.setObjectName("crumbs")
         self.items = _Items()
@@ -151,10 +210,12 @@ class BiosScreen(QFrame):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
+        lay.addWidget(self.menu)
         lay.addWidget(self.tabs)
         lay.addWidget(self.crumbs)
         lay.addLayout(body, 1)
         lay.addWidget(self.legend)
+        self._mark()
 
     # --- Loading ----------------------------------------------------------------------------------------------
 
@@ -171,11 +232,75 @@ class BiosScreen(QFrame):
         if show != self._show_hidden:
             self._show_hidden = show
             self._rebuild_tabs()
+            self._mark()
             self.show_hidden_changed.emit(show)
 
     @property
     def show_hidden(self) -> bool:
         return self._show_hidden
+
+    # --- The app's own row ------------------------------------------------------------------------------------
+
+    def set_pages(self, about: list[Line], bios: list[Line]) -> None:
+        """The lines of the About and the BIOS page; the first line of each is its title."""
+        self._lines = {ABOUT: about, BIOS: bios}
+        if self._page is not None:
+            self._fill_page()
+
+    def set_board_enabled(self, on: bool) -> None:
+        """This board is off while the board is what is shown."""
+        self.menu.setTabEnabled(BOARD, on)
+
+    def open_page(self, page: int) -> None:
+        self._page = page
+        self._mark()
+        self._fill_page()
+
+    @property
+    def page(self) -> int | None:
+        return self._page
+
+    def _menu(self, index: int) -> None:
+        if index in (ABOUT, BIOS):
+            self.open_page(index)
+        elif index == HIDDEN_ITEMS:
+            self.set_show_hidden(not self._show_hidden)
+        else:
+            self.items.setFocus()                      # the row's highlight goes back to the open page
+            {BOARD: self.board_requested, OPEN: self.open_requested, READ: self.read_requested}[index].emit()
+        self._mark()
+
+    def _mark(self) -> None:
+        """One tab is highlighted: the open page's, in its row. The app's row also shows the tab the keyboard is
+        on while it has the focus."""
+        self.menu.setTabText(HIDDEN_ITEMS, f"{MENU[HIDDEN_ITEMS]} [{'On' if self._show_hidden else 'Off'}]")
+        focused = self.menu.hasFocus()
+        if not focused:
+            self.menu.blockSignals(True)
+            self.menu.setCurrentIndex(self._page if self._page is not None else ABOUT)
+            self.menu.blockSignals(False)
+        self.menu.setStyleSheet("" if focused or self._page is not None else PLAIN)
+        self.tabs.setStyleSheet(PLAIN if self._page is not None else "")
+
+    def _fill_page(self) -> None:
+        assert self._page is not None
+        self.crumbs.setText(MENU[self._page])
+        self.items.clear()
+        self.help.setHtml("")
+        for row, (name, value) in enumerate(self._lines[self._page]):
+            item = QTreeWidgetItem([name, value or ""])
+            item.setFlags(Qt.ItemFlag.ItemIsEnabled if name else Qt.ItemFlag.NoItemFlags)
+            self.items.addTopLevelItem(item)
+            if value is None:
+                item.setFirstColumnSpanned(True)
+            if row == 0:
+                font = item.font(0)
+                font.setBold(True)
+                item.setFont(0, font)
+                item.setForeground(0, QBrush(QColor(SUBTITLE)))
+        self.items.setFocus()
+
+    # --- Tabs -------------------------------------------------------------------------------------------------
 
     def pages(self) -> list[Page]:
         """The tabs: the links on the main form set's first form (Main, Advanced, ...), then every other form set
@@ -220,6 +345,7 @@ class BiosScreen(QFrame):
         return Page(orphans[0][0], form, UNLINKED, "these menus are not linked from any menu")
 
     def _rebuild_tabs(self) -> None:
+        app_page = self._page
         index = self.tabs.currentIndex()
         current = self._pages[index].title if self.tabs.count() and 0 <= index < len(self._pages) else ""
         self.tabs.blockSignals(True)
@@ -241,6 +367,8 @@ class BiosScreen(QFrame):
             self.items.clear()
             self.crumbs.setText("")
             self.help.setHtml("<p>No setup screens to show.</p>")
+        if app_page is not None:                       # an app page stays open over a new BIOS or switch
+            self.open_page(app_page)
 
     # --- Navigation -------------------------------------------------------------------------------------------
 
@@ -248,10 +376,18 @@ class BiosScreen(QFrame):
         if 0 <= index < len(self._pages):
             page = self._pages[index]
             self._stack = [(page.formset, page.form)]
+            self._page = None
+            self._mark()
             self._fill()
 
+    def _tab_clicked(self, index: int) -> None:
+        if self._page is not None:                     # the open tab, clicked to leave an app page
+            self._open_tab(index)
+
     def _step_tab(self, step: int) -> None:
-        if self._pages:
+        if self._page is not None:
+            self.go_back()
+        elif self._pages:
             self.tabs.setCurrentIndex((self.tabs.currentIndex() + step) % len(self._pages))
 
     def open_form(self, formset: FormSet, form: Form) -> None:
@@ -259,7 +395,12 @@ class BiosScreen(QFrame):
         self._fill()
 
     def go_back(self) -> None:
-        if len(self._stack) > 1:
+        if self._page is not None:                     # from an app page back to the setup screen
+            self._page = None
+            self._mark()
+            if self._stack:
+                self._fill()
+        elif len(self._stack) > 1:
             self._stack.pop()
             self._fill()
 

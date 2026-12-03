@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import pytest
 
+from bios_reader import APP_NAME, __version__
 from bios_reader.main_window import MainWindow
+from bios_reader.screen import ABOUT, BIOS, BOARD, HIDDEN_ITEMS, OPEN, READ
 
 
 @pytest.fixture
@@ -28,18 +30,64 @@ def open_row(w, text):
     w.screen._activate(item)
 
 
+def menu(w) -> list[str]:
+    return [w.screen.menu.tabText(i) for i in range(w.screen.menu.count())]
+
+
 def test_running_board(window):
-    assert window.badge.text() == "Stock BIOS P9.99"
-    assert "This board" in window.source.text()
-    assert window.note.text().startswith("The main Setup variable")
+    assert window.verdict.title == "Stock BIOS P9.99"
+    assert ("Shown", "This board") in window.bios_lines()
+    assert window.about_lines()[-1][0].startswith("The main Setup variable")
     assert tabs(window) == ["Main"]                               # the hidden tab is not listed
     assert ("BIOS Vendor", "Vendor Inc.") in rows(window)         # filled from DMI
     assert ("Mode", "[?]") in rows(window)                        # Setup is not readable while running
-    assert not window.board_button.isEnabled()
+    assert not window.screen.menu.isTabEnabled(BOARD)
+
+
+def test_the_apps_own_row(window):
+    """The row above the BIOS's tabs: two pages, three actions and the switch (owner, 03-12-2026)."""
+    assert menu(window) == ["About", "BIOS", "This board", "Open dump", "Read BIOS chip", "Show hidden items [Off]"]
+    assert window.findChildren(type(window.screen.menu)) == [window.screen.menu, window.screen.tabs]
+    assert not window.screen.menu.usesScrollButtons() and not window.screen.tabs.usesScrollButtons()
+    setup = rows(window)
+    window.screen.menu.activated.emit(ABOUT)
+    assert rows(window)[:3] == [(APP_NAME, ""), ("Version", __version__), ("Core", window.about_lines()[2][1])]
+    assert rows(window)[-1][0].startswith("The main Setup variable")
+    assert window.screen.crumbs.text() == "About"
+    window.screen.menu.activated.emit(BIOS)
+    assert ("Installed version", "P9.99") in rows(window) and ("Verdict", "Stock BIOS P9.99") in rows(window)
+    assert ("From the version string only. Read the BIOS chip for proof.", "") in rows(window)
+    window.screen.menu.activated.emit(HIDDEN_ITEMS)                 # the page stays open over the switch
+    assert menu(window)[HIDDEN_ITEMS] == "Show hidden items [On]" and window.screen.page == BIOS
+    window.screen.menu.activated.emit(HIDDEN_ITEMS)
+    window.screen.tabs.activated.emit(0)                            # a click on the open tab leaves the page
+    assert window.screen.page is None and rows(window) == setup
+    window.screen.open_page(ABOUT)
+    window.screen.go_back()                                         # and so does Esc
+    assert window.screen.page is None and rows(window) == setup
+
+
+def test_the_rows_actions(window, dump_file, monkeypatch):
+    called = []
+    monkeypatch.setattr(window, "open_dump", lambda: called.append("open"))
+    monkeypatch.setattr(window, "read_chip", lambda: called.append("read"))
+    window.screen.open_requested.disconnect()
+    window.screen.read_requested.disconnect()
+    window.screen.open_requested.connect(window.open_dump)
+    window.screen.read_requested.connect(window.read_chip)
+    window.screen.menu.activated.emit(OPEN)
+    window.screen.menu.activated.emit(READ)
+    assert called == ["open", "read"]
+    assert window.load_dump_file(dump_file)
+    assert window.screen.menu.isTabEnabled(BOARD)
+    assert ("Shown", "Dump bios.bin") in window.bios_lines() and ("Version", "P9.99") in window.bios_lines()
+    window.screen.open_page(BIOS)
+    window.screen.menu.activated.emit(BOARD)                        # the BIOS page follows what is shown
+    assert window.bios.source == "running" and ("Shown", "This board") in rows(window)
 
 
 def test_hidden_items_and_tabs(window):
-    window.hidden_box.setChecked(True)
+    window.screen.set_show_hidden(True)
     assert tabs(window) == ["Main", "Hidden tab (hidden)", "Not linked (hidden)"]
     window.screen.tabs.setCurrentIndex(2)
     assert rows(window)[1][0] == "▶ Orphan"
@@ -52,7 +100,7 @@ def test_hidden_items_and_tabs(window):
 
 def test_submenu_and_help(window, dump_file):
     assert window.load_dump_file(dump_file)
-    assert window.badge.text() == "Stock BIOS P9.99"
+    assert window.verdict.title == "Stock BIOS P9.99"
     assert ("Mode", "[On]") in rows(window)
     assert ("Level", "[0x1234]") in rows(window)
     open_row(window, "▶ Sub")
@@ -60,7 +108,7 @@ def test_submenu_and_help(window, dump_file):
     html = window.screen.help_html(window.bios.formsets[0], window.bios.formsets[0].form(2).statements[2])
     assert "Pick a mode" in html and "Default" in html and "Setup + 0x0" in html
     window.load_board()
-    assert window.source.text().startswith("<b>This board</b>")
+    assert ("Shown", "This board") in window.bios_lines()
 
 
 def test_bad_dump_file(window, tmp_path, monkeypatch):
@@ -75,10 +123,10 @@ def test_bad_dump_file(window, tmp_path, monkeypatch):
 
 def test_show_hidden_is_remembered(qapp, sys_root, tables_dir, stock):
     w = MainWindow(sys_root, tables_dir)
-    w.hidden_box.setChecked(True)
+    w.screen.menu.activated.emit(HIDDEN_ITEMS)
     w.close()
     again = MainWindow(sys_root, tables_dir)
-    assert again.hidden_box.isChecked()
+    assert again.screen.show_hidden
     again.close()
 
 

@@ -14,8 +14,13 @@ It also tells a stock BIOS from a modded one and says what gave it away.
 The window opens on **This board**. It shows the setup screens of the board's BIOS release and the values Linux can
 read.
 
-- **Tabs:** The tabs are Main, Advanced, Security, Boot and Save & Exit. After them come the pages other BIOS
-  modules add, such as AMD CBS, network and recovery. Left and Right switch tabs.
+- **The top row:** The app's own tabs. The row below it holds the BIOS's tabs.
+- **About:** Shows the app's name and version. It also says when the main `Setup` variable is not readable.
+- **BIOS:** Shows the BIOS version and date, and whether the BIOS is stock or modded, with the reasons. It also
+  says what is shown, the board or a dump. A tab of the BIOS, or Esc, goes back to the setup screens.
+- **Tabs:** The BIOS's tabs are Main, Advanced, Security, Boot and Save & Exit. After them come the pages other BIOS
+  modules add, such as AMD CBS, network and recovery. Left and Right switch tabs. In a narrow window the last
+  tabs are cut off at the edge. Left and Right bring them into view.
 - **Items:** Up and Down select an item. Enter opens a submenu. Esc goes back. The right side shows the item's
   help, its value and default, and its options. It also shows where the BIOS stores it, for example
   `AmdSetup + 0x25F (4 bytes)`.
@@ -23,14 +28,14 @@ read.
   Such a line has no name in the file. A link shows the name of the menu it opens. The app leaves out any other
   line without a name. A blank spacer stays blank, as on the BIOS's own screen. The BIOS's own text between the
   settings wraps to the list's width.
-- **Show hidden items** (or H): Also lists what the BIOS does not show, in gray italics. The extra **Not linked**
+- **Show hidden items** (or H): The tab shows `[On]` or `[Off]`. On also lists what the BIOS does not show, in
+  gray italics. The extra **Not linked**
   tab opens the menus that no menu links to. Each hidden item gives its reason, one of these:
     - hidden always
     - hidden by the value of another setting
     - a menu no link leads to
-- **The status** next to the title says Stock BIOS or Modded BIOS. Hover over it to see why.
-- **Read BIOS chip…:** Reads the flash chip and opens the dump. See below.
-- **Open dump…:** Opens a BIOS image made earlier. **This board** goes back to the running board.
+- **Read BIOS chip:** Reads the flash chip and opens the dump. See below.
+- **Open dump:** Opens a BIOS image made earlier. **This board** goes back to the running board.
 
 ### What this board shows without a dump
 
@@ -82,7 +87,7 @@ The app finds flashrom in `~/flashrom` and on the PATH.
 
 ### From the app
 
-**Read BIOS chip…** asks first. Then it runs flashrom twice through a password prompt and compares the two reads.
+**Read BIOS chip** asks first. Then it runs flashrom twice through a password prompt and compares the two reads.
 The dump goes to `~/.local/share/bc250-bios-reader/dumps/` and opens right away. Removing the app keeps the dumps.
 `--purge` removes them.
 
@@ -103,7 +108,7 @@ sha256sum bios.bin bios2.bin        # both must match
 ```
 
 Two identical dumps mean the read is stable. Each ends with `Reading flash... done.` Open `bios.bin` with
-**Open dump…**.
+**Open dump**.
 
 What flashrom prints on the BC-250, and why it does no harm:
 
@@ -145,8 +150,8 @@ What is inside:
 ## Stock or modded
 
 - **With a dump** (certain): The app compares the setup screens in the dump with those of the stock release of the
-  same version, byte for byte. A modded BIOS changes them to show hidden menus. The status then lists the changed
-  screens. It also lists the menus that stock hides and this BIOS shows.
+  same version, byte for byte. A modded BIOS changes them to show hidden menus. The **BIOS** tab then lists the
+  changed screens. It also lists the menus that stock hides and this BIOS shows.
 - **Without a dump** (a strong hint): The app looks at the version string and at the size of the `AmdSetup`
   variable. A modded BIOS often names itself in the version string. The size changes when the AMD CBS screens
   change. Many modded BIOSes keep the stock version string, so only a dump proves a BIOS is stock.

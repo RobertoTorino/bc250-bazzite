@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3946 test functions (4501 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+3948 test functions (4503 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/bios](#appsbios) | 6 | 51 | 0.8 s |
+| [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
 | [apps/check](#appscheck) | 5 | 41 | 2.5 s |
@@ -57,7 +57,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
 | [tools](#tools) | 43 | 261 | 11.1 s |
-| **All** | | **3946** | **182 s** |
+| **All** | | **3948** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -184,7 +184,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/bios
 
-51 tests in 6 files, 0.8 s in a local run.
+53 tests in 6 files, 0.8 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -229,6 +229,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_hii.py` | `test_module_without_forms` |  |  | Module without forms. |
 | `test_hii.py` | `test_amis_placeholder_string_reads_as_none` |  |  | AMI's string 2, "Can't add string": a line the BIOS fills in while it runs, or a blank spacer (owner, 01-11-2026: the words showed between the Save & Exit rows of the Windows Portable Suite's BIOS Reader). |
 | `test_main_window.py` | `test_running_board` |  | 0.1 s | Running board. |
+| `test_main_window.py` | `test_the_apps_own_row` |  |  | The row above the BIOS's tabs: two pages, three actions and the switch (owner, 03-12-2026). |
+| `test_main_window.py` | `test_the_rows_actions` |  |  | The rows actions. |
 | `test_main_window.py` | `test_hidden_items_and_tabs` |  |  | Hidden items and tabs. |
 | `test_main_window.py` | `test_submenu_and_help` |  |  | Submenu and help. |
 | `test_main_window.py` | `test_bad_dump_file` |  |  | Bad dump file. |
