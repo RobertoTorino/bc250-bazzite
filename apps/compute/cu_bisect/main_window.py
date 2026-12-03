@@ -280,10 +280,7 @@ class MainWindow(QWidget):
         title.setStyleSheet(header_font() + "font-size:24px; font-weight:800;")
         title_row.addWidget(title)
         title_row.addStretch(1)
-        self.info = InfoButton(ABOUT, "What CU Unlock does")
-        self.info.setStyleSheet(
-            f"QToolButton {{ border:none; border-radius:{InfoButton.SIZE // 2}px; background:{ACCENT}; color:white; "
-            "font-weight:800; font-family:Georgia, serif; font-style:italic; padding:0; }")
+        self.info = InfoButton(ABOUT, "What CU Unlock does")   # the round symbols' look (design.py)
         title_row.addWidget(self.info)
         self.refresh_button = RefreshButton("Reads the test's results and the boot unlock again")
         self.refresh_button.clicked.connect(self.refresh)

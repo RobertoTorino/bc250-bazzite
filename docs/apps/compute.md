@@ -583,8 +583,8 @@ later. Then boot, run `sudo ./bc250-cu-unlock.sh --uninstall`, and restart to go
 The window runs the CU test for you, step by step. You see which CUs are on, what is tested now and what comes next.
 It runs `bc250-cu-bisect.sh` and `bc250-cu-unlock.sh` itself, inside the window. No terminal opens.
 
-The window is black with silver text, and so is its share window. The theme you choose in the portal doesn't
-change them.
+The window is black with silver text, and so is its share window. Their lines are dark gray. The theme you choose in
+the portal doesn't change them.
 
 Four boxes under the title show where you are:
 
@@ -594,9 +594,9 @@ Four boxes under the title show where you are:
 - **Test** says whether the test is running, paused, stopped or done.
 
 The info symbol says what the app does. The round symbol at the right end of the title row reads the results and
-the boot unlock again.
+the boot unlock again. The symbols are black with silver signs and a thin gray ring.
 
-The share symbol beside it shares the test's results as one file. It stays gray until there are results. A click opens
+The share symbol beside it shares the test's results as one file. Its dots stay gray until there are results. A click opens
 the share window. It stays above the other windows and has no button in the taskbar. It offers three ways:
 
 - **Google Drive** opens Google Drive in the browser. Upload and share the file there.

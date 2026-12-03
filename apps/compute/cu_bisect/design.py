@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """CU Unlock's own trial design (owner, 02-12-2026): a black background and silver text, in this app only. theme.py
 stays the suite's copy of core's. This module takes its look and puts the black theme in place of the chosen one.
-The state colors, the font and the logo stay the suite's. The share window takes the same colors (share.py)."""
+The state colors, the font and the logo stay the suite's. The share window takes the same colors (share.py).
+Owner, 03-12-2026: the lines #333333, and the round symbols in the background's color with silver text and a thin
+line."""
 
 from __future__ import annotations
 
@@ -17,6 +19,7 @@ BLACK = Theme("Black", True, window=share.WINDOW, base="#050505", alt="#0c0c0c",
               outline=share.TEXT)
 
 ACCENT = BLACK.accent
+SYMBOL, SYMBOL_TEXT, SYMBOL_EDGE = share.WINDOW, share.TEXT, share.EDGE    # the round symbols (InfoButton and others)
 OUTLINE = theme.outline(BLACK)
 HOVER_STYLESHEET = (
     "QPushButton:hover, QCheckBox:hover, QComboBox:hover, QSpinBox:hover, QLineEdit:hover {"

@@ -13,7 +13,7 @@ from PyQt6.QtWidgets import QLabel, QMessageBox
 from cu_bisect import __version__ as BISECT_VERSION
 from cu_bisect import gate, main_window, progress, resume
 from cu_bisect.session import ScriptSession
-from cu_bisect.widgets import Pill, RoundedToolTip
+from cu_bisect.widgets import Pill, RoundedToolTip, RoundSymbol
 
 SCRIPT = "/opt/test/bc250-cu-bisect.sh"
 UNLOCK = "/opt/test/bc250-cu-unlock.sh"
@@ -100,7 +100,7 @@ def test_the_suite_header(qapp, results):
     assert logo.pixmap().width() == 96
     assert any("BC-250 CU Unlock" in label.text() and "v" + BISECT_VERSION in label.text() for label in labels)
     assert [b.caption.text() for b in w.boxes] == ["Active now", "Boot unlock", "Attempts done", "Test"]
-    assert "background" in w.info.styleSheet()                  # the filled info symbol
+    assert isinstance(w.info, RoundSymbol)                      # the round info symbol
     assert w.refresh_button.text() == "\u21bb" and w.refresh_button.width() == w.info.width()
     assert [b.title.text() for b in w.step_boxes][1:] == ["Step 2 · Safety check", "Step 3 · Test each WGP",
                                                          "Step 4 · Choose and install"]

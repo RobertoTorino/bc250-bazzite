@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3943 test functions (4498 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+3944 test functions (4499 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -17,7 +17,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
 | [apps/check](#appscheck) | 5 | 41 | 2.5 s |
 | [apps/clb](#appsclb) | 12 | 89 | 2.9 s |
-| [apps/compute](#appscompute) | 12 | 104 | 0.4 s |
+| [apps/compute](#appscompute) | 12 | 105 | 0.4 s |
 | [apps/consoles](#appsconsoles) | 25 | 239 | 10.1 s |
 | [apps/controller](#appscontroller) | 13 | 165 | 6.3 s |
 | [apps/cores](#appscores) | 9 | 64 | 0.3 s |
@@ -57,7 +57,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 241 | 29.0 s |
 | [tools](#tools) | 43 | 261 | 11.1 s |
-| **All** | | **3943** | **182 s** |
+| **All** | | **3944** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -533,7 +533,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/compute
 
-104 tests in 12 files, 0.4 s in a local run.
+105 tests in 12 files, 0.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -542,6 +542,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_busy.py` | `test_the_busier_engine_counts_and_load_stops_at_100` |  |  | Also where the locale writes EPOCHREALTIME with a comma (24-11-2026: the result was 0 at random there). |
 | `test_design.py` | `test_black_and_silver` |  |  | Black and silver. |
 | `test_design.py` | `test_share_window_takes_the_colors` |  |  | Share window takes the colors. |
+| `test_design.py` | `test_the_symbols_take_the_background_silver_and_a_thin_line` |  |  | The symbols take the background silver and a thin line. |
 | `test_gate.py` | `test_cu_counts_and_levels` |  |  | Cu counts and levels. |
 | `test_gate.py` | `test_no_results` |  |  | No results. |
 | `test_gate.py` | `test_a_fully_retested_mask_is_accepted` |  |  | A fully retested mask is accepted. |
