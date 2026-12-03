@@ -59,7 +59,7 @@ other.
   - a game's own artwork
   - the gaming blue `#0a55b0` of the gaming apps, in the emulator managers
 
-  The emulator managers' icon has been a silver controller with a blue light since 13-11-2026.
+  The emulator managers' icon has been a brushed steel controller with a blue light since 03-12-2026.
 - **Anything else is a deviation.** Color families below lists each one with the app it is in. A new color goes
   into the family it belongs to, or it needs a reason here.
 
@@ -386,7 +386,7 @@ Background colors:
 
 | Color | Hex | Used for |
 | --- | --- | --- |
-| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has been a silver controller since 13-11-2026. |
+| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has been a brushed steel controller since 03-12-2026. |
 | ![#2a6cc4](design/colors/block-2a6cc4.svg) | `#2a6cc4` | Gaming blue on hover. |
 | ![#08448d](design/colors/block-08448d.svg) | `#08448d` | Gaming blue while pressed. |
 | ![#0a55b01a](design/colors/block-0a55b01a.svg) | `#0a55b01a` | Blue tint at 10 %. It colors hover and every other table row. |
