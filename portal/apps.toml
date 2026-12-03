@@ -172,8 +172,8 @@ launch = [["Open", "~/.local/bin/bc250-system-overlay"]]
 [apps.bios]
 name = "BC-250 BIOS Reader"
 summary = "The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only."
-tag = "bc250-bios-v4.16.0"
-sha256 = "8329fb4129b3e90bd9e62f04864fa873b8c4faef756a3767860d046998f43272"
+tag = "bc250-bios-v4.17.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "system"
