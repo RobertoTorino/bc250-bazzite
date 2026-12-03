@@ -1,3 +1,7 @@
+Changelog: 03-12-2026 20:13:55
+
+Release 9.4.0.
+
 Changelog: 03-12-2026 19:20:53
 
 Fixed. The tests read the pinned RPCS3 build from emulator.py, where they repeated its number. They failed after the pin moved. The app itself is unchanged. A comment in emulator.py named the landmark before this one.

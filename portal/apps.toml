@@ -355,8 +355,8 @@ launch = [["Open", "~/.local/bin/bc250-controller"]]
 [apps.rpcs3]
 name = "BC-250 RPCS3 Manager"
 summary = "PS3 games with the RPCS3 emulator. It sets up a tested RPCS3 build and the firmware, finds your games and adds them to Steam."
-tag = "bc250-rpcs3-v9.3.2"
-sha256 = "1df345ed0b0f436e31b29ca8c8c41f93211282358b13ddcc71891faf1a433a84"
+tag = "bc250-rpcs3-v9.4.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -396,8 +396,8 @@ launch = [["Open", "~/.local/bin/bc250-console-linkb"]]
 [apps.shadps4]
 name = "BC-250 shadPS4 Manager"
 summary = "PS4 games with the shadPS4 emulator. It sets up a tested shadPS4 release, finds your games or unpacks them from .pkg files, and adds them to Steam."
-tag = "bc250-shadps4-v9.3.2"
-sha256 = "7ba0c8c55c0654335888e00f28ee221d926ad6bcd824e9c7a23f88ca56ecc3b7"
+tag = "bc250-shadps4-v9.4.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -436,8 +436,8 @@ launch = [["Open", "~/.local/bin/bc250-playstation-quiz"]]
 [apps.ppsspp]
 name = "BC-250 PPSSPP Manager"
 summary = "PSP games with the PPSSPP emulator. It sets up a tested PPSSPP release, finds your games and adds them to Steam."
-tag = "bc250-ppsspp-v7.3.2"
-sha256 = "686351ec79ebd4d336198517ef397f57187e578a29bb5bdd4c44b6da3ab7bc40"
+tag = "bc250-ppsspp-v7.3.3"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -449,8 +449,8 @@ launch = [["Open", "~/.local/bin/bc250-ppsspp-manager"]]
 [apps.pcsx2]
 name = "BC-250 PCSX2 Manager"
 summary = "PS2 games with the PCSX2 emulator. It sets up a tested PCSX2 release and your PS2 BIOS, finds your games and adds them to Steam."
-tag = "bc250-pcsx2-v9.3.2"
-sha256 = "d206759f34df744621e1ed55ac7030ad4114ff662eb3fe91d2071b87d85f6de7"
+tag = "bc250-pcsx2-v9.4.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -462,8 +462,8 @@ launch = [["Open", "~/.local/bin/bc250-pcsx2-manager"]]
 [apps.vita3k]
 name = "BC-250 Vita3K Manager"
 summary = "PS Vita games with the Vita3K emulator. It sets up a tested Vita3K build and the firmware, installs your games through it and adds them to Steam."
-tag = "bc250-vita3k-v7.3.2"
-sha256 = "3a9f45edac76a45b4b84474dcf1b936d3d46b718787e75b58d0d2c1f033b6e9d"
+tag = "bc250-vita3k-v7.4.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -475,8 +475,8 @@ launch = [["Open", "~/.local/bin/bc250-vita3k-manager"]]
 [apps.xenia]
 name = "BC-250 Xenia Manager"
 summary = "XBOX 360 games with the Xenia emulator, which is experimental on Linux. It sets up a tested Xenia build, finds your games and adds them to Steam."
-tag = "bc250-xenia-v7.3.2"
-sha256 = "db44fe315129c197b9489af56d4c5763d685c50dc1ecc1755b962364425bd081"
+tag = "bc250-xenia-v7.4.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
