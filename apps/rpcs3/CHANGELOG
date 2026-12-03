@@ -1,3 +1,7 @@
+Changelog: 03-12-2026 19:20:53
+
+Fixed. The tests read the pinned RPCS3 build from emulator.py, where they repeated its number. They failed after the pin moved. The app itself is unchanged. A comment in emulator.py named the landmark before this one.
+
 Changelog: 03-12-2026 19:07:52
 
 Added. Install puts in RPCS3 0.0.44-20684, where it put in 0.0.43-20664. Not tried on a board yet.

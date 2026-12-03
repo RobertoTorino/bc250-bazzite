@@ -506,7 +506,8 @@ python3 tools/move_pin.py kytyps5                  # one or more of: kytyps5, rp
 It asks GitHub for the newest build and writes its version, SHA-256, size and day into the app's `emulator.py`.
 It refuses a build that GitHub publishes without a SHA-256.
 It adds the entry to the app's CHANGELOG and brings `upstreams.json` of Nexus Dependencies in line.
-It ends with the lines that still name the old build, such as a comment, a test or a wiki page. Correct those by hand.
+The apps' tests read the pin from `emulator.py`. So they need no change when the pin moves.
+It ends with the lines that still name the old build, such as a comment or a wiki page. Correct those by hand.
 Vita3K's `SEMVER` stays as it is, because only `Vita3K --version` gives it.
 The tool changes the working tree only. Run the app's tests, then try the build on a board before the release.
 In Nexus Dependencies, **Move pin** on an emulator's card runs it for that emulator.

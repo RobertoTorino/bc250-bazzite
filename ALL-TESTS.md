@@ -1495,7 +1495,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_catalogue.py` | `test_the_files_are_taken_out_of_the_appimage` |  |  | --appimage-extract with each file's path inside, in a work folder beside the AppImage; the files land beside it and the work folder goes. |
 | `test_catalogue.py` | `test_a_failed_extraction_leaves_nothing_behind` |  |  | A failed extraction leaves nothing behind. |
 | `test_controllers.py` | `test_the_controllers_connected` |  |  | The controllers connected. |
-| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The pin points at the release. |
+| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The addresses follow the pinned version, whichever it is: moving the pin changes no test. |
 | `test_emulator.py` | `test_install_and_remove` |  |  | Install and remove. |
 | `test_emulator.py` | `test_install_takes_pcsx2s_catalogue_out` |  |  | PCSX2's titles and patches come out of the AppImage beside it; without them the install stands all the same. |
 | `test_emulator.py` | `test_an_older_version_stays_beside_it` |  |  | An older version stays beside it. |
@@ -1651,7 +1651,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
-| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The pin points at the release. |
+| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The addresses follow the pinned version, whichever it is: moving the pin changes no test. |
 | `test_emulator.py` | `test_install_and_remove` |  |  | Install and remove. |
 | `test_emulator.py` | `test_an_older_version_stays_beside_it` |  |  | An older version stays beside it. |
 | `test_emulator.py` | `test_a_different_file_is_refused` |  |  | A different file is refused. |
@@ -1859,7 +1859,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 |---|---|---|---|---|
 | `test_controllers.py` | `test_the_controllers_connected` |  |  | The controllers connected. |
 | `test_controllers.py` | `test_the_controllers_as_sdl_names_them` |  | 0.2 s | The names come from SDL3 itself, in a process of the app's own Python: one a line, in SDL's order; None when SDL3 is not there (the probe exits 3), when Python fails or when it does not answer in time. |
-| `test_emulator.py` | `test_the_pin_points_at_the_build` |  |  | The pin points at the build. |
+| `test_emulator.py` | `test_the_pin_points_at_the_build` |  |  | The addresses follow the pinned build, whichever it is: moving the pin changes no test. |
 | `test_emulator.py` | `test_install_and_remove` |  |  | Install and remove. |
 | `test_emulator.py` | `test_an_older_version_stays_beside_it` |  |  | An older version stays beside it. |
 | `test_emulator.py` | `test_rpcs3_updated_itself` |  |  | RPCS3's own update writes another build over the AppImage it runs from, in the same folder. |
@@ -2096,7 +2096,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_crypto.py` | `test_pfs_gen_crypto_key_layout` |  |  | Pfs gen crypto key layout. |
 | `test_crypto.py` | `test_rsa_pkcs1v15_roundtrip` | 2 |  | Rsa pkcs1v15 roundtrip. |
 | `test_crypto.py` | `test_rsa_invalid_padding_returns_none` |  |  | Rsa invalid padding returns none. |
-| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The pin points at the release. |
+| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The addresses follow the pinned nightly, whichever it is: moving the pin changes no test. |
 | `test_emulator.py` | `test_install_and_remove` |  |  | Install and remove. |
 | `test_emulator.py` | `test_an_older_version_stays_beside_it` |  |  | An older version stays beside it. |
 | `test_emulator.py` | `test_the_builds_on_github` |  |  | The version manager's list: the Linux SDL zip of each release and of the pre-release, with GitHub's SHA-256; one is unpacked as the pinned release is. |
@@ -2525,7 +2525,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
-| `test_emulator.py` | `test_the_pin_points_at_the_build` |  |  | The pin points at the build. |
+| `test_emulator.py` | `test_the_pin_points_at_the_build` |  |  | The addresses follow the pinned build, whichever it is: moving the pin changes no test. |
 | `test_emulator.py` | `test_install_and_remove` |  |  | Install and remove. |
 | `test_emulator.py` | `test_an_older_build_stays_beside_it` |  |  | Install puts the pinned build in use; another build stays, one click away in the version manager. |
 | `test_emulator.py` | `test_the_pinned_build_back_in_use_without_a_download` |  |  | The pinned build back in use without a download. |
@@ -2855,7 +2855,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
-| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The pin points at the release. |
+| `test_emulator.py` | `test_the_pin_points_at_the_release` |  |  | The addresses follow the pinned build, whichever it is: moving the pin changes no test. |
 | `test_emulator.py` | `test_install_and_remove` |  |  | Install and remove. |
 | `test_emulator.py` | `test_an_older_version_stays_beside_it` |  |  | An older version stays beside it. |
 | `test_emulator.py` | `test_a_different_file_is_refused` |  |  | A different file is refused. |

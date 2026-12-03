@@ -1,3 +1,7 @@
+Changelog: 03-12-2026 19:20:53
+
+Fixed. The tests read the pinned PCSX2 build from emulator.py, where they repeated its number. They failed after the pin moved. The app itself is unchanged.
+
 Changelog: 03-12-2026 19:07:41
 
 Added. Install puts in PCSX2 2.9.208, where it put in 2.9.201. Not tried on a board yet.
