@@ -423,8 +423,8 @@ launch = [["Open", "~/.local/bin/bazzite-datstation"]]
 [apps.quiz]
 name = "BC-250 PlayStation Quiz"
 summary = "Play a PlayStation quiz against the clock, and keep your scores and trophies."
-tag = "bc250-quiz-v0.1.0"
-sha256 = "60e3f12de16db6d400020f1d6971ac5c028df8c186305673505a5ea1bbceee5b"
+tag = "bc250-quiz-v0.2.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"

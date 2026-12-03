@@ -1,3 +1,7 @@
+Changelog: 03-12-2026 02:14:07
+
+Release 33.4.0. Pins bc250-quiz-v0.2.0.
+
 Changelog: 03-12-2026 01:50:14
 
 Fixed. R3 shows the on-screen keyboard while an app installs, an app is removed or the portal updates in a terminal. That terminal has the focus when it asks for the password. Before, the portal ignored R3 there.
