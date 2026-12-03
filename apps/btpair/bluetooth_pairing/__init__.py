@@ -3,7 +3,7 @@
 
 APP_NAME = "BC-250 Bluetooth Manager"
 APP_ID = "bc250-bluetooth-pairing"
-__version__ = "2.16.0"
+__version__ = "2.16.1"
 
 from pathlib import Path
 

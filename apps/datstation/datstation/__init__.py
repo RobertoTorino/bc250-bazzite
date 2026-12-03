@@ -7,7 +7,7 @@ installer and launcher)."""
 
 APP_NAME = "Bazzite DatStation"
 APP_ID = "bazzite-datstation"
-__version__ = "6.16.1"
+__version__ = "6.16.2"
 
 from pathlib import Path  # noqa: E402  (constants first, as the suite's apps do)
 

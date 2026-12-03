@@ -4,7 +4,7 @@ memory, fan, temperatures, network and disk."""
 
 APP_NAME = "BC-250 Screen Manager"
 APP_ID = "bc250-turing-screen"
-__version__ = "2.16.0"
+__version__ = "2.16.1"
 
 from pathlib import Path
 

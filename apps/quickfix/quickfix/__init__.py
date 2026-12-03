@@ -4,7 +4,7 @@ the sensors driver, the memory map, the journal, the IOMMU, the CPU mitigations 
 
 APP_NAME = "BC-250 Quickfix"
 APP_ID = "bc250-quickfix"
-__version__ = "1.19.0"
+__version__ = "1.19.1"
 
 from pathlib import Path
 
