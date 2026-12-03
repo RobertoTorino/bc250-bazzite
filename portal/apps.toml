@@ -669,8 +669,8 @@ launch = [["Open", "~/.local/bin/bc250-password"]]
 [apps.kytyps5]
 name = "BC-250 KytyPS5 Manager"
 summary = "PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam."
-tag = "bc250-kytyps5-v0.10.2"
-sha256 = "985477b674affa5120d112aa050990817cdfefa8218a7103ea3bbcc3ac581e80"
+tag = "bc250-kytyps5-v0.11.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
