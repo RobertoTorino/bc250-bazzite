@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 19:14:14
+
+Fixed. A portal test still expected BC-250 Persistent ACPI to be staged without core. The app uses core now, so
+the test checks that its staged folder bundles core.
+
 Changelog: 04-12-2026 13:24:35
 
 Added. The portal starts without a wallpaper, on the theme's window color. The example picture stays in the

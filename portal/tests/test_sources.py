@@ -156,7 +156,7 @@ def test_checkout_stages_app_with_core(tmp_path):
                     uninstall=("y",), detect=("z",))
     acpi_folder = sources.prepare(acpi)
     assert (acpi_folder / "tables" / "acpi_override.cpio").is_file()
-    assert not (acpi_folder / "bc250_core").exists()                         # shell only: no core
+    assert (acpi_folder / "bc250_core" / "theme.py").is_file()               # bundled: acpi uses core too
 
 
 def test_prune_keeps_only_the_installed_release(tmp_path):
