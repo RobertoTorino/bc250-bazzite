@@ -336,7 +336,8 @@ def test_red_dot_and_count_for_updates(window, home):
     assert bar.currentIndex() == window.big.categories.index("sustainable") and f"color:{mw.RED};" in bar.styleSheet()
     window.records.set("gpu", entry_of(window, "gpu").tag)
     window.refresh()
-    assert "color:white;" in bar.styleSheet()
+    from bc250_portal.bigpicture import bright
+    assert f"color:{bright()};" in bar.styleSheet()
     assert not window.states["gpu"].update and window.big.notice.isHidden() and window.notice_lines == []
     assert tab_text(window, "sustainable") == "Sustainable"
     assert "No updates" in window.updates_button.toolTip()
@@ -1135,7 +1136,7 @@ def test_one_theme_for_every_app(window, home):
     shows."""
     from bc250_core import theme
     pill = window.theme_pill
-    assert theme.theme_name() == "gunmetal" and pill.value.text() == "Gunmetal"
+    assert theme.theme_name() == "black" and pill.value.text() == "Black"
     assert pill.caption.text() == "Theme switcher" and "next time it starts" in pill.toolTip()
     # The portal shows it at once and stays open (owner, 15-11-2026: it showed only after a restart): the
     # application's palette, the view's style sheets and the tiles' muted line are the new theme's.
@@ -1147,7 +1148,7 @@ def test_one_theme_for_every_app(window, home):
     before = widgets.current_theme()
     seen = []
     try:
-        for _ in range(3):
+        for _ in range(4):
             pill.click()
             qapp.processEvents()                # a window not shown yet takes the palette on its next event
             name = theme.theme_name()
@@ -1157,14 +1158,16 @@ def test_one_theme_for_every_app(window, home):
             assert qapp.palette().color(QPalette.ColorRole.Window).name() == now.window
             assert window.big.palette().color(QPalette.ColorRole.WindowText).name() == now.text
             assert now.window in pill.styleSheet()
-            # the open tab: a white border and white text in every theme (owner, 02-12-2026)
-            assert "color:white; border:2px solid white" in window.big.bar.styleSheet()
+            # the open tab: a white border and white text (owner, 02-12-2026), silver in Black (owner, 04-12-2026)
+            line = "#c0c0c0" if name == "black" else "white"
+            assert f"color:{line}; border:2px solid {line}" in window.big.bar.styleSheet()
+            assert f"background:{line}" in window.big.rule.styleSheet()
             assert f"color:{now.text}; font-weight:700" in window.big.hint.styleSheet()   # owner, 24-11-2026
             assert f"background:{theme.ORANGE}" in window.big.stage.styleSheet()
             assert theme.outline(now) in window.big.info.styleSheet()      # its frame (owner, 29-11-2026)
     finally:
         switch_theme(before)                    # the session's QApplication, as the other tests found it
-    assert seen == [("silver", "Silver"), ("warm", "Warm"), ("gunmetal", "Gunmetal")]
+    assert seen == [("gunmetal", "Gunmetal"), ("silver", "Silver"), ("warm", "Warm"), ("black", "Black")]
     assert theme.theme_file().is_relative_to(home)
 
 
@@ -1190,15 +1193,15 @@ def test_the_header_is_an_apps_header_with_symbols(window):
         "Refresh", "Sys info", "Install all apps", "Install all updates", "Files", "Steam", "Discord", "YouTube",
         "Twitch", "GitHub", "Bluetooth", "Network", "Volume", "Screen", "Screenshot", "Settings", "Minimize",
         "Exit"]
-    assert [window.big.symbol_row.indexOf(s) for s in symbols] == list(range(2, 17))
-    assert [window.big.symbol_row.indexOf(s) for s in window.big.links] == [0, 1, 17]
+    assert [window.big.symbol_row.indexOf(s) for s in symbols] == list(range(3, 18))
+    assert [window.big.symbol_row.indexOf(s) for s in window.big.links] == [0, 1, 2, 18]
     upper = window.big.upper                                            # the top right: ☰, minimize, close
     assert [upper.indexOf(s) for s in corner] == [upper.count() - 3, upper.count() - 2, upper.count() - 1]
     assert window.big.installed.text() == f"0/{listed} installed"
     assert " | " in window.big.status.text()
     assert [(p.value.text(), p.caption.text()) for p in window.setting_pills] == [
         ("No", "Icons on Desktop"), (sound, "Sound"), (sound, "Music"), ("Built-in", "Music track"),
-        ("Gunmetal", "Theme switcher"), ("Example", "Wallpaper"),
+        ("Black", "Theme switcher"), ("Example", "Wallpaper"),
         ("12 h", "Clock"), ("None", "Weather"), ("100 %", "Touchpad")]
     assert "verified using checksums" in window.source_text
 

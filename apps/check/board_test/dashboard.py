@@ -14,7 +14,7 @@ from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayou
 # of the logo's circuit lines, PURPLE the logo's own.
 from bc250_core.theme import ACCENT, BLUE, GREEN, GREY, ORANGE, OUTLINE, PURPLE, RED, THEME, header_font, surface_style
 
-from . import plain_tooltip
+from . import look, plain_tooltip
 from .runner import ERROR, INFO, SUCCESS, WARNING
 
 # Performance scores are relative to a stock board, not good/bad: CPU keeps the logo's purple,
@@ -195,7 +195,7 @@ class ResultsPreview(QFrame):
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
         self.setObjectName("resultsPreview")
-        self.setStyleSheet("#resultsPreview { border:1px solid #3a3f4a; border-radius:8px;"
+        self.setStyleSheet(f"#resultsPreview {{ border:1px solid {look.CARD_EDGE}; border-radius:8px;"
                            " background:rgba(255,255,255,0.03); }")
         self._image_path: str | None = None
 

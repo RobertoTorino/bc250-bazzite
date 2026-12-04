@@ -159,7 +159,7 @@ def close(color: str) -> QIcon:
     return _icon(color, draw, BIG)
 
 
-# The wiki, the website and the changelog: the first two symbols of the header's row and its last.
+# The wiki, the Portal Tour, the website and the changelog: the first three symbols of the header's row and its last.
 def book(color: str) -> QIcon:
     """An open book: the wiki."""
     def draw(p: QPainter) -> None:
@@ -169,6 +169,20 @@ def book(color: str) -> QIcon:
         _line(p, (32, 18), (32, 50))
         _line(p, (32, 18), (22, 14), (10, 16), (10, 48), (22, 46), (32, 50), (42, 46), (54, 48), (54, 16), (42, 14),
               (32, 18))
+    return _icon(color, draw, BIG)
+
+
+def play(color: str) -> QIcon:
+    """A play triangle in a circle: the Portal Tour."""
+    def draw(p: QPainter) -> None:
+        pen = p.pen()
+        pen.setWidthF(5)
+        p.setPen(pen)
+        p.drawEllipse(QRectF(10, 10, 44, 44))
+        p.setBrush(QColor(color))
+        pen.setWidthF(3)
+        p.setPen(pen)
+        p.drawPolygon(QPolygonF([QPointF(27, 22), QPointF(27, 42), QPointF(43, 32)]))
     return _icon(color, draw, BIG)
 
 

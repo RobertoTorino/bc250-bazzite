@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 01:46:03
+
+Added. The window takes the suite's new default theme, Black. It has no big icon on the left anymore. Its title and
+boxes start at the window's left edge. The info symbols are 28 px. They were 22 px.
+
 Changelog: 03-12-2026 16:14:36
 
 Release 4.16.1.

@@ -23,7 +23,7 @@ from PyQt6.QtWidgets import (
     QSizePolicy, QToolButton, QVBoxLayout, QWidget,
 )
 
-from bc250_core.theme import BLUE, GREEN, ORANGE, RED, YELLOW, header_font, muted, outline
+from bc250_core.theme import BLUE, GREEN, ORANGE, RED, YELLOW, header_font, muted, outline, symbol_colours
 from bc250_core.widgets import InfoButton, Pill, accent, current_theme
 
 from . import APP_ICONS, APP_NAME, CATEGORY_ICONS, INTRO_LOGO, LOGO_PATH, glyphs
@@ -228,30 +228,35 @@ class ClickLabel(QLabel):
         super().mouseReleaseEvent(event)
 
 
-class Logo(ClickLabel):
-    """The suite's icon in the header, drawn at the view's scale; a click plays the Portal Tour."""
+def bright() -> str:
+    """The lines, the open tab and its frame over the wallpaper: white, or the text's silver in a theme with symbol
+    colors of its own (owner, 04-12-2026: Black has silver text, borders and lines)."""
+    theme = current_theme()
+    return theme.text if theme.symbol else "white"
 
-    def __init__(self, path):
-        super().__init__()
-        self.picture = QPixmap(str(path))
 
-    def set_side(self, side: int) -> None:
-        self.setFixedSize(side, side)
-        if not self.picture.isNull():
-            self.setPixmap(self.picture.scaled(side, side, Qt.AspectRatioMode.KeepAspectRatio,
-                                               Qt.TransformationMode.SmoothTransformation))
+def title_box() -> tuple[str, str, str]:
+    """The fill, the text and the frame of the boxes beside the title, the "i" and the count of installed apps: a
+    dark letter in a white box, or the theme's symbol colors where it has them (Black: black, silver, a thin
+    ring)."""
+    theme = current_theme()
+    if theme.symbol:
+        fill, sign, ring, _hover = symbol_colours(theme)
+        return fill, sign, ring
+    return "white", "#1b1b1b", "white"
 
 
 def title_frame(side: int) -> str:
-    """The style of the "i" beside the title: a white box, framed in the theme's outline under the mouse or with the
-    focus, as the notice beside it is."""
-    return (f"QToolButton {{ border:2px solid white; border-radius:{round(side * 0.26)}px; background:white;"
+    """The style of the "i" beside the title: a box in title_box()'s colors, framed in the theme's outline under the
+    mouse or with the focus, as the notice beside it is."""
+    fill, _sign, ring = title_box()
+    return (f"QToolButton {{ border:2px solid {ring}; border-radius:{round(side * 0.26)}px; background:{fill};"
             f" padding:0; }} QToolButton:hover, QToolButton:focus {{ border-color:{outline(current_theme())}; }}")
 
 
 class TitleInfo(InfoButton):
     """The "i" beside the title, a dark letter in a white box as high as the stage's box beside it (owner,
-    02-12-2026)."""
+    02-12-2026); in Black a silver letter in a black box with a thin ring (title_box())."""
 
     side = 24
 
@@ -260,9 +265,12 @@ class TitleInfo(InfoButton):
         self.setFixedSize(side, side)
         self.restyle()
 
+    def paintEvent(self, event) -> None:  # noqa: N802 (Qt override)
+        QToolButton.paintEvent(self, event)     # the style sheet's box, not core's round symbol
+
     def restyle(self) -> None:
         self.setStyleSheet(
-            title_frame(self.side) + f" QToolButton {{ color:#1b1b1b; font-weight:800; font-family:Georgia, serif;"
+            title_frame(self.side) + f" QToolButton {{ color:{title_box()[1]}; font-weight:800; font-family:Georgia, serif;"
             f" font-style:italic; font-size:{round(self.side * 0.72)}px; }}")
 
 
@@ -648,7 +656,7 @@ class BigPicture(Backdrop):
     wiki_requested = pyqtSignal()               # the row's first two symbols and its last (owner, 02-12-2026)
     website_requested = pyqtSignal()
     changelog_requested = pyqtSignal()
-    tour_requested = pyqtSignal()               # a click on the suite's icon
+    tour_requested = pyqtSignal()               # the Play symbol beside the wiki's (owner, 04-12-2026)
     weather_requested = pyqtSignal()            # a click on the weather
 
     def __init__(self, entries, categories: dict[str, str], hints: dict[str, str], stage: str = "",
@@ -666,11 +674,9 @@ class BigPicture(Backdrop):
         self.banner.hide()
         outer.addWidget(self.banner)
 
-        top = self.top = self.upper = QHBoxLayout()   # the icon, the title and the line under it, ☰ on their right
-        self.logo = Logo(LOGO_PATH)                 # as high as the title and the line under it (owner, 02-12-2026)
-        self.logo.setToolTip("Watch the Portal Tour")
-        self.logo.clicked.connect(self.tour_requested)
-        top.addWidget(self.logo, 0, Qt.AlignmentFlag.AlignTop)
+        # The title and the line under it, ☰ on their right. No icon before them (owner, 04-12-2026): the header
+        # starts at the left edge.
+        top = self.top = self.upper = QHBoxLayout()
         heading = self.heading = QVBoxLayout()
         heading.setSpacing(2)
         title_row = self.title_row = QHBoxLayout()
@@ -698,16 +704,19 @@ class BigPicture(Backdrop):
         self.battery_row.setSpacing(0)
         top.addLayout(self.battery_row)
         self.batteries: list[BatteryMark] = []
-        # The row under the icon (owner, 02-12-2026): the wiki, the website, the window's symbols and the changelog
-        # last; over the row the status, one line
+        # The row under the title (owner, 02-12-2026): the wiki, the Portal Tour (owner, 04-12-2026: a Play symbol
+        # next to the wiki), the website, the window's symbols and the changelog last; over the row the status, one
+        # line
         self.symbol_row = QHBoxLayout()
         self.wiki_button = SymbolButton(glyphs.book, "Open the wiki in the browser")
         self.wiki_button.clicked.connect(self.wiki_requested)
+        self.tour_button = SymbolButton(glyphs.play, "Watch the Portal Tour")
+        self.tour_button.clicked.connect(self.tour_requested)
         self.website_button = SymbolButton(glyphs.globe, "Open the website in the browser")
         self.website_button.clicked.connect(self.website_requested)
         self.changelog_button = SymbolButton(glyphs.changelog, "Changelog", ORANGE)
         self.changelog_button.clicked.connect(self.changelog_requested)
-        self.links = [self.wiki_button, self.website_button, self.changelog_button]
+        self.links = [self.wiki_button, self.tour_button, self.website_button, self.changelog_button]
         for button in self.links:
             self.symbol_row.addWidget(button)
         self.symbol_row.addStretch(1)
@@ -722,8 +731,8 @@ class BigPicture(Backdrop):
         outer.addLayout(top)
         outer.addWidget(self.status)
         outer.addLayout(self.symbol_row)
-        self.rule = QFrame()                        # a white line of 1 px between the symbols and the tabs (owner,
-        self.rule.setStyleSheet("background:white; border:none;")     # 02-12-2026)
+        self.rule = QFrame()                        # a line of 1 px between the symbols and the tabs (owner,
+                                                    # 02-12-2026), in bright(): set_scale() colors it
         outer.addWidget(self.rule)
         self.add_control(self.notice)
 
@@ -942,23 +951,25 @@ class BigPicture(Backdrop):
         self.counted = {category for category in self.categories if counts.get(category, 0)}
         self._style_tabs()
 
-    def tab_style(self, text: str = "white") -> str:
-        """The tabs' style: the open category's tab a box with a white border, its 4 corners rounded (owner,
-        02-12-2026), its text *text*, dimmed on hover (owner, 02-12-2026: in place of the line under it)."""
+    def tab_style(self, text: str = "") -> str:
+        """The tabs' style: the open category's tab a box with a border in bright(), its 4 corners rounded (owner,
+        02-12-2026), its text *text* (bright() without one), dimmed on hover (owner, 02-12-2026: in place of the
+        line under it)."""
         s = self.scale
+        text = text or bright()
         radius, edge = round(10 * s), max(1, round(2 * s))
         return (f"QTabBar::tab {{ font-size:{max(15, round(24 * s))}px; font-weight:700;"
                 f" padding:{round(10 * s)}px {round(26 * s)}px; margin-right:6px; background:transparent; border:none;"
                 f" border-radius:{radius}px; }}"
                 "QTabBar::tab:hover { background:rgba(128,128,128,40); }"
-                f"QTabBar::tab:selected {{ background:transparent; color:{text}; border:{edge}px solid white; }}"
+                f"QTabBar::tab:selected {{ background:transparent; color:{text}; border:{edge}px solid {bright()}; }}"
                 "QTabBar::tab:selected:hover { border-color:#a0a0a0; }"
                 + ("" if text == RED else "QTabBar::tab:selected:hover { color:#a0a0a0; }"))
 
     def _style_tabs(self) -> None:
         """The style sheet sets the open tab's text, over its tab text color: red while its category has a count
         (owner, 02-12-2026), as the other tabs show theirs."""
-        style = self.tab_style(RED if self.current_category() in self.counted else "white")
+        style = self.tab_style(RED if self.current_category() in self.counted else "")
         if self.bar.styleSheet() != style:
             self.bar.setStyleSheet(style)
 
@@ -1025,14 +1036,14 @@ class BigPicture(Backdrop):
         for label in (self.title, self.stage, self.hint):
             label.ensurePolished()                  # the style sheet's font size
         self.info.set_side(self.stage.fontMetrics().height() + 2 * round(2 * s))     # as high as the stage's box
-        self.logo.set_side(self.title.fontMetrics().height() + self.heading.spacing()
-                           + self.hint.fontMetrics().height())
-        self.installed.setStyleSheet(f"background:white; color:#1b1b1b; font-weight:700;"
+        fill, sign, ring = title_box()               # the count of installed apps, as the "i" beside it
+        self.installed.setStyleSheet(f"background:{fill}; color:{sign}; font-weight:700; border:1px solid {ring};"
                                      f" font-size:{max(11, round(14 * s))}px; border-radius:{round(6 * s)}px;"
-                                     f" padding:{round(2 * s)}px {round(8 * s)}px;")
+                                     f" padding:{max(0, round(2 * s) - 1)}px {round(8 * s) - 1}px;")
         self.status.set_scale(s)
         self.keys.setStyleSheet(f"color:{muted(theme)}; font-size:{max(16, round(24 * s))}px; font-weight:700;")
         self.rule.setFixedHeight(1)
+        self.rule.setStyleSheet(f"background:{bright()}; border:none;")
         self._style_tabs()
         self.settings_heading.setStyleSheet(self.tab_style())
         for button in (self.update_banner, self.notice):
@@ -1060,7 +1071,7 @@ class BigPicture(Backdrop):
     def fit_symbols(self) -> None:
         """The row's symbols at the view's scale, or smaller where they would not fit the window's width: the
         shortcuts on a handheld's 1280 px."""
-        symbols = [*self.links[:2], *self.symbols, self.links[2]]
+        symbols = [*self.links[:-1], *self.symbols, self.links[-1]]
         shown = [symbol for symbol in symbols if not symbol.isHidden()]
         margins = self.outer.contentsMargins()
         room = (self.width() - margins.left() - margins.right()

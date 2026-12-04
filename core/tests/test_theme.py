@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The suite's theme: one choice for every app, kept in one file, gunmetal when none is chosen."""
+"""The suite's theme: one choice for every app, kept in one file, black when none is chosen."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ import pytest
 from bc250_core import theme
 
 
-def test_the_default_is_gunmetal(tmp_path):
-    assert theme.DEFAULT_THEME == "gunmetal"
-    assert theme.theme_name(tmp_path / "theme") == "gunmetal"                   # nothing chosen
+def test_the_default_is_black(tmp_path):
+    assert theme.DEFAULT_THEME == "black"
+    assert theme.theme_name(tmp_path / "theme") == "black"                      # nothing chosen
 
 
 def test_a_chosen_theme_is_kept(tmp_path):
@@ -23,14 +23,42 @@ def test_a_chosen_theme_is_kept(tmp_path):
 def test_an_unknown_theme_is_the_default(tmp_path):
     path = tmp_path / "theme"
     path.write_text("Titanium\n", encoding="utf-8")
-    assert theme.theme_name(path) == "gunmetal"
+    assert theme.theme_name(path) == "black"
     with pytest.raises(ValueError):
         theme.save_theme_name("titanium", path)
 
 
-def test_three_themes():
-    assert list(theme.THEMES) == ["gunmetal", "silver", "warm"]
-    assert [t.dark for t in theme.THEMES.values()] == [True, False, True]
+def test_four_themes():
+    assert list(theme.THEMES) == ["gunmetal", "silver", "warm", "black"]
+    assert [t.dark for t in theme.THEMES.values()] == [True, False, True, True]
+
+
+def test_black_is_black_and_silver():
+    """Black (owner, 04-12-2026): a black window, silver text, boxes and pills a slightly lighter black."""
+    black = theme.THEMES["black"]
+    assert (black.window, black.text, black.edge, black.outline) == ("#000000", "#c0c0c0", "#333333", "#c0c0c0")
+    assert (black.button, black.button_low) == ("#1a1a1a", "#0a0a0a")
+    assert "stop:0 #1a1a1a, stop:1 #0a0a0a" in theme.surface_style(theme=black)
+
+
+def test_round_symbols_take_the_themes_colors():
+    """Black's round symbols are the window's black with a silver sign and a thin silver ring (owner, 04-12-2026). A
+    theme without symbol colors keeps the accent under a white sign."""
+    assert theme.symbol_colours(theme.THEMES["black"]) == ("#000000", "#c0c0c0", "#c0c0c0", "#c0c0c0")
+    for name in ("gunmetal", "silver", "warm"):
+        accent = theme.THEMES[name].accent
+        assert theme.symbol_colours(theme.THEMES[name]) == (accent, "#ffffff", accent, "#ffffff")
+
+
+def test_black_has_its_own_menus():
+    """A menu in Black (owner, 04-12-2026): black with silver text and a thin silver border, the chosen line on the
+    boxes' lighter black. The other themes keep the style's own menu."""
+    sheet = theme.stylesheet(theme.THEMES["black"])
+    assert "QMenu { background:#000000; color:#c0c0c0; border:1px solid #c0c0c0;" in sheet
+    assert "QMenu::item:selected { background:#1a1a1a; color:#c0c0c0; }" in sheet
+    assert "QMenu::separator { height:1px; background:#333333;" in sheet
+    for name in ("gunmetal", "silver", "warm"):
+        assert "QMenu" not in theme.stylesheet(theme.THEMES[name])
 
 
 def test_the_file_follows_xdg_config_home(tmp_path, monkeypatch):
@@ -73,7 +101,7 @@ def test_hover_focus_and_chosen_borders_are_silver():
     silver on the light theme, never the accent; a theme without an outline of its own (Nexus's) keeps its accent."""
     from bc250_core.nexus import NEXUS
     assert {name: t.outline for name, t in theme.THEMES.items()} == {
-        "gunmetal": "#c0c4c9", "silver": "#7d8389", "warm": "#c0c4c9"}
+        "gunmetal": "#c0c4c9", "silver": "#7d8389", "warm": "#c0c4c9", "black": "#c0c0c0"}
     for t in theme.THEMES.values():
         sheet = theme.stylesheet(t)
         assert f"QPushButton:hover, QToolButton:hover {{ border-color:{t.outline}; }}" in sheet

@@ -70,7 +70,8 @@ class CardWindow(QMainWindow):
     def card_width(self, place: int) -> int:
         """The card's width with places of *place* pixels."""
         margins, gap = self.page.contentsMargins(), self.header.second_row.spacing()
-        return (margins.left() + margins.right() + AppHeader.LOGO_PX + self.header.spacing()
+        logo = AppHeader.LOGO_PX + self.header.spacing() if self.header.logo is not None else 0
+        return (margins.left() + margins.right() + logo
                 + self.ROW_MAX * place + (self.ROW_MAX - 1) * gap)
 
     def refresh(self) -> None:

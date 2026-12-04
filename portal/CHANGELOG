@@ -1,3 +1,19 @@
+Changelog: 04-12-2026 02:04:19
+
+Added. In the theme Black the menus are black with silver text and a thin silver border. That holds for the menu a
+right click on an app opens, and for the menus of the notice and the Settings page.
+
+Changelog: 04-12-2026 01:46:03
+
+Added. The header has no suite icon anymore and starts at the left edge. A new Play symbol beside the wiki's book
+plays the Portal Tour. A click on the icon did that before. The row has nineteen symbols.
+
+Changelog: 04-12-2026 01:21:39
+
+Added. The Theme switcher has a fourth theme, Black, which is the default. In Black the portal's veil is black and
+its text silver. The line under the symbols, the open tab and its frame are silver too. The info box and the count of
+installed apps beside the title are black with silver text and a thin silver ring. The other themes look as before.
+
 Changelog: 03-12-2026 20:13:55
 
 Release 33.7.0. Pins bc250-rpcs3-v9.4.0, bc250-shadps4-v9.4.0, bc250-ppsspp-v7.3.3, bc250-pcsx2-v9.4.0, bc250-vita3k-v7.4.0, bc250-xenia-v7.4.0.

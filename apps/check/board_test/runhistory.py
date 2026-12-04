@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget,
 )
 
+from . import look
 from .catalog import CATEGORIES, CATEGORY_OF, TESTS
 from .dashboard import Stats, score_color
 from .findings import LEVEL_COLOR
@@ -106,7 +107,8 @@ def _status_cell(status: str | None, hints: int = 0) -> str:
 
 def _test_link(tid: str) -> str:
     t = TESTS.get(tid)
-    return f"<a href='test:{tid}' style='color:#e6e6e6; text-decoration:none;'>[{_e(tid)}] {_e(t.name if t else '?')}</a>"
+    return (f"<a href='test:{tid}' style='color:{look.VIEW_TEXT}; text-decoration:none;'>[{_e(tid)}] "
+            f"{_e(t.name if t else '?')}</a>")
 
 
 def _config_rows(run: RunSummary) -> list[tuple[str, str]]:
@@ -302,7 +304,8 @@ class HistoryPage(QWidget):
         self.table.itemSelectionChanged.connect(self._show_selection)
         self.view = QTextBrowser()
         self.view.setOpenLinks(False)
-        self.view.setStyleSheet("QTextBrowser { background:#1e1f24; color:#e6e6e6; border-radius:6px; padding:6px; }")
+        self.view.setStyleSheet(f"QTextBrowser {{ background:{look.VIEW}; color:{look.VIEW_TEXT}; border-radius:6px;"
+                                " padding:6px; }")
         self.view.anchorClicked.connect(self._link)
         split.addWidget(self.table)
         split.addWidget(self.view)

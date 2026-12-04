@@ -52,7 +52,8 @@ from 90 °C. The values update every second.
   - **Always on top:** on by default.
   - **Quit.**
 
-The window is frameless and see-through, with rounded corners and a thin border in the theme's accent.
+The window is frameless and see-through, with rounded corners and a thin border in the theme's accent. In the Black
+theme it is black with silver text and a silver border.
 
 ### Where it shows
 

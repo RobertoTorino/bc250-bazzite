@@ -27,14 +27,13 @@ from __future__ import annotations
 import time
 
 from PyQt6.QtCore import QByteArray, QSettings, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QAbstractItemView, QApplication, QFrame, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPlainTextEdit,
     QScrollArea, QSpinBox, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
 from ..theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
-from . import APP_NAME, LOGO_PATH, WIKI_URL, __version__, notify, progress, resume
+from . import APP_NAME, WIKI_URL, __version__, notify, progress, resume
 from .options import (
     DEFAULT_FREQ_STEP, DEFAULT_MAX_FREQ, DEFAULT_MIN_VOLT, DEFAULT_ROUNDS, DEFAULT_TIME_SECS, DEFAULT_VOLT_STEP,
     HARD_MAX_FREQ, HARD_MAX_VOLT, HARD_MIN_VOLT, MAX_ROUNDS, MIN_FREQ_STEP, MIN_ROUNDS, MIN_TIME_SECS, MIN_VOLT_STEP,
@@ -294,12 +293,7 @@ class MainWindow(QWidget):
     def _build_header(self) -> QHBoxLayout:
         header = QHBoxLayout()
         header.setSpacing(14)
-        if LOGO_PATH.is_file():
-            logo = QLabel()
-            logo.setPixmap(QPixmap(str(LOGO_PATH)).scaled(
-                96, 96, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
-            logo.setAlignment(Qt.AlignmentFlag.AlignTop)
-            header.addWidget(logo)
+        # No icon on the left (owner, 04-12-2026): the title and the boxes start at the window's edge.
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()
@@ -308,9 +302,6 @@ class MainWindow(QWidget):
         title_row.addWidget(title)
         title_row.addStretch(1)
         self.info = InfoButton(ABOUT, "What the GPU sweep does")
-        self.info.setStyleSheet(
-            f"QToolButton {{ border:none; border-radius:{InfoButton.SIZE // 2}px; background:{ACCENT}; color:white; "
-            "font-weight:800; font-family:Georgia, serif; font-style:italic; padding:0; }")
         title_row.addWidget(self.info)
         self.refresh_button = RefreshButton("Reads the sweep's results and the governor's config again")
         self.refresh_button.clicked.connect(self.refresh)

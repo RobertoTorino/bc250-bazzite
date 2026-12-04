@@ -9,8 +9,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from PyQt6 import sip
-from PyQt6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, pyqtSignal
-from PyQt6.QtGui import QFontDatabase, QMouseEvent, QPixmap
+from PyQt6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, pyqtSignal
+from PyQt6.QtGui import QColor, QFont, QFontDatabase, QMouseEvent, QPainter, QPainterPath, QPen, QPixmap
 from PyQt6.QtWidgets import (
     QAbstractItemView, QAbstractSpinBox, QApplication, QComboBox, QDialog, QDialogButtonBox, QFrame, QHBoxLayout,
     QHeaderView, QLabel, QMenu, QPlainTextEdit, QPushButton, QScrollBar, QSizePolicy, QSlider, QTabBar, QToolButton,
@@ -20,7 +20,7 @@ from PyQt6.QtWidgets import (
 from .text import plain_tooltip, window_title
 from .theme import outline as theme_outline
 from .theme import (ACTIVE_RED, ACTIVE_RED_HOVER, BLUE, GREY, STATE_COLORS, THEME, Theme, header_font, muted,
-                    surface_style)
+                    surface_style, symbol_colours)
 
 # The theme the widgets draw with: the suite's chosen one (theme.py), unless an app sets its own with set_theme()
 # (Nexus Releases: Nexus's design, not a suite's). create_app() sets the theme an app passes it.
@@ -272,18 +272,21 @@ class TextDialog(QDialog):
 
 
 class AppHeader(QHBoxLayout):
-    """The first line of every app window: the app's icon at 96 px on the left, spanning the title row (the name
-    with the version, then the app's states and, on the right, its actions) and a second row below it (status
+    """The first line of every app window: the title row (the name with the version, then the app's states and, on
+    the right, its actions) and a second row below it (status
     boxes or the app's main controls). Board Test's and the Governor Manager's header, shared."""
 
     LOGO_PX = 96
 
-    def __init__(self, logo: str | Path, name: str, version: str = ""):
+    def __init__(self, logo: str | Path | None, name: str, version: str = ""):
         super().__init__()
         self.setSpacing(14)
-        self.logo = ClickableLogo(logo, self.LOGO_PX)
-        self.logo.setCursor(Qt.CursorShape.ArrowCursor)
-        self.addWidget(self.logo)
+        # Without a logo the header starts at the left edge (owner, 04-12-2026: the big icon goes). With one, the
+        # icon stands on the left at 96 px and spans the rows, as the development apps have it.
+        self.logo = ClickableLogo(logo, self.LOGO_PX) if logo else None
+        if self.logo is not None:
+            self.logo.setCursor(Qt.CursorShape.ArrowCursor)
+            self.addWidget(self.logo)
         right = QVBoxLayout()
         right.setSpacing(6)
         version_text = f"  <span style='color:{muted(_theme)}; font-size:14px;'>v{version}</span>" if version else ""
@@ -323,7 +326,8 @@ class AppHeader(QHBoxLayout):
         row = QHBoxLayout()
         row.setSpacing(self.second_row.spacing())
         self.right.addLayout(row)
-        self.setAlignment(self.logo, Qt.AlignmentFlag.AlignTop)
+        if self.logo is not None:
+            self.setAlignment(self.logo, Qt.AlignmentFlag.AlignTop)
         return row
 
 
@@ -370,34 +374,72 @@ def hint_label(text: str, follow_height: bool = False) -> QLabel:
     return label
 
 
-class InfoButton(QToolButton):
-    """A small round "i", always filled (owner, 21-11-2026), that shows an explanation when clicked: what the app
-    does, or a text that a window has no room for, where a line of hint text would take the room
-    (owner, 01-11-2026: where space is limited, an info symbol that opens the text, instead of long lines of text
-    in the window). The text is rich text, as hint_label()'s, with its links clickable; it opens below the button
-    in the tooltip's style and stays until a click anywhere, so it can be read at leisure."""
+class RoundSymbol(QToolButton):
+    """A round symbol: a thin ring and a sign in the middle, in the theme's symbol colors (theme.symbol_colours).
+    Each sign is drawn to the same square in the ring's center, so a letter and an arrow are one size and centered
+    alike (owner, 03-12-2026, first in CU Unlock). The ring changes under the mouse and with the focus. While the
+    symbol is off, the sign is gray, or the fill in a theme with filled symbols."""
 
-    SIZE = 22
+    SIZE = 28                   # owner, 04-12-2026: 28 px everywhere; it was 22
+    SIGN = 0.5                  # the sign's square, as a part of SIZE
+
+    def __init__(self, tooltip: str, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.setToolTip(tooltip)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFixedSize(self.SIZE, self.SIZE)
+
+    def restyle(self) -> None:
+        """The symbol in the theme the widgets draw with now: again after a change of theme (app.switch_theme)."""
+        self.update()
+
+    def paintEvent(self, event) -> None:  # noqa: N802 (Qt override)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        fill, sign, ring, ring_hover = symbol_colours(_theme)
+        if not self.isEnabled():
+            fill, sign, ring = (fill, muted(_theme), ring) if _theme.symbol else (muted(_theme), sign, muted(_theme))
+        painter.setPen(QPen(QColor(ring_hover if self.hasFocus() or self.underMouse() else ring), 1))
+        painter.setBrush(QColor(fill))
+        painter.drawEllipse(QRectF(0.5, 0.5, self.SIZE - 1, self.SIZE - 1))
+        self.draw_sign(painter, QPointF(self.SIZE / 2, self.SIZE / 2), self.SIZE * self.SIGN, QColor(sign))
+
+    def draw_sign(self, painter: QPainter, center: QPointF, side: float, colour: QColor) -> None:
+        """The button's text as a shape, scaled to fit *side* and centered on *center*."""
+        font = QFont(self.font())
+        font.setWeight(QFont.Weight.ExtraBold)
+        path = QPainterPath()
+        path.addText(0, 0, font, self.text())
+        box = path.boundingRect()
+        scale = side / max(box.width(), box.height())
+        painter.translate(center)
+        painter.scale(scale, scale)
+        painter.translate(-box.center())
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(colour)
+        painter.drawPath(path)
+
+
+class InfoButton(RoundSymbol):
+    """A small round "i" that shows an explanation when clicked: what the app does, or a text that a window has no
+    room for, where a line of hint text would take the room (owner, 01-11-2026: where space is limited, an info
+    symbol that opens the text, instead of long lines of text in the window). The text is rich text, as
+    hint_label()'s, with its links clickable; it opens below the button in the tooltip's style and stays until a
+    click anywhere, so it can be read at leisure."""
+
     MAX_WIDTH = 380                         # as RoundedToolTip.MAX_WIDTH
 
     def __init__(self, text: str, tooltip: str = "What this does", parent: QWidget | None = None):
-        super().__init__(parent)
+        super().__init__(tooltip, parent)
         self.text_ = text
         self.popup: QWidget | None = None
         self.opens = None                   # a function taking a link's URL: the app opens it itself then
         self.setText("i")
-        self.setToolTip(tooltip)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFixedSize(self.SIZE, self.SIZE)
-        self.restyle()
+        font = QFont("Georgia")                     # the italic serif "i"
+        font.setStyleHint(QFont.StyleHint.Serif)
+        font.setItalic(True)
+        self.setFont(font)
         self.clicked.connect(self.show_text)
-
-    def restyle(self) -> None:
-        """The button in the theme the widgets draw with now: again after a change of theme (app.switch_theme)."""
-        self.setStyleSheet(
-            f"QToolButton {{ border:1px solid {accent()}; border-radius:{self.SIZE // 2}px; color:white; "
-            f"background:{accent()}; font-weight:800; font-family:Georgia, serif; font-style:italic; padding:0; }}"
-            "QToolButton:hover, QToolButton:focus { border-color:white; }")
 
     def set_text(self, text: str) -> None:
         self.text_ = text
@@ -429,27 +471,13 @@ class InfoButton(QToolButton):
         self.popup.show()
 
 
-class RefreshButton(QToolButton):
+class RefreshButton(RoundSymbol):
     """A small round refresh symbol, of the InfoButton's size and look, for the right end of the title row (owner,
     21-11-2026: a card has no Refresh pill, and no pill stands alone in the title row)."""
 
-    SIZE = InfoButton.SIZE
-
     def __init__(self, tooltip: str = "Read again", parent: QWidget | None = None):
-        super().__init__(parent)
+        super().__init__(tooltip, parent)
         self.setText("↻")
-        self.setToolTip(tooltip)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFixedSize(self.SIZE, self.SIZE)
-        self.restyle()
-
-    def restyle(self) -> None:
-        """The button in the theme the widgets draw with now: again after a change of theme (app.switch_theme)."""
-        self.setStyleSheet(
-            f"QToolButton {{ border:1px solid {accent()}; border-radius:{self.SIZE // 2}px; color:white; "
-            f"background:{accent()}; font-weight:800; padding:0 0 2px 0; }}"
-            "QToolButton:hover, QToolButton:focus { border-color:white; }"
-            f"QToolButton:disabled {{ background:{muted(_theme)}; border-color:{muted(_theme)}; }}")
 
 
 def set_button_active(button: QPushButton, active: bool) -> None:

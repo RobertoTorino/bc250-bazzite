@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 01:46:03
+
+Added. The overlay takes the suite's new default theme, Black. In Black it is black with silver text and a thin
+silver border. The other themes keep its dark blue-gray, its white values and the accent's border.
+
 Changelog: 03-12-2026 16:14:36
 
 Release 5.3.1.

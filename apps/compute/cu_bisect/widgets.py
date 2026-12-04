@@ -18,8 +18,8 @@ from PyQt6.QtWidgets import (
 
 from . import window_title
 from .help_page import WINDOW, help_html, page_style
-from .design import (ACCENT, BLUE, GREY, OUTLINE, SYMBOL, SYMBOL_EDGE, SYMBOL_TEXT, header_font, muted,
-                     surface_style)
+from .theme import (ACCENT, BLUE, GREY, OUTLINE, THEME, header_font, muted, surface_style,
+                    symbol_colours)
 
 
 class HelpDialog(QDialog):
@@ -216,11 +216,12 @@ class TogglePill(Pill):
 
 
 class RoundSymbol(QToolButton):
-    """A round symbol of the title row: a thin ring and a sign in the middle (owner, 03-12-2026). Each sign is drawn
-    to the same square in the ring's center, so a letter, an arrow and a drawing are one size and centered alike.
-    The ring is silver under the mouse and with the focus, the sign gray while the symbol is off."""
+    """A round symbol of the title row: a thin ring and a sign in the middle (owner, 03-12-2026), in the theme's symbol
+    colors (theme.symbol_colours). Each sign is drawn to the same square in the ring's center, so a letter, an arrow
+    and a drawing are one size and centered alike. The ring changes under the mouse and with the focus. While the
+    symbol is off, the sign is gray, or the fill in a theme with filled symbols."""
 
-    SIZE = 28                   # 22 in core, a quarter bigger here (owner, 03-12-2026)
+    SIZE = 28                   # as core's RoundSymbol (owner, 04-12-2026: 28 px everywhere)
     SIGN = 0.5                  # the sign's square, as a part of SIZE
 
     def __init__(self, tooltip: str, parent: QWidget | None = None):
@@ -232,11 +233,13 @@ class RoundSymbol(QToolButton):
     def paintEvent(self, event) -> None:  # noqa: N802 (Qt override)
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(QPen(QColor(OUTLINE if self.hasFocus() or self.underMouse() else SYMBOL_EDGE), 1))
-        painter.setBrush(QColor(SYMBOL))
+        fill, sign, ring, ring_hover = symbol_colours()
+        if not self.isEnabled():
+            fill, sign, ring = (fill, muted(), ring) if THEME.symbol else (muted(), sign, muted())
+        painter.setPen(QPen(QColor(ring_hover if self.hasFocus() or self.underMouse() else ring), 1))
+        painter.setBrush(QColor(fill))
         painter.drawEllipse(QRectF(0.5, 0.5, self.SIZE - 1, self.SIZE - 1))
-        self.draw_sign(painter, QPointF(self.SIZE / 2, self.SIZE / 2), self.SIZE * self.SIGN,
-                       QColor(SYMBOL_TEXT if self.isEnabled() else muted()))
+        self.draw_sign(painter, QPointF(self.SIZE / 2, self.SIZE / 2), self.SIZE * self.SIGN, QColor(sign))
 
     def draw_sign(self, painter: QPainter, center: QPointF, side: float, colour: QColor) -> None:
         """The button's text as a shape, scaled to fit *side* and centered on *center*."""

@@ -6,7 +6,7 @@ from PyQt6.QtCore import QEvent, QPoint, QRect, QSize, Qt
 from PyQt6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton, QTabBar, QTableWidget, QTableWidgetItem,
                              QWidget)
 
-from bc250_core import theme
+from bc250_core import theme, widgets
 from bc250_core.widgets import (
     ActionPill, AppHeader, InfoButton, MetricBox, Pill, RefreshButton, RoundedToolTip, StatusPill, StatusText, Terminal,
     TextDialog, accent_button, hide_tooltip, same_width, set_button_active, show_tooltip,
@@ -345,6 +345,24 @@ def test_app_header_layout(qapp, tmp_path):
     assert header.itemAt(0).alignment() == Qt.AlignmentFlag.AlignTop
 
 
+def test_app_header_without_an_icon_starts_at_the_left(qapp):
+    """Without a logo (owner, 04-12-2026: the big icon goes) the header is its rows, from the left edge."""
+    header = AppHeader(None, "BC-250 Test", "1.2.3")
+    box = MetricBox("Load", theme.BLUE)
+    header.add_second(box)
+    header.add_second(QWidget(), 1)
+    assert header.logo is None and header.count() == 1 and header.itemAt(0).layout() is header.right
+    third = header.add_row()                                            # no icon to keep at the top
+    assert header.right.itemAt(2).layout() is third
+    window = QWidget()
+    window.setLayout(header)
+    window.resize(600, 130)
+    window.show()
+    qapp.processEvents()
+    left = window.layout().contentsMargins().left()
+    assert header.title.x() == box.x() == left
+
+
 def test_app_header_title_lines_up_with_the_second_row(qapp, tmp_path):
     """The title's text starts where the second row's does: no padding pushes it to the right."""
     from PyQt6.QtGui import QColor
@@ -424,9 +442,42 @@ def test_info_button_opens_its_text_below_it(qapp):
     owner.show()
     assert button.text() == "i" and button.toolTip() == "What this does"
     assert button.width() == button.height() == InfoButton.SIZE
-    assert f"background:{theme.ACCENT}" in button.styleSheet() and "color:white" in button.styleSheet()  # filled
+    assert InfoButton.SIZE == 28                                        # owner, 04-12-2026: it was 22
     refresh = RefreshButton()                                           # the same family, beside it
-    assert refresh.size() == button.size() and f"background:{theme.ACCENT}" in refresh.styleSheet()
+    assert refresh.size() == button.size()
+    fill, sign, ring, _hover = theme.symbol_colours()                   # the theme's symbol colors: Black's
+
+    def pixels(symbol) -> set[str]:
+        image = symbol.grab().toImage()
+        return {image.pixelColor(x, y).name() for x in range(symbol.SIZE) for y in range(symbol.SIZE)}
+
+    def sign_box(symbol) -> tuple[int, int, int, int]:
+        """Where the sign is lit inside the ring: left, top, right, bottom."""
+        image, middle = symbol.grab().toImage(), (symbol.SIZE - 1) / 2
+        lit = [(x, y) for x in range(symbol.SIZE) for y in range(symbol.SIZE)
+               if (x - middle) ** 2 + (y - middle) ** 2 < (middle - 3) ** 2 and image.pixelColor(x, y).lightness() > 90]
+        xs, ys = [x for x, _ in lit], [y for _, y in lit]
+        return min(xs), min(ys), max(xs), max(ys)
+
+    for symbol in (button, refresh):
+        image = symbol.grab().toImage()
+        assert image.pixelColor(4, 14).name() == fill and image.pixelColor(14, 0).name() != fill    # the ring
+        left, top, right, bottom = sign_box(symbol)
+        assert abs((left + right) - 27) <= 2 and abs((top + bottom) - 27) <= 2            # the sign is centered
+        assert 10 <= bottom - top <= 15                                                     # and one size
+    refresh.setEnabled(False)                                           # off: a gray sign on the same fill
+    assert refresh.grab().toImage().pixelColor(4, 14).name() == fill and sign not in pixels(refresh)
+    refresh.setEnabled(True)
+    widgets.set_theme(theme.THEMES["gunmetal"])                         # a theme with filled symbols
+    try:
+        accent = theme.THEMES["gunmetal"].accent
+        for symbol in (button, refresh):
+            symbol.restyle()
+            assert symbol.grab().toImage().pixelColor(4, 14).name() == accent
+        refresh.setEnabled(False)                                       # off: a gray fill
+        assert refresh.grab().toImage().pixelColor(4, 14).name() == theme.muted(theme.THEMES["gunmetal"])
+    finally:
+        widgets.set_theme(theme.THEME)
     assert refresh.text() == "↻" and refresh.toolTip() == "Read again"
     button.click()
     assert button.popup is not None and button.popup.isVisible()

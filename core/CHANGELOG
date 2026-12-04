@@ -1,3 +1,21 @@
+Changelog: 04-12-2026 02:04:19
+
+Added. In the theme Black a menu is black with silver text and a thin silver border. The chosen line has the boxes'
+lighter black, and a thin dark gray line parts the groups. The other themes keep their menus.
+
+Changelog: 04-12-2026 01:46:03
+
+Added. A round symbol is 28 px. It was 22 px. RoundSymbol draws the sign to one size, centered in the ring, as BC-250
+CU Unlock did. InfoButton and RefreshButton are round symbols. AppHeader takes None in place of the icon's path. The
+header then has no icon and starts at the left edge. CardWindow is as wide as its row without the icon.
+
+Changelog: 04-12-2026 01:21:39
+
+Added. The theme Black is the suite's fourth theme and its default. It has a black window, silver text and dark gray
+lines. Its boxes, pills and buttons are a slightly lighter black. Its round symbols are black with a silver sign and
+a thin silver ring. The design was tried out in BC-250 CU Unlock. Gunmetal, Silver and
+Warm stay as they are. Someone who chose a theme before keeps it. symbol_colours() gives a theme's symbol colors.
+
 Changelog: 03-12-2026 16:14:37
 
 Version 6.15.1.

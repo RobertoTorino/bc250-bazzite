@@ -17,7 +17,7 @@ from PyQt6.QtCore import QRectF, Qt
 from PyQt6.QtGui import QColor, QFont, QPainter, QPen
 from PyQt6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-from . import plain_tooltip, window_title
+from . import look, plain_tooltip, window_title
 from .dashboard import ACCENT, header_font, score_color
 from .sysoverview import _gb, _read, bios_info, bios_rating, cpu_topology, system_disk
 
@@ -297,7 +297,7 @@ class ScoreRing(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         rect = QRectF(12, 12, self.width() - 24, self.height() - 24)
-        for color, share in (("#2a2d36", 1.0), (self.color, min(self.score, 100) / 100),
+        for color, share in ((look.TRACK, 1.0), (self.color, min(self.score, 100) / 100),
                              (ACCENT, max(0, self.score - 100) / 100)):
             if share > 0:
                 pen = QPen(QColor(color))
@@ -309,7 +309,7 @@ class ScoreRing(QWidget):
         font.setPointSize(40)
         font.setWeight(QFont.Weight.ExtraBold)
         p.setFont(font)
-        p.setPen(QColor("white"))
+        p.setPen(QColor(look.BRIGHT))
         p.drawText(rect.adjusted(0, -14, 0, -14), Qt.AlignmentFlag.AlignCenter, str(self.score))
         font.setPointSize(10)
         font.setWeight(QFont.Weight.DemiBold)
@@ -330,7 +330,7 @@ class _Bar(QWidget):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setPen(Qt.PenStyle.NoPen)
         w, h = self.width(), self.height()
-        p.setBrush(QColor("#2a2d36"))
+        p.setBrush(QColor(look.TRACK))
         p.drawRoundedRect(QRectF(0, 0, w, h), 4, 4)
         base_w = w * min(self.share, 1.0) / self.scale
         if base_w > 0:
@@ -348,7 +348,8 @@ class SystemScoreDialog(QDialog):
         name = "Extended System Score" if extended else "Base System Score"
         self.setWindowTitle(window_title(name))
         self.setObjectName("scoreDialog")
-        self.setStyleSheet("#scoreDialog { background:#14161c; } QLabel { color:#e6e6e6; background:transparent; }")
+        self.setStyleSheet(f"#scoreDialog {{ background:{look.DIALOG}; }}"
+                           f" QLabel {{ color:{look.VIEW_TEXT}; background:transparent; }}")
         base = result.base
         score = result.extended if extended else base
         col = QVBoxLayout(self)

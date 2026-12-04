@@ -16,7 +16,7 @@ from urllib.parse import quote, unquote
 from PyQt6.QtCore import QUrl, pyqtSignal
 from PyQt6.QtWidgets import QDialog, QHBoxLayout, QLabel, QPushButton, QTextBrowser, QVBoxLayout, QWidget
 
-from . import window_title
+from . import look, window_title
 from .catalog import TESTS
 from .runner import ERROR, INFO, WARNING
 from bc250_core.platform import private
@@ -147,7 +147,8 @@ class FindingsDialog(QDialog):
         layout.addWidget(head)
         self.view = QTextBrowser()
         self.view.setOpenLinks(False)
-        self.view.setStyleSheet("QTextBrowser { background:#1e1f24; color:#e6e6e6; border-radius:6px; padding:6px; }")
+        self.view.setStyleSheet(f"QTextBrowser {{ background:{look.VIEW}; color:{look.VIEW_TEXT}; border-radius:6px;"
+                                " padding:6px; }")
         self.view.setHtml(body)
         self.view.anchorClicked.connect(self._link)
         layout.addWidget(self.view, 1)

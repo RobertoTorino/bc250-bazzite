@@ -1,3 +1,10 @@
+Changelog: 04-12-2026 01:46:03
+
+Added. The window takes the suite's new default theme, Black. It has no big icon on the left anymore. Its title and
+boxes start at the window's left edge. In Black, the output, the findings, a run's results and the score window are
+black with silver text. They kept a dark blue-gray before, as they still do in the other themes. The in-game
+overlay is black with a silver border in Black.
+
 Changelog: 03-12-2026 16:14:36
 
 Release 5.3.1.

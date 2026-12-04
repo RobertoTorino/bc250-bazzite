@@ -142,26 +142,28 @@ port. Such an app hands those arguments to the open window instead of losing the
 
 ## The window
 
-Every window starts with the same header. The app's icon sits on the left at 96 px and spans two rows. The first row
-has the name with the version, then the app's states. The second row has the status boxes and the action pills.
+Every window starts with the same header. It has two rows and starts at the window's left edge. The first row has
+the name with the version, then the app's states. The second row has the status boxes and the action pills.
 
 A row holds five boxes and pills at most.
 The rest goes on a row under it, which `header.add_row()` gives.
 No action pill stands alone in the first row.
 
 ```
-┌────────┐  BC-250 Example  v0.1.0   ● Ready
-│  icon  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
-│ 96 px  │  │  6.0 GiB │ │   on     │ │  1.0.0.0 │ │    —     │
-└────────┘  └──────────┘ └──────────┘ └──────────┘ └──────────┘
+BC-250 Example  v0.1.0   ● Ready
+┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+│  6.0 GiB │ │   on     │ │  1.0.0.0 │ │    —     │
+└──────────┘ └──────────┘ └──────────┘ └──────────┘
 ```
 
-Apps on core build it with `AppHeader`:
+Apps on core build it with `AppHeader`. Its first argument is the icon's path. `None` gives the header without an
+icon. With a path, the icon stands on the left at 96 px and spans the rows. The Sustainable apps have no icon. The
+other apps and the cards still show it.
 
 ```python
 from bc250_core.widgets import AppHeader, MetricBox, StatusText
 
-header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+header = AppHeader(None, APP_NAME, __version__)
 self.badge = StatusText()
 header.add_state(self.badge)               # beside the title
 for box in (self.vram_box, self.gtt_box):
@@ -209,7 +211,7 @@ Quickfix's Tools window is one. Its pills stand on the left with the text beside
 
 Apps that are not on core yet build the same layout in their own code, with the same sizes:
 
-- a 96 px icon
+- a 96 px icon, where the app still has one
 - a 24 px bold title, with the version in gray at 14 px
 - 6 px between the rows
 
@@ -228,11 +230,10 @@ A window carries no long lines of text. What needs more than a line goes behind 
 has the rest. An action that is applied already is not offered again. Its button is off until you pick another
 value. Secondary windows get their title from `window_title()`.
 
-Every app has the suite's theme. The theme is gunmetal (the default), silver or warm. You make one choice for all
-the apps, in the portal. The portal keeps it in `~/.config/bc250-bazzite-suite/theme`. `create_app()` applies it.
-An app not on core calls `apply_theme()` from its copy of `theme.py`. CU Unlock is the exception. Its own `design.py`
-gives it a black theme with silver text, and its copy of `theme.py` stays equal to core's. The theme gives their
-colors to these parts:
+Every app has the suite's theme. The theme is black (the default), gunmetal, silver or warm. You make one choice
+for all the apps, in the portal. The portal keeps it in `~/.config/bc250-bazzite-suite/theme`. `create_app()`
+applies it. An app not on core calls `apply_theme()` from its copy of `theme.py`. The theme gives their colors to
+these parts:
 
 - the window
 - the buttons
@@ -250,8 +251,13 @@ Some borders show only at certain times:
 - on what is chosen, such as a tab or a page in a list
 
 Each of those borders is silver. It is the theme's outline, `OUTLINE` in `theme.py`, or `outline()` in the widgets.
-The outline is light silver on gunmetal and warm. It is a darker silver on the light silver theme. A `style.py` keeps
-its own color for fills and edges that are always there. It uses `OUTLINE` for those borders too.
+The outline is light silver on black, gunmetal and warm. It is a darker silver on the light silver theme. A
+`style.py` keeps its own color for fills and edges that are always there. It uses `OUTLINE` for those borders too.
+
+A round symbol is 28 px. Core's `RoundSymbol` draws its sign to one size, centered in the ring. It takes its colors
+from `symbol_colours()` in `theme.py`. It is filled with the accent under a white sign. In the black theme it has
+the window's black, a silver sign and a thin silver ring. A menu is black there too, with silver text and a thin
+silver border.
 
 Escape and a controller's B close every app's window. The controller also works the app. `__main__.py` calls
 `exit_keys.install(app)` right after it makes the application. That is core's `exit_keys`. An app not on core

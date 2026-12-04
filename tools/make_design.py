@@ -93,7 +93,7 @@ def blocks(rows):
 
 
 THEMES = [
-    ("Gunmetal (dark, the default)",
+    ("Gunmetal (dark)",
      [("#d9dde2", "Text on every surface."),
       ("#82868b", "Muted text: versions, hints, placeholders and disabled buttons. It mixes the text and "
                   "window colors."),
@@ -139,6 +139,22 @@ THEMES = [
       ("#b59a6e", "Accent: selection, progress."),
       ("#c0c4c9", "Silver outline: the border under the mouse, with the focus and of the chosen tab or item "
                   "(owner, 05-11-2026).")]),
+    ("Black (dark, the default)",
+     [("#c0c0c0", "Silver text on every surface. It is the sign of a round symbol too, and the text of a menu."),
+      ("#606060", "Muted text: versions, hints, placeholders and disabled buttons."),
+      ("#000000", "Text on the accent."),
+      ("#a8a9ad", "Links.")],
+     [("#000000", "Window, dialog and menu background, the selected tab and the fill of a round symbol."),
+      ("#050505", "Text fields, lists, tables, tooltips, progress bars and scroll bars."),
+      ("#0c0c0c", "Every other row of a list or table."),
+      ("#1a1a1a", "Box, pill and button face, top of its sheen. Scroll bar handles and the chosen line of a menu "
+                  "use it too."),
+      ("#0a0a0a", "Box, pill and button face, bottom of its sheen."),
+      ("#222222", "Palette light, the button face 30 % lighter."),
+      ("#333333", "Borders, lines and shadows, and the line between a menu's groups."),
+      ("#a8a9ad", "Accent: selection, progress."),
+      ("#c0c0c0", "Silver outline: the border under the mouse, with the focus and of the chosen tab or item. "
+                  "It is the thin ring of a round symbol and the border of a menu too.")]),
 ]
 
 STATE_TEXT = [
@@ -212,10 +228,11 @@ other.
 ### BC250 Bazzite Suite
 
 - **The identity** is the purple of the board icon and the wiki, `#5835ce` with `#8a2be2`. The logo's purple is
-  `#6a1b9a`. The apps' Gunmetal theme is part of it too, steel gray with the steel-blue accent `#7e97ad`. The font
-  is Inter, with heavy titles. Every app has the icon of its category.
-- **One theme for every app** comes from `core/bc250_core/theme.py`. The user chooses Gunmetal, Silver or Warm. The
-  theme gives the surfaces, text and accent below. A border that shows under the mouse, with the focus or on what is
+  `#6a1b9a`. The apps' Black theme is part of it too, a black window with silver text and dark gray lines (owner,
+  04-12-2026). The font is Inter, with heavy titles. Every app has the icon of its category.
+- **One theme for every app** comes from `core/bc250_core/theme.py`. The user chooses Gunmetal, Silver, Warm or
+  Black. Black is the default. The theme gives the surfaces, text and accent below. A round symbol is filled with
+  the accent under a white sign. In Black it has the window's black, a silver sign and a thin silver ring. A border that shows under the mouse, with the focus or on what is
   chosen is silver, never the accent (owner, 05-11-2026). The thin border of every tooltip is silver too (owner,
   07-11-2026). An app adds no surface or text color of its own.
 - **One state family** is the same in every theme. A state is an edge or a dot on the theme's surface. The family
@@ -564,7 +581,7 @@ The page has three parts:
 
 The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app. The
 apps that are not on core yet carry a copy. The user picks one theme, and it holds for every app. The themes are
-Gunmetal, Silver and Warm.
+Gunmetal, Silver, Warm and Black.
 """]
     for title, t, b in THEMES:
         out.append(section(title, "", t, b))

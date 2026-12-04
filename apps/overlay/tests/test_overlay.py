@@ -189,3 +189,16 @@ def test_without_samples_the_reading_itself_shows(qapp, board):
     w.gpu_samples.clear()
     w.refresh()
     assert w.values["gpu"].text() == "46 % · 2000 MHz"
+
+
+def test_the_window_is_black_and_silver_in_black(qapp, board):
+    """In Black (owner, 04-12-2026) the window has the theme's black, silver text and a silver border. A theme
+    without symbol colors keeps the dark blue-gray, white values and the accent's border."""
+    from bc250_core import theme
+    assert theme.THEME is theme.THEMES["black"]                          # the default
+    assert (overlay.BACKGROUND, overlay.VALUE, overlay.CAPTION, overlay.EDGE) == ("#000000",) + ("#c0c0c0",) * 3
+    window = make(board)
+    window.refresh()
+    assert "color:#c0c0c0" in window.values["cpu"].styleSheet()
+    assert all("color:#c0c0c0" in label.styleSheet() for label in window.findChildren(type(window.values["cpu"]))
+               if not any(state in label.styleSheet() for state in (ORANGE, RED)))

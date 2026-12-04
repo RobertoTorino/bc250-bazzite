@@ -344,10 +344,11 @@ Four boxes under the title show where you are:
 - **Test** says whether the test is ready, running, paused, stopped or done.
 
 The info symbol says what the app does. The round symbol at the right end of the title row reads the results, the
-cores and the boot service again.
+cores and the boot service again. In the Black theme, the symbols are black with silver signs and a thin silver ring.
 
 The share symbol beside it shares the test's results as one file. It stays gray until there are results. A click opens
-the share window. It stays above the other windows and has no button in the taskbar. It offers three ways:
+the share window. It has the theme you choose in the portal. It stays above the other windows and has no button in
+the taskbar. It offers three ways:
 
 - **Google Drive** opens Google Drive in the browser. Upload and share the file there.
 - **Copy to Clipboard** copies the file. Paste it where you want it, for example in Dolphin or a chat.

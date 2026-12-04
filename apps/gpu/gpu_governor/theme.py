@@ -3,7 +3,7 @@
 
 These values were hard-coded in every app; they live here now and nowhere else.
 
-The theme is one choice for every app of the suite (gunmetal, silver or warm; gunmetal when none is chosen), kept
+The theme is one choice for every app of the suite (gunmetal, silver, warm or black; black when none is chosen), kept
 in ~/.config/bc250-bazzite-suite/theme and read once when this module is imported, so ACCENT and the rest are the
 chosen theme's from the start. A change shows the next time an app starts. apply_theme() puts the theme's palette
 and style sheet on the application; create_app() does that for every app on core.
@@ -39,6 +39,8 @@ class Theme:
     accent: str         # selection, the page's main action
     accent_text: str    # text on the accent
     outline: str = ""   # the border on hover, focus and selection (owner, 05-11-2026: silver); "" takes the accent
+    symbol: str = ""    # the round symbols' fill, under a sign and a thin ring in the text's color; "" takes the
+                        # accent, under a white sign. A theme with one has its menus in its own colors too
 
 
 THEMES: dict[str, Theme] = {
@@ -48,8 +50,12 @@ THEMES: dict[str, Theme] = {
                     "#8d9298", "#5f7f9c", "#ffffff", "#7d8389"),    # a darker silver: light silver vanishes here
     "warm": Theme("Warm", True, "#35332f", "#292826", "#302e2b", "#e3dfd8", "#57534d", "#45423d",
                   "#181716", "#b59a6e", "#1b1a18", "#c0c4c9"),
+    # Black and silver (owner, 04-12-2026, after the trial in CU Unlock): boxes and pills a slightly lighter black,
+    # dark gray lines, the round symbols in the window's black with a silver sign and a thin silver ring.
+    "black": Theme("Black", True, "#000000", "#050505", "#0c0c0c", "#c0c0c0", "#1a1a1a", "#0a0a0a",
+                   "#333333", "#a8a9ad", "#000000", "#c0c0c0", "#000000"),
 }
-DEFAULT_THEME = "gunmetal"
+DEFAULT_THEME = "black"
 
 
 def theme_file() -> Path:
@@ -90,6 +96,16 @@ def outline(theme: Theme = THEME) -> str:
 
 
 OUTLINE = outline()
+
+
+def symbol_colours(theme: Theme = THEME) -> tuple[str, str, str, str]:
+    """A round symbol's fill, sign, ring and the ring under the mouse or with the focus (InfoButton and the others):
+    the theme's own symbol colors, or the accent under a white sign in a theme without them."""
+    if theme.symbol:
+        return theme.symbol, theme.text, theme.text, outline(theme)     # owner, 04-12-2026: the ring silver
+    return theme.accent, "#ffffff", theme.accent, "#ffffff"
+
+
 YELLOW = "#fdd835"                      # "running": never confused with a failed (red) state
 ACTIVE_RED, ACTIVE_RED_HOVER = "#8b0000", "#a00000"
 STATE_COLORS = {"ok": GREEN, "warn": ORANGE, "bad": RED, "info": BLUE, "neutral": GREY}
@@ -147,6 +163,19 @@ def palette(theme: Theme = THEME) -> QPalette:
     return p
 
 
+def menu_stylesheet(theme: Theme = THEME) -> str:
+    """A menu in the theme's own colors (owner, 04-12-2026, for Black): the window's color with a thin border in the
+    text's, the chosen line on the boxes' color, a thin line between the groups."""
+    return f"""
+QMenu {{ background:{theme.window}; color:{theme.text}; border:1px solid {theme.text}; padding:4px; }}
+QMenu::item {{ background:transparent; padding:6px 24px 6px 10px; border-radius:4px; }}
+QMenu::item:selected {{ background:{theme.button}; color:{theme.text}; }}
+QMenu::item:disabled {{ color:{muted(theme)}; }}
+QMenu::icon {{ padding-left:8px; }}
+QMenu::separator {{ height:1px; background:{theme.edge}; margin:4px 6px; }}
+"""
+
+
 def stylesheet(theme: Theme = THEME) -> str:
     """The theme's controls: buttons and tabs with a sheen, thin borders, the outline on hover, focus and the chosen
     tab, the accent on selection."""
@@ -185,7 +214,7 @@ QScrollBar::handle:horizontal {{
 }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width:0; height:0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background:none; }}
-"""
+""" + (menu_stylesheet(theme) if theme.symbol else "")
 
 
 def apply_theme(app: QApplication, extra: str = "", theme: Theme = THEME) -> None:
