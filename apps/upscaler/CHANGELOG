@@ -1,3 +1,7 @@
+Changelog: 04-12-2026 21:34:33
+
+Release 7.1.0.
+
 Changelog: 04-12-2026 14:22:05
 
 Fixed. The app takes theme.py, instance.py, exit_keys.py, upstream.py and the Inter font from core. The window looks

@@ -1,3 +1,7 @@
+Changelog: 04-12-2026 21:34:33
+
+Release 0.10.0.
+
 Changelog: 04-12-2026 14:22:05
 
 Fixed. The app and its sweep window take theme.py, exit_keys.py, the sweep's instance.py and the Inter font from

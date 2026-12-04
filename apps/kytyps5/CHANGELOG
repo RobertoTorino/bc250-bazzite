@@ -1,3 +1,7 @@
+Changelog: 04-12-2026 21:34:33
+
+Release 1.1.0.
+
 Changelog: 04-12-2026 14:01:47
 
 Fixed. The app takes its look from core's gaming.py, which the emulator managers share. Its style.py only passes it
