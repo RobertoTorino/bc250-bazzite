@@ -1,3 +1,7 @@
+Changelog: 04-12-2026 11:08:21
+
+Release 34.0.0. Pins bc250-check-v6.0.0, bc250-quickfix-v2.0.0, bc250-gpu-v0.9.3, bc250-upscaler-v7.0.0, bc250-compute-v2.6.1, bc250-cores-v3.0.5, bc250-acpi-v0.7.3, bc250-overlay-v6.0.0, bc250-bios-v5.0.0, bc250-ace-v5.0.0, bc250-mesh-v5.0.0, bc250-vram-v7.0.0, bc250-fan-v5.0.0, bc250-cec-v5.0.0, bc250-sftp-v6.0.0, bc250-turing-v3.0.0, bc250-webcam-v3.0.0, bc250-controller-v3.0.0, bc250-rpcs3-v10.0.0, bc250-consoles-v6.0.0, bc250-clb-v5.0.0, bc250-shadps4-v10.0.0, bc250-datstation-v7.0.0, bc250-quiz-v1.0.0, bc250-ppsspp-v8.0.0, bc250-pcsx2-v10.0.0, bc250-vita3k-v8.0.0, bc250-xenia-v8.0.0, bc250-ssd-v5.0.0, bc250-btpair-v3.0.0, bc250-password-v2.0.0, bc250-kytyps5-v1.0.0.
+
 Changelog: 04-12-2026 09:39:47
 
 Added. A play symbol beside the wiki's book in the row of symbols plays the Portal Tour. It takes the place of a

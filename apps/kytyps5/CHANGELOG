@@ -1,3 +1,7 @@
+Changelog: 04-12-2026 11:08:20
+
+Release 1.0.0.
+
 Changelog: 04-12-2026 09:39:47
 
 Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge. The owner
