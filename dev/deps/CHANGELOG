@@ -1,3 +1,7 @@
+Changelog: 04-12-2026 21:28:38
+
+Fixed. The catalog asks PyQt6 6.11 or newer for BC-250 ACPI, as its requirements do.
+
 Changelog: 04-12-2026 09:39:47
 
 Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every

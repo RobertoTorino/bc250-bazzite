@@ -1719,7 +1719,7 @@ specifier = ">=6.5,<7"
 
 [[dependency.source]]
 owner = "acpi"
-specifier = ">=6.5,<7"
+specifier = ">=6.11,<7"
 
 [[dependency.source]]
 owner = "overlay"
