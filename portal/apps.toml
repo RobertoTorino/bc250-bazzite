@@ -449,8 +449,8 @@ launch = [["Open", "~/.local/bin/bc250-ppsspp-manager"]]
 [apps.pcsx2]
 name = "BC-250 PCSX2 Manager"
 summary = "PS2 games with the PCSX2 emulator. It sets up a tested PCSX2 release and your PS2 BIOS, finds your games and adds them to Steam."
-tag = "bc250-pcsx2-v9.4.0"
-sha256 = "06dec3afe0847fff253ccc5311587aa62687fc36cdc3e7a614a8f4606fffa3e3"
+tag = "bc250-pcsx2-v9.5.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
