@@ -32,7 +32,8 @@ from .looks import Backdrop, greyed
 
 TILE_W, TILE_H = 244, 294       # the state under the name about half as far from it as before (owner, 02-12-2026)
 ICON_PX = 184
-PILL_W = 128                    # a pill on the Settings page: a rounded rectangle (owner, 01-11-2026) this wide
+PILL_W = 300                    # a pill on the Settings page: a rounded rectangle (owner, 01-11-2026) as wide as an
+                                # emulator manager's pill (owner, 04-12-2026)
 PILL_MIN_H = 64
 PILL_RADIUS = 16
 PILL_ALPHA = 150                # a pill that is not active (no focus, no mouse) shows the wallpaper through it
@@ -68,7 +69,8 @@ LEGEND = ("A / Enter  Open    Y  Update    LB / RB  Category"
           "    ☰  Settings    R3  Keyboard    B / Esc  Close")
 SETTINGS_LEGEND = "A / Enter  Change    ☰ / B / Esc  Back"
 SETTINGS_HINT = "The portal's settings."         # the line under the title on the Settings page
-SETTING_H = 96                  # a pill on the Settings page: as wide as a header pill, this high
+SETTING_H = 84                  # a pill on the Settings page: its value and its caption, this high (owner, 04-12-2026)
+SETTING_COLUMNS = 5             # the Settings page's pills in rows of this many (owner, 04-12-2026)
 UPDATE_BANNER = "UPDATE AVAILABLE, PRESS Y TO UPDATE"       # beside the category strip while a newer portal is out
 INTRO_BANNER = "PORTAL UPDATE AVAILABLE"                    # on the intro, when the update check answers in time
 BANNER_IN = 0.08                # the intro's banner fades in over this part of the intro
@@ -713,7 +715,7 @@ class BigPicture(Backdrop):
         outer.addWidget(self.strip)
         self.stack = QStackedWidget()
         outer.addWidget(self.stack, 1)
-        self.settings_page = QWidget()              # the Settings page: a row per setting (place_settings)
+        self.settings_page = QWidget()              # the Settings page: its pills in rows (place_settings)
         page = QVBoxLayout(self.settings_page)
         page.setContentsMargins(0, 0, 0, 0)
         self.settings_heading = QTabBar()           # one tab, drawn as the open category's
@@ -739,7 +741,6 @@ class BigPicture(Backdrop):
         self.settings_page.hide()
         outer.addWidget(self.settings_page, 1)
         self.setting_pills: list[HeaderPill] = []
-        self.setting_lines: list[QLabel] = []
         self.categories: list[str] = []
         self.labels: dict[str, str] = {}
         self.counted: set[str] = set()              # the categories whose tab shows a count (set_counts)
@@ -845,16 +846,14 @@ class BigPicture(Backdrop):
         """The status' start: the weather of *place*; none without a place."""
         self.status.set_weather(place, detail, glyph, known, tooltip)
 
-    def place_settings(self, rows: list[tuple[HeaderPill, str]]) -> None:
-        """The Settings page's rows: a pill and its short line; the focus reaches the pills there."""
-        for row, (pill, line) in enumerate(rows, 1):
-            label = QLabel(line)
-            self.settings_grid.addWidget(pill, row, 0)
-            self.settings_grid.setColumnStretch(1, 1)
-            self.settings_grid.addWidget(label, row, 1, Qt.AlignmentFlag.AlignVCenter)
+    def place_settings(self, pills: list[HeaderPill]) -> None:
+        """The Settings page's pills, SETTING_COLUMNS to a row from the left (owner, 04-12-2026: no line beside
+        them, what a pill does is in its tooltip); the focus reaches them there."""
+        for index, pill in enumerate(pills):
+            self.settings_grid.addWidget(pill, index // SETTING_COLUMNS, index % SETTING_COLUMNS)
             self.add_control(pill)
             self.setting_pills.append(pill)
-            self.setting_lines.append(label)
+        self.settings_grid.setColumnStretch(SETTING_COLUMNS, 1)    # the room to the right of the rows stays empty
         self.set_scale(self.scale)
 
     def in_settings(self) -> bool:
@@ -1016,8 +1015,6 @@ class BigPicture(Backdrop):
         self.settings_grid.setHorizontalSpacing(round(24 * s))
         self.settings_grid.setVerticalSpacing(round(14 * s))
         self.settings_page.layout().setSpacing(round(16 * s))
-        for label in self.setting_lines:
-            label.setStyleSheet(f"font-size:{max(13, round(20 * s))}px; font-weight:600;")
         for grid in self.grids.values():
             grid.setSpacing(round(GAP * s))
         for tile in self.tiles.values():

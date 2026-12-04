@@ -370,7 +370,7 @@ These colors come on top of the theme. They are in each app's `style.py` or in t
 
 ### Gaming apps
 
-PS Remote Play, XB Remote Play, BC-250 Controller Manager, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia. The emulator managers take their look from `core/bc250_core/gaming.py`.
+PS Remote Play, XB Remote Play, BC-250 Controller Manager, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia. The emulator managers take their look from `core/bc250_core/gaming.py`. It is a black design of their own, whatever the theme, in five colors: black, the blue, green, orange and silver.
 
 Text colors:
 
@@ -378,15 +378,26 @@ Text colors:
 
   ![Sample text in #5b93da](design/colors/text-5b93da.svg)
 
-- `#ffffff` Text on the blue primary button and on the shortcut artwork.
+- `#ffffff` Text on the blue primary button in PS Remote Play and XB Remote Play, and on the shortcut artwork.
 
   ![Sample text in #ffffff](design/colors/text-ffffff.svg)
+
+- `#c0c0c0` Silver, every text in the emulator managers. It is also on the blue primary button, the table header and the chosen tab, and the info symbol's sign and text.
+
+  ![Sample text in #c0c0c0](design/colors/text-c0c0c0.svg)
 
 Background colors:
 
 | Color | Hex | Used for |
 | --- | --- | --- |
-| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has been a brushed steel controller since 03-12-2026. |
+| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has been a brushed steel controller since 03-12-2026. In the emulator managers it is a state symbol's sign while all is well. |
+| ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | Orange in the emulator managers: a state symbol's sign when not all is well, and error text. It takes the place of red. |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | The emulator managers' window, whatever the theme, and the round symbols' circle. |
+| ![#050505](design/colors/block-050505.svg) | `#050505` | The emulator managers' fields and tables. |
+| ![#0c0c0c](design/colors/block-0c0c0c.svg) | `#0c0c0c` | The emulator managers' every other table row. |
+| ![#1a1a1a](design/colors/block-1a1a1a.svg) | `#1a1a1a` | The top of a pill's sheen in the emulator managers. |
+| ![#0a0a0a](design/colors/block-0a0a0a.svg) | `#0a0a0a` | The bottom of a pill's sheen in the emulator managers. |
+| ![#333333](design/colors/block-333333.svg) | `#333333` | The emulator managers' lines and the round symbols' ring. |
 | ![#2a6cc4](design/colors/block-2a6cc4.svg) | `#2a6cc4` | Gaming blue on hover. |
 | ![#08448d](design/colors/block-08448d.svg) | `#08448d` | Gaming blue while pressed. |
 | ![#0a55b01a](design/colors/block-0a55b01a.svg) | `#0a55b01a` | Blue tint at 10 %. It colors hover and every other table row. |

@@ -1,3 +1,9 @@
+Changelog: 05-12-2026 00:19:14
+
+Added. The Settings page shows its pills in rows of five, each as wide as an emulator manager's pill. The line beside
+each pill is gone. Its tooltip already says what the pill does. The Weather pill's tooltip names Open-Meteo when a
+place is set too. The owner asked for this on 04-12-2026 and approved the picture.
+
 Changelog: 04-12-2026 23:40:57
 
 Release 35.1.0. Pins bc250-consoles-v6.2.0, bc250-clb-v5.2.0, bc250-shadps4-v10.2.0, bc250-vita3k-v8.2.0.

@@ -1604,9 +1604,10 @@ def test_a_click_on_the_weather_opens_its_forecast(window, monkeypatch):
 
 
 def test_a_long_place_name_ends_in_an_ellipsis_on_its_pill(window):
-    window.set_place(mw.weather.Place("Llanfairpwllgwyngyll", "Wales", "United Kingdom", 53.2, -4.2))
+    name = "Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch"
+    window.set_place(mw.weather.Place(name, "Wales", "United Kingdom", 53.2, -4.2))
     pill = window.weather_pill
-    assert pill.full_value == "Llanfairpwllgwyngyll" and pill.value.text().endswith("…")
+    assert pill.full_value == name and pill.value.text().endswith("…")
     assert pill.value.fontMetrics().horizontalAdvance(pill.value.text()) < pill.width()
     window.set_place(None)
 

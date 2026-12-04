@@ -1,3 +1,13 @@
+Changelog: 05-12-2026 00:19:14
+
+Added. symbols.py holds the round symbols of a title row in BC-250 CU Unlock's look, 28 px. RoundSymbol draws a
+letter or a drawing in a thin ring. StateSymbol has StatusText's set_status() and shows the state by its sign's
+color. InfoSymbol is an InfoButton drawn as a round symbol, its text framed in the outline. The drawings are install,
+gamepad, globe and steam. gaming.py has the emulator managers' black design, THEME, with silver text and #333333
+lines, and BAD, orange in place of red. Its state_symbol() and about_symbol() make the title row's symbols, and
+popup_link() a silver link. Text on the blue is silver, not white. InfoButton.border() gives the frame of its text,
+the accent as before. The owner asked for this on 04-12-2026.
+
 Changelog: 04-12-2026 21:34:33
 
 Version 7.1.0.

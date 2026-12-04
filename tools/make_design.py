@@ -362,11 +362,22 @@ STYLESHEETS = {
 GAMING_TEXT = [
     ("#5b93da", "Links on a dark window in PS Remote Play, XB Remote Play, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K "
                 "and Xenia. BC-250 Controller Manager uses it for its lit parts."),
-    ("#ffffff", "Text on the blue primary button and on the shortcut artwork."),
+    ("#ffffff", "Text on the blue primary button in PS Remote Play and XB Remote Play, and on the shortcut artwork."),
+    ("#c0c0c0", "Silver, every text in the emulator managers. It is also on the blue primary button, the table header "
+                "and the chosen tab, and the info symbol's sign and text."),
 ]
 GAMING_BLOCKS = [
     ("#0a55b0", "Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has "
-                "been a brushed steel controller since 03-12-2026."),
+                "been a brushed steel controller since 03-12-2026. In the emulator managers it is a state symbol's "
+                "sign while all is well."),
+    ("#ef6c00", "Orange in the emulator managers: a state symbol's sign when not all is well, and error text. It "
+                "takes the place of red."),
+    ("#000000", "The emulator managers' window, whatever the theme, and the round symbols' circle."),
+    ("#050505", "The emulator managers' fields and tables."),
+    ("#0c0c0c", "The emulator managers' every other table row."),
+    ("#1a1a1a", "The top of a pill's sheen in the emulator managers."),
+    ("#0a0a0a", "The bottom of a pill's sheen in the emulator managers."),
+    ("#333333", "The emulator managers' lines and the round symbols' ring."),
     ("#2a6cc4", "Gaming blue on hover."),
     ("#08448d", "Gaming blue while pressed."),
     ("#0a55b01a", "Blue tint at 10 %. It colors hover and every other table row."),
@@ -569,7 +580,8 @@ Gunmetal, Silver and Warm.
                "`style.py` or in the code that uses them.\n")
     out.append(section("Gaming apps", "PS Remote Play, XB Remote Play, BC-250 Controller Manager, "
                        "PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia. The emulator managers take their look from "
-                       "`core/bc250_core/gaming.py`.", GAMING_TEXT, GAMING_BLOCKS))
+                       "`core/bc250_core/gaming.py`. It is a black design of their own, whatever the theme, in five "
+                       "colors: black, the blue, green, orange and silver.", GAMING_TEXT, GAMING_BLOCKS))
     out.append(section("DatStation", "", DAT_TEXT, DAT_BLOCKS))
     out.append(section("BC-250 PlayStation Quiz", "A black window with the gaming blue of the emulator managers.",
                        QUIZ_TEXT, QUIZ_BLOCKS))

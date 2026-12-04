@@ -1,3 +1,10 @@
+Changelog: 05-12-2026 00:19:14
+
+Added. The wiki's chapters of the seven emulator managers describe the round symbols, the info symbol and the black
+window. The Portal chapter describes the Settings page's rows. The Architecture and Development chapters describe
+core's symbols.py and the managers' black design. tools/make_design.py lists the managers' colors, and DESIGN.md and
+ALL-TESTS.md are written again.
+
 Changelog: 04-12-2026 23:21:39
 
 Added. tools/move_requirement.py runs the tests of what it changed and fails when one fails. A test that names the old

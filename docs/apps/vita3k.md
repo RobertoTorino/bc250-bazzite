@@ -45,12 +45,15 @@ The header has four pills:
 - **Vita3K Uninstall**
 - **Refresh**, which reads everything again
 
-Beside the title is a row of states. Each shows its name and a dot. The dot is green when all is well,
-and red when not. Hold the pointer over a state to read it in full.
+At the right end of the title row are round symbols. Each one shows a state. A symbol is blue when all is
+well, and orange when not. Hold the pointer over a symbol to read its state in full.
 
-- **Installed**: the app's own state, such as **Not installed**
-- **Controller**: **Controller connected**, or **No controller** when none is, checked again every few seconds
-- **Steam**: green while Steam runs and is signed in, red when it is not
+- **Installed**, an arrow into a tray, shows the app's own state, such as **Not installed**
+- **Controller**, a gamepad, shows **Controller connected**, or **No controller** when none is, checked again every few seconds
+- **Steam**, Steam's logo, is blue while Steam runs and is signed in, and orange when it is not
+- **Info**, an *i*, shows the app's version and the links to Vita3K's release notes and to this wiki on a click
+
+The window is black with silver text, whatever theme you choose in the portal.
 
 When the window opens without a controller, a desktop notification says so too. It asks you to switch the
 controller on or wake it.
@@ -58,7 +61,7 @@ controller on or wake it.
 A game started from Steam reads the controller that is connected when it starts. So switch your controller on
 first. A game in Steam starts only while Steam is signed in. So start Steam and sign in before you start a game.
 
-Under the header are the links to **Vita3K's release notes** and to this wiki. A second row of four pills follows.
+Under the header is a second row of four pills.
 Each pill shows what it is for on top and what it does under it:
 
 - **Games Install**

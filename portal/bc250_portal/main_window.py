@@ -165,17 +165,6 @@ PLACE_KEY = "portal/weather_place"
 TOUCH_KEY = "portal/touchpad_speed"
 WEBSITE_URL = "https://robertotorino.github.io/bc250-suite/"     # the suite's website (owner, 29-11-2026)
 TOUCH_SPEEDS = (50, 75, 100, 125, 150)    # % of gamepad.TOUCH_SPEED: the Touchpad pill's steps, a click the next
-# The Settings page: a short line beside each pill (Icons on Desktop, Sound, the music and its track, the theme, the
-# wallpaper, the clock, the weather)
-SETTING_LINES = ("An icon on the Desktop for every installed app, or only the portal's.",
-                 "The intro's sound, and a short one for each action.",
-                 "Music that plays quietly while the portal is in front.",
-                 "The music's track: the portal's own, or one of yours.",
-                 "The look of every app in the suite. The portal shows it at once.",
-                 "A picture behind the portal, and how much of it shows through.",
-                 "12 or 24 hours, the seconds, and the time zone of the clock.",
-                 "The weather where you are, under the date and time, from Open-Meteo.",
-                 "How fast a controller's touchpad moves the mouse pointer.")
 VALUE_PX = 300                  # a value in the Sys info window wraps beyond this width
 SYSINFO_OPACITY = 85            # % of the window color behind the Sys info text: what lies behind shows through
 LAUNCH_ICON_FILES: dict[tuple[str, str], str] = {}  # (key, label): an icon of one way to open an app; else the app's
@@ -754,7 +743,7 @@ class MainWindow(QMainWindow):
         self.weather_job.failed.connect(self._weather_failed)
         self.setting_pills = [self.icons_box, self.sound_box, self.music_box, self.track_pill, self.theme_pill,
                               self.wallpaper_pill, self.clock_pill, self.weather_pill, self.touch_pill]
-        self.big.place_settings(list(zip(self.setting_pills, SETTING_LINES)))
+        self.big.place_settings(self.setting_pills)
 
         self._show_sound()
         self._show_music()
@@ -1628,7 +1617,7 @@ class MainWindow(QMainWindow):
         place, now = self.place, self.weather
         name = place.name if place else ""
         self.weather_pill.set_value(name or "None",
-            (f"The weather at {place.label}, under the date and time at the top. " if place else
+            (f"The weather at {place.label} from Open-Meteo, under the date and time at the top. " if place else
              "No weather: nothing is sent to Open-Meteo. ")
             + "Click to choose a place, to update the weather now, or for no weather.")
         if place is None:

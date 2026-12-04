@@ -50,13 +50,16 @@ The header has four pills:
 - **RPCS3 Uninstall**
 - **Refresh**, which reads everything again
 
-Beside the title is a row of states. Each shows its name and a dot. The dot is green when all is well,
-and red when not. Hold the pointer over a state to read it in full.
+At the right end of the title row are round symbols. Each one shows a state. A symbol is blue when all is
+well, and orange when not. Hold the pointer over a symbol to read its state in full.
 
-- **Installed**: the app's own state, such as **Not installed**
-- **RPCN**: the state of RPCS3's online service, see [RPCN](#rpcn)
-- **Controller**: **Controller connected**, or **No controller** when none is, checked again every few seconds
-- **Steam**: green while Steam runs and is signed in, red when it is not
+- **Installed**, an arrow into a tray, shows the app's own state, such as **Not installed**
+- **Controller**, a gamepad, shows **Controller connected**, or **No controller** when none is, checked again every few seconds
+- **Steam**, Steam's logo, is blue while Steam runs and is signed in, and orange when it is not
+- **RPCN**, a globe, shows the state of RPCS3's online service, see [RPCN](#rpcn)
+- **Info**, an *i*, shows the app's version and the links to RPCS3's release notes and to this wiki on a click
+
+The window is black with silver text, whatever theme you choose in the portal.
 
 When the window opens without a controller, a desktop notification says so too. It asks you to switch the
 controller on or wake it.
@@ -69,7 +72,7 @@ before you start a game.
 A controller can switch off during a game, from its idle timer or its battery. This RPCS3 build does not pick it up
 again when it comes back. Quit the game and start it again. See [Controllers](#controllers).
 
-Under the header are links to **RPCS3's release notes** and to this wiki. Below them is a second row of five pills.
+Under the header is a second row of five pills.
 Each pill shows what it is for on top, and what it does under it:
 
 - **Games Install**
@@ -188,7 +191,7 @@ The table has three kinds of games:
 
 - **Disc games** in the game folders, each in a folder of its own, as copied from the disc. That is `PS3_DISC.SFB`
   and the `PS3_GAME` folder. RPCS3 does not start a disc game without its `PS3_DISC.SFB`. The table then shows its
-  folder in red.
+  folder in orange.
 - **Disc games RPCS3 knows**: those it started before, wherever they are.
 - **Installed games**: games installed from a package, in RPCS3's `dev_hdd0/game`.
 
@@ -319,7 +322,7 @@ Start the game from Steam or with **Start game**. A game that RPCS3 opened from 
 Bazzite's sound settings remember a volume and a mute per application, also once the application is closed. So a
 game plays without sound while RPCS3 is muted there. It is not RPCS3's own volume.
 
-- The line under the tabs says so in red when RPCS3 is muted or turned down to nothing.
+- The line under the tabs says so in orange when RPCS3 is muted or turned down to nothing.
 - **Unmute**, in the row under the games, turns a muted RPCS3 on again. It shows only while RPCS3 is muted. Bazzite
   keeps it on from then on.
 - To change a volume that is turned down, use the sound applet while a game plays. That is the speaker in the panel,
@@ -446,12 +449,12 @@ The window has these buttons:
 - Press **Save** to keep it all in RPCS3's own files. Check **Sign in to RPCN when a game starts** to use the
   account, or uncheck it to stop. Close RPCS3 before you save.
 
-The **RPCN** line under the pills names the account that signs in, or says **Off**. Beside the title, **RPCN** has a
-dot that shows its state. Its tooltip says the state in full:
+The **RPCN** line under the pills names the account that signs in, or says **Off**. In the title row, the globe
+shows RPCN's state. Its tooltip says the state in full:
 
-- **RPCN Online**, with a green dot
-- **RPCN Offline**, with a red dot
-- **RPCN Off**, with a red dot
+- **RPCN Online**, with a blue globe
+- **RPCN Offline**, with an orange globe
+- **RPCN Off**, with an orange globe
 
 While RPCS3 runs, it shows whether RPCS3 signed in, as its log says. Otherwise, it shows whether the server answers.
 

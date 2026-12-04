@@ -231,8 +231,9 @@ value. Secondary windows get their title from `window_title()`.
 
 Every app has the suite's theme. The theme is gunmetal (the default), silver or warm. You make one choice for all
 the apps, in the portal. The portal keeps it in `~/.config/bc250-bazzite-suite/theme`. `create_app()` applies it.
-An app that makes its own application calls core's `apply_theme()`. CU Unlock is the exception. Its own
-`design.py` gives it a black theme with silver text, built on core's `theme.py`. The window is black
+An app that makes its own application calls core's `apply_theme()`. CU Unlock and the emulator managers are the
+exceptions. CU Unlock's own `design.py` gives it a black theme with silver text, built on core's `theme.py`. The
+emulator managers take the same design from core's `gaming.py`. The window is black
 in gunmetal and warm. PlayStation Quiz has its own black window. It takes its muted text from the gray window
 from before, `GRAY_WINDOW` in `theme.py`. The theme gives their colors to these parts:
 
@@ -273,7 +274,9 @@ key, such as a stream, sets the class attribute `exit_keys = False`.
 
 An app may have its own color, taken from its icon. The color is set in a `style.py` beside its window. The
 emulator managers share one look, core's `gaming.py`. Their `style.py` takes it from there and holds only what
-is the app's own. These parts take the color, over the theme:
+is the app's own. The managers pass its black theme to `create_app()`, so they stay black whatever theme is chosen.
+Their states are round symbols from core's `symbols.py` at the right end of the title row. The app's version is
+behind the info symbol after them, not in the title. These parts take the color, over the theme:
 
 - the main buttons
 - the table headers

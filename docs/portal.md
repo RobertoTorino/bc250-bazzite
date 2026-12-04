@@ -338,8 +338,8 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   comes back. On a desktop without a system tray, the portal goes to the taskbar instead.
 - **☰ Settings** is the symbol at the top right. The ☰ button on the controller opens the page too. That button is
   Start, or Options on a PlayStation controller. The Settings page takes the place of the category strip and the
-  tiles, under the same header. It holds the nine settings below, each a pill with a short line beside it. On a
-  small screen, the page scrolls and follows the focus. Move between the settings with the arrow keys, the d-pad or
+  tiles, under the same header. It holds the nine settings below, as pills in rows of five. Hold the pointer over a
+  pill to read what it does. On a small screen, the page scrolls and follows the focus. Move between the settings with the arrow keys, the d-pad or
   the stick. Press A or Enter to change one. B, Escape or ☰ again goes back to the apps.
 - **Icons on Desktop**, on the Settings page, says Yes or No. Click it to switch. When it is on, every installed app
   has an icon on the Desktop. When it is off, only the portal's icon is there, and you start the apps from the
@@ -374,7 +374,7 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   `~/.local/share/bc250-bazzite-suite/state/`, so you may move or delete the original. The portal's `--purge`
   removes the copy.
 - **Theme switcher**, on the Settings page, shows the theme, which is the look of every app in the suite. CU Unlock
-  keeps its own black design. Click the switcher for the next one:
+  and the emulator managers keep their own black design. Click the switcher for the next one:
 
     - **Gunmetal**, dark and cool blue-gray on a black window, the default
     - **Silver**, light

@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from PyQt6.QtCore import QEvent, QRect, Qt
 from PyQt6.QtGui import QColor, QKeyEvent
-from PyQt6.QtWidgets import QApplication, QMessageBox
+from PyQt6.QtWidgets import QApplication, QLabel, QMessageBox
 
 from bc250_portal import APP_NAME, MANIFEST, audio, bigpicture, glyphs
 from bc250_portal import main_window as mw
@@ -562,8 +562,8 @@ def test_the_settings_page_holds_the_settings(made, monkeypatch):
     """The Settings page behind ☰ (owner, 04-11-2026, as the Windows Portable Suite's portal): the ☰ pill or the
     controller's ☰ button shows it in place of the category strip and the tiles, under the same header; its pills
     (Desktop icons, Sound, the music and its track, the theme, the wallpaper, the clock, the weather and the touchpad,
-    owner 05-11-2026 and 14-11-2026), each
-    with a short line, work as before; B, Escape or ☰ again go back to the tiles."""
+    owner 05-11-2026 and 14-11-2026), in
+    rows of five, work as before; B, Escape or ☰ again go back to the tiles."""
     window, pad = made()
     start(window)
     window.resize(1500, 1000)
@@ -574,7 +574,10 @@ def test_the_settings_page_holds_the_settings(made, monkeypatch):
                                     window.touch_pill]
     assert not any(p in window.header_buttons for p in window.setting_pills)
     assert all(big.settings_page.isAncestorOf(p) for p in window.setting_pills)
-    assert [label.text() for label in big.setting_lines] == list(mw.SETTING_LINES)
+    # Rows of five from the left, no line beside them (owner, 04-12-2026): what each does is in its tooltip
+    places = [big.settings_grid.getItemPosition(big.settings_grid.indexOf(p))[:2] for p in window.setting_pills]
+    assert places == [(n // 5, n % 5) for n in range(9)]
+    assert all(any(p.isAncestorOf(label) for p in window.setting_pills) for label in big.settings_page.findChildren(QLabel))
     assert not big.in_settings() and big.keys.text() == bigpicture.LEGEND
     window.settings_button.click()
     QApplication.processEvents()
@@ -583,13 +586,16 @@ def test_the_settings_page_holds_the_settings(made, monkeypatch):
     assert window.focusWidget() is window.icons_box             # the focus on its first pill
     assert big.current_tiles() and not any(t in big.focus_items() for t in big.current_tiles())
     monkeypatch.setattr(QApplication, "activeWindow", staticmethod(lambda: window))
-    pad.queue = [("button", "dpad_down", True), ("button", "dpad_down", False)]
+    pad.queue = [("button", "dpad_right", True), ("button", "dpad_right", False)]
     window.gamepad.poll()
-    assert window.focusWidget() is window.sound_box
+    assert window.focusWidget() is window.sound_box             # the next pill of the row
     before = window.sound_box.isChecked()
     pad.queue = [("button", "a", True), ("button", "a", False)]
     window.gamepad.poll()
     assert window.sound_box.isChecked() is (not before)        # A changes the focused setting
+    pad.queue = [("button", "dpad_down", True), ("button", "dpad_down", False)]
+    window.gamepad.poll()
+    assert window.focusWidget() is window.clock_pill            # the pill below it, on the second row
     category = big.bar.currentIndex()
     pad.queue = [("button", "rightshoulder", True), ("button", "rightshoulder", False)]
     window.gamepad.poll()
@@ -1016,7 +1022,8 @@ def test_the_key_that_skips_the_intro_is_silent(made):
 
 
 def test_the_settings_page_scrolls_to_the_pill_with_the_focus(made, monkeypatch):
-    """Seven settings do not fit a handheld's screen (1280 x 720): the page scrolls, and the focus takes it along."""
+    """On a handheld's screen (1280 x 720) the page scrolls when its rows do not fit, and the focus takes it
+    along, to the last pill too."""
     window, pad = made()
     start(window)
     window.resize(1280, 720)
@@ -1026,8 +1033,8 @@ def test_the_settings_page_scrolls_to_the_pill_with_the_focus(made, monkeypatch)
     bar = window.big.settings_scroll.verticalScrollBar()
     assert window.focusWidget() is window.icons_box and bar.value() == 0
     monkeypatch.setattr(QApplication, "activeWindow", staticmethod(lambda: window))
-    for _ in window.setting_pills[1:]:
-        pad.queue = [("button", "dpad_down", True), ("button", "dpad_down", False)]
+    for move in ("dpad_down", "dpad_right", "dpad_right", "dpad_right"):     # the second row's fourth pill
+        pad.queue = [("button", move, True), ("button", move, False)]
         window.gamepad.poll()
     QApplication.processEvents()
     assert window.focusWidget() is window.touch_pill

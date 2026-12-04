@@ -39,13 +39,16 @@ The header has four pills:
 - **shadPS4 Uninstall**
 - **Refresh**, which reads everything again
 
-Beside the title is a row of states. Each shows its name and a dot. The dot is green when all is well,
-and red when not. Hold the pointer over a state to read it in full.
+At the right end of the title row are round symbols. Each one shows a state. A symbol is blue when all is
+well, and orange when not. Hold the pointer over a symbol to read its state in full.
 
-- **Installed**: the app's own state, such as **Not installed**
-- **shadNet**: the state of shadPS4's online service, see [shadNet](#shadnet)
-- **Controller**: **Controller connected**, or **No controller** when none is, checked again every few seconds
-- **Steam**: green while Steam runs and is signed in, red when it is not
+- **Installed**, an arrow into a tray, shows the app's own state, such as **Not installed**
+- **Controller**, a gamepad, shows **Controller connected**, or **No controller** when none is, checked again every few seconds
+- **Steam**, Steam's logo, is blue while Steam runs and is signed in, and orange when it is not
+- **shadNet**, a globe, shows the state of shadPS4's online service, see [shadNet](#shadnet)
+- **Info**, an *i*, shows the app's version and the links to shadPS4's release notes and to this wiki on a click
+
+The window is black with silver text, whatever theme you choose in the portal.
 
 When the window opens without a controller, a desktop notification says so too. It asks you to switch the
 controller on or wake it.
@@ -55,8 +58,7 @@ start a game, or wake it. When Steam starts a game without a controller, the app
 so in a desktop notification. A game in Steam starts only while Steam is signed in. So start Steam and sign in
 before you start a game.
 
-Under the header are links to **shadPS4's release notes** and to this wiki. Below them is a second row of five
-pills. Each pill shows what it is for on top, and what it does under it:
+Under the header is a second row of five pills. Each pill shows what it is for on top, and what it does under it:
 
 - **Games Install**
 - **Games Uninstall**
@@ -95,7 +97,7 @@ The four lines say this:
   the log say so. **Install** then puts it in. **Uninstall** takes shadPS4 out again. shadPS4's own folder stays, with
   your saves, settings and system modules.
 - **Sys modules** says **Ok** in green when every module that shadPS4 cannot do without is in its module folder. It
-  says **Missing sys modules** in red when one is not. The tooltip shows how many there are, which are missing and
+  says **Missing sys modules** in orange when one is not. The tooltip shows how many there are, which are missing and
   the folder's path. Many games run without them. Put the modules (`.sprx` files) from your own PS4's firmware in
   `~/Games/PS4/Modules`. The app copies them into shadPS4's module folder by itself, when the window opens and on
   **Refresh**. It copies only what is new or changed.
@@ -236,7 +238,7 @@ asks you to close shadPS4 first. The button is on only while shadPS4 runs. A cli
 question. A game that is running ends without saving.
 
 Bazzite's sound settings remember a volume and a mute per application, also once it is closed. So a game plays
-without sound while shadPS4 is muted there. The line under the tabs says so, in red, when shadPS4 is muted or turned
+without sound while shadPS4 is muted there. The line under the tabs says so, in orange, when shadPS4 is muted or turned
 down to nothing. **Unmute** then shows under the games and turns shadPS4's sound on again. Bazzite keeps it on from
 then on. To change a volume that is turned down, use the sound applet while a game plays. That is the speaker in the
 panel, under Applications.
@@ -419,13 +421,13 @@ once and out again, to check the name and password. **Save** keeps it all in sha
 shadNet when a game starts** to use the account, or uncheck it to stop. Close shadPS4 before you save, because it
 writes its own settings back when it ends.
 
-Beside the title, **shadNet** has a dot that shows its state. Its tooltip says the state in full:
+In the title row, the globe shows shadNet's state. Its tooltip says the state in full:
 
-- **shadNet Online** has a green dot. While a game runs, shadPS4 is signed in. Without a game, it means the server
+- **shadNet Online** has a blue globe. While a game runs, shadPS4 is signed in. Without a game, it means the server
   answers, so shadPS4 can sign in when a game starts. The app asks the server without signing in.
-- **shadNet Offline** has a red dot. The server does not answer, or shadPS4's sign-in was refused or dropped. The
+- **shadNet Offline** has an orange globe. The server does not answer, or shadPS4's sign-in was refused or dropped. The
   tooltip says why.
-- **shadNet Off** has a red dot. No account is set up, or **Sign in to shadNet when a game starts** is off.
+- **shadNet Off** has an orange globe. No account is set up, or **Sign in to shadNet when a game starts** is off.
 
 While shadPS4 runs, the app reads shadPS4's log every few seconds to see whether it signed in.
 

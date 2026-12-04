@@ -374,6 +374,10 @@ class InfoButton(QToolButton):
     def set_text(self, text: str) -> None:
         self.text_ = text
 
+    def border(self) -> str:
+        """The frame of the opened text: the accent (symbols.InfoSymbol: the outline)."""
+        return accent()
+
     def show_text(self) -> None:
         """Opens the text below the button. A Qt popup closes by itself on a click outside it or Escape."""
         if self.popup is not None and not sip.isdeleted(self.popup):
@@ -389,7 +393,7 @@ class InfoButton(QToolButton):
         label.setOpenExternalLinks(self.opens is None)
         label.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
         label.setStyleSheet(
-            f"QLabel {{ background:palette(window); color:palette(window-text); border:1px solid {accent()}; "
+            f"QLabel {{ background:palette(window); color:palette(window-text); border:1px solid {self.border()}; "
             "border-radius:6px; padding:8px 10px; }")
         label.setFixedWidth(min(self.MAX_WIDTH, max(label.sizeHint().width(), 200)))
         if self.opens is not None:

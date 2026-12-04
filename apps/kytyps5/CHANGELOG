@@ -1,3 +1,12 @@
+Changelog: 05-12-2026 00:19:14
+
+Added. The states at the right end of the title row are round symbols in place of words, in BC-250 CU Unlock's look.
+An arrow into a tray shows the installed state, a gamepad the controller and Steam's logo Steam. A symbol is blue
+when all is well and orange when not. Its tooltip gives the state. An info symbol at the end shows the app's version
+and the links to the release notes and the wiki. The version left the title, and the line with the two links under
+the pills is gone. The window is black with silver text, whatever theme the portal sets. Orange takes the place of
+red in the window's error text. The owner asked for this on 04-12-2026 and approved the picture.
+
 Changelog: 04-12-2026 21:34:33
 
 Release 1.1.0.
