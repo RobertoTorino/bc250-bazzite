@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Single window: shows whether the ACPI override is installed and in use, and installs/removes it. The header is
 the suite's (owner, 26-10-2026; no icon, owner, 04-12-2026): the title with the version and the state beside it,
 About at the right end, and under it the status boxes (the override, the frequency steps, the idle states), read from
@@ -12,9 +12,10 @@ from PyQt6.QtWidgets import (
     QApplication, QHBoxLayout, QLabel, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
 )
 
+from bc250_core.theme import BLUE, STATE_COLORS, header_font, muted
+
 from . import APP_NAME, __version__
 from .runner import ScriptRunner
-from .theme import BLUE, STATE_COLORS, header_font, muted
 from .widgets import AboutDialog, MetricBox, StatusText, SudoDialog
 
 NEEDS_CONFIRMATION = 3      # bc250-acpi-override.sh: a warning needs "Continue anyway?" (--yes)

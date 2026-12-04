@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 # bc250-acpi-override — persistent ACPI fix for the AMD BC-250.
 #
 # Installs the SSDT overrides from e-tho/bc250-acpi-fix as a GRUB early

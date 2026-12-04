@@ -13,6 +13,8 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+# bc250_core: bundled next to cores_bisect in a release; in the suite checkout it lives in core/.
+if [ -d "$REPO_ROOT/bc250_core" ]; then CORE_SRC="$REPO_ROOT/bc250_core"; else CORE_SRC="$REPO_ROOT/../../core/bc250_core"; fi
 
 for f in cores_bisect/__main__.py bc250-cores-bisect.sh bc250-cores-unlock.sh \
          images/bc250-cores-bisect.webp images/bc250-cores-bisect-128.png requirements.txt VERSION; do
@@ -21,6 +23,10 @@ for f in cores_bisect/__main__.py bc250-cores-bisect.sh bc250-cores-unlock.sh \
     exit 1
   fi
 done
+if [ ! -f "$CORE_SRC/__init__.py" ]; then
+  echo "error: bc250_core is missing - run this from a clone or the extracted release folder" >&2
+  exit 1
+fi
 
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
@@ -37,6 +43,8 @@ rm -rf "$APP_SRC"
 mkdir -p "$APP_SRC/images"
 cp -R "$REPO_ROOT/cores_bisect" "$APP_SRC/"
 rm -rf "$APP_SRC/cores_bisect/__pycache__"
+cp -R "$CORE_SRC" "$APP_SRC/bc250_core"
+find "$APP_SRC/bc250_core" -name __pycache__ -type d -prune -exec rm -rf {} +
 cp "$REPO_ROOT/bc250-cores-bisect.sh" "$REPO_ROOT/bc250-cores-unlock.sh" "$APP_SRC/"
 chmod +x "$APP_SRC/bc250-cores-bisect.sh" "$APP_SRC/bc250-cores-unlock.sh"
 cp "$REPO_ROOT/requirements.txt" "$REPO_ROOT/VERSION" "$APP_SRC/"

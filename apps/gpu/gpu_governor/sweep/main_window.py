@@ -32,7 +32,8 @@ from PyQt6.QtWidgets import (
     QScrollArea, QSpinBox, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
-from ..theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
+from bc250_core.theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
+
 from . import APP_NAME, WIKI_URL, __version__, notify, progress, resume
 from .options import (
     DEFAULT_FREQ_STEP, DEFAULT_MAX_FREQ, DEFAULT_MIN_VOLT, DEFAULT_ROUNDS, DEFAULT_TIME_SECS, DEFAULT_VOLT_STEP,

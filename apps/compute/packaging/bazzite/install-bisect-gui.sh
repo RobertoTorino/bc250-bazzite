@@ -27,6 +27,8 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+# bc250_core: bundled next to cu_bisect in a release; in the suite checkout it lives in core/.
+if [ -d "$REPO_ROOT/bc250_core" ]; then CORE_SRC="$REPO_ROOT/bc250_core"; else CORE_SRC="$REPO_ROOT/../../core/bc250_core"; fi
 
 for f in cu_bisect/__main__.py bc250-cu-bisect.sh bc250-cu-unlock.sh \
          images/bc250-cu-bisect.webp images/bc250-cu-bisect-128.png requirements.txt; do
@@ -35,6 +37,10 @@ for f in cu_bisect/__main__.py bc250-cu-bisect.sh bc250-cu-unlock.sh \
     exit 1
   fi
 done
+if [ ! -f "$CORE_SRC/__init__.py" ]; then
+  echo "error: bc250_core is missing - run install.sh from a clone or the extracted release folder" >&2
+  exit 1
+fi
 
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
@@ -54,6 +60,9 @@ rsync -a --delete \
   "$REPO_ROOT/cu_bisect/" "$APP_SRC/cu_bisect/" \
   2>/dev/null || cp -R "$REPO_ROOT/cu_bisect" "$APP_SRC/"
 rm -rf "$APP_SRC/cu_bisect/__pycache__" "$APP_SRC/bc250_bisect_gui"   # and the package before its rename
+rsync -a --delete "$CORE_SRC/" "$APP_SRC/bc250_core/" 2>/dev/null ||
+  { rm -rf "$APP_SRC/bc250_core"; cp -R "$CORE_SRC" "$APP_SRC/bc250_core"; }
+find "$APP_SRC/bc250_core" -name __pycache__ -type d -prune -exec rm -rf {} +
 cp "$REPO_ROOT/bc250-cu-bisect.sh" "$REPO_ROOT/bc250-cu-unlock.sh" "$APP_SRC/"
 chmod +x "$APP_SRC/bc250-cu-bisect.sh" "$APP_SRC/bc250-cu-unlock.sh"
 cp "$REPO_ROOT/requirements.txt" "$APP_SRC/requirements.txt"

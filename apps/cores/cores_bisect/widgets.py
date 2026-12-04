@@ -16,9 +16,10 @@ from PyQt6.QtWidgets import (
     QScrollBar, QSizePolicy, QSlider, QTextBrowser, QToolButton, QVBoxLayout, QWidget,
 )
 
+from bc250_core.theme import ACCENT, BLUE, GREY, OUTLINE, header_font, muted, surface_style
+
 from . import window_title
 from .help_page import WINDOW, help_html, page_style
-from .theme import ACCENT, BLUE, GREY, OUTLINE, header_font, muted, surface_style
 
 
 class HelpDialog(QDialog):

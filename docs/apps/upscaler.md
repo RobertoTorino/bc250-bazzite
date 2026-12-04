@@ -384,6 +384,6 @@ The source and the issues are in the
 [suite repository](https://github.com/RobertoTorino/bc250-bazzite/tree/main/apps/upscaler).
 
 GPL-3.0-or-later, see [LICENSE](https://github.com/RobertoTorino/bc250-bazzite/blob/main/apps/upscaler/LICENSE).
-The bundled Inter font is under the SIL Open Font License (`upscaler/fonts/Inter-LICENSE.txt`). HelixSR is a
+The bundled Inter font is under the SIL Open Font License (`bc250_core/fonts/Inter-LICENSE.txt`). HelixSR is a
 separate project under its own license, the HelixSR Freeware License. This app ships none of it. HelixSR's network
 files are derived from NVIDIA's DLSS, and this app never distributes them.

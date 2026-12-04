@@ -22,6 +22,7 @@ check "versioned /opt copy" "[ -f $T/opt/$APP-v$V/bc250-acpi-override.sh ]"
 check "symlink" "[ \"\$(readlink $T/opt/$APP)\" = $APP-v$V ]"
 check "override script executable" "[ -x $T/opt/$APP/bc250-acpi-override.sh ]"
 check "tables copied" "[ -f $T/opt/$APP/tables/acpi_override.cpio ]"
+check "core bundled from the checkout" "[ -f $T/opt/$APP/bc250_core/theme.py ] && [ -f $T/opt/$APP/tables/LICENSE ]"
 check "no tests or caches copied" "[ ! -d $T/opt/$APP/tests ] && ! find $T/opt/$APP/ -name __pycache__ | grep -q ."
 check "own venv" "[ -x $D/$APP-app/venv/bin/python ]"
 check "launcher" "grep -qF '$APP-app/venv/bin/python\" -m locked_acpi' $HOME/.local/bin/$APP-gui"
@@ -43,7 +44,8 @@ bash "$T/stage/install.sh" > "$T/log3" 2>&1; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
 check "new version linked" "[ \"\$(readlink $T/opt/$APP)\" = $APP-v9.9.9 ]"
 check "old version removed" "[ ! -d $T/opt/$APP-v$V ]"
-check "no core bundled (MIT app, own code only)" "[ ! -d $T/stage/bc250_core ]"
+check "core bundled in the release" "[ -f $T/stage/bc250_core/theme.py ]"
+check "core installed beside the app" "[ -f $T/opt/$APP-v9.9.9/bc250_core/theme.py ]"
 
 echo "== 4. refuses to run as root"
 fakeroot -- bash "$T/stage/install.sh" > "$T/log4" 2>&1; rc=$?

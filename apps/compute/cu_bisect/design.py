@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""CU Unlock's own trial design (owner, 02-12-2026): a black background and silver text, in this app only. theme.py
-stays the suite's copy of core's. This module takes its look and puts the black theme in place of the chosen one.
+"""CU Unlock's own trial design (owner, 02-12-2026): a black background and silver text, in this app only. It builds
+on core's theme.py. This module takes its look and puts the black theme in place of the chosen one.
 The state colors, the font and the logo stay the suite's. The share window takes the same colors (share.py).
 Owner, 03-12-2026: the lines #333333, and the round symbols in the background's color with silver text and a thin
 line."""
@@ -9,10 +9,12 @@ from __future__ import annotations
 
 from PyQt6.QtWidgets import QApplication
 
-from . import share, theme
-from .theme import (  # noqa: F401 (the state colors and the font, as theme.py has them)
+from bc250_core import theme
+from bc250_core.theme import (  # noqa: F401 (the state colors and the font, as theme.py has them)
     BLUE, GREEN, GREY, ORANGE, PURPLE, RED, YELLOW, Theme, header_font,
 )
+
+from . import share
 
 BLACK = Theme("Black", True, window=share.WINDOW, base="#050505", alt="#0c0c0c", text=share.TEXT,
               button="#1a1a1a", button_low="#0a0a0a", edge=share.EDGE, accent="#a8a9ad", accent_text="#000000",

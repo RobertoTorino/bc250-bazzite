@@ -54,7 +54,7 @@ apps/<name>/
 ├── requirements-dev.txt       -r requirements.txt plus pytest
 ├── VERSION                    the version: the single source
 ├── CHANGELOG                  the history, newest first
-├── LICENSE                    GPL-3.0-or-later (acpi: MIT; consoles: AGPL-3.0-or-later)
+├── LICENSE                    GPL-3.0-or-later (consoles: AGPL-3.0-or-later)
 ├── .gitignore
 └── README.md                  title, one paragraph, link to the manual, license
 ```
@@ -207,7 +207,8 @@ class Window(CardWindow):
 A card that needs another layout or width is an exception, and the owner's decision.
 Quickfix's Tools window is one. Its pills stand on the left with the text beside them.
 
-Apps that are not on core yet build the same layout in their own code, with the same sizes:
+Persistent ACPI, CU Unlock, Core Unlock, GPU Manager and Upscaler build the same layout in their own code, with
+the same sizes:
 
 - no icon, the title at the left edge
 - a 24 px bold title, with the version in gray at 14 px
@@ -230,9 +231,10 @@ value. Secondary windows get their title from `window_title()`.
 
 Every app has the suite's theme. The theme is gunmetal (the default), silver or warm. You make one choice for all
 the apps, in the portal. The portal keeps it in `~/.config/bc250-bazzite-suite/theme`. `create_app()` applies it.
-An app not on core calls `apply_theme()` from its copy of `theme.py`. CU Unlock is the exception. Its own `design.py`
-gives it a black theme with silver text, and its copy of `theme.py` stays equal to core's. The theme gives their
-colors to these parts:
+An app that makes its own application calls core's `apply_theme()`. CU Unlock is the exception. Its own
+`design.py` gives it a black theme with silver text, built on core's `theme.py`. The window is black
+in gunmetal and warm. PlayStation Quiz has its own black window. It takes its muted text from the gray window
+from before, `GRAY_WINDOW` in `theme.py`. The theme gives their colors to these parts:
 
 - the window
 - the buttons
@@ -254,8 +256,8 @@ The outline is light silver on gunmetal and warm. It is a darker silver on the l
 its own color for fills and edges that are always there. It uses `OUTLINE` for those borders too.
 
 Escape and a controller's B close every app's window. The controller also works the app. `__main__.py` calls
-`exit_keys.install(app)` right after it makes the application. That is core's `exit_keys`. An app not on core
-carries a copy, as it does of `theme.py`. The controller works like this:
+`exit_keys.install(app)` right after it makes the application. That is core's `exit_keys`, in every app. The
+controller works like this:
 
 - The d-pad and the left stick move the focus to the nearest control in that direction (`ExitKeys.nearest()`). They
   move through a list's rows and an open menu first.
@@ -269,8 +271,9 @@ a page, keeps working. The window closes through its `closeEvent`, which still a
 controller belongs to something else. Such an app installs it with `controller=False`. A window that must keep every
 key, such as a stream, sets the class attribute `exit_keys = False`.
 
-An app may have its own color, taken from its icon. The color is set in a `style.py` beside its window. The shadPS4
-Manager's is the pattern. These parts take the color, over the theme:
+An app may have its own color, taken from its icon. The color is set in a `style.py` beside its window. The
+emulator managers share one look, core's `gaming.py`. Their `style.py` takes it from there and holds only what
+is the app's own. These parts take the color, over the theme:
 
 - the main buttons
 - the table headers
@@ -350,8 +353,7 @@ checkout's core the same way. The shared venv holds only PyQt6 and pygame-ce. Py
 reader.
 
 Before you write a helper in an app, look in core. If two apps need the same code, move it into core and give it a
-test. Apps that are not on core yet keep a copy of core's `instance.py`, `theme.py` and `exit_keys.py`.
-`tools/tests/test_instance_copies.py` keeps those copies equal to core's.
+test. No app keeps a copy of a core module. `tools/tests/test_no_core_copies.py` fails on one.
 
 ## Steam shortcuts and their artwork
 
@@ -651,7 +653,7 @@ After the generator, what is left is the app itself:
 | `VERSION`, `CHANGELOG`, `LICENSE` and `.gitignore` in every folder, LF line endings and executable scripts | CI's `shell` job |
 | Version copies equal `VERSION` | `tools/check_versions.py` |
 | Every app and portal entry has an installer test, and CI runs it | `tools/tests/test_installer_tests.py` |
-| Copies of `instance.py` equal core's | `tools/tests/test_instance_copies.py` |
+| No app carries a copy of a core module | `tools/tests/test_no_core_copies.py` |
 | Nexus Dependencies' catalog matches the requirements files, the portal's apps, and the tools the apps, core and the portal use | `dev/deps/tests/test_dependencies.py` |
 | `portal/apps.toml` rules and version bumps | `tools/check_manifest.py` |
 | The wiki builds with no broken link | `mkdocs build --strict` |

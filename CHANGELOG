@@ -1,3 +1,23 @@
+Changelog: 04-12-2026 14:22:05
+
+Fixed. tools/tests/test_no_core_copies.py takes the place of test_instance_copies.py. It fails on an app file that
+copies a core module. The installer tests of Persistent ACPI check that core is bundled. ALL-TESTS.md, the
+Architecture chapter, the Development chapter and the chapters of GPU Manager, Upscaler and Persistent ACPI follow
+the move of five apps onto core and the license of Persistent ACPI.
+
+Changelog: 04-12-2026 14:01:47
+
+Fixed. tools/portal_screenshot.py paints the portal in its own theme, no longer in Breeze Dark, so the wiki's
+picture shows the black window. DESIGN.md drops the Breeze Dark colors and names core's gaming.py. The shadPS4
+installer test looks for the choice box's arrow in core. The Architecture chapter and the Development chapter's core
+table describe gaming.py.
+
+Changelog: 04-12-2026 13:24:35
+
+Added. The dark themes' window is black, as in CU Unlock. DESIGN.md lists the new window and muted colors. The
+wiki's Portal chapter, the Architecture chapter and the Development chapter's core table describe the black window
+and the portal's start without a wallpaper.
+
 Changelog: 04-12-2026 09:39:47
 
 Fixed. The wiki describes the headers without an icon. The Portal chapter has the new Portal Tour symbol, and the

@@ -17,6 +17,8 @@ from PyQt6.QtCore import QRectF, Qt
 from PyQt6.QtGui import QColor, QFont, QPainter, QPen
 from PyQt6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from bc250_core.theme import THEME
+
 from . import plain_tooltip, window_title
 from .dashboard import ACCENT, header_font, score_color
 from .sysoverview import _gb, _read, bios_info, bios_rating, cpu_topology, system_disk
@@ -348,7 +350,10 @@ class SystemScoreDialog(QDialog):
         name = "Extended System Score" if extended else "Base System Score"
         self.setWindowTitle(window_title(name))
         self.setObjectName("scoreDialog")
-        self.setStyleSheet("#scoreDialog { background:#14161c; } QLabel { color:#e6e6e6; background:transparent; }")
+        # The dark themes' black window (owner, 04-12-2026); a fixed dark one on Silver, under its light text
+        background = THEME.window if THEME.dark else "#14161c"
+        self.setStyleSheet(f"#scoreDialog {{ background:{background}; }} "
+                           "QLabel { color:#e6e6e6; background:transparent; }")
         base = result.base
         score = result.extended if extended else base
         col = QVBoxLayout(self)

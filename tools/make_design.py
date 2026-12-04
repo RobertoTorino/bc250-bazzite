@@ -95,11 +95,11 @@ def blocks(rows):
 THEMES = [
     ("Gunmetal (dark, the default)",
      [("#d9dde2", "Text on every surface."),
-      ("#82868b", "Muted text: versions, hints, placeholders and disabled buttons. It mixes the text and "
+      ("#6d6f71", "Muted text: versions, hints, placeholders and disabled buttons. It mixes the text and "
                   "window colors."),
       ("#ffffff", "Text on the accent (selected rows and items)."),
       ("#7e97ad", "Links.")],
-     [("#2b2f34", "Window and dialog background, and the selected tab."),
+     [("#000000", "Window and dialog background, and the selected tab. It is black, as in CU Unlock."),
       ("#22262a", "Text fields, lists, tables, tooltips, progress bars and scroll bars."),
       ("#292d32", "Every other row of a list or table."),
       ("#4a5058", "Button face, top of its sheen. Scroll bar handles use it too."),
@@ -126,10 +126,10 @@ THEMES = [
                   "with the focus and the border of the chosen tab or item.")]),
     ("Warm (dark)",
      [("#e3dfd8", "Text on every surface."),
-      ("#8c8984", "Muted text: versions, hints, placeholders and disabled buttons."),
+      ("#72706c", "Muted text: versions, hints, placeholders and disabled buttons."),
       ("#1b1a18", "Text on the accent."),
       ("#b59a6e", "Links.")],
-     [("#35332f", "Window and dialog background, and the selected tab."),
+     [("#000000", "Window and dialog background, and the selected tab. It is black, as in CU Unlock."),
       ("#292826", "Text fields, lists, tables, tooltips, progress bars and scroll bars."),
       ("#302e2b", "Every other row of a list or table."),
       ("#57534d", "Button face, top of its sheen. Scroll bar handles use it too."),
@@ -522,18 +522,6 @@ OTHER_BLOCKS = [
     ("#808080", "Portal: a category tab on hover (16 %)."),
 ]
 
-SCREENSHOT_TEXT = [
-    ("#fcfcfc", "Window, field, button and tooltip text."),
-    ("#a1a9b1", "Placeholders."),
-    ("#1d99f3", "Links."),
-]
-SCREENSHOT_BLOCKS = [
-    ("#202326", "Window."), ("#141618", "Fields and lists."), ("#1d1f22", "Every other row."),
-    ("#292c30", "Buttons and tooltips."), ("#3daee9", "Selection."), ("#43474d", "Mid."),
-    ("#33373b", "Midlight."), ("#101113", "Dark."), ("#3d4146", "Light."),
-]
-
-
 def section(title, intro, text_rows, block_rows):
     parts = [f"### {title}\n", intro + "\n" if intro else ""]
     if text_rows:
@@ -562,8 +550,8 @@ The page has three parts:
 - The listings after them say where each color is used.
 """, RULES, families(), """## The apps
 
-The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app. The
-apps that are not on core yet carry a copy. The user picks one theme, and it holds for every app. The themes are
+The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app, and
+every app takes them from there. The user picks one theme, and it holds for every app. The themes are
 Gunmetal, Silver and Warm.
 """]
     for title, t, b in THEMES:
@@ -580,17 +568,14 @@ Gunmetal, Silver and Warm.
     out.append("## The apps' own colors\n\nThese colors come on top of the theme. They are in each app's "
                "`style.py` or in the code that uses them.\n")
     out.append(section("Gaming apps", "PS Remote Play, XB Remote Play, BC-250 Controller Manager, "
-                       "PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia.", GAMING_TEXT, GAMING_BLOCKS))
+                       "PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia. The emulator managers take their look from "
+                       "`core/bc250_core/gaming.py`.", GAMING_TEXT, GAMING_BLOCKS))
     out.append(section("DatStation", "", DAT_TEXT, DAT_BLOCKS))
     out.append(section("BC-250 PlayStation Quiz", "A black window with the gaming blue of the emulator managers.",
                        QUIZ_TEXT, QUIZ_BLOCKS))
     out.append(section("Upscaler", "", UPSCALER_TEXT, UPSCALER_BLOCKS))
     out.append(section("BC-250 Board Test (check)", "", CHECK_TEXT, CHECK_BLOCKS))
     out.append(section("Other apps", "", OTHER_TEXT, OTHER_BLOCKS))
-    out.append("## Tools\n")
-    out.append(section("Portal screenshots", "`tools/portal_screenshot.py` paints the portal in a fixed dark palette, "
-                       "so screenshots look the same on every machine. The palette is Breeze Dark, as Bazzite's "
-                       "desktop shows the portal.", SCREENSHOT_TEXT, SCREENSHOT_BLOCKS))
     out.append(design_icons.section(ROOT))
     FILES["DESIGN.md"] = "\n".join(out).rstrip("\n") + "\n"
     return dict(FILES)

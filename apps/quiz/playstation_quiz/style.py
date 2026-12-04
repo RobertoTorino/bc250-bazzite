@@ -5,14 +5,20 @@ tile, a card, a primary button, a muted or a title label."""
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import QApplication, QFrame, QLabel, QPushButton, QWidget
 
 from bc250_core import theme
+from bc250_core.app import switch_theme
 from bc250_core.theme import OUTLINE
 
 BLACK = "#000000"
+# The suite's dark themes are black (owner, 04-12-2026). The quiz keeps their gray window from before under its own
+# black, for the muted text and the widgets of core.
+DESIGN = replace(theme.THEME, window=theme.GRAY_WINDOW.get(theme.theme_name(), theme.THEME.window))
 BLUE = "#0A55B0"                        # the emulator managers' blue
 BLUE_HOVER = "#2A6CC4"
 BLUE_PRESSED = "#08448D"
@@ -23,7 +29,7 @@ CARD = "#111418"
 CARD_LINE = "#262B33"
 CONTROL = "#0B0D10"
 TEXT = theme.THEME.text
-MUTED = theme.muted()
+MUTED = theme.muted(DESIGN)
 LINK = "#5B93DA"                        # #0A55B0 is too dark to read as a link on black
 SHEEN = f"qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1A1E25, stop:1 {CARD})"
 GREEN = "#2E7D32"
@@ -128,7 +134,7 @@ td {{ padding: 4px 10px; border-bottom: 1px solid {CARD_LINE}; }}
 def apply_theme(app: QApplication) -> None:
     """The suite's theme on a black window with the blue as its accent and the style sheet after it, for every
     window of the app."""
-    theme.apply_theme(app, STYLESHEET)
+    switch_theme(DESIGN, STYLESHEET)
     palette = app.palette()
     palette.setColor(palette.ColorRole.Window, QColor(BLACK))
     palette.setColor(palette.ColorRole.Highlight, QColor(BLUE))

@@ -1,3 +1,14 @@
+Changelog: 04-12-2026 14:01:47
+
+Fixed. The app takes its look from core's gaming.py, which the emulator managers share. Its style.py only passes it
+on, and the choice box's arrow comes with core. The window looks the same, pixel for pixel. The owner asked for one
+template for every app on 04-12-2026.
+
+Changelog: 04-12-2026 13:24:35
+
+Fixed. The window is black in the Gunmetal and Warm themes, as in CU Unlock. The Silver theme keeps its light
+window. The owner asked for this on 04-12-2026 for the portal and every app.
+
 Changelog: 04-12-2026 11:08:20
 
 Release 1.0.0.

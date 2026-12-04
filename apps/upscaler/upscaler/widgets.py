@@ -4,9 +4,6 @@ with bc250-governor-manager)."""
 
 from __future__ import annotations
 
-import sys
-from functools import lru_cache
-
 from PyQt6 import sip
 from PyQt6.QtCore import QEvent, QObject, QPoint, QRect, Qt
 from PyQt6.QtGui import QFontDatabase
@@ -15,24 +12,13 @@ from PyQt6.QtWidgets import (
     QHeaderView, QLabel, QPlainTextEdit, QPushButton, QScrollBar, QSlider, QVBoxLayout, QWidget,
 )
 
-from . import FONT_DIR, plain_tooltip, window_title
+# The suite's theme and colors (core's theme.py): result colors, the logo's purple, the theme's accent, and the
+# bundled Inter font for the title and metric boxes.
+from bc250_core.theme import (
+    ACCENT, BLUE, GREEN, GREY, ORANGE, OUTLINE, PURPLE, RED, STATE_COLORS, header_font, surface_style,
+)
 
-# The suite's theme and colors (a copy of core's theme.py): result colors, the logo's purple, the theme's accent.
-from .theme import ACCENT, BLUE, GREEN, GREY, ORANGE, OUTLINE, PURPLE, RED, STATE_COLORS, surface_style
-
-
-@lru_cache(maxsize=1)
-def header_font() -> str:
-    """CSS font-family for the title and metric boxes. macOS uses SF Pro, which has a real heavy weight;
-    elsewhere the bundled Inter (SIL OFL) gives the same look instead of a thinner fallback."""
-    if sys.platform == "darwin":
-        return ""
-    families: set[str] = set()
-    for ttf in sorted(FONT_DIR.glob("Inter-*.ttf")):
-        font_id = QFontDatabase.addApplicationFont(str(ttf))
-        if font_id >= 0:
-            families.update(QFontDatabase.applicationFontFamilies(font_id))
-    return "font-family:'Inter';" if "Inter" in families else ""
+from . import plain_tooltip, window_title
 
 
 class StatusPill(QLabel):

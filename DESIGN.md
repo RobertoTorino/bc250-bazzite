@@ -149,8 +149,8 @@ There is no deviation. The last ones were unified on 26-10-2026.
 
 ## The apps
 
-The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app. The
-apps that are not on core yet carry a copy. The user picks one theme, and it holds for every app. The themes are
+The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app, and
+every app takes them from there. The user picks one theme, and it holds for every app. The themes are
 Gunmetal, Silver and Warm.
 
 ### Gunmetal (dark, the default)
@@ -161,9 +161,9 @@ Text colors:
 
   ![Sample text in #d9dde2](design/colors/text-d9dde2.svg)
 
-- `#82868b` Muted text: versions, hints, placeholders and disabled buttons. It mixes the text and window colors.
+- `#6d6f71` Muted text: versions, hints, placeholders and disabled buttons. It mixes the text and window colors.
 
-  ![Sample text in #82868b](design/colors/text-82868b.svg)
+  ![Sample text in #6d6f71](design/colors/text-6d6f71.svg)
 
 - `#ffffff` Text on the accent (selected rows and items).
 
@@ -177,7 +177,7 @@ Background colors:
 
 | Color | Hex | Used for |
 | --- | --- | --- |
-| ![#2b2f34](design/colors/block-2b2f34.svg) | `#2b2f34` | Window and dialog background, and the selected tab. |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | Window and dialog background, and the selected tab. It is black, as in CU Unlock. |
 | ![#22262a](design/colors/block-22262a.svg) | `#22262a` | Text fields, lists, tables, tooltips, progress bars and scroll bars. |
 | ![#292d32](design/colors/block-292d32.svg) | `#292d32` | Every other row of a list or table. |
 | ![#4a5058](design/colors/block-4a5058.svg) | `#4a5058` | Button face, top of its sheen. Scroll bar handles use it too. |
@@ -229,9 +229,9 @@ Text colors:
 
   ![Sample text in #e3dfd8](design/colors/text-e3dfd8.svg)
 
-- `#8c8984` Muted text: versions, hints, placeholders and disabled buttons.
+- `#72706c` Muted text: versions, hints, placeholders and disabled buttons.
 
-  ![Sample text in #8c8984](design/colors/text-8c8984.svg)
+  ![Sample text in #72706c](design/colors/text-72706c.svg)
 
 - `#1b1a18` Text on the accent.
 
@@ -245,7 +245,7 @@ Background colors:
 
 | Color | Hex | Used for |
 | --- | --- | --- |
-| ![#35332f](design/colors/block-35332f.svg) | `#35332f` | Window and dialog background, and the selected tab. |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | Window and dialog background, and the selected tab. It is black, as in CU Unlock. |
 | ![#292826](design/colors/block-292826.svg) | `#292826` | Text fields, lists, tables, tooltips, progress bars and scroll bars. |
 | ![#302e2b](design/colors/block-302e2b.svg) | `#302e2b` | Every other row of a list or table. |
 | ![#57534d](design/colors/block-57534d.svg) | `#57534d` | Button face, top of its sheen. Scroll bar handles use it too. |
@@ -370,7 +370,7 @@ These colors come on top of the theme. They are in each app's `style.py` or in t
 
 ### Gaming apps
 
-PS Remote Play, XB Remote Play, BC-250 Controller Manager, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia.
+PS Remote Play, XB Remote Play, BC-250 Controller Manager, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia. The emulator managers take their look from `core/bc250_core/gaming.py`.
 
 Text colors:
 
@@ -696,40 +696,6 @@ Background colors:
 | ![#04060c](design/colors/block-04060c.svg) | `#04060c` | Portal: the intro's backdrop. |
 | ![#1b1b1b](design/colors/block-1b1b1b.svg) | `#1b1b1b` | Portal: the outline of the update badge on a tile. |
 | ![#808080](design/colors/block-808080.svg) | `#808080` | Portal: a category tab on hover (16 %). |
-
-## Tools
-
-### Portal screenshots
-
-`tools/portal_screenshot.py` paints the portal in a fixed dark palette, so screenshots look the same on every machine. The palette is Breeze Dark, as Bazzite's desktop shows the portal.
-
-Text colors:
-
-- `#fcfcfc` Window, field, button and tooltip text.
-
-  ![Sample text in #fcfcfc](design/colors/text-fcfcfc.svg)
-
-- `#a1a9b1` Placeholders.
-
-  ![Sample text in #a1a9b1](design/colors/text-a1a9b1.svg)
-
-- `#1d99f3` Links.
-
-  ![Sample text in #1d99f3](design/colors/text-1d99f3.svg)
-
-Background colors:
-
-| Color | Hex | Used for |
-| --- | --- | --- |
-| ![#202326](design/colors/block-202326.svg) | `#202326` | Window. |
-| ![#141618](design/colors/block-141618.svg) | `#141618` | Fields and lists. |
-| ![#1d1f22](design/colors/block-1d1f22.svg) | `#1d1f22` | Every other row. |
-| ![#292c30](design/colors/block-292c30.svg) | `#292c30` | Buttons and tooltips. |
-| ![#3daee9](design/colors/block-3daee9.svg) | `#3daee9` | Selection. |
-| ![#43474d](design/colors/block-43474d.svg) | `#43474d` | Mid. |
-| ![#33373b](design/colors/block-33373b.svg) | `#33373b` | Midlight. |
-| ![#101113](design/colors/block-101113.svg) | `#101113` | Dark. |
-| ![#3d4146](design/colors/block-3d4146.svg) | `#3d4146` | Light. |
 
 ## Icons
 

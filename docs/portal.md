@@ -376,18 +376,18 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
 - **Theme switcher**, on the Settings page, shows the theme, which is the look of every app in the suite. CU Unlock
   keeps its own black design. Click the switcher for the next one:
 
-    - **Gunmetal**, dark and cool blue-gray, the default
+    - **Gunmetal**, dark and cool blue-gray on a black window, the default
     - **Silver**, light
-    - **Warm**, dark warm gray with a bronze accent
+    - **Warm**, dark warm gray with a bronze accent, on a black window
 
     The theme is one choice for all the apps, kept in `~/.config/bc250-bazzite-suite/theme`. The portal shows it at
     once and stays open. Each app takes it the next time it starts.
 
 - **Wallpaper**, on the Settings page, sets a picture behind the portal. You see it through the pills that are not
-  active. The portal starts with the picture that comes with it, **Example**. Click the pill for these choices:
+  active. The portal starts without a wallpaper, on the theme's window color. Click the pill for these choices:
 
     - **Choose a picture…** for your own picture, shown as **Custom**
-    - **Example wallpaper** for the portal's own again
+    - **Example wallpaper** for the picture that comes with the portal
     - **No wallpaper** for none
 
     The portal remembers that choice. Your picture must be a PNG, JPEG or WebP of at least 1920 x 1080 pixels, in

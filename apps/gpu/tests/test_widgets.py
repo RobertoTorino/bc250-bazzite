@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from PyQt6.QtCore import QObject, pyqtSignal
 
-from gpu_governor.theme import ACCENT, OUTLINE
+from bc250_core.theme import ACCENT, OUTLINE
 from gpu_governor.widgets import RoundedToolTip
 
 

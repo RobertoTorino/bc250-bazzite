@@ -1197,7 +1197,7 @@ def test_the_header_is_an_apps_header_with_symbols(window):
     assert " | " in window.big.status.text()
     assert [(p.value.text(), p.caption.text()) for p in window.setting_pills] == [
         ("No", "Icons on Desktop"), (sound, "Sound"), (sound, "Music"), ("Built-in", "Music track"),
-        ("Gunmetal", "Theme switcher"), ("Example", "Wallpaper"),
+        ("Gunmetal", "Theme switcher"), ("None", "Wallpaper"),
         ("12 h", "Clock"), ("None", "Weather"), ("100 %", "Touchpad")]
     assert "verified using checksums" in window.source_text
 
@@ -1259,9 +1259,8 @@ def test_the_wallpaper(window, home, tmp_path, monkeypatch):
 
 
 def test_the_example_wallpaper(window):
-    """The portal ships an example wallpaper (owner, 20-10-2026) and starts with it (owner, 15-11-2026): it is the
-    wallpaper until the user chooses a picture of their own or none, and No wallpaper is remembered. It meets the
-    portal's own rules."""
+    """The portal ships an example wallpaper (owner, 20-10-2026) and starts without a wallpaper (owner, 04-12-2026).
+    The example and No wallpaper are remembered. The example meets the portal's own rules."""
     from PyQt6.QtGui import QColor, QImage
     from bc250_portal import wallpaper
 
@@ -1269,8 +1268,11 @@ def test_the_example_wallpaper(window):
         return {a.text(): (a.isChecked(), a.isEnabled()) for a in window.wallpaper_menu().actions()}
 
     assert wallpaper.EXAMPLE.is_file() and wallpaper.problem(wallpaper.EXAMPLE) == ""
-    assert wallpaper.shown() == wallpaper.EXAMPLE and wallpaper.current() is None              # the example at first
-    assert window.wallpaper_pill.value.text() == "Example" and not window.big.picture.isNull()
+    assert wallpaper.shown() is None and wallpaper.current() is None                           # none at first
+    assert window.wallpaper_pill.value.text() == "None" and window.big.picture.isNull()
+    window.example_wallpaper()
+    assert (wallpaper.state_dir() / wallpaper.USE_EXAMPLE).is_file()  # remembered, past a restart
+    assert wallpaper.shown() == wallpaper.EXAMPLE and not window.big.picture.isNull()
     window.remove_wallpaper()
     assert wallpaper.shown() is None and window.wallpaper_pill.value.text() == "None"
     assert window.big.picture.isNull() and menu()["Example wallpaper"] == (False, True)
@@ -1341,9 +1343,7 @@ def test_the_wallpapers_transparency(window):
     def slider_action():
         return next(a for a in window.wallpaper_menu().actions() if a.text() == "Transparency")
 
-    assert window.transparency() == mw.VEIL == 60 and slider_action().isEnabled()      # the example at first
-    window.remove_wallpaper()
-    assert not slider_action().isEnabled()                  # off without a wallpaper
+    assert window.transparency() == mw.VEIL == 60 and not slider_action().isEnabled()  # no wallpaper at first: off
     window.example_wallpaper()
     action = slider_action()
     assert action.isEnabled() and window.transparency_slider.value() == 60

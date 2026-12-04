@@ -144,5 +144,6 @@ To rebuild from source instead, see the upstream `Makefile` (needs `acpica`/`ias
 
 ## License
 
-MIT, see [LICENSE](https://github.com/RobertoTorino/bc250-bazzite/blob/main/apps/acpi/LICENSE). The vendored tables are
-MIT-licensed by their upstream authors.
+GPL-3.0-or-later, see [LICENSE](https://github.com/RobertoTorino/bc250-bazzite/blob/main/apps/acpi/LICENSE). The vendored
+tables are MIT-licensed by their upstream authors, see
+[tables/LICENSE](https://github.com/RobertoTorino/bc250-bazzite/blob/main/apps/acpi/tables/LICENSE).

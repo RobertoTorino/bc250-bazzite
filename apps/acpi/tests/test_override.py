@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """bc250-acpi-override.sh against a fake board: install, uninstall, the warnings that ask first, and --status."""
 
 from __future__ import annotations

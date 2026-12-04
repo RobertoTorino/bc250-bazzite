@@ -1,3 +1,14 @@
+Changelog: 04-12-2026 14:22:05
+
+Fixed. The app and its sweep window take theme.py, exit_keys.py, the sweep's instance.py and the Inter font from
+core, and install.sh bundles core beside them. The governor's own instance.py stays. The window looks the same,
+pixel for pixel. The owner asked for every app on core on 04-12-2026.
+
+Changelog: 04-12-2026 13:24:35
+
+Fixed. The window is black in the Gunmetal and Warm themes, as in CU Unlock. The Silver theme keeps its light
+window. The owner asked for this on 04-12-2026 for the portal and every app.
+
 Changelog: 04-12-2026 11:08:20
 
 Release 0.9.3.

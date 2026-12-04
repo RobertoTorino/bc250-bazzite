@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3930 test functions (4485 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3928 test functions (4463 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
 
 ## Summary
 
@@ -55,8 +55,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
-| [tools](#tools) | 44 | 272 | 11.1 s |
-| **All** | | **3930** | **182 s** |
+| [tools](#tools) | 44 | 270 | 11.1 s |
+| **All** | | **3928** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -4069,7 +4069,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_the_header_is_an_apps_header_with_symbols` |  | 0.2 s | The name from the left edge (owner, 04-12-2026: no icon), ☰ and the close symbol at the top right and the row of big symbols (owner, 05-11-2026, in place of the pills): Refresh, Sys info, Install all apps and Install all updates, then the shortcuts (owner, 12-11-2026): Files, Steam, Discord, YouTube, Twitch, GitHub, Bluetooth, Network, Volume, Screen and Screenshot (owner, 02-12-2026), what each does in its tooltip, between the wiki, the Portal Tour and the website and the changelog (owner, 02-12-2026). |
 | `test_window.py` | `test_the_sys_info_symbol_opens_one_window_read_each_time` |  | 0.2 s | Sys info (owner, 20-10-2026): a small window with what the system reports, read again each time it opens; Copy puts it on the clipboard as text. |
 | `test_window.py` | `test_the_wallpaper` |  | 0.4 s | A picture of at least 1920 x 1080 in 16:9 becomes the wallpaper (a copy in the portal's state folder); another is refused, with the rules (owner, 20-10-2026). |
-| `test_window.py` | `test_the_example_wallpaper` |  | 0.5 s | The portal ships an example wallpaper (owner, 20-10-2026) and starts with it (owner, 15-11-2026): it is the wallpaper until the user chooses a picture of their own or none, and No wallpaper is remembered. |
+| `test_window.py` | `test_the_example_wallpaper` |  | 0.5 s | The portal ships an example wallpaper (owner, 20-10-2026) and starts without a wallpaper (owner, 04-12-2026). |
 | `test_window.py` | `test_the_wallpapers_used_before` |  | 0.8 s | The portal remembers where the last 10 wallpapers came from, newest first and each once, and offers them again in the Wallpaper pill's menu (owner, 20-10-2026): the current one ticked, one moved or deleted grayed out. |
 | `test_window.py` | `test_the_wallpapers_transparency` |  | 0.4 s | A slider in the Wallpaper pill's menu sets how much of the theme's color lies over the picture, while it moves and for the next start (owner, 20-10-2026): 60 % at first, as before, up to 90 %; off without a wallpaper. |
 | `test_window.py` | `test_a_checkout_install_is_compared_by_its_version` |  | 0.2 s | A portal from a release, an app installed from a checkout (owner, 26-10-2026): the recorded version against the pin, as a tag's; a record without one (portal 9.2.0 and earlier) needs a reinstall. |
@@ -4089,7 +4089,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-272 tests in 44 files, 11.1 s in a local run.
+270 tests in 44 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4234,11 +4234,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_installer_tests.py` | `test_every_portal_entry_and_checkout_tool_has_an_installer_test` |  |  | Every portal entry and checkout tool has an installer test. |
 | `test_installer_tests.py` | `test_every_installer_test_is_for_something_that_exists` |  |  | Every installer test is for something that exists. |
 | `test_installer_tests.py` | `test_ci_runs_every_installer_test` |  | 0.1 s | CI's installers job runs the tools/installer-tests/*.sh its plan job names (tools/ci_matrix.py plan): every one it finds on a full run (stage 2, 04-11-2026: a new app's test runs without an edit to the workflow), the helper left out and the release tarballs last; no script is named in the workflow. |
-| `test_instance_copies.py` | `test_copies_exist` |  |  | Copies exist. |
-| `test_instance_copies.py` | `test_copy_matches_core` | 7 |  | Copy matches core. |
-| `test_instance_copies.py` | `test_upstream_copy_matches_core` |  |  | Upstream copy matches core. |
-| `test_instance_copies.py` | `test_theme_copy_matches_core` | 8 |  | Theme copy matches core. |
-| `test_instance_copies.py` | `test_exit_keys_copy_matches_core` | 8 |  | Exit keys copy matches core. |
 | `test_issue_templates.py` | `test_the_bug_reports_apps_are_the_manifests` |  |  | The bug reports apps are the manifests. |
 | `test_layout.py` | `test_packages_sit_at_the_app_root` |  |  | apps/<name>/<package>/__main__.py, never apps/<name>/<folder>/<package>/__main__.py. |
 | `test_layout.py` | `test_every_app_has_a_package_and_images_at_its_root` |  |  | Every app has a package and images at its root. |
@@ -4282,6 +4277,9 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_new_app.py` | `test_the_help_names_the_steps` |  | 0.1 s | The help names the steps. |
 | `test_new_app.py` | `test_a_nav_by_category_gets_the_app_under_its_category_by_name` |  |  | The BC250 wiki lists the apps by category, by name in each: a new app's line goes where its name belongs. |
 | `test_new_app.py` | `test_a_quote_mark_in_the_summary_is_escaped_between_quotes` |  |  | A summary with a quote mark (3.5") left apps.toml unreadable; in the wiki's text it stays as written. |
+| `test_no_core_copies.py` | `test_no_copy_of_a_core_module` |  |  | No copy of a core module. |
+| `test_no_core_copies.py` | `test_no_module_named_as_one_that_was_copied` |  |  | No module named as one that was copied. |
+| `test_no_core_copies.py` | `test_own_modules_are_not_copies` |  |  | Own modules are not copies. |
 | `test_pin_app.py` | `test_pin_changes_only_that_app` |  |  | Pin changes only that app. |
 | `test_pin_app.py` | `test_pin_last_table_and_missing_app` |  |  | Pin last table and missing app. |
 | `test_pin_app.py` | `test_pin_adds_the_sha256_line_a_new_app_lacks` |  |  | A new app is listed with its first tag and no sha256 line until that release exists (apps.toml allows it): the pin adds the line after the tag, in its place, and leaves the rest alone. |

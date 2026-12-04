@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The window: the state beside the title and the status boxes from the real script on a fake board, and the
 install flow with sudo and the script replaced by fakes."""
 

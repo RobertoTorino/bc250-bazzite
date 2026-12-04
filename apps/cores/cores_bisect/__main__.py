@@ -11,10 +11,11 @@ from pathlib import Path
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
+from bc250_core import exit_keys, instance
+from bc250_core.theme import HOVER_STYLESHEET, apply_theme
+
 from . import APP_ID, APP_NAME, ROOT, WINDOW_ICON_PATH, __version__
 from .main_window import MainWindow
-from . import exit_keys, instance
-from .theme import HOVER_STYLESHEET, apply_theme
 from .widgets import RoundedToolTip, WheelGuard
 
 DEFAULT_SCRIPT = ROOT / "bc250-cores-bisect.sh"

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Shared fixtures: an offscreen QApplication, settings in a temp folder, and a fake board for
 bc250-acpi-override.sh: a folder that stands in for / (BC250_ACPI_ROOT) plus stub commands (id, ujust, lspci,
 journalctl) first on PATH. Nothing here touches /boot, GRUB or sudo."""
@@ -14,7 +14,9 @@ from pathlib import Path
 import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-
+CORE = Path(__file__).resolve().parents[3] / "core"
+if str(CORE) not in sys.path:
+    sys.path.insert(0, str(CORE))           # bc250_core from the checkout, as the installer bundles it
 APP = Path(__file__).resolve().parent.parent
 SCRIPT = APP / "bc250-acpi-override.sh"
 GRUB_LINE = 'GRUB_EARLY_INITRD_LINUX_CUSTOM="../../acpi_override.cpio"'

@@ -1,3 +1,20 @@
+Changelog: 04-12-2026 14:22:05
+
+Fixed. theme.py, instance.py, exit_keys.py and upstream.py no longer say that apps carry copies of them. Every app
+takes them from core now.
+
+Changelog: 04-12-2026 14:01:47
+
+Added. gaming.py holds the emulator managers' look, with the gaming blue, the style sheet, the pills, the buttons,
+the links and the choice box's arrow. KytyPS5, PCSX2, PPSSPP, RPCS3, shadPS4, Vita3K and Xenia each had the same
+copy. The owner asked for one template for every app on 04-12-2026.
+
+Changelog: 04-12-2026 13:24:35
+
+Added. The Gunmetal and Warm themes have a black window, #000000, as CU Unlock. The muted text follows it.
+GRAY_WINDOW in theme.py holds their gray window from before, for the apps that keep it. The owner asked for this on
+04-12-2026 for the portal and every app.
+
 Changelog: 04-12-2026 11:08:21
 
 Version 7.0.0.

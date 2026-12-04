@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Entry point: python -m locked_acpi [--script PATH]"""
 
 from __future__ import annotations
@@ -10,10 +10,11 @@ from pathlib import Path
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
+from bc250_core import exit_keys, instance
+from bc250_core.theme import apply_theme
+
 from . import APP_ID, APP_NAME, LOGO_PATH, ROOT, __version__
 from .main_window import MainWindow
-from . import exit_keys, instance
-from .theme import apply_theme
 
 DEFAULT_SCRIPT = ROOT / "bc250-acpi-override.sh"
 

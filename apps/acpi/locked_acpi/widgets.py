@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Masked sudo password prompt, the About dialog, and the header's status box and state (copies of core's
 MetricBox and StatusText: this app is not on core). The sudo password is returned once and never persisted."""
 
@@ -10,8 +10,9 @@ from PyQt6.QtWidgets import (
     QDialog, QDialogButtonBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget,
 )
 
+from bc250_core.theme import BLUE, STATE_COLORS, header_font, surface_style
+
 from . import APP_NAME, LOGO_PATH, REPO_URL, __version__, window_title
-from .theme import BLUE, STATE_COLORS, header_font, surface_style
 
 
 class SudoDialog(QDialog):
@@ -88,7 +89,7 @@ class AboutDialog(QDialog):
         link.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
         layout.addWidget(link)
 
-        layout.addWidget(QLabel("License: MIT."))
+        layout.addWidget(QLabel("License: GPL-3.0-or-later."))
 
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
         buttons.accepted.connect(self.accept)

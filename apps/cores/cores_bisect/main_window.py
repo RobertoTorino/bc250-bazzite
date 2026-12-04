@@ -37,6 +37,8 @@ from PyQt6.QtWidgets import (
     QSpinBox, QVBoxLayout, QWidget,
 )
 
+from bc250_core.theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
+
 from . import APP_NAME, __version__, notify, progress, results, resume, share
 from .core_map import LEGEND, CoreMap
 from .gate import check as gate_check
@@ -46,7 +48,6 @@ from .options import (
 )
 from .runner import UnlockRunner
 from .session import ScriptSession
-from .theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
 from .widgets import (
     HelpDialog, InfoButton, MetricBox, Pill, RefreshButton, ShareButton, SudoDialog, TogglePill, same_width,
 )

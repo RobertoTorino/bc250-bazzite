@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """PyQt6 front-end for bc250-acpi-override.sh (the persistent ACPI fix for the AMD BC-250)."""
 
 import sys

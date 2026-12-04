@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Installs the BC-250 Persistent ACPI app (the window that installs and removes the ACPI override),
 # from a clone or the extracted release tarball:
 #
@@ -32,6 +32,8 @@ LAUNCHER="$BIN_DIR/$APP_ID-gui"
 DESKTOP_FILE="$APP_ID.desktop"
 
 SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+# bc250_core: bundled next to locked_acpi in a release; in the suite checkout it lives in core/.
+if [ -d "$SRC/bc250_core" ]; then CORE_SRC="$SRC/bc250_core"; else CORE_SRC="$SRC/../../core/bc250_core"; fi
 
 info() { printf '\033[1;35m==>\033[0m %s\n' "$1"; }
 die()  { printf '\033[1;31mERROR:\033[0m %s\n' "$1" >&2; exit 1; }
@@ -111,6 +113,7 @@ for f in bc250-acpi-override.sh tables/acpi_override.cpio requirements.txt VERSI
          locked_acpi/__main__.py "images/$APP_ID.webp" "images/$APP_ID-128.png"; do
     [ -f "$SRC/$f" ] || die "$f is missing: run install.sh from a clone or the extracted release folder."
 done
+[ -f "$CORE_SRC/__init__.py" ] || die "bc250_core is missing: run install.sh from a clone or the extracted release folder."
 VERSION=$(tr -d '[:space:]' <"$SRC/VERSION")
 [ -n "$VERSION" ] || die "Could not read the version from VERSION."
 command -v python3 >/dev/null 2>&1 || die "python3 is not installed."
@@ -131,6 +134,10 @@ else
     # Plain copy, no -a: the files get /opt's default SELinux label instead of the Downloads one.
     (cd "$SRC" && tar --exclude='./.git' --exclude='./.idea' --exclude='./tests' --exclude='__pycache__' -cf - .) |
         as_root tar -xf - -C "$STAGE" --no-same-owner
+    if [ "$CORE_SRC" != "$SRC/bc250_core" ]; then     # from the checkout: bundle core like a release
+        as_root mkdir -p "$STAGE/bc250_core"
+        (cd "$CORE_SRC" && tar --exclude='__pycache__' -cf - .) | as_root tar -xf - -C "$STAGE/bc250_core" --no-same-owner
+    fi
     as_root chown -R root:root "$STAGE"
     as_root find "$STAGE" -type d -exec chmod 755 {} +
     as_root find "$STAGE" -type f -exec chmod go-w,a+r {} +

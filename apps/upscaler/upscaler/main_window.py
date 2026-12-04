@@ -15,10 +15,11 @@ from PyQt6.QtWidgets import (
     QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from bc250_core import steam
+from bc250_core import steam, upstream
+from bc250_core.theme import OUTLINE
 
 from . import APP_ID, APP_NAME, DEPLOYMENTS_FILE, DISPLAY_NAME, PAYLOAD_DIR, __version__, plain_tooltip
-from . import backend, upstream
+from . import backend
 from .acquire import (
     DLSS_DLL, FALLBACK_VERSION, HELIXSR_DATA_DIR, WORK_DIR, DlssFinder, SetupOutcome, SetupRequest, SetupWorker,
     UpdateChecker, UpdateStatus, latest_work_release, pinned_dlss_sha, version_tuple,
@@ -29,7 +30,6 @@ from .help import HelpView
 from .pages import POLL_MS, DeployPage, IniPage, OverviewPage
 from .setup_page import SetupPage
 from .style import COPPER, TEAL
-from .theme import OUTLINE
 from .widgets import ORANGE, RED, MetricBox, header_font
 
 

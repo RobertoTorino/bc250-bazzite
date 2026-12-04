@@ -8,8 +8,8 @@ in ~/.config/bc250-bazzite-suite/theme and read once when this module is importe
 chosen theme's from the start. A change shows the next time an app starts. apply_theme() puts the theme's palette
 and style sheet on the application; create_app() does that for every app on core.
 
-Self-contained (PyQt6 and the standard library), so an app not on core yet carries a copy;
-tools/tests/test_instance_copies.py keeps the copies equal."""
+Self-contained (PyQt6 and the standard library). Every app takes it from core; tools/tests/test_no_core_copies.py
+fails on a copy."""
 
 from __future__ import annotations
 
@@ -41,15 +41,18 @@ class Theme:
     outline: str = ""   # the border on hover, focus and selection (owner, 05-11-2026: silver); "" takes the accent
 
 
+# The dark themes' window is black, as CU Unlock's (owner, 04-12-2026). The light Silver keeps its own.
 THEMES: dict[str, Theme] = {
-    "gunmetal": Theme("Gunmetal", True, "#2b2f34", "#22262a", "#292d32", "#d9dde2", "#4a5058", "#3b4048",
+    "gunmetal": Theme("Gunmetal", True, "#000000", "#22262a", "#292d32", "#d9dde2", "#4a5058", "#3b4048",
                       "#14171a", "#7e97ad", "#ffffff", "#c0c4c9"),
     "silver": Theme("Silver", False, "#d5d8dc", "#eceef0", "#e2e5e8", "#1e2226", "#eef0f2", "#c4c8cd",
                     "#8d9298", "#5f7f9c", "#ffffff", "#7d8389"),    # a darker silver: light silver vanishes here
-    "warm": Theme("Warm", True, "#35332f", "#292826", "#302e2b", "#e3dfd8", "#57534d", "#45423d",
+    "warm": Theme("Warm", True, "#000000", "#292826", "#302e2b", "#e3dfd8", "#57534d", "#45423d",
                   "#181716", "#b59a6e", "#1b1a18", "#c0c4c9"),
 }
 DEFAULT_THEME = "gunmetal"
+# The dark themes' gray window before 04-12-2026, for the apps that keep it (PlayStation Quiz).
+GRAY_WINDOW = {"gunmetal": "#2b2f34", "warm": "#35332f"}
 
 
 def theme_file() -> Path:

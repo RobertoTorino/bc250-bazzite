@@ -16,6 +16,8 @@ from PyQt6.QtWidgets import (
     QSystemTrayIcon, QVBoxLayout, QWidget,
 )
 
+from bc250_core.theme import OUTLINE
+
 from . import APP_ID, APP_NAME, DISPLAY_NAME, LOGO_PATH, __version__, fmt
 from .backends import CyanSkillfishBackend, GovernorConfig, PerformanceState
 from .backends import (
@@ -37,7 +39,6 @@ from .settings_page import SettingsPage
 from .stress import NO_TOOL, StressRunner
 from .tray import Tray, profile_command
 from .update_check import UpdateChecker, UpdateResult
-from .theme import OUTLINE
 from .widgets import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, MetricBox, header_font
 
 SOURCE_NAMES = {"hwmon": "amdgpu hwmon sensor",

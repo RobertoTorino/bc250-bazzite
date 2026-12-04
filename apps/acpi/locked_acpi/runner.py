@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Runs bc250-acpi-override.sh through QProcess; install/uninstall go through sudo."""
 
 from __future__ import annotations
