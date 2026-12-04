@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3928 test functions (4463 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3942 test functions (4477 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
 
 ## Summary
 
@@ -44,7 +44,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 35 | 284 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 49 | 3.3 s |
-| [dev/deps](#devdeps) | 6 | 112 | 7.4 s |
+| [dev/deps](#devdeps) | 6 | 116 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
 | [dev/itests](#devitests) | 1 | 15 | 0.4 s |
@@ -55,8 +55,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
-| [tools](#tools) | 44 | 270 | 11.1 s |
-| **All** | | **3928** | **182 s** |
+| [tools](#tools) | 45 | 280 | 11.1 s |
+| **All** | | **3942** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3295,7 +3295,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/deps
 
-112 tests in 6 files, 7.4 s in a local run.
+116 tests in 6 files, 7.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3341,6 +3341,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_dependencies.py` | `test_console_link_lists_what_the_stream_needs` |  |  | Console link lists what the stream needs. |
 | `test_dependencies.py` | `test_too_old_only_when_a_newer_version_would_do` | 8 |  | Too old only when a newer version would do. |
 | `test_dependencies.py` | `test_environment_needs_update` |  |  | Environment needs update. |
+| `test_dependencies.py` | `test_above_cap_only_when_the_upper_bound_leaves_it_out` |  |  | Above cap only when the upper bound leaves it out. |
+| `test_dependencies.py` | `test_capped_names_the_apps_whose_cap_leaves_the_latest_out` |  |  | Capped names the apps whose cap leaves the latest out. |
 | `test_fixes.py` | `test_nothing_broken_needs_no_fix` |  |  | Nothing broken needs no fix. |
 | `test_fixes.py` | `test_missing_and_outdated_packages_go_into_their_own_venv` |  |  | Missing and outdated packages go into their own venv. |
 | `test_fixes.py` | `test_a_fix_the_app_does_not_accept_is_not_for_fix` |  |  | A vulnerability fixed only in a release above the app's specifier: pip cannot meet both (owner, 20-11-2026: "paramiko>=3.4,<5,>=5.0.0", no version found), so Fix leaves it and the card says the app comes first. |
@@ -3354,6 +3356,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_fixes.py` | `test_the_machines_updates_alone_make_a_notification_with_fix` |  |  | The hourly timer's sources are Nexus Dependencies' since 09-11-2026: Homebrew's updates alone are worth a word. |
 | `test_fixes.py` | `test_a_flattened_image_installs_with_dnf_and_a_checkbox_per_package` |  |  | No ostree (a PS5 image): the Fedora package with dnf through pkexec, there at once, no rpm-ostree. |
 | `test_fixes.py` | `test_chosen_keeps_the_checked_packages_and_a_kernel_restarts` |  |  | Chosen keeps the checked packages and a kernel restarts. |
+| `test_fixes.py` | `test_move_cap_runs_the_checkouts_tool_for_a_package_above_a_cap` |  |  | Move cap (owner, 04-12-2026): the checkout's tools/move_requirement.py, when a cap leaves the release out. |
 | `test_system.py` | `test_every_source_with_its_updates_and_its_step` |  |  | Every source with its updates and its step. |
 | `test_system.py` | `test_everything_current` |  |  | Everything current. |
 | `test_system.py` | `test_a_venv_left_on_an_older_python_says_so` |  |  | Bazzite's image moved python3 to 3.15: the venv's python follows it, without the packages it had for 3.14. |
@@ -3411,6 +3414,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_the_question_has_a_checkbox_per_package` |  |  | Only what stays checked is updated (owner, 19-11-2026: "no checkmark, no update/install"). |
 | `test_window.py` | `test_the_question_for_dnf_names_pkexec_and_the_kernels_restart` |  |  | The question for dnf names pkexec and the kernels restart. |
 | `test_window.py` | `test_a_dnf_card_updates_the_checked_packages_alone` |  |  | A dnf card updates the checked packages alone. |
+| `test_window.py` | `test_a_package_above_a_cap_offers_move_cap_and_fix_never_moves_it` |  |  | Move cap (owner, 04-12-2026): as an emulator card's Move pin, on the card of a package whose latest release an app's cap leaves out. |
 
 ## dev/flight
 
@@ -4089,7 +4093,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-270 tests in 44 files, 11.1 s in a local run.
+280 tests in 45 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4164,6 +4168,11 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_check_upstream.py` | `test_webcam_firmware` |  |  | The file at the pinned commit, and the same file on the default branch: changed or gone there is a line. |
 | `test_check_upstream.py` | `test_speedtest` |  |  | Speedtest. |
 | `test_check_upstream.py` | `test_vrm_module` |  |  | Vrm module. |
+| `test_check_upstream.py` | `test_the_requirements_are_read_from_the_portal_core_and_the_apps` |  |  | The requirements are read from the portal core and the apps. |
+| `test_check_upstream.py` | `test_a_cap_leaves_out_what_is_above_it` |  |  | A cap leaves out what is above it. |
+| `test_check_upstream.py` | `test_pypi_latest_skips_pre_releases_and_yanked_files` |  |  | Pypi latest skips pre releases and yanked files. |
+| `test_check_upstream.py` | `test_a_release_above_a_cap_is_drift_with_the_apps_it_leaves_out` |  |  | A release above a cap is drift with the apps it leaves out. |
+| `test_check_upstream.py` | `test_a_check_with_a_report_per_package_counts_each` |  |  | A check with a report per package counts each. |
 | `test_check_versions.py` | `test_cargo_lock_entry_of_the_crate_itself` |  |  | Cargo lock entry of the crate itself. |
 | `test_check_versions.py` | `test_copies_with_a_comment_are_read_and_odd_ones_reported` |  |  | Copies with a comment are read and odd ones reported. |
 | `test_check_versions.py` | `test_the_suite_passes` |  | 0.2 s | The suite passes. |
@@ -4269,6 +4278,11 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_move_pin.py` | `test_every_apps_constants_can_be_rewritten` |  |  | Each emulator.py still has the constants its newest build sets, as plain values, and rewriting them with the values they have changes nothing. |
 | `test_move_pin.py` | `test_move_writes_the_pin_and_the_changelog_and_names_what_is_left` |  |  | Move writes the pin and the changelog and names what is left. |
 | `test_move_pin.py` | `test_main_needs_known_names` |  |  | Main needs known names. |
+| `test_move_requirement.py` | `test_the_new_cap_is_just_above_the_release` |  |  | The new cap is just above the release. |
+| `test_move_requirement.py` | `test_a_less_or_equal_cap_is_refused` |  |  | A less or equal cap is refused. |
+| `test_move_requirement.py` | `test_move_raises_the_caps_that_leave_the_release_out` |  |  | Move raises the caps that leave the release out. |
+| `test_move_requirement.py` | `test_a_cap_that_cannot_be_rewritten_changes_no_file` |  |  | A cap that cannot be rewritten changes no file. |
+| `test_move_requirement.py` | `test_main_needs_a_package_the_apps_require` |  |  | Main needs a package the apps require. |
 | `test_new_app.py` | `test_defaults` |  |  | Defaults. |
 | `test_new_app.py` | `test_writes_the_app_and_lists_it_everywhere` |  | 0.1 s | Writes the app and lists it everywhere. |
 | `test_new_app.py` | `test_names_are_the_owners` |  | 0.1 s | Names are the owners. |

@@ -12,7 +12,7 @@ from nexus_deps.dependencies import (
     CheckResult, Dependency, DependencySource, DependencyStatus, EnvironmentVersion, ToolStatus, Vulnerability,
     load_apps, load_catalog, load_tools, refused_fix,
 )
-from nexus_deps.fixes import Plan, Step, dnf_step, notify, plan, problems, reminder_text, requirement
+from nexus_deps.fixes import Plan, Step, cap_step, dnf_step, notify, plan, problems, reminder_text, requirement
 from nexus_deps.main_window import package_advice
 from nexus_deps.system import Source, Update
 
@@ -213,3 +213,17 @@ def test_chosen_keeps_the_checked_packages_and_a_kernel_restarts():
     whole = Plan((pip, step))
     assert whole.chosen({1: ("fio",)}).steps == (pip, step.choose(("fio",)))
     assert whole.chosen({}).steps == (pip,)                          # none checked: the dnf step goes
+
+
+def test_move_cap_runs_the_checkouts_tool_for_a_package_above_a_cap(tmp_path):
+    """Move cap (owner, 04-12-2026): the checkout's tools/move_requirement.py, when a cap leaves the release out."""
+    crypto = Dependency("cryptography", (DependencySource("clb", ">=44,<51"), DependencySource("consoles", ">=42,<52")))
+    tool = tmp_path / "tools" / "move_requirement.py"
+    above = DependencyStatus(crypto, (), "51.0.1")
+    assert cap_step(above, checkout=tmp_path) is None                         # a checkout without the tool
+    tool.parent.mkdir()
+    tool.write_text("", encoding="utf-8")
+    step = cap_step(above, {"clb": "BC-250 XB Remote Play"}.get, checkout=tmp_path)
+    assert step == Step("cap", "The cap of BC-250 XB Remote Play on cryptography, to take 51.0.1, in this checkout",
+                        ("python3", str(tool), "cryptography"))
+    assert cap_step(DependencyStatus(crypto, (), "50.0.2"), checkout=tmp_path) is None

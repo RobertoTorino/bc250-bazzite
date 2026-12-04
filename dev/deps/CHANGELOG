@@ -1,3 +1,14 @@
+Changelog: 04-12-2026 23:11:23
+
+Fixed. The catalog accepts cryptography 51.0.1 for BC-250 XB Remote Play, BC-250 PS Remote Play and BC-250 shadPS4 Manager, as their requirements do.
+
+Changelog: 04-12-2026 22:11:30
+
+Added. A package's card has a Move cap button when PyPI's latest version is above an app's cap. It runs
+tools/move_requirement.py for that package, after the same question as Fix. The tool raises the caps in the apps'
+requirements and in the catalog, in the checkout. Fix and the hourly reminder never move a cap. Each check reads the
+catalog again, so a card shows the new caps after a move. The wiki's Dashboard page describes Move cap.
+
 Changelog: 04-12-2026 21:28:38
 
 Fixed. The catalog asks PyQt6 6.11 or newer for BC-250 ACPI, as its requirements do.

@@ -1,3 +1,7 @@
+Changelog: 04-12-2026 23:11:23
+
+Added. The requirements accept cryptography 51.0.1. The specifier moved from >=44,<51 to >=44,<52. Not tried on a board yet.
+
 Changelog: 04-12-2026 21:34:33
 
 Release 5.1.0.

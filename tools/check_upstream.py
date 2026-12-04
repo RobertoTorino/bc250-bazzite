@@ -3,7 +3,7 @@
 """Upstream check: are the apps that pin an upstream release still in step with it?
 
     python3 tools/check_upstream.py [--report FILE] [shadps4] [kytyps5] [helixsr] [ppsspp] [pcsx2] [rpcs3]
-                                    [directmesh] [vita3k] [xenia] [mesa] [ffmpeg] [webcam] [speedtest] [vrm]
+                                    [directmesh] [vita3k] [xenia] [mesa] [ffmpeg] [webcam] [speedtest] [vrm] [pypi]
                                     # all when none is named
 
 The BC-250 shadPS4 Manager installs shadPS4's newest nightly (owner, 28-11-2026). shadPS4 keeps only one nightly on
@@ -68,6 +68,11 @@ repository (VRM_REPO, VRM_TAG, VRM_COMMIT in apps/quickfix/quickfix/system.py). 
 a tag with a higher version means a new version of the app could bring it, and the pinned tag must still be the
 pinned commit.
 
+The Python packages the portal, core and the apps require (portal/requirements.txt, core/pyproject.toml,
+apps/<key>/requirements.txt) each cap a package below a version, as "cryptography>=42,<51". Against PyPI's latest
+release of each package: a release above an app's cap means a new version of that app could take it, after the app is
+tried with it on the board. tools/move_requirement.py raises the caps.
+
 Exit code 0: all in step; 1: an upstream moved (the report says what); 2: one could not be checked (network, GitHub's
 rate limit).
 --report FILE writes what moved as Markdown, for the "Upstream review" issue (empty when all are in step).
@@ -84,6 +89,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import urllib.error
 import urllib.request
 from collections.abc import Callable
@@ -120,6 +126,12 @@ HELIXSR_REPO = "lonewolf0622/HelixSR"
 # How the release notes name the fallback: "use [HelixSR 1.8.1](...)", earlier "use HelixSR 1.4.3".
 FALLBACK_RE = re.compile(r"use \[?HelixSR v?(\d+\.\d+\.\d+)")
 API = "https://api.github.com/repos/{repo}"
+PYPI = "https://pypi.org/pypi/{name}/json"
+PORTAL_REQUIREMENTS = SUITE / "portal" / "requirements.txt"
+CORE_PROJECT = SUITE / "core" / "pyproject.toml"
+REQUIREMENT = re.compile(r"([A-Za-z0-9_.-]+)(.*)")          # as Nexus Dependencies' catalog test reads them
+CAP = re.compile(r"\s*(<=?)\s*(\d+(?:\.\d+)*)\s*")          # the upper bound: "<51", "<=6.12"
+PLAIN_RELEASE = re.compile(r"\d+(?:\.\d+)*")                 # no pre-release, no post or dev release
 TIMEOUT = 30
 
 Fetch = Callable[[str], bytes]
@@ -659,6 +671,116 @@ def check_vrm(values: dict[str, str], get: Fetch = fetch) -> Report:
     return report
 
 
+@dataclass
+class Requirement:
+    """One requirement line: who has it, the package, its specifier as written and the file it is in."""
+    owner: str                                  # the app's key, "portal" or "core"
+    name: str
+    specifier: str
+    path: Path
+
+    @property
+    def written(self) -> str:
+        return self.name + self.specifier
+
+
+def normalized(name: str) -> str:
+    """A package's name as PyPI compares them: PyQt6-Charts is pyqt6_charts."""
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def _requirement_lines(path: Path, owner: str) -> list[Requirement]:
+    found = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        text = line.strip()
+        if not text or text.startswith("#"):
+            continue
+        match = REQUIREMENT.fullmatch(text)
+        if not match:
+            raise CheckError(f"{path}: cannot read the requirement {text}")
+        found.append(Requirement(owner, match[1], match[2], path))
+    return found
+
+
+def requirements(suite: Path = SUITE) -> list[Requirement]:
+    """What the portal, core and every app require of PyPI, read from their files."""
+    found = _requirement_lines(suite / PORTAL_REQUIREMENTS.relative_to(SUITE), "portal")
+    core = suite / CORE_PROJECT.relative_to(SUITE)
+    for text in tomllib.loads(core.read_text(encoding="utf-8"))["project"].get("dependencies", []):
+        match = REQUIREMENT.fullmatch(text)
+        if not match:
+            raise CheckError(f"{core}: cannot read the requirement {text}")
+        found.append(Requirement("core", match[1], match[2], core))
+    for app in sorted((suite / "apps").iterdir()):
+        if (app / "requirements.txt").is_file():
+            found += _requirement_lines(app / "requirements.txt", app.name)
+    return found
+
+
+def cap(specifier: str) -> tuple[str, str] | None:
+    """A specifier's upper bound, as ("<", "51"); None when it has none."""
+    for part in specifier.split(","):
+        match = CAP.fullmatch(part)
+        if match:
+            return match[1], match[2]
+    return None
+
+
+def _padded(a: tuple[int, ...], b: tuple[int, ...]) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    width = max(len(a), len(b))
+    return a + (0,) * (width - len(a)), b + (0,) * (width - len(b))
+
+
+def above_cap(version: str, specifier: str) -> bool:
+    """Whether *version* is left out by the specifier's upper bound: 51.0.1 by "<51", 6.12.1 by "<=6.12"."""
+    bound = cap(specifier)
+    if bound is None:
+        return False
+    have, limit = _padded(_version(version), _version(bound[1]))
+    return have >= limit if bound[0] == "<" else have > limit
+
+
+def pypi_latest(name: str, get: Fetch = fetch) -> str:
+    """PyPI's latest release of a package: the highest plain version with a file that is not yanked."""
+    data = json.loads(get(PYPI.format(name=name)))
+    releases = [version for version, files in (data.get("releases") or {}).items()
+                if PLAIN_RELEASE.fullmatch(version) and any(not f.get("yanked") for f in files)]
+    if not releases:
+        raise CheckError(f"PyPI has no release of {name}")
+    return max(releases, key=_version)
+
+
+def app_names(suite: Path = SUITE) -> dict[str, str]:
+    """An owner's name as the portal shows it."""
+    manifest = tomllib.loads((suite / "portal" / "apps.toml").read_text(encoding="utf-8"))["apps"]
+    return {"portal": "the portal", "core": "core"} | {key: entry["name"] for key, entry in manifest.items()}
+
+
+def check_pypi(found: list[Requirement], names: dict[str, str], get: Fetch = fetch) -> list[Report]:
+    """Each package the suite requires against PyPI's latest release: one report per package."""
+    packages: dict[str, list[Requirement]] = {}
+    for requirement in found:
+        packages.setdefault(normalized(requirement.name), []).append(requirement)
+    reports = []
+    for group in packages.values():
+        name = group[0].name
+        caps = sorted({bound[1] for r in group if (bound := cap(r.specifier))}, key=_version)
+        report = Report(caps[0] if caps else "nothing", name=f"{name} on PyPI", short=name, held="capped below",
+                        newest="latest release")
+        report.latest = pypi_latest(name, get)
+        left_out = [r for r in group if above_cap(report.latest, r.specifier)]
+        if left_out:
+            apps = ", ".join(f"{names.get(r.owner, r.owner)} {r.specifier}" for r in left_out)
+            report.drift.append(f"{name} {report.latest} is out, above the cap of {apps}. A new version of those apps "
+                                f"could take it, after they are tried with it on the board: "
+                                f"python3 tools/move_requirement.py {name} raises the caps. "
+                                f"https://pypi.org/project/{name}/{report.latest}/")
+        else:
+            report.fine.append(f"every requirement of {name} accepts {report.latest}")
+        reports.append(report)
+    return reports
+
+
 CHECKS = {"shadps4": ("shadPS4", lambda: check_shadps4(load_shadps4_pin())),
           "kytyps5": ("KytyPS5-Native", lambda: check_kytyps5(load_kytyps5_pin())),
           "helixsr": ("HelixSR", lambda: check_helixsr(load_helixsr_pin())),
@@ -674,7 +796,8 @@ CHECKS = {"shadps4": ("shadPS4", lambda: check_shadps4(load_shadps4_pin())),
                                                              shell_value(FFMPEG_BUILD, "LIBVA_VERSION"))),
           "webcam": ("BC-250 Webcam Manager's firmware", lambda: check_webcam(load_firmware())),
           "speedtest": ("speedtest CLI", lambda: check_speedtest(shell_value(SPEEDTEST_TOOL, "SPEEDTEST_VERSION"))),
-          "vrm": ("bc250_vrm module", lambda: check_vrm(_string_constants(QUICKFIX_SYSTEM)))}
+          "vrm": ("bc250_vrm module", lambda: check_vrm(_string_constants(QUICKFIX_SYSTEM))),
+          "pypi": ("Python packages on PyPI", lambda: check_pypi(requirements(), app_names()))}
 
 
 def markdown(reports: list[Report], failed: list[str]) -> str:
@@ -711,21 +834,22 @@ def main(argv: list[str] | None = None) -> int:
     for name in names:
         title, run = CHECKS[name]
         try:
-            report = run()
+            result = run()
         except (CheckError, ValueError) as error:
             print(f"{title} could not be checked: {error}", file=sys.stderr)
             failed.append(f"{title} ({error})")
             code = 2
             continue
-        reports.append(report)
-        text = report.text()
-        print(text)
-        summary = os.environ.get("GITHUB_STEP_SUMMARY")
-        if summary:
-            with open(summary, "a", encoding="utf-8") as out:
-                out.write("```\n" + text + "\n```\n")
-        if report.drift and code == 0:
-            code = 1
+        for report in result if isinstance(result, list) else [result]:     # PyPI: one report per package
+            reports.append(report)
+            text = report.text()
+            print(text)
+            summary = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary:
+                with open(summary, "a", encoding="utf-8") as out:
+                    out.write("```\n" + text + "\n```\n")
+            if report.drift and code == 0:
+                code = 1
     if report_file is not None:
         report_file.write_text(markdown(reports, failed), encoding="utf-8")
     return code

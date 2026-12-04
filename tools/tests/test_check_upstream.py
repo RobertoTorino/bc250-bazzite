@@ -432,3 +432,70 @@ def test_vrm_module():
     [line] = check_upstream.check_vrm(values, tags(("v1.0.0", "ae" * 20))).drift
     assert line == f"the tag {values['VRM_TAG']} is gone from Hexxeh/bc250-vrm-dkms"
 
+
+
+# --- Python packages on PyPI --------------------------------------------------------------------------------------
+
+def pypi(releases: dict[str, list[dict]]):
+    """PyPI's JSON for every package: its releases and their files."""
+    def get(url: str) -> bytes:
+        assert url.startswith("https://pypi.org/pypi/") and url.endswith("/json")
+        return json.dumps({"info": {}, "releases": releases}).encode()
+    return get
+
+
+FILE = [{"filename": "x.whl", "yanked": False}]
+
+
+def test_the_requirements_are_read_from_the_portal_core_and_the_apps():
+    found = check_upstream.requirements()
+    owners = {(r.owner, r.name) for r in found}
+    assert {("portal", "PyQt6"), ("core", "PyQt6"), ("consoles", "cryptography"), ("sftp", "paramiko")} <= owners
+    consoles = next(r for r in found if r.owner == "consoles" and r.name == "cryptography")
+    assert consoles.path == check_upstream.SUITE / "apps" / "consoles" / "requirements.txt"
+    assert consoles.written == "cryptography" + consoles.specifier
+
+
+@pytest.mark.parametrize("version, specifier, left_out", [
+    ("51.0.1", ">=42,<51", True), ("50.0.2", ">=42,<51", False), ("51", ">=42,<51", True),
+    ("6.12.1", ">=6.11,<6.12", True), ("6.12.0", "<=6.12", False), ("6.12.1", "<=6.12", True),
+    ("99.0", ">=1.0", False)])
+def test_a_cap_leaves_out_what_is_above_it(version, specifier, left_out):
+    assert check_upstream.above_cap(version, specifier) is left_out
+
+
+def test_pypi_latest_skips_pre_releases_and_yanked_files():
+    get = pypi({"50.0.2": FILE, "51.0.1": FILE, "52.0.0rc1": FILE, "52.0.0": [{"yanked": True}], "49.0": []})
+    assert check_upstream.pypi_latest("cryptography", get) == "51.0.1"
+    with pytest.raises(check_upstream.CheckError, match="no release of cryptography"):
+        check_upstream.pypi_latest("cryptography", pypi({"1.0b1": FILE}))
+
+
+def test_a_release_above_a_cap_is_drift_with_the_apps_it_leaves_out():
+    req = check_upstream.Requirement
+    found = [req("clb", "cryptography", ">=44,<51", Path("a")), req("consoles", "cryptography", ">=42,<52", Path("b")),
+             req("sftp", "paramiko", ">=5.0,<6", Path("c"))]
+    names = {"clb": "BC-250 XB Remote Play", "consoles": "BC-250 PS Remote Play"}
+    answers = {"cryptography": {"50.0.2": FILE, "51.0.1": FILE}, "paramiko": {"5.1.0": FILE}}
+
+    def get(url: str) -> bytes:
+        return pypi(answers[url.split("/")[-2]])(url)
+    reports = check_upstream.check_pypi(found, names, get)
+    crypto, paramiko = reports
+    assert crypto.text().startswith("cryptography on PyPI: capped below 51, latest release 51.0.1. cryptography moved:")
+    [line] = crypto.drift
+    assert "above the cap of BC-250 XB Remote Play >=44,<51. A new version" in line
+    assert "PS Remote Play" not in line and "tools/move_requirement.py cryptography" in line
+    assert paramiko.drift == [] and paramiko.fine == ["every requirement of paramiko accepts 5.1.0"]
+
+
+def test_a_check_with_a_report_per_package_counts_each(monkeypatch, capsys):
+    moved = check_upstream.Report("51", name="cryptography on PyPI", short="cryptography", latest="51.0.1",
+                                  drift=["51.0.1 is out"])
+    fine = check_upstream.Report("6", name="paramiko on PyPI", short="paramiko", latest="5.1.0", fine=["in step"])
+    monkeypatch.setattr(check_upstream, "CHECKS", {"pypi": ("PyPI", lambda: [fine, moved])})
+    assert check_upstream.main(["pypi"]) == 1
+    out = capsys.readouterr().out
+    assert "paramiko on PyPI" in out and "cryptography moved:" in out
+    monkeypatch.setattr(check_upstream, "CHECKS", {"pypi": ("PyPI", lambda: [fine])})
+    assert check_upstream.main(["pypi"]) == 0

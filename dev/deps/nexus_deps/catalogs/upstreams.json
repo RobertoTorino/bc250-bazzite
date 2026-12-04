@@ -153,8 +153,8 @@
             "version": "VERSION"
           },
           "repo": "Vita3K/Vita3K-builds",
-          "pin": "4509",
-          "version": "4509",
+          "pin": "4518",
+          "version": "4518",
           "name": "BC-250 Vita3K Manager",
           "launcher": "~/.local/bin/bc250-vita3k-manager"
         }

@@ -13,10 +13,10 @@ import pytest
 
 from nexus_deps import CATALOG, LOGO_PATH
 from nexus_deps.dependencies import (
-    App, DependencyCatalogError, DependencyCheckError, DependencyStatus, EnvironmentVersion, ToolStatus,
-    Vulnerability, check_dependencies, check_tools, environment_versions, find_executable, installed_environments,
-    installed_owners, known_vulnerabilities, latest_pypi_version, launcher_python, load_apps, load_catalog, load_tools,
-    satisfies, too_old, tool_need,
+    App, Dependency, DependencyCatalogError, DependencyCheckError, DependencySource, DependencyStatus,
+    EnvironmentVersion, ToolStatus, Vulnerability, above_cap, check_dependencies, check_tools, environment_versions,
+    find_executable, installed_environments, installed_owners, known_vulnerabilities, latest_pypi_version,
+    launcher_python, load_apps, load_catalog, load_tools, satisfies, too_old, tool_need,
 )
 
 SUITE = Path(__file__).resolve().parents[3]                     # the suite of the catalog: the repository
@@ -542,3 +542,20 @@ def test_environment_needs_update():
     assert not EnvironmentVersion("v", ("a",), "3.4.0", (), (Vulnerability("CVE-2"),)).needs_update
     assert EnvironmentVersion("v", ("a",), "1.0", ("a",), (), ("a",)).needs_update
     assert not EnvironmentVersion("v", ("a",), "", ("a",), (), ("a",)).needs_update   # missing, not outdated
+
+
+@pytest.mark.parametrize(("version", "specifier", "expected"), [
+    ("51.0.1", ">=42,<51", True), ("51", ">=42,<51", True), ("50.0.2", ">=42,<51", False),
+    ("41.0.0", ">=42,<51", False), ("6.12.0", "<=6.12", False), ("6.12.1", "<=6.12", True), ("99", ">=1", False),
+    ("", "<51", False),
+])
+def test_above_cap_only_when_the_upper_bound_leaves_it_out(version, specifier, expected):
+    assert above_cap(version, specifier) is expected
+
+
+def test_capped_names_the_apps_whose_cap_leaves_the_latest_out():
+    crypto = Dependency("cryptography", (DependencySource("clb", ">=44,<51"), DependencySource("consoles", ">=42,<52"),
+                                         DependencySource("shadps4", ">=42")))
+    assert DependencyStatus(crypto, (), "51.0.1").capped == ("clb",)
+    assert DependencyStatus(crypto, (), "52.0").capped == ("clb", "consoles")
+    assert DependencyStatus(crypto, (), "50.0.2").capped == DependencyStatus(crypto, (), "").capped == ()

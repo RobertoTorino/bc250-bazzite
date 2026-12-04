@@ -520,3 +520,31 @@ def test_a_dnf_card_updates_the_checked_packages_alone(qapp):
         if window.fix_dialog is not None:
             window.fix_dialog.reject()
         window.close()
+
+
+def test_a_package_above_a_cap_offers_move_cap_and_fix_never_moves_it(qapp):
+    """Move cap (owner, 04-12-2026): as an emulator card's Move pin, on the card of a package whose latest release
+    an app's cap leaves out. It asks for its own step alone."""
+    dependencies, _tools = _catalog()
+    crypto = dependencies["cryptography"]
+    owners = tuple(source.owner for source in crypto.sources)
+    envs = tuple(EnvironmentVersion(f"/home/test/{owner}/venv", (owner,), "50.0.2") for owner in owners)
+    asked: list[str] = []
+    window = _window(CheckResult([DependencyStatus(crypto, envs, "999.0")], [], frozenset(owners)),
+                     ask=lambda plan: asked.append(confirm_text(plan)))
+    try:
+        card = window.cards["cryptography"]
+        assert card.status.text() == "Update available" and not card.move_button.isHidden()
+        assert card.move_button.text() == "Move cap"
+        assert card.move_button.toolTip() == "Runs, after asking: python3 tools/move_requirement.py cryptography"
+        assert "Move cap raises the apps' cap in this checkout." in card.status.toolTip()
+        assert not window.fix_button.isEnabled()                    # Fix never moves a cap
+        card.move_button.click()
+        assert len(asked) == 1 and "tools/move_requirement.py cryptography" in asked[0]
+    finally:
+        window.close()
+    window = _window(CheckResult([DependencyStatus(crypto, envs, "50.0.2")], [], frozenset(owners)))
+    try:
+        assert window.cards["cryptography"].move_button.isHidden()
+    finally:
+        window.close()

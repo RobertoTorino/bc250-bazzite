@@ -1886,15 +1886,15 @@ description = "Cryptographic recipes and primitives for Python, on OpenSSL. BC-2
 
 [[dependency.source]]
 owner = "clb"
-specifier = ">=44,<51"
+specifier = ">=44,<52"
 
 [[dependency.source]]
 owner = "consoles"
-specifier = ">=42,<51"
+specifier = ">=42,<52"
 
 [[dependency.source]]
 owner = "shadps4"
-specifier = ">=42,<51"
+specifier = ">=42,<52"
 
 [[dependency]]
 name = "aiortc"

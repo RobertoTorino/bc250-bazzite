@@ -461,6 +461,13 @@ the package versions in that app's Python environment, the suite's shared one or
 version in each environment, and whether it meets the app's requirement. It also shows the latest version on PyPI.
 A package that no installed app uses is shown as **Not needed**.
 
+A card whose latest version on PyPI is above an app's cap has a **Move cap** button. The cap is the upper bound in
+the app's requirement, such as `<51` in `cryptography>=42,<51`. The button runs `tools/move_requirement.py` for that
+package, after the same question as **Fix**. The tool raises the caps in the apps' requirements and in the
+catalog of Nexus Dependencies, in this checkout. It also adds the entry to each app's CHANGELOG. **Fix** and the hourly reminder never
+move a cap. Afterward, run the apps' tests and try them with the new version on a board.
+[Upstream releases an app pins or follows](index.md#upstream-releases-an-app-pins-or-follows) describes the tool.
+
 Each installed version is also looked up in [OSV.dev](https://osv.dev), which collects the GitHub, PyPA and NVD
 advisories:
 
@@ -527,7 +534,7 @@ Each card has one status, the most urgent that applies. The boxes at the top cou
 | Status | For | Meaning |
 |---|---|---|
 | **Up to date** | package | Installed where the apps need it, at PyPI's latest version, no known vulnerability. |
-| **Update available** | package | PyPI has a newer version. Nothing is wrong. Newer versions come with an app release, after a test. Fix leaves it. |
+| **Update available** | package | PyPI has a newer version. Nothing is wrong. Newer versions come with an app release, after a test. **Move cap** shows when an app's cap leaves the newer version out. Fix leaves it. |
 | **Needs update** | package | An installed app needs a newer version, or a newer release fixes a known vulnerability. Fix updates it. |
 | **Vulnerable** | package | An installed version has a known vulnerability that no release fixes yet. |
 | **Wrong version** | package | An installed version does not meet an app's requirement. Fix installs one that does. |

@@ -27,8 +27,9 @@ apps/<name>/                  one folder per app, each with its own VERSION, CHA
 core/bc250_core/              the shared Python package the apps bundle at release time (see bc250_core below)
 tools/                        release and CI (build_release, stage_app, check_versions, check_manifest, pin_app,
                               tag-release.sh, ci_state, ci_matrix, check-release.sh, ci-local.sh), all_tests, new_app,
-                              sync_icons (the category icons), check_upstream, move_pin, the screenshot and tour
-                              scripts, mkdocs/ (the wiki's hooks and design panel), tests/ and installer-tests/
+                              sync_icons (the category icons), check_upstream, move_pin, move_requirement, the
+                              screenshot and tour scripts, mkdocs/ (the wiki's hooks and design panel), tests/ and
+                              installer-tests/
 dev/<name>/                   the development apps, run from the checkout and never released: dev/dash/ is Nexus
                               Dashboard (the door to the others), dev/nrt/ Nexus Release Tool,
                               dev/itests/ Nexus Installer Tests, dev/sounds/ Nexus Sound Lab,
@@ -644,10 +645,32 @@ file's SHA-256. The tool reports a tag with a higher version, and a pinned tag t
 commit. A new pin replaces the files and the three constants. First read the changes and try the module on the board.
 `Kbuild` and `bc250-quickfix-vrm.sh` in that folder are the suite's own.
 
+The portal, core and every app cap each Python package they require below a version, such as
+`cryptography>=42,<51`. The requirements are in `portal/requirements.txt`, `core/pyproject.toml` and each
+`apps/<key>/requirements.txt`. The tool asks PyPI for the latest release of each package. A pre-release does not count.
+It reports a release that an app's cap leaves out, with the apps it leaves out. Nexus Dependencies shows such a
+package as **Update available**.
+
+`tools/move_requirement.py` raises the caps to take PyPI's latest release:
+
+```bash
+python3 tools/move_requirement.py --dry-run cryptography    # say what would change, write nothing
+python3 tools/move_requirement.py cryptography paramiko     # one or more packages the apps require
+```
+
+The new cap is just above the release, with as many parts as the old one. For 51.0.1, `<51` becomes `<52`.
+The lower bound stays as it is.
+It writes the new specifier into the requirement's file and into the catalog of Nexus Dependencies.
+It adds the entry to each changed app's CHANGELOG and to the CHANGELOG of Nexus Dependencies.
+It refuses a cap written with `<=`. Change that one by hand.
+It ends with the lines that still name the old specifier, such as a test or a wiki page. Correct those by hand.
+The tool changes the working tree only. Run the app's tests, then try the app on a board before the release.
+In Nexus Dependencies, **Move cap** on a package's card runs it for that package.
+
 ```bash
 python3 tools/check_upstream.py            # all of them
 python3 tools/check_upstream.py helixsr    # one: shadps4, kytyps5, helixsr, ppsspp, pcsx2, rpcs3, directmesh,
-                                                          # vita3k, xenia, mesa, ffmpeg, webcam, speedtest or vrm
+                                                          # vita3k, xenia, mesa, ffmpeg, webcam, speedtest, vrm or pypi
 ```
 
 ## bc250_core

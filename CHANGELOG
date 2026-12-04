@@ -1,3 +1,11 @@
+Changelog: 04-12-2026 22:04:36
+
+Added. tools/check_upstream.py pypi compares each Python package the portal, core and the apps require with PyPI's
+latest release. It reports a release that an app's cap leaves out, and the weekly upstream check includes it.
+tools/move_requirement.py raises those caps in one command. It writes the requirements and the catalog of Nexus
+Dependencies and adds the CHANGELOG entries. The wiki's Development chapter describes both under Upstream releases an
+app pins or follows.
+
 Changelog: 04-12-2026 14:22:05
 
 Fixed. tools/tests/test_no_core_copies.py takes the place of test_instance_copies.py. It fails on an app file that
