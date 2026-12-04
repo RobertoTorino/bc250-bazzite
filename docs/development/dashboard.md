@@ -462,10 +462,11 @@ version in each environment, and whether it meets the app's requirement. It also
 A package that no installed app uses is shown as **Not needed**.
 
 A card whose latest version on PyPI is above an app's cap has a **Move cap** button. The cap is the upper bound in
-the app's requirement, such as `<51` in `cryptography>=42,<51`. The button runs `tools/move_requirement.py` for that
+the app's requirement, the end of `cryptography>=42,<52`. The button runs `tools/move_requirement.py` for that
 package, after the same question as **Fix**. The tool raises the caps in the apps' requirements and in the
-catalog of Nexus Dependencies, in this checkout. It also adds the entry to each app's CHANGELOG. **Fix** and the hourly reminder never
-move a cap. Afterward, run the apps' tests and try them with the new version on a board.
+catalog of Nexus Dependencies, in this checkout. It also adds the entry to each app's CHANGELOG. Then it runs the
+tests of what changed. A failing test shows in the window. **Fix** and the hourly reminder never
+move a cap. Afterward, try the apps with the new version on a board.
 [Upstream releases an app pins or follows](index.md#upstream-releases-an-app-pins-or-follows) describes the tool.
 
 Each installed version is also looked up in [OSV.dev](https://osv.dev), which collects the GitHub, PyPA and NVD

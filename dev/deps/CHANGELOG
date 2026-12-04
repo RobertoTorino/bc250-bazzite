@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 23:15:34
+
+Fixed. A window test reads cryptography's requirement from the catalog, where it named the old cap. It failed once
+Move cap moved the cap to <52. A Fix test reads PyQt6's requirement from the catalog in the same way.
+
 Changelog: 04-12-2026 23:11:23
 
 Fixed. The catalog accepts cryptography 51.0.1 for BC-250 XB Remote Play, BC-250 PS Remote Play and BC-250 shadPS4 Manager, as their requirements do.

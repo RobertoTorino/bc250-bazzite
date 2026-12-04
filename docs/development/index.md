@@ -646,7 +646,7 @@ commit. A new pin replaces the files and the three constants. First read the cha
 `Kbuild` and `bc250-quickfix-vrm.sh` in that folder are the suite's own.
 
 The portal, core and every app cap each Python package they require below a version, such as
-`cryptography>=42,<51`. The requirements are in `portal/requirements.txt`, `core/pyproject.toml` and each
+`cryptography>=42,<52`. The requirements are in `portal/requirements.txt`, `core/pyproject.toml` and each
 `apps/<key>/requirements.txt`. The tool asks PyPI for the latest release of each package. A pre-release does not count.
 It reports a release that an app's cap leaves out, with the apps it leaves out. Nexus Dependencies shows such a
 package as **Update available**.
@@ -661,10 +661,20 @@ python3 tools/move_requirement.py cryptography paramiko     # one or more packag
 The new cap is just above the release, with as many parts as the old one. For 51.0.1, `<51` becomes `<52`.
 The lower bound stays as it is.
 It writes the new specifier into the requirement's file and into the catalog of Nexus Dependencies.
-It adds the entry to each changed app's CHANGELOG and to the CHANGELOG of Nexus Dependencies.
+The same requirement written out whole moves with it, in a `requirements-dev.txt` or on a wiki page.
+It adds the entry to the CHANGELOG of each folder that changed.
 It refuses a cap written with `<=`. Change that one by hand.
-It ends with the lines that still name the old specifier, such as a test or a wiki page. Correct those by hand.
-The tool changes the working tree only. Run the app's tests, then try the app on a board before the release.
+
+Then it runs the tests of what changed, as `./test.sh` does:
+
+- the tests of Nexus Dependencies, which read its catalog
+- the tests of each changed app, of core and of the portal
+- the tests in `tools/`, after a change to core or the wiki
+
+A failing test fails the tool. Such a test often still names the old specifier. Let it read the specifier from the
+catalog or the requirements instead.
+The tool ends with the lines that still name the old specifier, such as sample data in a test. Look at those by hand.
+The tool changes the working tree only. Try the app on a board before the release.
 In Nexus Dependencies, **Move cap** on a package's card runs it for that package.
 
 ```bash

@@ -1,3 +1,10 @@
+Changelog: 04-12-2026 23:21:39
+
+Added. tools/move_requirement.py runs the tests of what it changed and fails when one fails. A test that names the old
+specifier no longer slips through. The tool also moves the same requirement written out in a requirements-dev.txt or
+on a wiki page. tools/new_app.py gives a new app the PyQt6 specifier of core/pyproject.toml, where it wrote a copy.
+The wiki's Development chapter and Dashboard page describe it.
+
 Changelog: 04-12-2026 22:04:36
 
 Added. tools/check_upstream.py pypi compares each Python package the portal, core and the apps require with PyPI's

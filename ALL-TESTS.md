@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3942 test functions (4477 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3946 test functions (4481 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
 
 ## Summary
 
@@ -55,8 +55,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
-| [tools](#tools) | 45 | 280 | 11.1 s |
-| **All** | | **3942** | **182 s** |
+| [tools](#tools) | 45 | 284 | 11.1 s |
+| **All** | | **3946** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -4093,7 +4093,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-280 tests in 45 files, 11.1 s in a local run.
+284 tests in 45 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4280,7 +4280,11 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_move_pin.py` | `test_main_needs_known_names` |  |  | Main needs known names. |
 | `test_move_requirement.py` | `test_the_new_cap_is_just_above_the_release` |  |  | The new cap is just above the release. |
 | `test_move_requirement.py` | `test_a_less_or_equal_cap_is_refused` |  |  | A less or equal cap is refused. |
+| `test_move_requirement.py` | `test_a_copy_is_the_requirement_written_out_whole` |  |  | A copy is the requirement written out whole. |
 | `test_move_requirement.py` | `test_move_raises_the_caps_that_leave_the_release_out` |  |  | Move raises the caps that leave the release out. |
+| `test_move_requirement.py` | `test_the_tests_of_what_changed` |  |  | The tests of what changed. |
+| `test_move_requirement.py` | `test_a_failing_test_fails_the_move` |  |  | A failing test fails the move. |
+| `test_move_requirement.py` | `test_without_a_venv_the_tests_do_not_pass` |  |  | Without a venv the tests do not pass. |
 | `test_move_requirement.py` | `test_a_cap_that_cannot_be_rewritten_changes_no_file` |  |  | A cap that cannot be rewritten changes no file. |
 | `test_move_requirement.py` | `test_main_needs_a_package_the_apps_require` |  |  | Main needs a package the apps require. |
 | `test_new_app.py` | `test_defaults` |  |  | Defaults. |

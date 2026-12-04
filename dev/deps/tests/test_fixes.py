@@ -65,7 +65,8 @@ def test_missing_and_outdated_packages_go_into_their_own_venv():
     assert [step.kind for step in steps] == ["pip", "pip"]
     assert steps[0].command[:6] == (f"{VENV}/bin/python", "-m", "pip", "install", "--disable-pip-version-check",
                                     "--upgrade")
-    assert steps[0].command[6:] == ("PyQt6>=6.11,<7",)                  # the apps' one specifier, once
+    wanted = {s.specifier for s in pyqt.sources if s.owner in ("portal", "check")}       # the catalog's, not a copy
+    assert len(wanted) == 1 and steps[0].command[6:] == ("PyQt6" + wanted.pop(),)   # the apps' one specifier, once
     assert steps[1].command[6:] == (requirement(statuses[1], statuses[1].environments[0]),)
     assert steps[1].command[6].startswith("paramiko") and steps[1].command[6].endswith(",>=5.0.1")
     assert not any(step.restart for step in steps)
