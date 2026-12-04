@@ -3,7 +3,7 @@
 
 APP_NAME = "BC-250 Password Manager"
 APP_ID = "bc250-password"
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 from pathlib import Path
 

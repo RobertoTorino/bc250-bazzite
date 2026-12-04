@@ -1,3 +1,7 @@
+Changelog: 05-12-2026 00:48:53
+
+Version 7.2.0.
+
 Changelog: 05-12-2026 00:19:14
 
 Added. symbols.py holds the round symbols of a title row in BC-250 CU Unlock's look, 28 px. RoundSymbol draws a

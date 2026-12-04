@@ -1,3 +1,7 @@
+Changelog: 05-12-2026 00:48:53
+
+Release 35.2.0. Pins bc250-check-v6.2.0, bc250-quickfix-v2.2.0, bc250-gpu-v0.11.0, bc250-upscaler-v7.2.0, bc250-compute-v2.8.0, bc250-cores-v3.2.0, bc250-acpi-v1.1.0, bc250-overlay-v6.2.0, bc250-bios-v5.2.0, bc250-ace-v5.2.0, bc250-mesh-v5.2.0, bc250-vram-v7.2.0, bc250-fan-v5.2.0, bc250-cec-v5.2.0, bc250-sftp-v6.2.0, bc250-turing-v3.2.0, bc250-webcam-v3.2.0, bc250-controller-v3.2.0, bc250-rpcs3-v10.2.0, bc250-consoles-v6.3.0, bc250-clb-v5.3.0, bc250-shadps4-v10.3.0, bc250-datstation-v7.2.0, bc250-quiz-v1.2.0, bc250-ppsspp-v8.2.0, bc250-pcsx2-v10.2.0, bc250-vita3k-v8.3.0, bc250-xenia-v8.2.0, bc250-ssd-v5.2.0, bc250-btpair-v3.2.0, bc250-password-v2.2.0, bc250-kytyps5-v1.2.0.
+
 Changelog: 05-12-2026 00:19:14
 
 Added. The Settings page shows its pills in rows of five, each as wide as an emulator manager's pill. The line beside
