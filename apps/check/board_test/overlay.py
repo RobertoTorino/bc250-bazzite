@@ -7,7 +7,7 @@ Run as a child process by gamemon when "Show overlay" is on for the game:
     <python> -m board_test.overlay --demo     # sample numbers for ~45 s (the GUI's "Test overlay")
 
 It reads one JSON object per line from stdin (the same fields as the session CSV) and shows them in a
-small translucent rounded box with a thin purple border, silver in the Black theme (look.py). The window is
+small translucent rounded box with a thin purple border. The window is
 frameless, always on top, never takes focus and lets all mouse input through, so the game is not
 disturbed. It appears top-left by default; "Test overlay" (--demo) accepts the mouse so it can be
 dragged anywhere, and that position is saved and reused for the games. It closes itself when gamemon
@@ -29,14 +29,10 @@ from PyQt6.QtCore import QObject, QPoint, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QFontDatabase, QPainter, QPainterPath
 from PyQt6.QtWidgets import QApplication, QGridLayout, QLabel, QWidget
 
-from . import look
-
-ACCENT = "#ce93d8"       # the frame rate: the suite's purple text tint, as the hints in the GUI
-EDGE = look.OVERLAY_EDGE    # the thin border: the same purple, silver in Black (look.py)
-BACKGROUND = QColor(look.OVERLAY)       # the terminal's #111418, mostly opaque; black in Black
-BACKGROUND.setAlpha(208)
+ACCENT = "#ce93d8"       # thin purple border: the suite's purple text tint, as the hints in the GUI
+BACKGROUND = QColor(17, 20, 24, 208)   # the terminal's #111418, mostly opaque
 MUTED = "#9aa0a6"
-VALUE = look.OVERLAY_VALUE
+VALUE = "#e6e6e6"
 RADIUS = 10.0
 MARGIN = 24              # distance from the screen's top-left corner
 DEMO_S = 45              # how long --demo stays on screen (long enough to drag it into place)
@@ -154,7 +150,7 @@ class OverlayWindow(QWidget):
         path.addRoundedRect(0.5, 0.5, self.width() - 1.0, self.height() - 1.0, RADIUS, RADIUS)
         painter.fillPath(path, BACKGROUND)
         pen = painter.pen()
-        pen.setColor(QColor(EDGE))
+        pen.setColor(QColor(ACCENT))
         pen.setWidthF(1.0)
         painter.setPen(pen)
         painter.drawPath(path)

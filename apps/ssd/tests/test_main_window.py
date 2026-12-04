@@ -11,7 +11,6 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel
 from fakes import ENCLOSED, FWUPD_DEVICES, SAMSUNG, SETUPS, FakeBus, sysfs, v
 
 from bc250_core.theme import GREEN, GREY, ORANGE, RED
-from bc250_core.widgets import ClickableLogo
 from ssd_check import APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__, smart
 from ssd_check.main_window import HIDDEN, MainWindow
 
@@ -272,17 +271,13 @@ def test_the_free_space_beside_the_health(qapp):
 
 def test_refresh_and_the_i_at_the_right_of_the_top_row(qapp):
     """Owner, 28-11-2026: no Refresh pill; the refresh symbol and then the i at the right end of the title row, and
-    the window as wide as its widest row and the margin after it. The header has no icon (owner, 04-12-2026), so
-    the pills start at the left margin."""
+    the window as wide as the four pills and the margin after them."""
     w = window(FakeBus())
     title_row = next(layout for layout in w.findChildren(QHBoxLayout) if layout.indexOf(w.about) >= 0)
     assert title_row.indexOf(w.refresh_button) == title_row.indexOf(w.about) - 1
     assert title_row.indexOf(w.about) == title_row.count() - 1                    # the last, at the right
     right = w.measure_pill.mapTo(w, w.measure_pill.rect().topRight()).x()         # the Test pill's right edge
-    assert w.width() == w.sizeHint().width() and 0 < w.width() - right            # the pills fit in the window
-    left = w.centralWidget().layout().contentsMargins().left()
-    assert w.health_box.mapTo(w, w.health_box.rect().topLeft()).x() == left         # no icon before them
-    assert w.findChild(ClickableLogo) is None
+    assert w.width() == w.sizeHint().width() and 0 < w.width() - right <= 24      # the margin after it
     calls = []
     w.refresh = lambda: calls.append(1)
     w.refresh_button.click()

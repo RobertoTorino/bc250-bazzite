@@ -41,7 +41,7 @@ from bc250_core.theme import ACCENT, BLUE, GREEN, GREY, ORANGE, PURPLE, RED, mut
 from bc250_core.widgets import (ActionPill, AppHeader, InfoButton, MetricBox, RefreshButton, StatusText, TextDialog,
                                 accent_button, hint_label, same_width)
 
-from . import APP_ID, APP_NAME, INFO, ROOT, __version__
+from . import APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__
 from . import cmos, guard, kargs, learn, privileged, profiles, resume, service, swap, system, watch
 from .memory_map import MemoryMap, gtt_ceiling
 from .profiles import (FIRMWARE_MB, PROFILES, RECOMMENDED_MB, SMOOTH, SMOOTH_PAGES, SMOOTH_SWAP,  # noqa: F401
@@ -129,7 +129,7 @@ class MainWindow(QMainWindow):
         self.next_boot = kargs.read_next_boot(commands)
         self.block_problem = ""                 # why CMOS must not be touched on this machine (cmos.board_problem)
 
-        header = AppHeader(None, APP_NAME, __version__)     # no icon on the left (owner, 04-12-2026)
+        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
         self.badge = StatusText()
         header.add_state(self.badge)
         header.add_action(InfoButton(ABOUT, "About the learning steps"))

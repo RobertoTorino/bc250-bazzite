@@ -23,7 +23,7 @@ from bc250_core.settings import SettingsStore
 from bc250_core.theme import BLUE, ORANGE, RED, STATE_COLORS
 from bc250_core.widgets import AppHeader, InfoButton, MetricBox, StatusText, accent_button, hint_label
 
-from . import APP_NAME, INFO, __version__
+from . import APP_NAME, INFO, LOGO_PATH, __version__
 from . import guard, privileged
 
 MANUAL_URL = f"{SUITE_MANUAL_URL}apps/fan/"
@@ -73,7 +73,7 @@ class MainWindow(QMainWindow):
         self.clock = clock
         self.settings = FanSettings(INFO, self)
 
-        header = AppHeader(None, APP_NAME, __version__)     # no icon on the left (owner, 04-12-2026)
+        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
         self.badge = StatusText()
         header.add_state(self.badge)
         self.gpu_box = MetricBox("GPU (edge)", BLUE)          # the suite's blue edge while nothing is wrong, as

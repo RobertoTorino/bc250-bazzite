@@ -15,10 +15,10 @@ its example wallpaper. The video shows:
 - the categories
 - the focus as a controller moves it
 - the wallpaper's transparency
-- the four themes
+- the three themes
 
-It also shows two symbols in the header. The book opens this wiki. The play symbol beside it plays this tour in the
-portal.
+It also shows two clicks in the header. A click on the suite's icon plays this tour in the portal. A click on the
+book beside the portal's name opens this wiki.
 
 <figure markdown>
 <video class="board-video" controls playsinline preload="metadata" poster="../images/portal/portal-tour-poster.webp">

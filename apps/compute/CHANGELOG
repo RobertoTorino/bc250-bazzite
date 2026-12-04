@@ -1,17 +1,3 @@
-Changelog: 04-12-2026 02:18:49
-
-Fixed. The wiki's picture of the window shows it as it is now, without the big icon and with the new symbols.
-
-Changelog: 04-12-2026 01:46:03
-
-Added. The window has no big icon on the left anymore. Its title and boxes start at the window's left edge.
-
-Changelog: 04-12-2026 01:21:39
-
-Added. The window has the theme chosen in the portal again. Its trial design is now the suite's theme Black, which
-is the default. The share window takes the chosen theme's colors. The info, refresh and share symbols take the
-theme's symbol colors.
-
 Changelog: 03-12-2026 01:34:11
 
 Release 2.6.0.

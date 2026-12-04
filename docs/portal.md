@@ -16,8 +16,11 @@ none.
 
 **The header** holds these parts:
 
-- The suite's name, with the **Beta** stage in orange. The header starts at the left edge, without an icon.
-- Two boxes beside the name, the **i** and the number of installed apps. They are described below.
+- The suite's icon, as high as the name and the line under it. Click it to watch the
+  [Portal Tour](portal-tour.md) over the whole screen. **A** or Space pauses the tour, and **B** or Esc closes it.
+  Without a connection, the tour opens in the browser.
+- The suite's name, with the **Beta** stage in orange.
+- Two white boxes beside the name, the **i** and the number of installed apps. They are described below.
 - The red notice of updates, after the boxes. It shows only when an app has an update or needs a reinstall.
 - A line that says in a few words what the open category is for.
 - **☰ Settings** at the top right, then **– Minimize** and **✕ Exit** in the corner. **– Minimize** hides the
@@ -32,8 +35,8 @@ Under them is the status, one line:
 - The CPU's and the GPU's load and temperature, as in **CPU 12% 54°C | GPU 3% 61°C**
 - The date and the time, as in **Thursday 11/5/26 | 07:44 PM CEST**
 
-Under the status is a row of nineteen big symbols. It starts with **Wiki**, **Portal Tour** and **Website** and ends
-with **Changelog**. These four are described below. Four act on the apps:
+Under the status is a row of eighteen big symbols. It starts with **Wiki** and **Website** and ends with
+**Changelog**. These three are described below. Four act on the apps:
 
 - **Refresh**, two circling arrows, looks again at which apps are installed
 - **Sys info**, a chip
@@ -60,8 +63,7 @@ symbols smaller when the row would not fit otherwise. A thin white line runs und
 
 The line at the bottom says what the keys and the controller's buttons do.
 
-**Beside the name** are two boxes, as high as the **Beta** box. They are white, and black with silver text in the
-Black theme:
+**Beside the name** are two white boxes, as high as the **Beta** box:
 
 - **i**: the portal's version with the date and time of its release, the core's version, and where the apps
   install from
@@ -70,10 +72,7 @@ Black theme:
 **In the row of symbols**, three open something to read:
 
 - **Wiki**, a book, is the first symbol. It opens this wiki in the browser.
-- **Portal Tour**, a play symbol, is the second symbol. It plays the [Portal Tour](portal-tour.md) over the whole
-  screen. **A** or Space pauses the tour, and **B** or Esc closes it. Without a connection, the tour opens in the
-  browser.
-- **Website**, a globe, is the third symbol. It opens the suite's website in the browser.
+- **Website**, a globe, is the second symbol. It opens the suite's website in the browser.
 - **Changelog**, an orange clock, is the last symbol. It opens the changelog window.
 
 The changelog window lists what changed in the portal and in each installed app. It shows the entries that start
@@ -274,7 +273,7 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   versions. Starting the portal again only brings that window to the front. When you come back to the window, it
   sees the newer portal and shows this button. Click it to restart into the new portal. The new portal then shows the
   red dot on the apps it updates. While an app installs or uninstalls, the button waits for it to end.
-- **Installed apps**, in the box beside the **i**, says how many of the portal's apps are installed, for
+- **Installed apps**, in the white box beside the **i**, says how many of the portal's apps are installed, for
   example **12/27 installed**. An app that is not available anymore is not counted.
 - **The status**, the line over the symbols, has three parts:
 
@@ -374,17 +373,12 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   says why. **The portal's track** brings the portal's own back. The portal keeps a copy of your track in
   `~/.local/share/bc250-bazzite-suite/state/`, so you may move or delete the original. The portal's `--purge`
   removes the copy.
-- **Theme switcher**, on the Settings page, shows the theme, which is the look of every app in the suite. Click the
-  switcher for the next one:
+- **Theme switcher**, on the Settings page, shows the theme, which is the look of every app in the suite. CU Unlock
+  keeps its own black design. Click the switcher for the next one:
 
-    - **Black**, black with silver text, the default
-    - **Gunmetal**, dark and cool blue-gray
+    - **Gunmetal**, dark and cool blue-gray, the default
     - **Silver**, light
     - **Warm**, dark warm gray with a bronze accent
-
-    In Black, the portal's lines, the open tab and its frame are silver. The boxes beside the title are black with
-    silver text. A menu, such as the one a right click on an app opens, is black with silver text and a thin silver
-    border.
 
     The theme is one choice for all the apps, kept in `~/.config/bc250-bazzite-suite/theme`. The portal shows it at
     once and stays open. Each app takes it the next time it starts.

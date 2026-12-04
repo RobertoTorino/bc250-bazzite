@@ -76,30 +76,15 @@ def window(qapp, home, settings_dir, tmp_path):
 
 
 def test_the_title_row_has_the_info_the_installed_count_and_the_notice(window):
-    """After the title and the stage (owner, 02-12-2026): the "i" and the installed count, each in a box as high as
-    the stage's, then the updates' notice. The boxes are white, and black with silver text and a thin silver ring in Black
-    (owner, 04-12-2026). The wiki, the website and the changelog are in the symbols' row."""
+    """After the title and the stage (owner, 02-12-2026): the "i" and the installed count, each in a white box as
+    high as the stage's, then the updates' notice. The wiki, the website and the changelog are in the symbols' row."""
     big = window.big
     window.show()
     QApplication.processEvents()
     row = [big.title_row.itemAt(i).widget() for i in range(big.title_row.count())]
     assert row[:5] == [big.title, big.stage, big.info, big.installed, big.notice]
     assert big.info.height() == big.info.width() == big.stage.height() == big.installed.height()
-    from bc250_core import theme, widgets
-    from bc250_core.app import switch_theme
-    before = widgets.current_theme()
-    try:
-        for name, (fill, text, ring) in {"gunmetal": ("white", "#1b1b1b", "white"),
-                                         "black": ("#000000", "#c0c0c0", "#c0c0c0")}.items():
-            switch_theme(theme.THEMES[name])
-            big.restyle()
-            for box in (big.info, big.installed):
-                assert f"background:{fill}" in box.styleSheet() and f"color:{text}" in box.styleSheet()
-                assert f"solid {ring}" in box.styleSheet()
-            assert big.info.height() == big.stage.height() == big.installed.height()
-    finally:
-        switch_theme(before)
-        big.restyle()
+    assert "background:white" in big.info.styleSheet() and "background:white" in big.installed.styleSheet()
     assert big.installed.width() >= big.installed.fontMetrics().horizontalAdvance(big.installed.text())
     assert big.changelog_button.toolTip() == "Changelog"
     assert all(button in big.controls for button in [*big.links, big.info, big.notice])    # the d-pad reaches them

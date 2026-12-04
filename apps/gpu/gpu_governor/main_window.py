@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Main window: the title and metric boxes on top, navigation on the left, pages on the right."""
+"""Main window: logo and metric boxes on top, navigation on the left, pages on the right."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ from .stress import NO_TOOL, StressRunner
 from .tray import Tray, profile_command
 from .update_check import UpdateChecker, UpdateResult
 from .theme import OUTLINE
-from .widgets import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, MetricBox, header_font
+from .widgets import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, ClickableLogo, MetricBox, header_font
 
 SOURCE_NAMES = {"hwmon": "amdgpu hwmon sensor",
                 "gpu_metrics": "gpu_metrics table"}
@@ -70,8 +70,11 @@ class MainWindow(QMainWindow):
         central = QWidget()
         root = QVBoxLayout(central)
 
-        header = QHBoxLayout()                  # no icon on the left (owner, 04-12-2026)
+        header = QHBoxLayout()
         header.setSpacing(14)
+        logo = ClickableLogo(str(LOGO_PATH), 96)
+        logo.setCursor(Qt.CursorShape.ArrowCursor)
+        header.addWidget(logo)
         header_right = QVBoxLayout()
         header_right.setSpacing(6)
         title = QLabel(f"{APP_NAME}  <span style='color:#9aa0a6; font-size:14px;'>v{__version__}</span>")

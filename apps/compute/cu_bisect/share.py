@@ -47,10 +47,9 @@ function hold(w) {
 workspace.windowList().forEach(hold);
 workspace.windowAdded.connect(hold);
 """
-# The share window's colors when the caller gives none: the Black theme's, here so this module needs no Qt import.
-# The window gives its theme's (theme.py).
+# The trial design's colors (owner, 02-12-2026: black, silver text; 03-12-2026: lines #333333), here so the share
+# window needs no Qt import. design.py builds the window's theme from them.
 WINDOW, TEXT, EDGE, BUTTON, BUTTON_DOWN = "#000000", "#c0c0c0", "#333333", "#1a1a1a", "#0a0a0a"
-COLOURS = {"window": WINDOW, "text": TEXT, "edge": EDGE, "button": BUTTON, "button_down": BUTTON_DOWN}
 
 MAIN_QML = """\
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -64,7 +63,7 @@ import org.kde.purpose as Purpose
 
 PlasmoidItem {{
     // As high and as wide as its rows, with a margin between them and the window's edge (owner, 29-11-2026 and
-    // 02-12-2026). The app's theme on an opaque background, with buttons drawn here: the desktop style's
+    // 02-12-2026). The app's black and silver on an opaque background, with buttons drawn here: the desktop style's
     // buttons lost their background and text under the mouse in plasmawindowed (owner, 02-12-2026).
     fullRepresentation: Rectangle {{
         id: page
@@ -100,7 +99,7 @@ PlasmoidItem {{
                 radius: 5
                 color: area.pressed ? {button_down} : {button}
                 border.width: 1
-                border.color: area.containsMouse ? {text} : {edge}      // the text's color under the mouse
+                border.color: area.containsMouse ? {text} : {edge}      // silver under the mouse, as in the app
                 PlasmaComponents.Label {{
                     id: useText
                     anchors.centerIn: parent
@@ -250,10 +249,8 @@ def available() -> bool:
     return bool(shutil.which("plasmawindowed")) and folder is not None and (folder / "org/kde/purpose").is_dir()
 
 
-def write_widget(file: Path, root: Path, colours: dict[str, str] | None = None) -> Path:
-    """Writes the widget package that shares *file* under root/plasma/plasmoids and returns root. *colours* are the
-    window's, by the names of COLOURS."""
-    colours = {**COLOURS, **(colours or {})}
+def write_widget(file: Path, root: Path) -> Path:
+    """Writes the widget package that shares *file* under root/plasma/plasmoids and returns root."""
     package = root / "plasma" / "plasmoids" / WIDGET_ID
     (package / "contents" / "ui").mkdir(parents=True, exist_ok=True)
     icon = str(ICON_PATH) if ICON_PATH.is_file() else "emblem-shared-symbolic"
@@ -263,16 +260,16 @@ def write_widget(file: Path, root: Path, colours: dict[str, str] | None = None) 
     (package / "contents" / "ui" / "main.qml").write_text(MAIN_QML.format(
         app=APP_NAME, heading=json.dumps(f"Share {file.name} with:"), url=json.dumps(file.as_uri()),
         mime=json.dumps(MIME), drive=json.dumps(DRIVE_PLUGIN), drive_url=json.dumps(DRIVE_URL),
-        keep=json.dumps(KEEP), drive_done=json.dumps(DRIVE_DONE), copied=json.dumps(COPIED),
-        **{name: json.dumps(colours[name]) for name in COLOURS}))
+        window=json.dumps(WINDOW), text=json.dumps(TEXT), edge=json.dumps(EDGE), button=json.dumps(BUTTON),
+        button_down=json.dumps(BUTTON_DOWN), keep=json.dumps(KEEP), drive_done=json.dumps(DRIVE_DONE),
+        copied=json.dumps(COPIED)))
     return root
 
 
-def command(file: Path, root: Path, env: dict[str, str] | None = None,
-            colours: dict[str, str] | None = None) -> tuple[list[str], dict[str, str]]:
-    """The command and environment that open the share list for *file*, in *colours* (write_widget). The package's
-    folder goes first in XDG_DATA_DIRS, before the system's own."""
-    write_widget(file, root, colours)
+def command(file: Path, root: Path, env: dict[str, str] | None = None) -> tuple[list[str], dict[str, str]]:
+    """The command and environment that open the share list for *file*. The package's folder goes first in
+    XDG_DATA_DIRS, before the system's own."""
+    write_widget(file, root)
     env = dict(os.environ if env is None else env)
     env["XDG_DATA_DIRS"] = os.pathsep.join([str(root), env.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"])
     return ["plasmawindowed", WIDGET_ID], env

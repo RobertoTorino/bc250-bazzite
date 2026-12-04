@@ -27,7 +27,7 @@ from PyQt6.QtWidgets import (
 from bc250_core.steam import find_steam
 
 from . import ROOT, plain_tooltip
-from . import gamecfg, gamecheck, look, steamlines
+from . import gamecfg, gamecheck, steamlines
 from .graph import show_graph
 from bc250_core.platform import private
 
@@ -44,7 +44,7 @@ class StatChip(QFrame):
     def __init__(self, label: str, tooltip: str, parent: QWidget | None = None):
         super().__init__(parent)
         self.setToolTip(plain_tooltip(tooltip))
-        self.setStyleSheet(f"StatChip {{ background:rgba(255,255,255,0.045); border:1px solid {look.CARD_EDGE};"
+        self.setStyleSheet("StatChip { background:rgba(255,255,255,0.045); border:1px solid #3a3f4a;"
                            " border-radius:8px; }")
         col = QVBoxLayout(self)
         col.setContentsMargins(12, 6, 12, 6)
@@ -251,7 +251,7 @@ class InGamePage(QWidget):
         # selected game below is the main content of the page.
         setup = QFrame()
         setup.setObjectName("setupCard")
-        setup.setStyleSheet(f"#setupCard {{ border:1px solid {look.CARD_EDGE}; border-radius:8px;"
+        setup.setStyleSheet("#setupCard { border:1px solid #3a3f4a; border-radius:8px;"
                             " background:rgba(255,255,255,0.03); }")
         sv = QVBoxLayout(setup)
         sv.setContentsMargins(12, 8, 12, 10)
@@ -446,7 +446,7 @@ class InGamePage(QWidget):
         # wrong and why, instead of only what the numbers were.
         self.checks_frame = QFrame()
         self.checks_frame.setObjectName("checksCard")
-        self.checks_frame.setStyleSheet(f"#checksCard {{ border:1px solid {look.CARD_EDGE}; border-radius:8px;"
+        self.checks_frame.setStyleSheet("#checksCard { border:1px solid #3a3f4a; border-radius:8px;"
                                         " background:rgba(255,255,255,0.03); }")
         self.checks_box = QVBoxLayout(self.checks_frame)
         self.checks_box.setContentsMargins(12, 8, 12, 10)

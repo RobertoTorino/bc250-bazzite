@@ -96,7 +96,8 @@ def pills(w):
 def test_the_suite_header(qapp, results):
     w = window()
     labels = w.findChildren(QLabel)
-    assert not any(not label.pixmap().isNull() for label in labels)     # no icon on the left (owner, 04-12-2026)
+    logo = next(label for label in labels if label.pixmap() is not None and not label.pixmap().isNull())
+    assert logo.pixmap().width() == 96
     assert any("BC-250 CU Unlock" in label.text() and "v" + BISECT_VERSION in label.text() for label in labels)
     assert [b.caption.text() for b in w.boxes] == ["Active now", "Boot unlock", "Attempts done", "Test"]
     assert isinstance(w.info, RoundSymbol)                      # the round info symbol

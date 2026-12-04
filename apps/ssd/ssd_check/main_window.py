@@ -27,7 +27,7 @@ from bc250_core.theme import GREEN, GREY, ORANGE, RED
 from bc250_core.widgets import (AppHeader, InfoButton, MetricBox, Pill, RefreshButton, RoundedToolTip, StatusText,
                                 accent, hint_label, same_width)
 
-from . import APP_NAME, __version__, smart, speedtest
+from . import APP_NAME, LOGO_PATH, __version__, smart, speedtest
 
 ABOUT = ("<b>Health</b> is how much of its rated life the drive has left, by the drive's own count. An NVMe drive "
          "reports how much it has used, and health is 100 minus that. A SATA SSD reports it in an attribute its "
@@ -123,7 +123,7 @@ class MainWindow(QMainWindow):
         self.speed_test: _Speed | None = None                   # kept alive until its thread reports
         self.drives: list[smart.Drive] = []
         self.readers: list[_Reader] = []        # kept alive until their thread reports
-        header = AppHeader(None, APP_NAME, __version__)     # no icon on the left (owner, 04-12-2026)
+        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
         self.state = StatusText()
         header.add_state(self.state)
         # Refresh as a symbol, then the i, at the right end of the top row (owner, 28-11-2026: no Refresh pill)
@@ -204,10 +204,9 @@ class MainWindow(QMainWindow):
         layout.addLayout(grid)
         layout.addStretch(1)
         self.setCentralWidget(contents)
-        self.refresh()
-        # As wide as its widest row and the margin after it (owner, 28-11-2026). That was the icon and the four
-        # pills. Without the icon (owner, 04-12-2026) the boxes under them can be wider, once they have their values.
+        # As wide as the four pills and the margin after them (owner, 28-11-2026)
         self.resize(self.sizeHint().width(), self.height())
+        self.refresh()
 
     def refresh(self) -> None:
         """Reads the drives again; the window follows when udisks has answered."""

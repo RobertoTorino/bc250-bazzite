@@ -1,22 +1,3 @@
-Changelog: 04-12-2026 02:40:47
-
-Fixed. tools/check_versions.py and tools/check_manifest.py skip a hidden folder in apps/. A stray apps/.ruff_cache
-made check_versions.py report "apps/.ruff_cache: no VERSION file", which stopped NRT's workflow. check_manifest.py
-reported it as an app missing from portal/apps.toml. The wiki's Development chapter says so.
-
-Changelog: 04-12-2026 01:46:03
-
-Added. The Sustainable apps and the portal have no big icon in their header, and round symbols are 28 px. The
-portal tour's narration names the Play symbol that plays the tour. The wiki's Portal, Portal Tour and Development
-chapters describe the header without the icon.
-
-Changelog: 04-12-2026 01:21:39
-
-Added. The suite has a fourth theme, Black, which is the default. tools/make_design.py lists its colors in
-DESIGN.md. tools/portal_screenshot.py takes the wiki's picture of the portal in the suite's theme. It used the colors
-of a dark desktop before, which the portal never shows. The wiki's Portal and Development chapters and the portal
-tour's narration name the four themes.
-
 Changelog: 03-12-2026 18:02:38
 
 Added. tools/move_pin.py moves an emulator manager's pin to its upstream's newest build in one command.

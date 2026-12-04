@@ -19,7 +19,6 @@ from bc250_core.theme import OUTLINE
 from bc250_core.widgets import ClickableLogo, RoundedToolTip, hide_tooltip, show_tooltip  # noqa: F401
 
 from . import plain_tooltip, window_title
-from . import look
 from .catalog import TestDef
 from .logstore import list_logs, log_dir, read_for_view, referenced_files
 from .runner import ERROR, IDLE, INFO, RUNNING, SUCCESS, WARNING, line_level
@@ -35,7 +34,7 @@ STATE_COLORS = {
 }
 LINE_COLORS = {
     SUCCESS: "#81c784", INFO: "#64b5f6", WARNING: "#ffb74d", ERROR: "#e57373",
-    "hint": "#ce93d8", "note": "#90a4ae", "header": look.BRIGHT,
+    "hint": "#ce93d8", "note": "#90a4ae", "header": "#ffffff",
 }
 STATE_LABEL = {IDLE: "", RUNNING: "running…", SUCCESS: "OK", WARNING: "warning", ERROR: "error", INFO: "info"}
 
@@ -80,8 +79,7 @@ class Terminal(QPlainTextEdit):
         self.setReadOnly(True)
         self.setMaximumBlockCount(20000)
         self.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
-        self.setStyleSheet(f"QPlainTextEdit {{ background:{look.PANEL}; color:{look.PANEL_TEXT};"
-                           f" border:1px solid {look.PANEL_EDGE}; }}")
+        self.setStyleSheet("QPlainTextEdit { background:#111418; color:#d0d0d0; border:1px solid #2a2f37; }")
         self.setPlaceholderText("Test output appears here.")
 
     def append_line(self, text: str, level: str = "") -> None:

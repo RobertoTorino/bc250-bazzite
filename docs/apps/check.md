@@ -128,8 +128,7 @@ about your system, so read it before you post it. For security problems, see [SE
 * You can also open a category on the left and run one test, or all tests of that category.
 * A test button turns **yellow** while it runs. Then it turns **green** (passed), **orange** (warning),
   **red** (failure) or **blue** (information only).
-* The output appears in the terminal of the page. Fix suggestions appear in the **Hints** panel next to it. The
-  terminal and the result views are dark in every theme. In the Black theme they are black with silver text.
+* The output appears in the terminal of the page. Fix suggestions appear in the **Hints** panel next to it.
 * The boxes at the top count the latest result of every test and give a **health score**. Click
   **Warnings**, **Failures** or **Info / hints** to see what is behind the number.
 * The light **Base System** and **Extended System** boxes, at the end of the row, rate the hardware and its

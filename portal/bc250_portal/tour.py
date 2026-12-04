@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The Portal Tour inside the portal (owner, 14-11-2026): the Play symbol beside the wiki's plays the video over the whole
+"""The Portal Tour inside the portal (owner, 14-11-2026): a click on the suite's icon plays the video over the whole
 screen. It is the wiki's copy, played from the wiki's address, so the portal does not carry it and the tour is
 always the newest. A or Space pauses it and plays on, B or Esc closes it, and it closes by itself at its end. Its
 sound follows the portal's Sound setting.

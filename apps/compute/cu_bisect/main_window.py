@@ -32,18 +32,19 @@ from pathlib import Path
 from PyQt6.QtCore import (
     QByteArray, QProcess, QProcessEnvironment, QSettings, Qt, QTimer, QUrl, pyqtSignal,
 )
-from PyQt6.QtGui import QDesktopServices
+from PyQt6.QtGui import QDesktopServices, QPixmap
 from PyQt6.QtWidgets import (
-    QApplication, QFileDialog, QFrame, QHBoxLayout, QLabel, QMessageBox, QPlainTextEdit, QScrollArea, QSpinBox, QVBoxLayout, QWidget,
+    QApplication, QFileDialog, QFrame, QHBoxLayout, QLabel, QMessageBox, QPlainTextEdit, QScrollArea, QSizePolicy,
+    QSpinBox, QVBoxLayout, QWidget,
 )
 
-from . import APP_NAME, __version__, notify, progress, results, resume, share
+from . import APP_NAME, LOGO_PATH, __version__, notify, progress, results, resume, share
 from .cu_map import LEGEND, CuMap
 from .gate import check as gate_check
 from .options import BisectOptions
 from .runner import UnlockRunner
 from .session import ScriptSession
-from .theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, THEME, header_font, muted, surface_style
+from .design import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
 from .widgets import (
     HelpDialog, InfoButton, MetricBox, Pill, RefreshButton, ShareButton, SudoDialog, TogglePill, same_width,
 )
@@ -266,7 +267,12 @@ class MainWindow(QWidget):
     def _build_header(self) -> QHBoxLayout:
         header = QHBoxLayout()
         header.setSpacing(14)
-        # No icon on the left (owner, 04-12-2026): the title and the boxes start at the window's edge.
+        if LOGO_PATH.is_file():
+            logo = QLabel()
+            logo.setPixmap(QPixmap(str(LOGO_PATH)).scaled(
+                96, 96, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+            logo.setAlignment(Qt.AlignmentFlag.AlignTop)
+            header.addWidget(logo)
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()
@@ -274,7 +280,7 @@ class MainWindow(QWidget):
         title.setStyleSheet(header_font() + "font-size:24px; font-weight:800;")
         title_row.addWidget(title)
         title_row.addStretch(1)
-        self.info = InfoButton(ABOUT, "What CU Unlock does")
+        self.info = InfoButton(ABOUT, "What CU Unlock does")   # the round symbols' look (design.py)
         title_row.addWidget(self.info)
         self.refresh_button = RefreshButton("Reads the test's results and the boot unlock again")
         self.refresh_button.clicked.connect(self.refresh)
@@ -1226,9 +1232,7 @@ class MainWindow(QWidget):
     def _share(self) -> None:
         path = results.pack()
         if share.available():
-            argv, env = share.command(path, results.share_dir().parent / "share-list", colours={
-                "window": THEME.window, "text": THEME.text, "edge": THEME.edge, "button": THEME.button,
-                "button_down": THEME.button_low})
+            argv, env = share.command(path, results.share_dir().parent / "share-list")
             proc = QProcess(self)
             proc.setProgram(argv[0])
             proc.setArguments(argv[1:])

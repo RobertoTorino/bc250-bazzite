@@ -14,7 +14,7 @@ from PyQt6.QtWidgets import QGridLayout, QLabel, QMenu, QWidget
 
 from bc250_core.sensors import Rail, Reading, Sensors
 from bc250_core.settings import SettingsStore, restore_geometry, save_geometry
-from bc250_core.theme import ACCENT, ORANGE, RED, THEME, header_font
+from bc250_core.theme import ACCENT, ORANGE, RED, header_font
 
 from . import APP_NAME, INFO
 
@@ -28,11 +28,6 @@ RADIUS = 10
 DASH = "—"
 DOT = " · "
 WARM, HOT = 80, 90                       # °C: a temperature turns orange, then red
-# The window's own colors: a dark blue-gray with white values and a border in the accent. A theme with colors of its
-# own for the round symbols has its window, text and silver border here too: Black (owner, 04-12-2026).
-BACKGROUND = THEME.window if THEME.symbol else "#12121a"
-VALUE, CAPTION = (THEME.text, THEME.text) if THEME.symbol else ("white", "#b8b8c8")
-EDGE = THEME.text if THEME.symbol else ACCENT
 BACKGROUNDS = {"Solid": 95, "Light see-through": 75, "See-through": 55, "Very see-through": 35}   # % opacity
 ROWS = (("cpu", "CPU"), ("gpu", "GPU"), ("chip", "Chip power"), ("governor", "Governor"), ("gpu_volt", "GPU volt"), ("cpu_rail", "CPU rail"),
         ("gpu_rail", "GPU rail"), ("vin", "12 V input"), ("vram", "VRAM"), ("ram", "RAM"), ("refresh", "Screen"), ("fan", "Fan"),
@@ -134,7 +129,7 @@ class OverlayWindow(QWidget):
         self.values: dict[str, QLabel] = {}
         for row, (key, caption) in enumerate(ROWS):
             name = QLabel(caption)
-            name.setStyleSheet(f"{self._font} color:{CAPTION}; font-size:12px; font-weight:600;")
+            name.setStyleSheet(f"{self._font} color:#b8b8c8; font-size:12px; font-weight:600;")
             value = QLabel(DASH)
             value.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             # Wide enough for the longest value, so the window does not change size every second.
@@ -182,7 +177,7 @@ class OverlayWindow(QWidget):
         for key, (text, colour) in format_reading(reading, self.screen_mode()).items():
             label = self.values[key]
             label.setText(text)
-            label.setStyleSheet(f"{self._font} color:{colour or VALUE}; font-size:12px; font-weight:700;")
+            label.setStyleSheet(f"{self._font} color:{colour or 'white'}; font-size:12px; font-weight:700;")
         self.values["fan"].setToolTip("\n".join(f"{f.label}: {f.rpm} RPM" for f in reading.fans) or "No fan reports a speed.")
         if reading.gpu_load is None:
             self.values["gpu"].setToolTip("No GPU load. The BC-250 reports one only when the GPU governor's "
@@ -223,10 +218,10 @@ class OverlayWindow(QWidget):
     def paintEvent(self, event: QPaintEvent) -> None:  # noqa: N802 (Qt override)
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        background = QColor(BACKGROUND)
+        background = QColor(18, 18, 26)
         background.setAlphaF(self.settings.get("background") / 100)
         painter.setBrush(background)
-        painter.setPen(QPen(QColor(EDGE), 1))
+        painter.setPen(QPen(QColor(ACCENT), 1))
         painter.drawRoundedRect(QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5), RADIUS, RADIUS)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:  # noqa: N802

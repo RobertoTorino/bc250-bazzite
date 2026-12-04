@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3950 test functions (4505 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3931 test functions (4486 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
 
 ## Summary
 
@@ -15,18 +15,18 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
-| [apps/check](#appscheck) | 6 | 44 | 2.5 s |
+| [apps/check](#appscheck) | 5 | 41 | 2.5 s |
 | [apps/clb](#appsclb) | 12 | 89 | 2.9 s |
-| [apps/compute](#appscompute) | 12 | 107 | 0.4 s |
+| [apps/compute](#appscompute) | 12 | 105 | 0.4 s |
 | [apps/consoles](#appsconsoles) | 25 | 239 | 10.1 s |
 | [apps/controller](#appscontroller) | 13 | 165 | 6.3 s |
-| [apps/cores](#appscores) | 10 | 69 | 0.3 s |
+| [apps/cores](#appscores) | 9 | 64 | 0.3 s |
 | [apps/datstation](#appsdatstation) | 5 | 25 | 2.5 s |
 | [apps/fan](#appsfan) | 2 | 38 | 0.5 s |
-| [apps/gpu](#appsgpu) | 16 | 74 | 5.8 s |
+| [apps/gpu](#appsgpu) | 15 | 73 | 5.8 s |
 | [apps/kytyps5](#appskytyps5) | 8 | 81 |  |
 | [apps/mesh](#appsmesh) | 5 | 49 | 3.1 s |
-| [apps/overlay](#appsoverlay) | 1 | 15 | 0.3 s |
+| [apps/overlay](#appsoverlay) | 1 | 14 | 0.3 s |
 | [apps/password](#appspassword) | 2 | 22 | 0.6 s |
 | [apps/pcsx2](#appspcsx2) | 14 | 155 | 21.5 s |
 | [apps/ppsspp](#appsppsspp) | 11 | 106 | 4.9 s |
@@ -42,21 +42,21 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 12 | 106 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
-| [core](#core) | 35 | 288 | 4.6 s |
+| [core](#core) | 35 | 284 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 50 | 3.3 s |
 | [dev/deps](#devdeps) | 6 | 112 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
 | [dev/itests](#devitests) | 1 | 15 | 0.4 s |
 | [dev/marketing](#devmarketing) | 2 | 31 |  |
-| [dev/nrt](#devnrt) | 5 | 138 | 24.8 s |
+| [dev/nrt](#devnrt) | 4 | 136 | 24.8 s |
 | [dev/sounds](#devsounds) | 2 | 22 | 0.7 s |
 | [dev/studio](#devstudio) | 6 | 65 |  |
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
-| [tools](#tools) | 44 | 273 | 11.1 s |
-| **All** | | **3950** | **182 s** |
+| [tools](#tools) | 44 | 272 | 11.1 s |
+| **All** | | **3931** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -389,7 +389,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/check
 
-44 tests in 6 files, 2.5 s in a local run.
+41 tests in 5 files, 2.5 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -404,9 +404,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_log_advice.py` | `test_a_line_counts_for_the_first_pattern_only` |  | 0.1 s | A line counts for the first pattern only. |
 | `test_log_advice.py` | `test_failed_unit_gets_its_own_commands` |  | 0.1 s | Failed unit gets its own commands. |
 | `test_log_advice.py` | `test_unknown_lines_are_grouped_by_program` |  | 0.1 s | Unknown lines are grouped by program. |
-| `test_look.py` | `test_black_gives_the_panels_its_own_colors` |  |  | Black gives the panels its own colors. |
-| `test_look.py` | `test_the_in_game_overlay_is_black_with_a_silver_border` |  |  | The in game overlay is black with a silver border. |
-| `test_look.py` | `test_another_theme_keeps_the_fixed_colors` |  |  | Another theme keeps the fixed colors. |
 | `test_monitor_gpu.py` | `test_a_full_load_reads_as_a_full_load` |  |  | A full load reads as a full load. |
 | `test_monitor_gpu.py` | `test_one_snapshot_between_two_frames_does_not_make_it_zero` |  |  | One snapshot between two frames does not make it zero. |
 | `test_monitor_gpu.py` | `test_idle` |  |  | Idle. |
@@ -536,18 +533,16 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/compute
 
-107 tests in 12 files, 0.4 s in a local run.
+105 tests in 12 files, 0.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
 | `test_busy.py` | `test_the_kernel_sensor_comes_first` |  |  | The kernel sensor comes first. |
 | `test_busy.py` | `test_engine_time_between_two_samples` |  |  | Engine time between two samples. |
 | `test_busy.py` | `test_the_busier_engine_counts_and_load_stops_at_100` |  |  | Also where the locale writes EPOCHREALTIME with a comma (24-11-2026: the result was 0 at random there). |
-| `test_design.py` | `test_the_window_takes_the_theme` |  |  | The window takes the theme. |
-| `test_design.py` | `test_share_window_is_black_without_colors` |  |  | Share window is black without colors. |
-| `test_design.py` | `test_share_window_takes_the_themes_colors` |  |  | Share window takes the themes colors. |
-| `test_design.py` | `test_the_symbols_take_the_themes_symbol_colors` |  |  | In Black: the window's black, a silver sign and a thin silver ring. |
-| `test_design.py` | `test_a_symbol_that_is_off_has_a_gray_sign` |  |  | A symbol that is off has a gray sign. |
+| `test_design.py` | `test_black_and_silver` |  |  | Black and silver. |
+| `test_design.py` | `test_share_window_takes_the_colors` |  |  | Share window takes the colors. |
+| `test_design.py` | `test_the_symbols_take_the_background_silver_and_a_thin_line` |  |  | The symbols take the background silver and a thin line. |
 | `test_gate.py` | `test_cu_counts_and_levels` |  |  | Cu counts and levels. |
 | `test_gate.py` | `test_no_results` |  |  | No results. |
 | `test_gate.py` | `test_a_fully_retested_mask_is_accepted` |  |  | A fully retested mask is accepted. |
@@ -1068,15 +1063,10 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/cores
 
-69 tests in 10 files, 0.3 s in a local run.
+64 tests in 9 files, 0.3 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
-| `test_design.py` | `test_the_window_takes_the_theme` |  |  | The window takes the theme. |
-| `test_design.py` | `test_share_window_is_black_without_colors` |  |  | Share window is black without colors. |
-| `test_design.py` | `test_share_window_takes_the_themes_colors` |  |  | Share window takes the themes colors. |
-| `test_design.py` | `test_the_symbols_take_the_themes_symbol_colors` |  |  | In Black: the window's black, a silver sign and a thin silver ring. |
-| `test_design.py` | `test_a_symbol_that_is_off_has_a_gray_sign` |  |  | A symbol that is off has a gray sign. |
 | `test_gate.py` | `test_verdicts` |  |  | Verdicts. |
 | `test_gate.py` | `test_no_results` |  |  | No results. |
 | `test_gate.py` | `test_a_finished_clean_bisect_is_accepted` |  |  | A finished clean bisect is accepted. |
@@ -1221,7 +1211,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/gpu
 
-74 tests in 16 files, 5.8 s in a local run.
+73 tests in 15 files, 5.8 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1280,7 +1270,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_safe_points.py` | `test_interpolate` |  |  | Interpolate. |
 | `test_safe_points.py` | `test_add_to_table_sorted_and_replacing` |  |  | Add to table sorted and replacing. |
 | `test_safe_points.py` | `test_the_pill_opens_the_gpu_sweep_window` |  |  | The GPU sweep pill at the bottom of the page starts python -m gpu_governor --sweep as a process of its own (owner, 24-11-2026: BC-250 GPU OC Bisect merged into GPU Manager). |
-| `test_settings_page.py` | `test_the_autostart_path_hides_the_home_folder` |  |  | The autostart path hides the home folder. |
 | `test_stress.py` | `test_available_tools_in_preference_order` |  |  | Available tools in preference order. |
 | `test_stress.py` | `test_runner_stop_is_silent_and_early_exit_is_reported` |  | 0.5 s | Runner stop is silent and early exit is reported. |
 | `test_sweep_script.py` | `test_the_scan_reads_and_writes_nothing` |  |  | The scan reads and writes nothing. |
@@ -1446,7 +1435,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/overlay
 
-15 tests in 1 files, 0.3 s in a local run.
+14 tests in 1 files, 0.3 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1464,7 +1453,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_overlay.py` | `test_position_is_remembered` |  |  | Position is remembered. |
 | `test_overlay.py` | `test_the_gpu_load_is_the_average_of_the_last_samples` |  |  | A single 0 % snapshot between high ones barely moves the number; a real drop shows after a second. |
 | `test_overlay.py` | `test_without_samples_the_reading_itself_shows` |  |  | Without samples the reading itself shows. |
-| `test_overlay.py` | `test_the_window_is_black_and_silver_in_black` |  |  | In Black (owner, 04-12-2026) the window has the theme's black, silver text and a silver border. |
 
 ## apps/password
 
@@ -2284,7 +2272,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_a_screenshot_that_cannot_be_written_says_so` |  |  | A screenshot that cannot be written says so. |
 | `test_main_window.py` | `test_screenshot_names_never_overwrite` |  |  | Screenshot names never overwrite. |
 | `test_main_window.py` | `test_the_free_space_beside_the_health` |  |  | Owner, 28-11-2026: the drive's free space in the top row. |
-| `test_main_window.py` | `test_refresh_and_the_i_at_the_right_of_the_top_row` |  |  | Owner, 28-11-2026: no Refresh pill; the refresh symbol and then the i at the right end of the title row, and the window as wide as its widest row and the margin after it. |
+| `test_main_window.py` | `test_refresh_and_the_i_at_the_right_of_the_top_row` |  |  | Owner, 28-11-2026: no Refresh pill; the refresh symbol and then the i at the right end of the title row, and the window as wide as the four pills and the margin after them. |
 | `test_rated.py` | `test_rated_speeds` | 33 |  | Rated speeds. |
 | `test_rated.py` | `test_every_entry_is_a_pattern_with_sane_speeds` |  |  | Every entry is a pattern with sane speeds. |
 | `test_smart.py` | `test_the_boards_nvme_drive_gives_all_three_values` |  |  | The boards nvme drive gives all three values. |
@@ -2960,7 +2948,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-288 tests in 35 files, 4.6 s in a local run.
+284 tests in 35 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3184,13 +3172,10 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_text.py` | `test_fill_single_pass` |  |  | Fill single pass. |
 | `test_text.py` | `test_plain_tooltip_escapes` |  |  | Plain tooltip escapes. |
 | `test_text.py` | `test_window_title` |  |  | Window title. |
-| `test_theme.py` | `test_the_default_is_black` |  |  | The default is black. |
+| `test_theme.py` | `test_the_default_is_gunmetal` |  |  | The default is gunmetal. |
 | `test_theme.py` | `test_a_chosen_theme_is_kept` |  |  | A chosen theme is kept. |
 | `test_theme.py` | `test_an_unknown_theme_is_the_default` |  |  | An unknown theme is the default. |
-| `test_theme.py` | `test_four_themes` |  |  | Four themes. |
-| `test_theme.py` | `test_black_is_black_and_silver` |  |  | Black (owner, 04-12-2026): a black window, silver text, boxes and pills a slightly lighter black. |
-| `test_theme.py` | `test_round_symbols_take_the_themes_colors` |  |  | Black's round symbols are the window's black with a silver sign and a thin silver ring (owner, 04-12-2026). |
-| `test_theme.py` | `test_black_has_its_own_menus` |  |  | A menu in Black (owner, 04-12-2026): black with silver text and a thin silver border, the chosen line on the boxes' lighter black. |
+| `test_theme.py` | `test_three_themes` |  |  | Three themes. |
 | `test_theme.py` | `test_the_file_follows_xdg_config_home` |  |  | The file follows xdg config home. |
 | `test_theme.py` | `test_apply_theme` | 3 | 0.1 s | Apply theme. |
 | `test_theme.py` | `test_surface_style` |  |  | Surface style. |
@@ -3232,7 +3217,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_widgets.py` | `test_tooltip_filter_is_removed_by_uninstall` |  |  | The test sessions' teardown (conftest.py): the app's filter off, so it sees no more events. |
 | `test_widgets.py` | `test_manual_tooltip_uses_installed_instance` |  |  | Manual tooltip uses installed instance. |
 | `test_widgets.py` | `test_app_header_layout` |  |  | Icon at 96 px spanning the title row (name, version, states, actions) and the second row. |
-| `test_widgets.py` | `test_app_header_without_an_icon_starts_at_the_left` |  |  | Without a logo (owner, 04-12-2026: the big icon goes) the header is its rows, from the left edge. |
 | `test_widgets.py` | `test_app_header_title_lines_up_with_the_second_row` |  |  | The title's text starts where the second row's does: no padding pushes it to the right. |
 | `test_widgets.py` | `test_a_wrapped_labels_minimum_height_follows_its_width` |  |  | A plain wrapped QLabel reports one line as its minimum, whatever it wraps to; a WrappedLabel reports the lines it needs at its width (owner, 24-10-2026: the Settings tab squeezed under a three-line introduction). |
 | `test_widgets.py` | `test_an_apps_own_theme` |  | 0.1 s | An app that is not a suite's (Nexus Releases) draws the widgets with its own theme: the surfaces, the muted text and the accent follow set_theme(), and create_app(theme=) sets it (owner, 26-10-2026: a Nexus app takes Nexus's design). |
@@ -3536,7 +3520,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/nrt
 
-138 tests in 5 files, 24.8 s in a local run.
+136 tests in 4 files, 24.8 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3610,8 +3594,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_flow.py` | `test_start_follows_by_itself_when_this_window_saw_ci_pass` |  |  | Owner, 20-11-2026: "If CI passes in NRT we autostart". |
 | `test_flow.py` | `test_start_does_not_follow_by_itself_when_the_settings_say_so_or_another_commit_waited` |  |  | Start does not follow by itself when the settings say so or another commit waited. |
 | `test_flow.py` | `test_the_last_step_waits_until_github_runs_nothing_more` |  |  | Owner, 20-11-2026: step 9 had its check while the wiki still ran on GitHub, git pull could be pressed while jobs still ran, and the tool said finished while git pull was still to press. |
-| `test_main.py` | `test_an_uncaught_error_is_shown_without_the_user_name` |  |  | An uncaught error is shown without the user name. |
-| `test_main.py` | `test_an_error_while_the_box_shows_opens_no_second_box` |  |  | An error while the box shows opens no second box. |
 | `test_main_window.py` | `test_every_widget_keeps_qts_window_method` |  | 0.5 s | An attribute named window on a widget hides QWidget.window(), which the suite's tooltip calls on the widget it is shown for: hovering the build indicator stopped the app that way. |
 | `test_main_window.py` | `test_without_notify_send_the_tray_icon_notifies` |  | 0.4 s | A desktop without notify-send: the notification comes from the tray icon instead (owner, 28-10-2026). |
 | `test_main_window.py` | `test_tooltip_over_the_build_indicator` |  | 0.4 s | Tooltip over the build indicator. |
@@ -3921,7 +3903,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_changelog.py` | `test_only_added_fixed_and_breaking_are_shown` |  |  | Owner, 29-11-2026: the release lines with the pins stay out. |
 | `test_changelog.py` | `test_the_release_stamp_is_the_versions_release_entry` |  |  | The release stamp is the versions release entry. |
 | `test_changelog.py` | `test_an_unreadable_changelog_is_empty` |  |  | An unreadable changelog is empty. |
-| `test_changelog.py` | `test_the_title_row_has_the_info_the_installed_count_and_the_notice` |  |  | After the title and the stage (owner, 02-12-2026): the "i" and the installed count, each in a box as high as the stage's, then the updates' notice. |
+| `test_changelog.py` | `test_the_title_row_has_the_info_the_installed_count_and_the_notice` |  |  | After the title and the stage (owner, 02-12-2026): the "i" and the installed count, each in a white box as high as the stage's, then the updates' notice. |
 | `test_changelog.py` | `test_the_info_names_the_version_and_its_release_date` |  |  | The info names the version and its release date. |
 | `test_changelog.py` | `test_the_globe_opens_the_website` |  |  | The globe opens the website. |
 | `test_changelog.py` | `test_the_changelog_is_always_orange` |  |  | Orange whether opened or not (owner, 02-12-2026), the wiki and the website in the theme's text. |
@@ -4108,7 +4090,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-273 tests in 44 files, 11.1 s in a local run.
+272 tests in 44 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4150,7 +4132,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_check_manifest.py` | `test_every_board_changing_app_says_what_it_changes` |  |  | An app marked changes_board has a board_change, and its wiki chapter opens with the same text in the box; an app not so marked has none (owner, 03-11-2026). |
 | `test_check_manifest.py` | `test_shipped_manifest_and_wiki_say_what_each_app_changes` |  |  | Shipped manifest and wiki say what each app changes. |
 | `test_check_manifest.py` | `test_every_app_needs_a_category` |  | 0.1 s | Every app needs a category. |
-| `test_check_manifest.py` | `test_a_hidden_folder_in_apps_is_no_app` |  |  | A tool's cache beside the apps (.ruff_cache) is not an app the manifest misses. |
 | `test_check_manifest.py` | `test_no_checkout_tables` |  |  | The portal lists only released apps (owner, 27-10-2026): the tools that run from the checkout are started there, not from a Development tab. |
 | `test_check_manifest.py` | `test_checkout_table_change_needs_a_patch_bump` |  |  | Checkout table change needs a patch bump. |
 | `test_check_release.py` | `test_draft_uses_homebrews_gh` |  |  | Draft uses homebrews gh. |

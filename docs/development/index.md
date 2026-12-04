@@ -463,8 +463,7 @@ The controller beside the board on the home page changes with every portal relea
 
 `core/`, `portal/` and every app have a `VERSION` file. It is the single source of the version. Some versions are
 also written in a script or package (`VERSION="…"`, `__version__ = "…"`, pyproject `version`). They must match it,
-and CI checks that with `tools/check_versions.py`. A hidden folder in `apps/`, such as a tool's `.ruff_cache`, is
-not an app, and `tools/check_manifest.py` skips it too. Everything started at 0.1.0 with the suite. The development apps
+and CI checks that with `tools/check_versions.py`. Everything started at 0.1.0 with the suite. The development apps
 in `dev/` have no version. They are never released. Their header shows the checkout's last commit and its time.
 
 Each app is released on its own tag (`bc250-check-v0.1.0`, `bc250-gpu-v0.4.0`, …). The release workflow builds
@@ -659,7 +658,7 @@ as its `AppInfo`.
 | Module | What it holds | Merged from |
 |---|---|---|
 | `appinfo` | `AppInfo`, with the ID, name, version, logo, tag prefix and settings names |
-| `theme` | The suite's theme, with `THEMES`, `theme_name()`, `save_theme_name()`, `apply_theme()`, `surface_style()`, `symbol_colours()` and `muted()`. It also holds `STATE_COLORS`, the bundled Inter font, `header_font()` and `HOVER_STYLESHEET`. It is self-contained, so an app not on core carries a copy | all six GUIs |
+| `theme` | The suite's theme, with `THEMES`, `theme_name()`, `save_theme_name()`, `apply_theme()`, `surface_style()` and `muted()`. It also holds `STATE_COLORS`, the bundled Inter font, `header_font()` and `HOVER_STYLESHEET`. It is self-contained, so an app not on core carries a copy | all six GUIs |
 | `text` | `fmt()` (`%1` placeholders), `fill()` (`{name}` placeholders), `plain_tooltip()`, `window_title()` | governor, upscaler |
 | `widgets` | `AppHeader` (the window header), `StatusPill`, `StatusText`, `MetricBox`, `Pill`, `same_width()`, `RefreshButton`, `ClickableLogo`, `Terminal`, `TextDialog`, `RoundedToolTip`, `WheelGuard`, `show_tooltip()`, `page_header()`, `hint_label()`, `accent_button()`, `set_button_active()`. `StatusText` is a state beside a title. With a name, it shows the name alone and a green or red dot, with the state in its tooltip. `Pill` is a `MetricBox` that is a button | governor + helixsr's Wayland tooltip + board-test's manual tooltips |
 | `app` | `create_app()` / `run_app()` / `exec_app()`, which set the names, Fusion with the theme, the tooltip, the wheel guard, the icon and SIGTERM | the apps' `__main__` |

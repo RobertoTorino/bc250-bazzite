@@ -36,9 +36,6 @@ dev/nrt/install.sh --uninstall             # remove them; the checkout stays
 `tools/nrt.sh --install` and `tools/nrt.sh --uninstall` do the same as `dev/nrt/install.sh`. `--uninstall --purge`
 also removes the settings.
 
-When something goes wrong that the tool did not expect, a box names the error and the window stays open. The details
-are in the tool's log, `~/.local/share/nexus-release-tool/nexus-release-tool.log`.
-
 ## The release
 
 You make a release of the suite on the tool's first tab, the release tab. It takes one action, **Start new

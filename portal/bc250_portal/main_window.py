@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The portal window: one fullscreen view (bigpicture.py; owner, 01-11-2026: Suite Desktop Mode, the window of
-tabs, is gone), opened by a short animated intro with its own sound. The header, as an app's header, without an
-icon (owner, 04-12-2026): the name with the version and the stage, a line that says what the open
+tabs, is gone), opened by a short animated intro with its own sound. The header, as an app's header: the suite's
+icon (a click plays the Portal Tour), spanning the name with the version and the stage, a line that says what the open
 category is for, ☰, minimize (to the system tray; owner, 25-11-2026) and the close symbol at the top right, and
 under them a row of big symbols (owner, 05-11-2026: in
 place of the pills): Refresh, Sys info (a small window with what the system reports about the board, sysinfo.py),
@@ -1328,7 +1328,7 @@ class MainWindow(QMainWindow):
         self.changelog_window.activateWindow()
 
     def open_tour(self) -> None:
-        """The Portal Tour, played over the portal (tour.py), from the Play symbol beside the wiki's; its sound follows
+        """The Portal Tour, played over the portal (tour.py), from a click on the suite's icon; its sound follows
         the Sound setting, and the portal's music waits until it closes. When it cannot be played here, the wiki's
         Portal Tour page opens in the browser."""
         self.tour = tour.TourPlayer(PORTAL_TOUR_VIDEO_URL, self.sounds.enabled and self.sounds.available(), self)

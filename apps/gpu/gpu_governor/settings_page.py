@@ -3,8 +3,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from PyQt6.QtCore import QSettings, pyqtSignal
 from PyQt6.QtWidgets import QCheckBox, QGroupBox, QHBoxLayout, QLabel, QSpinBox, QVBoxLayout, QWidget
 
@@ -22,13 +20,6 @@ KEY_ALERT_TEMP = "alerts/temperature_enabled"
 KEY_ALERT_TEMP_C = "alerts/temperature_c"
 KEY_ALERT_THROTTLE = "alerts/throttling_enabled"
 KEY_ALERT_SERVICE = "alerts/service_enabled"
-
-
-def private(text) -> str:
-    """*text* with the user's home folder written as ~, so the user's name never shows on the screen (the suite's
-    privacy rule, as core's platform.private())."""
-    home = str(Path.home()).rstrip("/")
-    return str(text).replace(home, "~") if len(home) > 1 else str(text)
 
 
 class SettingsPage(QWidget):
@@ -152,14 +143,14 @@ class SettingsPage(QWidget):
             set_autostart(self.autostart.isChecked(),
                           start_in_tray=self.start_hidden.isChecked() and self.start_hidden.isEnabled())
         except OSError as exc:
-            self.autostart_info.setText(fmt("Could not write %1: %2", private(AUTOSTART_FILE), private(str(exc))))
+            self.autostart_info.setText(fmt("Could not write %1: %2", str(AUTOSTART_FILE), str(exc)))
             return
         self._describe_autostart()
 
     def _describe_autostart(self) -> None:
         if autostart_enabled():
-            self.autostart_info.setText(fmt("Entry: %1\nCommand: %2", private(AUTOSTART_FILE),
-                                             private(launcher_command())))
+            self.autostart_info.setText(fmt("Entry: %1\nCommand: %2", str(AUTOSTART_FILE),
+                                             launcher_command()))
         else:
             self.autostart_info.setText(fmt(
-                "Writes a desktop entry to %1. It writes nothing system-wide.", private(AUTOSTART_FILE.parent)))
+                "Writes a desktop entry to %1. It writes nothing system-wide.", str(AUTOSTART_FILE.parent)))
