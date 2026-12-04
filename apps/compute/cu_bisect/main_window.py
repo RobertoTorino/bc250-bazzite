@@ -16,7 +16,7 @@ Where the test stands is read from the script's own files every time (progress.p
 was after a restart. Before step 2 the window asks once; then it restarts the board by itself after each attempt and
 opens again after each login (resume.py), with a countdown you can pause.
 
-The layout (owner, 23-11-2026): the suite's header, the icon spanning the title with the version and a row of status
+The layout (owner, 23-11-2026): the suite's header, the title with the version and under it a row of status
 boxes, the filled info symbol and the round refresh symbol at the right end of the title row. Then the four steps as
 rows, each with what came out of it or what to do now, and the button of the current step on its row; a green bar
 over them when everything is done (owner, 24-11-2026). Then a few short lines; the CU map; one row with the other
@@ -32,13 +32,13 @@ from pathlib import Path
 from PyQt6.QtCore import (
     QByteArray, QProcess, QProcessEnvironment, QSettings, Qt, QTimer, QUrl, pyqtSignal,
 )
-from PyQt6.QtGui import QDesktopServices, QPixmap
+from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import (
     QApplication, QFileDialog, QFrame, QHBoxLayout, QLabel, QMessageBox, QPlainTextEdit, QScrollArea, QSizePolicy,
     QSpinBox, QVBoxLayout, QWidget,
 )
 
-from . import APP_NAME, LOGO_PATH, __version__, notify, progress, results, resume, share
+from . import APP_NAME, __version__, notify, progress, results, resume, share
 from .cu_map import LEGEND, CuMap
 from .gate import check as gate_check
 from .options import BisectOptions
@@ -266,13 +266,6 @@ class MainWindow(QWidget):
     # ------------------------------------------------------------------ UI
     def _build_header(self) -> QHBoxLayout:
         header = QHBoxLayout()
-        header.setSpacing(14)
-        if LOGO_PATH.is_file():
-            logo = QLabel()
-            logo.setPixmap(QPixmap(str(LOGO_PATH)).scaled(
-                96, 96, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
-            logo.setAlignment(Qt.AlignmentFlag.AlignTop)
-            header.addWidget(logo)
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()

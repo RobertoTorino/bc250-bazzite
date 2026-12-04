@@ -1,3 +1,9 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge. The owner
+asked for this on 04-12-2026 for the portal and every app. widgets.py's ClickableLogo is gone, as nothing used it
+anymore.
+
 Changelog: 03-12-2026 16:14:36
 
 Release 6.3.1.

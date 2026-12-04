@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge. The owner
+asked for this on 04-12-2026 for the portal and every app.
+
 Changelog: 03-12-2026 01:34:11
 
 Release 3.0.4.

@@ -243,18 +243,17 @@ def test_view_has_a_tile_per_app_and_shows_each_state(made):
     assert window.big.tiles["check"].status == "Installing…" and window.big.tiles["check"].status_colour == bigpicture.BLUE
 
 
-def test_the_view_is_the_window_with_the_suites_name_and_its_icon(made):
-    """One view (owner, 01-11-2026): the window's central widget, the header with the suite's icon as high as the
-    title and the line under it (owner, 02-12-2026), the suite's name as the title with the stage. The version is in
-    the "i" (owner, 29-11-2026), with the date and time of its release when the CHANGELOG has one."""
+def test_the_view_is_the_window_with_the_suites_name(made):
+    """One view (owner, 01-11-2026): the window's central widget, the header without an icon (owner, 04-12-2026),
+    the suite's name as the title with the stage. The version is in the "i" (owner, 29-11-2026), with the date and
+    time of its release when the CHANGELOG has one."""
     window, _ = made()
     big = window.big
     assert window.centralWidget() is window.big
     assert window.big.title.text() == APP_NAME == "BC250 Bazzite Suite"
     assert not hasattr(window.big, "version")
-    assert big.logo.width() == big.logo.height() == (big.title.fontMetrics().height() + big.heading.spacing()
-                                                     + big.hint.fontMetrics().height()) < bigpicture.ICON_PX
-    assert "Portal Tour" in window.big.logo.toolTip() and "wiki" in window.big.wiki_button.toolTip()
+    assert not hasattr(big, "logo")
+    assert "Portal Tour" in big.tour_button.toolTip() and "wiki" in big.wiki_button.toolTip()
     assert f"{APP_NAME} {mw.__version__}" in window.big.info.text_
     import bc250_portal
     assert window.big.stage.text() == bc250_portal.STAGE
@@ -282,9 +281,9 @@ class FakeTour:
         return self.started
 
 
-def test_the_logo_plays_the_portal_tour_and_the_book_opens_the_wiki(made, monkeypatch):
-    """Owner, 14-11-2026: the icon plays the Portal Tour in the portal (the wiki's video), the book beside the name
-    opens the wiki (owner, 29-11-2026: the name itself no longer does);
+def test_the_play_symbol_plays_the_portal_tour_and_the_book_opens_the_wiki(made, monkeypatch):
+    """Owner, 14-11-2026: the play symbol beside the book (owner, 04-12-2026: in place of the icon) plays the Portal
+    Tour in the portal (the wiki's video), the book opens the wiki (owner, 29-11-2026: the name itself no longer does);
     a tour that cannot be played opens the wiki's Portal Tour page in the browser."""
     from bc250_core import SUITE_MANUAL_URL
     window, _ = made()
@@ -292,7 +291,7 @@ def test_the_logo_plays_the_portal_tour_and_the_book_opens_the_wiki(made, monkey
     FakeTour.made = []
     monkeypatch.setattr(mw.QDesktopServices, "openUrl", lambda url: opened.append(url.toString()))
     monkeypatch.setattr(mw.tour, "TourPlayer", FakeTour)
-    window.big.logo.clicked.emit()
+    window.big.tour_button.click()
     played = FakeTour.made[0]
     assert played.started and played.url == SUITE_MANUAL_URL + "videos/portal-tour.mp4" and opened == []
     assert played.on_finished == [window._sync_music]            # the music plays on when the tour closes
@@ -469,11 +468,12 @@ def test_without_an_audio_output_the_pill_is_disabled_with_a_reason(made):
 
 
 # ------------------------------------------------------------------------------------------------ the header
-def test_the_header_has_big_symbols_under_the_icon_and_the_status(made):
-    """Big symbols in place of the pills (owner, 05-11-2026): all the same square size, their row under the suite's
-    icon from the left edge (owner, 02-12-2026), the wiki and the website first and the changelog last, the status'
-    line between the icon and the row; ☰ at the top right, level with the title, then minimize (owner, 25-11-2026)
-    and the close symbol in the corner (owner, 12-11-2026). Scaled with the view on a handheld's screen."""
+def test_the_header_has_big_symbols_under_the_title_and_the_status(made):
+    """Big symbols in place of the pills (owner, 05-11-2026): all the same square size, their row under the title
+    from the left edge (owner, 02-12-2026; no icon, owner, 04-12-2026), the wiki, the Portal Tour and the website
+    first and the changelog last, the status' line between the title and the row; ☰ at the top right, level with the
+    title, then minimize (owner, 25-11-2026) and the close symbol in the corner (owner, 12-11-2026). Scaled with the
+    view on a handheld's screen."""
     window, _ = made()
     symbols = window.header_buttons
     assert len(symbols) == 15 and all(isinstance(s, bigpicture.SymbolButton) for s in symbols)
@@ -486,14 +486,14 @@ def test_the_header_has_big_symbols_under_the_icon_and_the_status(made):
     assert {(s.width(), s.height()) for s in [*big.links, *symbols, menu, minimize, corner]} == {
         (bigpicture.SYMBOL_PX, bigpicture.SYMBOL_PX)}
     row = [big.symbol_row.itemAt(i).widget() for i in range(big.symbol_row.count() - 1)]      # then the stretch
-    assert row == [big.wiki_button, big.website_button, *symbols, big.changelog_button]
+    assert row == [big.wiki_button, big.tour_button, big.website_button, *symbols, big.changelog_button]
     at = lambda w: w.mapTo(big, w.rect().topLeft())  # noqa: E731
     at_x, at_y = (lambda w: at(w).x()), (lambda w: at(w).y())
     assert at_x(menu) + menu.width() <= at_x(minimize) and at_y(menu) == at_y(minimize)  # ☰, minimize, close
     assert at_x(minimize) + minimize.width() <= at_x(corner) and at_y(minimize) == at_y(corner)
     bottom = lambda w: w.mapTo(big, w.rect().bottomLeft()).y()  # noqa: E731
-    assert at_x(big.wiki_button) == at_x(big.logo) == at_x(big.status)    # the row and the status from the left edge
-    assert bottom(big.logo) < at_y(big.status) and bottom(big.status) < at_y(big.wiki_button)   # the status between
+    assert at_x(big.wiki_button) == at_x(big.title) == at_x(big.status)   # the title, the row and the status from the
+    assert bottom(big.hint) < at_y(big.status) and bottom(big.status) < at_y(big.wiki_button)   # left edge, in order
     assert at(corner).y() <= at(big.title).y() + big.title.height()       # ☰ at the top ...
     assert at(corner).x() + corner.width() == big.width() - big.outer.contentsMargins().right()     # ... right
     window.resize(1280, 720)
@@ -503,7 +503,7 @@ def test_the_header_has_big_symbols_under_the_icon_and_the_status(made):
     sides = {s.width() for s in [*big.links, *symbols]}
     assert big.scale < 1 and len(sides) == 1
     assert bigpicture.SYMBOL_SMALLEST * bigpicture.SYMBOL_PX <= min(sides) <= round(bigpicture.SYMBOL_PX * big.scale)
-    assert bottom(big.logo) < at_y(big.status) and bottom(big.status) < at_y(big.wiki_button)   # still in that order
+    assert bottom(big.hint) < at_y(big.status) and bottom(big.status) < at_y(big.wiki_button)   # still in that order
 
 
 def test_a_symbols_badge_and_its_disabled_look(made):
@@ -868,8 +868,6 @@ def test_the_view_scales_down_for_a_handheld_screen(made, height, small):
     # The symbols fit in one row, whatever the status over them says; with the shortcuts (owner, 12-11-2026) they
     # are drawn smaller for it on a narrow window.
     big = window.big
-    assert big.logo.height() == (big.title.fontMetrics().height() + big.heading.spacing()
-                                 + big.hint.fontMetrics().height())           # as high as the two lines beside it
     room = big.width() - 2 * big.outer.contentsMargins().left()
     for place in ("", "Amsterdam", "Llanfairpwllgwyngyllgogerychwyrndrobwll"):
         window.status_timer.stop()
@@ -877,7 +875,7 @@ def test_the_view_scales_down_for_a_handheld_screen(made, height, small):
         big.set_weather(place, "-12°C  Thunderstorm, hail" if place else "", glyphs.weather("cloudy"), True, "")
         big.fit_symbols()
         symbols = [s for s in [*big.links, *window.header_buttons] if not s.isHidden()]
-        assert len(symbols) == 18
+        assert len(symbols) == 19
         assert big.status.weather.isHidden() is (not place)                   # the weather only with a place
         row = sum(s.width() for s in symbols) + len(symbols) * big.symbol_row.spacing()
         assert row <= room

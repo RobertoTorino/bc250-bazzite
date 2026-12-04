@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from . import APP_NAME, DISPLAY_NAME, LOGO_PATH, __version__, plain_tooltip
+from . import APP_NAME, DISPLAY_NAME, __version__, plain_tooltip
 from .bench import BASELINE_NAME, BASELINE_PATH, BenchSettings, load_history, scores_for
 from .disk import DiskSettings
 from .catalog import (BENCH_TEST_ID, CATEGORIES, CATEGORY_OF, DISK_TEST_ID, SPEEDTEST_TEST_ID, STRESS_TEST_ID,
@@ -38,7 +38,7 @@ from .notify import notify
 from .pages import CategoryPage, OutputPage, OverviewPage, StressSettings
 from .runner import ERROR, IDLE, RUNNING, RunRequest, TestRunner
 from .sysscore import SystemScoreDialog, compute as compute_system_score
-from .widgets import ClickableLogo, LogsDialog, SudoDialog
+from .widgets import LogsDialog, SudoDialog
 
 # Long-running tests whose run button shows a countdown or elapsed time while they run.
 _LONG_TESTS = {STRESS_TEST_ID: "Stress test", BENCH_TEST_ID: "Benchmark",
@@ -92,12 +92,8 @@ class MainWindow(QMainWindow):
         self.integrity_banner.hide()
         root.addWidget(self.integrity_banner)
 
-        # The logo spans the title and the stats row.
+        # The title, the stats row under it.
         header = QHBoxLayout()
-        header.setSpacing(14)
-        logo = ClickableLogo(str(LOGO_PATH), 96)
-        logo.setCursor(Qt.CursorShape.ArrowCursor)
-        header.addWidget(logo)
         header_right = QVBoxLayout()
         header_right.setSpacing(6)
         title = QLabel(f"{APP_NAME}  <span style='color:#9aa0a6; font-size:14px;'>v{__version__}</span>")

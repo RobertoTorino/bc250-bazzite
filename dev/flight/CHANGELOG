@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026).
+
 Changelog: 02-12-2026 22:59:48
 
 Added. The helper has an update action for Nexus Dependencies. It copies this checkout's files and restarts

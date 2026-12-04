@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The portal's view (owner, 01-11-2026: the one view; Suite Desktop Mode, the window of tabs, is gone), as Steam's
 Big Picture is for Steam: fullscreen, for a TV and a controller as much as for a desk. Large icons and type, the
-header with the suite's icon, its name, ☰ at the top right and a row of big symbols (owner, 05-11-2026: in place of
-the pills) with the status on its right, a line each (owner, 12-11-2026): the board's load and temperatures, the date
-and time, and the weather when a place is chosen; a category strip, and a focus that moves
+header with the suite's name (no icon, owner, 04-12-2026), ☰ at the top right and a row of big symbols (owner,
+05-11-2026: in place of the pills) with the status on its right, a line each (owner, 12-11-2026): the board's load
+and temperatures, the date and time, and the weather when a place is chosen; a category strip, and a focus that moves
 with the arrow keys, a controller's d-pad or its stick (gamepad.py), with the mouse working as always. The Settings
 page (the ☰ symbol or the controller's ☰ button, owner 04-11-2026, as the Windows Portable Suite's portal) takes the
 place of the category strip and the tiles: the pills of the settings, each with a short line, under the same
@@ -211,35 +211,6 @@ class StatusLine(QWidget):
         self.weather_row.setSpacing(round(8 * scale))
         self.row.setSpacing(round(8 * scale))
         self._show_weather()
-
-
-class ClickLabel(QLabel):
-    """A label that says when it is clicked: the header's icon."""
-
-    clicked = pyqtSignal()
-
-    def __init__(self, text: str = ""):
-        super().__init__(text)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-
-    def mouseReleaseEvent(self, event) -> None:  # noqa: N802 (Qt override)
-        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
-            self.clicked.emit()
-        super().mouseReleaseEvent(event)
-
-
-class Logo(ClickLabel):
-    """The suite's icon in the header, drawn at the view's scale; a click plays the Portal Tour."""
-
-    def __init__(self, path):
-        super().__init__()
-        self.picture = QPixmap(str(path))
-
-    def set_side(self, side: int) -> None:
-        self.setFixedSize(side, side)
-        if not self.picture.isNull():
-            self.setPixmap(self.picture.scaled(side, side, Qt.AspectRatioMode.KeepAspectRatio,
-                                               Qt.TransformationMode.SmoothTransformation))
 
 
 def title_frame(side: int) -> str:
@@ -648,7 +619,7 @@ class BigPicture(Backdrop):
     wiki_requested = pyqtSignal()               # the row's first two symbols and its last (owner, 02-12-2026)
     website_requested = pyqtSignal()
     changelog_requested = pyqtSignal()
-    tour_requested = pyqtSignal()               # a click on the suite's icon
+    tour_requested = pyqtSignal()               # a click on the play symbol
     weather_requested = pyqtSignal()            # a click on the weather
 
     def __init__(self, entries, categories: dict[str, str], hints: dict[str, str], stage: str = "",
@@ -666,11 +637,8 @@ class BigPicture(Backdrop):
         self.banner.hide()
         outer.addWidget(self.banner)
 
-        top = self.top = self.upper = QHBoxLayout()   # the icon, the title and the line under it, ☰ on their right
-        self.logo = Logo(LOGO_PATH)                 # as high as the title and the line under it (owner, 02-12-2026)
-        self.logo.setToolTip("Watch the Portal Tour")
-        self.logo.clicked.connect(self.tour_requested)
-        top.addWidget(self.logo, 0, Qt.AlignmentFlag.AlignTop)
+        # The title and the line under it from the left edge, ☰ on their right: no icon (owner, 04-12-2026)
+        top = self.top = self.upper = QHBoxLayout()
         heading = self.heading = QVBoxLayout()
         heading.setSpacing(2)
         title_row = self.title_row = QHBoxLayout()
@@ -698,16 +666,18 @@ class BigPicture(Backdrop):
         self.battery_row.setSpacing(0)
         top.addLayout(self.battery_row)
         self.batteries: list[BatteryMark] = []
-        # The row under the icon (owner, 02-12-2026): the wiki, the website, the window's symbols and the changelog
-        # last; over the row the status, one line
+        # The row under the title (owner, 02-12-2026): the wiki, the Portal Tour, the website, the window's symbols
+        # and the changelog last; over the row the status, one line
         self.symbol_row = QHBoxLayout()
         self.wiki_button = SymbolButton(glyphs.book, "Open the wiki in the browser")
         self.wiki_button.clicked.connect(self.wiki_requested)
+        self.tour_button = SymbolButton(glyphs.play, "Watch the Portal Tour")   # beside the wiki (owner, 04-12-2026)
+        self.tour_button.clicked.connect(self.tour_requested)
         self.website_button = SymbolButton(glyphs.globe, "Open the website in the browser")
         self.website_button.clicked.connect(self.website_requested)
         self.changelog_button = SymbolButton(glyphs.changelog, "Changelog", ORANGE)
         self.changelog_button.clicked.connect(self.changelog_requested)
-        self.links = [self.wiki_button, self.website_button, self.changelog_button]
+        self.links = [self.wiki_button, self.tour_button, self.website_button, self.changelog_button]
         for button in self.links:
             self.symbol_row.addWidget(button)
         self.symbol_row.addStretch(1)
@@ -838,7 +808,7 @@ class BigPicture(Backdrop):
         self.add_control(widget)
 
     def place_symbols(self, symbols: list[SymbolButton], corner: list[SymbolButton]) -> None:
-        """The window's symbols, in the row under the icon between the website and the changelog, and those of
+        """The window's symbols, in the row under the status between the website and the changelog, and those of
         *corner* (☰, then the close symbol in the corner itself) at the top right; the focus reaches them."""
         for symbol in symbols:
             self.symbol_row.insertWidget(self.symbol_row.indexOf(self.changelog_button), symbol)
@@ -1025,8 +995,6 @@ class BigPicture(Backdrop):
         for label in (self.title, self.stage, self.hint):
             label.ensurePolished()                  # the style sheet's font size
         self.info.set_side(self.stage.fontMetrics().height() + 2 * round(2 * s))     # as high as the stage's box
-        self.logo.set_side(self.title.fontMetrics().height() + self.heading.spacing()
-                           + self.hint.fontMetrics().height())
         self.installed.setStyleSheet(f"background:white; color:#1b1b1b; font-weight:700;"
                                      f" font-size:{max(11, round(14 * s))}px; border-radius:{round(6 * s)}px;"
                                      f" padding:{round(2 * s)}px {round(8 * s)}px;")
@@ -1060,7 +1028,7 @@ class BigPicture(Backdrop):
     def fit_symbols(self) -> None:
         """The row's symbols at the view's scale, or smaller where they would not fit the window's width: the
         shortcuts on a handheld's 1280 px."""
-        symbols = [*self.links[:2], *self.symbols, self.links[2]]
+        symbols = [*self.links[:-1], *self.symbols, self.links[-1]]
         shown = [symbol for symbol in symbols if not symbol.isHidden()]
         margins = self.outer.contentsMargins()
         room = (self.width() - margins.left() - margins.right()

@@ -8,7 +8,7 @@ from bc250_core.widgets import ActionPill, InfoButton, MetricBox, RefreshButton
 
 class Card(CardWindow):
     def __init__(self, tmp_path, info="What it does"):
-        super().__init__(tmp_path / "missing.png", "Example", "1.2.3", info)
+        super().__init__("Example", "1.2.3", info)
         self.reads = 0
 
     def refresh(self):
@@ -40,4 +40,4 @@ def test_card_rows_hold_five_even_places_and_give_the_width(qapp, tmp_path):
     with pytest.raises(AssertionError):
         Card(tmp_path).set_rows([MetricBox(str(i)) for i in range(6)])
     with pytest.raises(NotImplementedError):
-        CardWindow(tmp_path / "x.png", "Bare").refresh()
+        CardWindow("Bare").refresh()

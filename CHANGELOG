@@ -1,3 +1,10 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The wiki describes the headers without an icon. The Portal chapter has the new Portal Tour symbol, and the
+Portal Tour page, the Dashboard page and the Architecture chapter's window section match. tools/portal_tour.py
+points at the play symbol in place of the icon. DESIGN.md no longer says the portal's header shows the suite's icon,
+and it lists the play glyph.
+
 Changelog: 03-12-2026 18:02:38
 
 Added. tools/move_pin.py moves an emulator manager's pin to its upstream's newest build in one command.

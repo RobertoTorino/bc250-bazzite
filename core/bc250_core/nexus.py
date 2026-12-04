@@ -60,11 +60,11 @@ def checkout_stamp(root: Path) -> str:
     return f"{commit} · {when}" if commit else ""
 
 
-def header(logo: str | Path, name: str, root: Path):
-    """A development app's AppHeader (core's widgets): its icon and name, with the checkout's stamp where a released
+def header(name: str, root: Path):
+    """A development app's AppHeader (core's widgets): its name, with the checkout's stamp where a released
     app shows its version."""
     from .widgets import AppHeader, current_theme
-    found = AppHeader(logo, name)
+    found = AppHeader(name)
     stamp = checkout_stamp(root)
     if stamp:
         found.title.setText(f"{name}  <span style='color:{muted(current_theme())}; font-size:14px;'>{stamp}</span>")

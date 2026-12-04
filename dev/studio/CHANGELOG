@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026).
+
 Changelog: 24-11-2026 15:46:27
 
 Fixed. The texts name the dashboard Nexus Dashboard for BC-250, its new name.

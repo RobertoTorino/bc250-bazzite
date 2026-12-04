@@ -26,7 +26,7 @@ from bc250_core.theme import GREY, STATE_COLORS
 from bc250_core.updates import UpdateChecker, failure_text
 from bc250_core.widgets import AppHeader, MetricBox, Pill, StatusText, accent_button, hint_label, same_width
 
-from . import APP_NAME, INFO, LOGO_PATH, __version__, access, camera, controls, firmware, loader, modes, record, runner
+from . import APP_NAME, INFO, __version__, access, camera, controls, firmware, loader, modes, record, runner
 from . import preview as picture_look
 from .camera import Camera
 from .full_picture import FullPicture
@@ -115,7 +115,7 @@ class MainWindow(QWidget):
         self.videos = videos
 
         layout = QVBoxLayout(self)
-        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+        header = AppHeader(APP_NAME, __version__)
         self.badge = StatusText("Looking for the camera")
         header.add_state(self.badge)
         self.camera_box = MetricBox("Camera")

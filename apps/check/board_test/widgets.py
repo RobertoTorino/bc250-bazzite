@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
 
 # The logo and the rounded tooltip (Wayland-safe) are shared with the other suite apps.
 from bc250_core.theme import OUTLINE
-from bc250_core.widgets import ClickableLogo, RoundedToolTip, hide_tooltip, show_tooltip  # noqa: F401
+from bc250_core.widgets import RoundedToolTip, hide_tooltip, show_tooltip  # noqa: F401
 
 from . import plain_tooltip, window_title
 from .catalog import TestDef

@@ -27,7 +27,7 @@ from bc250_core.theme import GREEN, RED
 from bc250_core.nexus import header as nexus_header
 from bc250_core.widgets import InfoButton, hint_label
 
-from . import APP_NAME, CHECKOUT, LOGO_PATH
+from . import APP_NAME, CHECKOUT
 from .runner import InstallerTestRunner, discover_tests, tests_dir
 
 ABOUT = ("Each installer test installs an app of the suite from the checkout, as its installer does on a device. "
@@ -49,7 +49,7 @@ class MainWindow(QMainWindow):
 
         central = QWidget()
         layout = QVBoxLayout(central)
-        header = nexus_header(LOGO_PATH, APP_NAME, CHECKOUT)  # the checkout's commit, never a version
+        header = nexus_header(APP_NAME, CHECKOUT)  # the checkout's commit, never a version
         header.add_action(InfoButton(ABOUT, "What this app does"))
         header.add_second(hint_label("Check the tests to run, or choose Run all. "
                                      "The output and each result show here."), 1)

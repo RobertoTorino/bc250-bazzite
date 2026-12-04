@@ -1,16 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Reusable widgets: status pills, metric boxes, header pills, the logo, terminal, text dialogs and the rounded tooltip.
+"""Reusable widgets: status pills, metric boxes, header pills, terminal, text dialogs and the rounded tooltip.
 
 Merged from bc250-governor-manager and bc250-bazzite-helixsr-gui: the tooltip is helixsr's (Wayland-safe parent),
 set_button_active() is governor's, show_tooltip()/hide_tooltip() are board-test's."""
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from PyQt6 import sip
 from PyQt6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, pyqtSignal
-from PyQt6.QtGui import QFontDatabase, QMouseEvent, QPixmap
+from PyQt6.QtGui import QFontDatabase
 from PyQt6.QtWidgets import (
     QAbstractItemView, QAbstractSpinBox, QApplication, QComboBox, QDialog, QDialogButtonBox, QFrame, QHBoxLayout,
     QHeaderView, QLabel, QMenu, QPlainTextEdit, QPushButton, QScrollBar, QSizePolicy, QSlider, QTabBar, QToolButton,
@@ -218,24 +216,6 @@ def _even(boxes: list[MetricBox]) -> None:
         box.setMinimumWidth(width)
 
 
-class ClickableLogo(QLabel):
-    clicked = pyqtSignal()
-
-    def __init__(self, path: str | Path, size: int, parent: QWidget | None = None):
-        super().__init__(parent)
-        pix = QPixmap(str(path))
-        if not pix.isNull():
-            self.setPixmap(pix.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatio,
-                                      Qt.TransformationMode.SmoothTransformation))
-        self.setFixedSize(size, size)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-
-    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
-            self.clicked.emit()
-        super().mouseReleaseEvent(event)
-
-
 class Terminal(QPlainTextEdit):
     """Read-only monospace output (systemctl status, journal, raw config, script output)."""
 
@@ -272,18 +252,12 @@ class TextDialog(QDialog):
 
 
 class AppHeader(QHBoxLayout):
-    """The first line of every app window: the app's icon at 96 px on the left, spanning the title row (the name
-    with the version, then the app's states and, on the right, its actions) and a second row below it (status
-    boxes or the app's main controls). Board Test's and the Governor Manager's header, shared."""
+    """The first line of every app window, from the left edge: the title row (the name with the version, then the
+    app's states and, on the right, its actions) and a second row below it (status boxes or the app's main controls).
+    No icon (owner, 04-12-2026: the big icon on the left is gone from the portal and every app)."""
 
-    LOGO_PX = 96
-
-    def __init__(self, logo: str | Path, name: str, version: str = ""):
+    def __init__(self, name: str, version: str = ""):
         super().__init__()
-        self.setSpacing(14)
-        self.logo = ClickableLogo(logo, self.LOGO_PX)
-        self.logo.setCursor(Qt.CursorShape.ArrowCursor)
-        self.addWidget(self.logo)
         right = QVBoxLayout()
         right.setSpacing(6)
         version_text = f"  <span style='color:{muted(_theme)}; font-size:14px;'>v{version}</span>" if version else ""
@@ -318,12 +292,10 @@ class AppHeader(QHBoxLayout):
 
     def add_row(self) -> QHBoxLayout:
         """One more row under the second, for the boxes and pills that do not fit on it (owner, 21-11-2026: five on
-        a row at most, the rest on a row below, and no pill alone in the title row). The icon then stays at the
-        top."""
+        a row at most, the rest on a row below, and no pill alone in the title row)."""
         row = QHBoxLayout()
         row.setSpacing(self.second_row.spacing())
         self.right.addLayout(row)
-        self.setAlignment(self.logo, Qt.AlignmentFlag.AlignTop)
         return row
 
 

@@ -271,12 +271,13 @@ def test_the_free_space_beside_the_health(qapp):
 
 def test_refresh_and_the_i_at_the_right_of_the_top_row(qapp):
     """Owner, 28-11-2026: no Refresh pill; the refresh symbol and then the i at the right end of the title row, and
-    the window as wide as the four pills and the margin after them."""
+    the window as wide as its widest row and the margin after it: the four pills, or the boxes under them once they
+    have a drive's values (no icon, owner, 04-12-2026)."""
     w = window(FakeBus())
     title_row = next(layout for layout in w.findChildren(QHBoxLayout) if layout.indexOf(w.about) >= 0)
     assert title_row.indexOf(w.refresh_button) == title_row.indexOf(w.about) - 1
     assert title_row.indexOf(w.about) == title_row.count() - 1                    # the last, at the right
-    right = w.measure_pill.mapTo(w, w.measure_pill.rect().topRight()).x()         # the Test pill's right edge
+    right = max(box.mapTo(w, box.rect().topRight()).x() for box in (w.measure_pill, w.rated_box))  # the widest row
     assert w.width() == w.sizeHint().width() and 0 < w.width() - right <= 24      # the margin after it
     calls = []
     w.refresh = lambda: calls.append(1)

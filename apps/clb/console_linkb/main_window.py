@@ -20,7 +20,7 @@ from bc250_core.settings import SettingsStore
 from bc250_core.updates import UpdateChecker, failure_text
 from bc250_core.widgets import AppHeader, MetricBox, RefreshButton, StatusText, Terminal, hint_label
 
-from . import APP_NAME, INFO, LOGO_PATH, __version__, auth, privacy, style, xbox
+from . import APP_NAME, INFO, __version__, auth, privacy, style, xbox
 from .auth import Account, AuthError, DeviceCode, SignedOut
 from .net import HttpError
 from .stream import Stream
@@ -64,7 +64,7 @@ class MainWindow(QMainWindow):
         self.cloud_note = ""                            # why there are no cloud games, when there are none
         self.stream_view: QWidget | None = None
 
-        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+        header = AppHeader(APP_NAME, __version__)
         self.pill = StatusText()
         header.add_state(self.pill)
         self.refresh_button = RefreshButton("Ask XBOX Live again for the consoles and the cloud games")

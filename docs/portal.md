@@ -16,10 +16,7 @@ none.
 
 **The header** holds these parts:
 
-- The suite's icon, as high as the name and the line under it. Click it to watch the
-  [Portal Tour](portal-tour.md) over the whole screen. **A** or Space pauses the tour, and **B** or Esc closes it.
-  Without a connection, the tour opens in the browser.
-- The suite's name, with the **Beta** stage in orange.
+- The suite's name at the left edge, with the **Beta** stage in orange.
 - Two white boxes beside the name, the **i** and the number of installed apps. They are described below.
 - The red notice of updates, after the boxes. It shows only when an app has an update or needs a reinstall.
 - A line that says in a few words what the open category is for.
@@ -35,8 +32,8 @@ Under them is the status, one line:
 - The CPU's and the GPU's load and temperature, as in **CPU 12% 54°C | GPU 3% 61°C**
 - The date and the time, as in **Thursday 11/5/26 | 07:44 PM CEST**
 
-Under the status is a row of eighteen big symbols. It starts with **Wiki** and **Website** and ends with
-**Changelog**. These three are described below. Four act on the apps:
+Under the status is a row of nineteen big symbols. It starts with **Wiki**, **Portal Tour** and **Website** and ends
+with **Changelog**. These four are described below. Four act on the apps:
 
 - **Refresh**, two circling arrows, looks again at which apps are installed
 - **Sys info**, a chip
@@ -69,10 +66,13 @@ The line at the bottom says what the keys and the controller's buttons do.
   install from
 - The number of installed apps, for example **12/27 installed**
 
-**In the row of symbols**, three open something to read:
+**In the row of symbols**, four open something to read or watch:
 
 - **Wiki**, a book, is the first symbol. It opens this wiki in the browser.
-- **Website**, a globe, is the second symbol. It opens the suite's website in the browser.
+- **Portal Tour**, a play symbol in a circle, is the second symbol. It plays the [Portal Tour](portal-tour.md) over
+  the whole screen. **A** or Space pauses the tour, and **B** or Esc closes it. Without a connection, the tour opens
+  in the browser.
+- **Website**, a globe, is the third symbol. It opens the suite's website in the browser.
 - **Changelog**, an orange clock, is the last symbol. It opens the changelog window.
 
 The changelog window lists what changed in the portal and in each installed app. It shows the entries that start

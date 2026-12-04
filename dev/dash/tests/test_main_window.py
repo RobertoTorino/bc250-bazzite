@@ -7,7 +7,6 @@ from __future__ import annotations
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QImage
 
-from bc250_core import SUITE_MANUAL_URL
 from nexus_dashboard import APP_NAME, CHECKOUT, LOGO_PATH, checkout, main_window
 from nexus_dashboard.main_window import MainWindow
 
@@ -120,15 +119,3 @@ def test_a_second_launch_opens_no_window(qapp, monkeypatch):
     monkeypatch.setattr(entry.instance, "already_running", lambda app_id: asked.append(app_id) or True)
     monkeypatch.setattr("sys.argv", ["nexus_dashboard"])
     assert entry.main() == 0 and asked == [entry.APP_ID]
-
-
-def test_a_click_on_the_header_icon_opens_the_suites_wiki(qapp, monkeypatch):
-    opened = []
-    monkeypatch.setattr(main_window, "open_url", opened.append)
-    window = MainWindow()
-
-    assert window.header.logo.cursor().shape() == Qt.CursorShape.PointingHandCursor
-    window.header.logo.clicked.emit()
-
-    assert opened == [SUITE_MANUAL_URL] and window.header.logo.toolTip() == "Open the BC250 Bazzite Suite's wiki"
-    window.close()

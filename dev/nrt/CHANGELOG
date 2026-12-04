@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026).
+
 Changelog: 30-11-2026 22:11:59
 
 Fixed. An error in Commit no longer ends NRT on SIGABRT. It commits nothing and the Commands tab

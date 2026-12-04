@@ -17,7 +17,7 @@ from PyQt6.QtWidgets import (
 
 from bc250_core import steam
 
-from . import APP_ID, APP_NAME, DEPLOYMENTS_FILE, DISPLAY_NAME, LOGO_PATH, PAYLOAD_DIR, __version__, plain_tooltip
+from . import APP_ID, APP_NAME, DEPLOYMENTS_FILE, DISPLAY_NAME, PAYLOAD_DIR, __version__, plain_tooltip
 from . import backend, upstream
 from .acquire import (
     DLSS_DLL, FALLBACK_VERSION, HELIXSR_DATA_DIR, WORK_DIR, DlssFinder, SetupOutcome, SetupRequest, SetupWorker,
@@ -30,7 +30,7 @@ from .pages import POLL_MS, DeployPage, IniPage, OverviewPage
 from .setup_page import SetupPage
 from .style import COPPER, TEAL
 from .theme import OUTLINE
-from .widgets import ORANGE, RED, ClickableLogo, MetricBox, header_font
+from .widgets import ORANGE, RED, MetricBox, header_font
 
 
 class MainWindow(QMainWindow):
@@ -57,10 +57,6 @@ class MainWindow(QMainWindow):
         central = QWidget()
         root = QVBoxLayout(central)
         header = QHBoxLayout()
-        header.setSpacing(14)
-        logo = ClickableLogo(str(LOGO_PATH), 96)
-        logo.setCursor(Qt.CursorShape.ArrowCursor)
-        header.addWidget(logo)
         header_right = QVBoxLayout()
         header_right.setSpacing(6)
         title = QLabel(f"{APP_NAME}  <span style='color:#9aa0a6; font-size:14px;'>v{__version__}</span>")

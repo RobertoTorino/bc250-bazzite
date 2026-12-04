@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: MIT
 """Single window: shows whether the ACPI override is installed and in use, and installs/removes it. The header is
-the suite's (owner, 26-10-2026): the icon, the title with the version and the state beside it, About at the right
-end, and under it the status boxes (the override, the frequency steps, the idle states), read from the script's
-status lines."""
+the suite's (owner, 26-10-2026; no icon, owner, 04-12-2026): the title with the version and the state beside it,
+About at the right end, and under it the status boxes (the override, the frequency steps, the idle states), read from
+the script's status lines."""
 
 from __future__ import annotations
 
 from PyQt6.QtCore import QByteArray, QSettings, Qt
-from PyQt6.QtGui import QCursor, QPixmap
+from PyQt6.QtGui import QCursor
 from PyQt6.QtWidgets import (
     QApplication, QHBoxLayout, QLabel, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
 )
 
-from . import APP_NAME, LOGO_PATH, __version__
+from . import APP_NAME, __version__
 from .runner import ScriptRunner
 from .theme import BLUE, STATE_COLORS, header_font, muted
 from .widgets import AboutDialog, MetricBox, StatusText, SudoDialog
@@ -63,14 +63,9 @@ class MainWindow(QWidget):
 
         root = QVBoxLayout(self)
 
-        # The suite's header: the icon, the title with the version and the state, About; the status boxes below.
+        # The suite's header from the left edge: the title with the version and the state, About; the status
+        # boxes below.
         header = QHBoxLayout()
-        header.setSpacing(14)
-        if LOGO_PATH.is_file():
-            logo = QLabel()
-            logo.setPixmap(QPixmap(str(LOGO_PATH)).scaled(
-                96, 96, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
-            header.addWidget(logo, 0, Qt.AlignmentFlag.AlignTop)
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()

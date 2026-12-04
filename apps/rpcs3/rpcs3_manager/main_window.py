@@ -249,7 +249,7 @@ class MainWindow(QMainWindow):
         self.firmware = ""
         self.folders: list[Path] = []
 
-        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+        header = AppHeader(APP_NAME, __version__)
         # The states on the right of the title row, ending at the middle of the last pill below them (owner,
         # 24-10-2026): a spacer of half that pill's width after them, set whenever the window's size changes.
         self.pill = StatusText(name="Installed")

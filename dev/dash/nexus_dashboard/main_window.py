@@ -20,7 +20,6 @@ from PyQt6.QtNetwork import QLocalSocket
 from PyQt6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QListView, QListWidget,
                              QListWidgetItem, QMainWindow, QMessageBox, QVBoxLayout, QWidget)
 
-from bc250_core import SUITE_MANUAL_URL
 from bc250_core.instance import server_name
 from bc250_core.nexus import header as nexus_header
 from bc250_core.theme import ORANGE
@@ -28,7 +27,7 @@ from bc250_core.widgets import InfoButton, Terminal, hint_label
 
 from . import APP_ID, APP_NAME, CHECKOUT, LOGO_PATH
 from . import local
-from .checkout import DevApp, dev_apps, start, suite_name
+from .checkout import DevApp, dev_apps, start
 from .icons import IconsDialog, has_category_icons
 from .issues import IssuesDialog, close_commands, fetch_open_issues, gh_program
 from .tours import RECORD_APP_TOUR, RECORD_TOUR, AppsTourDialog, PortalTourDialog
@@ -158,10 +157,7 @@ class MainWindow(QMainWindow):
 
         central = QWidget()
         layout = QVBoxLayout(central)
-        header = nexus_header(LOGO_ICON, APP_NAME, CHECKOUT)  # the checkout's commit, never a version
-        header.logo.setCursor(Qt.CursorShape.PointingHandCursor)
-        header.logo.setToolTip(f"Open the {suite_name(root)}'s wiki")
-        header.logo.clicked.connect(lambda: open_url(SUITE_MANUAL_URL))
+        header = nexus_header(APP_NAME, CHECKOUT)  # the checkout's commit, never a version
         self.header = header
         header.add_action(InfoButton(ABOUT, "What this app does"))
         header.add_second(hint_label("Click a tile. An app opens in a window of its own, and a tool works on the "

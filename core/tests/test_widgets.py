@@ -317,9 +317,10 @@ def test_manual_tooltip_uses_installed_instance(qapp, monkeypatch):
     assert not tip.popup.isVisible()
 
 
-def test_app_header_layout(qapp, tmp_path):
-    """Icon at 96 px spanning the title row (name, version, states, actions) and the second row."""
-    header = AppHeader(tmp_path / "missing.png", "BC-250 Test", "1.2.3")
+def test_app_header_layout(qapp):
+    """From the left edge, no icon (owner, 04-12-2026): the title row (name, version, states, actions) and the second
+    row under it."""
+    header = AppHeader("BC-250 Test", "1.2.3")
     state, action, box = StatusText("Ready"), QPushButton("Refresh"), MetricBox("Load", theme.BLUE)
     header.add_state(state)
     header.add_action(action)
@@ -328,8 +329,7 @@ def test_app_header_layout(qapp, tmp_path):
     header.add_second(second)
     window = QWidget()
     window.setLayout(header)
-    assert header.logo.width() == header.logo.height() == AppHeader.LOGO_PX == 96
-    assert header.logo.cursor().shape() == Qt.CursorShape.ArrowCursor
+    assert header.count() == 1 and header.itemAt(0).layout() is header.right and not hasattr(header, "logo")
     assert "BC-250 Test" in header.title.text() and "v1.2.3" in header.title.text()
     row = [header.title_row.itemAt(i).widget() for i in range(header.title_row.count())]
     assert row[0] is header.title and row[1] is state and row[2] is None and row[3] is action   # None: stretch
@@ -337,18 +337,17 @@ def test_app_header_layout(qapp, tmp_path):
     header.add_state(second_state)
     assert header.title_row.itemAt(2).widget() is second_state
     assert header.second_row.itemAt(0).widget() is box and header.second_row.itemAt(1).layout() is second
-    assert "v" not in AppHeader(tmp_path / "x.png", "Name").title.text().replace("Name", "")
+    assert "v" not in AppHeader("Name").title.text().replace("Name", "")
     assert isinstance(header.title, QLabel)
-    third, pill = header.add_row(), MetricBox("More")                    # under the second row, the icon at the top
+    third, pill = header.add_row(), MetricBox("More")                    # under the second row
     third.addWidget(pill)
     assert header.right.itemAt(2).layout() is third and third.spacing() == header.second_row.spacing()
-    assert header.itemAt(0).alignment() == Qt.AlignmentFlag.AlignTop
 
 
-def test_app_header_title_lines_up_with_the_second_row(qapp, tmp_path):
+def test_app_header_title_lines_up_with_the_second_row(qapp):
     """The title's text starts where the second row's does: no padding pushes it to the right."""
     from PyQt6.QtGui import QColor
-    header = AppHeader(tmp_path / "missing.png", "BC250 Suite Releases", "0.1.0")
+    header = AppHeader("BC250 Suite Releases", "0.1.0")
     second = QLabel("working tree clean")
     header.add_second(second)
     window = QWidget()

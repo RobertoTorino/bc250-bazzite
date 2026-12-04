@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026).
+
 Changelog: 27-11-2026 05:21:38
 
 Fixed. Emptying the Trash left one small file, so the Trash kept showing with a few hundred bytes. The desktop keeps directorysizes beside the Trash's two folders, its list of the trashed folders' sizes.

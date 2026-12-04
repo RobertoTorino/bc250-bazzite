@@ -41,7 +41,7 @@ from bc250_core.theme import GREEN, GREY, ORANGE, RED
 from bc250_core.widgets import ActionPill, InfoButton, MetricBox, RefreshButton, StatusText, Terminal, accent, hint_label
 from bc250_core.widgets import same_width
 
-from . import APP_ID, APP_NAME, CHECKOUT, INFO, LOGO_PATH
+from . import APP_ID, APP_NAME, CHECKOUT, INFO
 from . import article
 
 # The repository of this suite's website: Publish takes no other (owner, 26-11-2026: the PS5 article went to the
@@ -169,7 +169,7 @@ class MainWindow(QMainWindow):
 
         central = QWidget()
         layout = QVBoxLayout(central)
-        header = nexus_header(LOGO_PATH, APP_NAME, CHECKOUT)  # the checkout's commit, never a version
+        header = nexus_header(APP_NAME, CHECKOUT)  # the checkout's commit, never a version
         self.state = StatusText()
         header.add_state(self.state)
         header.add_action(InfoButton(ABOUT, "What Nexus Marketing does"))

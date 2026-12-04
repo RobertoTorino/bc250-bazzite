@@ -172,7 +172,7 @@ class MainWindow(QMainWindow):
         self.folders: list[Path] = []
         self.board = board.read(self.sys_root)
 
-        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+        header = AppHeader(APP_NAME, __version__)
         self.pill = StatusText(name="Installed")
         header.add_action(self.pill)
         self.controller = StatusText(name="Controller")   # beside it: whether a controller is connected

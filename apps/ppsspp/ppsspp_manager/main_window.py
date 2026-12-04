@@ -162,7 +162,7 @@ class MainWindow(QMainWindow):
         self.version = ""
         self.folders: list[Path] = []
 
-        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+        header = AppHeader(APP_NAME, __version__)
         # The state on the right of the title row, ending at the middle of the last pill below it, as in RPCS3
         # Manager: a spacer of half that pill's width after it, set whenever the window's size changes.
         self.pill = StatusText(name="Installed")

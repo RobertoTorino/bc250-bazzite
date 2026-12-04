@@ -142,18 +142,18 @@ port. Such an app hands those arguments to the open window instead of losing the
 
 ## The window
 
-Every window starts with the same header. The app's icon sits on the left at 96 px and spans two rows. The first row
-has the name with the version, then the app's states. The second row has the status boxes and the action pills.
+Every window starts with the same header. It starts at the left edge and has no icon. The first row has the name
+with the version, then the app's states. The second row has the status boxes and the action pills.
 
 A row holds five boxes and pills at most.
 The rest goes on a row under it, which `header.add_row()` gives.
 No action pill stands alone in the first row.
 
 ```
-┌────────┐  BC-250 Example  v0.1.0   ● Ready
-│  icon  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
-│ 96 px  │  │  6.0 GiB │ │   on     │ │  1.0.0.0 │ │    —     │
-└────────┘  └──────────┘ └──────────┘ └──────────┘ └──────────┘
+BC-250 Example  v0.1.0   ● Ready
+┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+│  6.0 GiB │ │   on     │ │  1.0.0.0 │ │    —     │
+└──────────┘ └──────────┘ └──────────┘ └──────────┘
 ```
 
 Apps on core build it with `AppHeader`:
@@ -161,7 +161,7 @@ Apps on core build it with `AppHeader`:
 ```python
 from bc250_core.widgets import AppHeader, MetricBox, StatusText
 
-header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+header = AppHeader(APP_NAME, __version__)
 self.badge = StatusText()
 header.add_state(self.badge)               # beside the title
 for box in (self.vram_box, self.gtt_box):
@@ -176,11 +176,11 @@ layout.addLayout(header)
 A card is a small window with a few boxes and pills. `CardWindow` in core's `card.py` is its template:
 
 ```
-┌────────┐  BC-250 Example  v0.1.0   ● Ready  (i)                          (↻)
-│  icon  │  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
-│ 96 px  │  │  box   │ │  box   │ │  pill  │ │  pill  │ │  pill  │
-└────────┘  └────────┘ └────────┘ └────────┘ └────────┘ └────────┘
-   the page: what the card holds
+BC-250 Example  v0.1.0   ● Ready  (i)                          (↻)
+┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
+│  box   │ │  box   │ │  pill  │ │  pill  │ │  pill  │
+└────────┘ └────────┘ └────────┘ └────────┘ └────────┘
+the page: what the card holds
 ```
 
 - **The title row** holds the name with the version, the state and the info symbol. The refresh symbol sits at its
@@ -196,7 +196,7 @@ from bc250_core.card import CardWindow
 
 class Window(CardWindow):
     def __init__(self):
-        super().__init__(LOGO_PATH, APP_NAME, __version__, "What the app does.")
+        super().__init__(APP_NAME, __version__, "What the app does.")
         self.set_rows([self.one_box, self.two_box, self.on_pill, self.off_pill])   # a second list is a second row
         self.page.addWidget(self.note)
 
@@ -209,7 +209,7 @@ Quickfix's Tools window is one. Its pills stand on the left with the text beside
 
 Apps that are not on core yet build the same layout in their own code, with the same sizes:
 
-- a 96 px icon
+- no icon, the title at the left edge
 - a 24 px bold title, with the version in gray at 14 px
 - 6 px between the rows
 

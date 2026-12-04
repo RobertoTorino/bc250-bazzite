@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026).
+
 Changelog: 28-11-2026 18:12:28
 
 Fixed. The launcher says "No checkout in ... anymore" instead of "any more". No wrong fact

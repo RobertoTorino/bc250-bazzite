@@ -229,9 +229,9 @@ other.
 
   A header box or pill in the neutral state shows the blue as its edge (owner, 26-10-2026). It never shows the
   theme's dark edge color. The portal's pills are the exception (owner, 01-11-2026). They are rounded rectangles in a
-  row that ends level with the suite's icon. They take the theme's window color at 59 %, so the wallpaper shows
-  through. An active pill is solid and framed in the silver outline. A red button is the red, and `#b71c1c` when
-  pressed. Active red `#8b0000` is a toggled-on state, never an error. Under the pointer it is `#a00000`.
+  row. They take the theme's window color at 59 %, so the wallpaper shows through. An active pill is solid and framed
+  in the silver outline. A red button is the red, and `#b71c1c` when pressed. Active red `#8b0000` is a toggled-on
+  state, never an error. Under the pointer it is `#a00000`.
 - **Text in a state color sits on a dark surface** in the next lighter tint of the same hue. These are Material's 300
   tints:
   - red `#e57373`

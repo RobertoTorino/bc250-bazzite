@@ -1,3 +1,8 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026).
+
 Changelog: 03-12-2026 18:18:04
 
 Added. An emulator's card always shows both kinds of release where the emulator publishes both. KytyPS5 shows its

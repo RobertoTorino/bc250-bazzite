@@ -19,7 +19,7 @@ from bc250_core.settings import SettingsStore
 from bc250_core.widgets import (AppHeader, RefreshButton, StatusText,
                                 Terminal, accent_button, hint_label, set_button_active)
 
-from . import APP_NAME, INFO, LOGO_PATH, SCRIPT, __version__
+from . import APP_NAME, INFO, SCRIPT, __version__
 from .status import Status, parse, verdict
 
 MANUAL_URL = f"{SUITE_MANUAL_URL}apps/ace/"
@@ -51,7 +51,7 @@ class MainWindow(QMainWindow):
         self._output = ""
         self.process: QProcess | None = None
 
-        header = AppHeader(LOGO_PATH, APP_NAME, __version__)
+        header = AppHeader(APP_NAME, __version__)
         self.pill = StatusText()
         header.add_state(self.pill)
         self.refresh_button = RefreshButton("Read the state again")

@@ -710,7 +710,7 @@ class ReleaseWindow(QMainWindow):
         self.setStyleSheet(SELECTION_STYLESHEET + CHECK_STYLESHEET)
         # Never released: the commit says which code runs. The name says which suite (owner, 17-11-2026: the two
         # suites' windows looked the same).
-        header = nexus_header(LOGO_PATH, HEADER_NAME, root)
+        header = nexus_header(HEADER_NAME, root)
         # The header's pills, all as wide as the widest (owner, 20-10-2026).
         self.refresh_pill = Pill("Refresh", "Click to refresh", "Read the checkout and its tags again, for changes "
                                  "made in a terminal. What you entered stays")

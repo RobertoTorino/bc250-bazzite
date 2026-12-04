@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The quickfixes' windows. Each is the suite's window: the icon at 96 px, the quickfix's name with the version, its
+"""The quickfixes' windows. Each is the suite's window without an icon: the quickfix's name with the version, its
 state, the info symbol with what it contains and does, and the refresh symbol at the right end; its status boxes
 and pills on the rows under the title, five on a row at most (core's card.py: the card).
 The ones that change the board are switches (SwitchWindow): Turn on when it is off, Turn off when the quickfix turned
@@ -23,7 +23,7 @@ from bc250_core.theme import GREEN, GREY, ORANGE
 from bc250_core.card import CardWindow
 from bc250_core.widgets import ActionPill, MetricBox, hint_label, same_width
 
-from . import LOGO_PATH, __version__, runner, state, system
+from . import __version__, runner, state, system
 from .catalog import BY_KEY, Quickfix
 
 RootRunner = Callable[[list[str]], runner.Result]
@@ -36,7 +36,7 @@ class QuickfixWindow(CardWindow):
 
     def __init__(self, quickfix: Quickfix, info: str, run_root: RootRunner = runner.run_root,
                  root: Path = state.ROOT, home: Path | None = None) -> None:
-        super().__init__(LOGO_PATH, quickfix.name, __version__, info + (BOARD if quickfix.changes_board else ""))
+        super().__init__(quickfix.name, __version__, info + (BOARD if quickfix.changes_board else ""))
         self.quickfix, self.run_root, self.root, self.home = quickfix, run_root, root, home or Path.home()
 
     def as_root(self, args: list[str], title: str) -> bool:

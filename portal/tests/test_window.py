@@ -1169,13 +1169,12 @@ def test_one_theme_for_every_app(window, home):
 
 
 def test_the_header_is_an_apps_header_with_symbols(window):
-    """The suite's icon, spanning the name, ☰ and the close symbol at the top right and the row of big symbols
-    (owner, 05-11-2026, in place of the pills): Refresh, Sys info, Install all apps and Install all updates, then the
-    shortcuts (owner, 12-11-2026): Files, Steam, Discord, YouTube, Twitch, GitHub, Bluetooth, Network, Volume, Screen and
-    Screenshot (owner, 02-12-2026), what
-    each does in its tooltip, between the wiki and the website and the changelog (owner, 02-12-2026). The Desktop
-    icons, Sound, the theme, the wallpaper, the clock and the weather on the Settings page behind ☰ (owner,
-    04-11-2026 and 05-11-2026)."""
+    """The name from the left edge (owner, 04-12-2026: no icon), ☰ and the close symbol at the top right and the
+    row of big symbols (owner, 05-11-2026, in place of the pills): Refresh, Sys info, Install all apps and Install all
+    updates, then the shortcuts (owner, 12-11-2026): Files, Steam, Discord, YouTube, Twitch, GitHub, Bluetooth,
+    Network, Volume, Screen and Screenshot (owner, 02-12-2026), what each does in its tooltip, between the wiki, the
+    Portal Tour and the website and the changelog (owner, 02-12-2026). The Desktop icons, Sound, the theme, the
+    wallpaper, the clock and the weather on the Settings page behind ☰ (owner, 04-11-2026 and 05-11-2026)."""
     symbols = window.header_buttons
     listed = len(window.entries)
     sound = "Yes" if window.sounds.available() else "No"             # No on a machine without an audio output
@@ -1190,8 +1189,8 @@ def test_the_header_is_an_apps_header_with_symbols(window):
         "Refresh", "Sys info", "Install all apps", "Install all updates", "Files", "Steam", "Discord", "YouTube",
         "Twitch", "GitHub", "Bluetooth", "Network", "Volume", "Screen", "Screenshot", "Settings", "Minimize",
         "Exit"]
-    assert [window.big.symbol_row.indexOf(s) for s in symbols] == list(range(2, 17))
-    assert [window.big.symbol_row.indexOf(s) for s in window.big.links] == [0, 1, 17]
+    assert [window.big.symbol_row.indexOf(s) for s in symbols] == list(range(3, 18))
+    assert [window.big.symbol_row.indexOf(s) for s in window.big.links] == [0, 1, 2, 18]
     upper = window.big.upper                                            # the top right: ☰, minimize, close
     assert [upper.indexOf(s) for s in corner] == [upper.count() - 3, upper.count() - 2, upper.count() - 1]
     assert window.big.installed.text() == f"0/{listed} installed"

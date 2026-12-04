@@ -16,7 +16,7 @@ steps:
 Where the sweep stands is read from the script's own files every time (progress.py), so the window picks up where it
 was after a freeze and a restart. With one boot per attempt, the window opens again after each login (resume.py).
 
-The layout is Core Unlock's: the icon spanning the title with the version and a row of status boxes, the filled info
+The layout is Core Unlock's: the title with the version and under it a row of status boxes, the filled info
 symbol and the round refresh symbol at the right end of the title row. Then the five steps as rows, with the button of
 the current step on its row, a green bar over them when everything is done. Then a few short lines, the ladder as a
 table, one row with the other actions as pills, the hint and what comes next, and the Details and Advanced pills at
@@ -27,14 +27,13 @@ from __future__ import annotations
 import time
 
 from PyQt6.QtCore import QByteArray, QSettings, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QAbstractItemView, QApplication, QFrame, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPlainTextEdit,
     QScrollArea, QSpinBox, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
 from ..theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
-from . import APP_NAME, LOGO_PATH, WIKI_URL, __version__, notify, progress, resume
+from . import APP_NAME, WIKI_URL, __version__, notify, progress, resume
 from .options import (
     DEFAULT_FREQ_STEP, DEFAULT_MAX_FREQ, DEFAULT_MIN_VOLT, DEFAULT_ROUNDS, DEFAULT_TIME_SECS, DEFAULT_VOLT_STEP,
     HARD_MAX_FREQ, HARD_MAX_VOLT, HARD_MIN_VOLT, MAX_ROUNDS, MIN_FREQ_STEP, MIN_ROUNDS, MIN_TIME_SECS, MIN_VOLT_STEP,
@@ -293,13 +292,6 @@ class MainWindow(QWidget):
     # ------------------------------------------------------------------ UI
     def _build_header(self) -> QHBoxLayout:
         header = QHBoxLayout()
-        header.setSpacing(14)
-        if LOGO_PATH.is_file():
-            logo = QLabel()
-            logo.setPixmap(QPixmap(str(LOGO_PATH)).scaled(
-                96, 96, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
-            logo.setAlignment(Qt.AlignmentFlag.AlignTop)
-            header.addWidget(logo)
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()

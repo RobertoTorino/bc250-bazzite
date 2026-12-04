@@ -28,7 +28,7 @@ from bc250_core.widgets import (
     InfoButton, MetricBox, StatusPill, Terminal, accent, current_theme, hint_label, outline,
 )
 
-from . import APP_NAME, CHECKOUT, INFO, LOGO_PATH, SUITE_NAME
+from . import APP_NAME, CHECKOUT, INFO, SUITE_NAME
 from .bazzite import BazziteState, describe, read_state
 from .dependencies import (
     App, CheckResult, Dependency, DependencyStatus, ExternalTool, ToolSource, ToolStatus, check_all, refused_fix,
@@ -763,7 +763,7 @@ class DependencyWindow(QMainWindow):
         central = QWidget()
         root = QVBoxLayout(central)
 
-        header = nexus_header(LOGO_PATH, APP_NAME, CHECKOUT)  # the checkout's commit, never a version
+        header = nexus_header(APP_NAME, CHECKOUT)  # the checkout's commit, never a version
         self.box_packages = MetricBox("Python packages", accent())
         self.box_tools = MetricBox("Tools available", BLUE)
         self.box_missing = MetricBox("Missing", GREY)

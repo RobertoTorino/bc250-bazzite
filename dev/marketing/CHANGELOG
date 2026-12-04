@@ -1,3 +1,9 @@
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026). The article's line about the Portal Tour says a click on the play symbol
+starts it, in place of the suite's icon.
+
 Changelog: 02-12-2026 19:13:00
 
 Added. The article has a line for BC-250 PlayStation Quiz. DatStation's line no longer names the quiz, and the

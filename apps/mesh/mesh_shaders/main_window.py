@@ -20,7 +20,7 @@ from bc250_core.card import CardWindow
 from bc250_core.theme import GREEN, GREY, ORANGE, RED
 from bc250_core.widgets import ActionPill, MetricBox, Terminal, hint_label, same_width
 
-from . import APP_NAME, INFO, LOGO_PATH, SCRIPT, __version__
+from . import APP_NAME, INFO, SCRIPT, __version__
 from .status import Status, parse, verdict
 from .switches import SWITCHES, Switch, SwitchesDialog, launch_options
 from .updates import Release, is_newer, latest_release
@@ -55,7 +55,7 @@ class MainWindow(CardWindow):
     def __init__(self, script: Path = SCRIPT, check_updates: bool | None = None, fetch: Fetch | None = None):
         """*check_updates*: look for a newer DirectMesh release now (None: as the setting says); *fetch*: the
         GitHub request, for tests."""
-        super().__init__(LOGO_PATH, APP_NAME, __version__, ABOUT)
+        super().__init__(APP_NAME, __version__, ABOUT)
         self.resize(self.width(), 640)
         self.script = script
         self.fetch = fetch

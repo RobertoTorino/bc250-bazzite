@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The card: the template of a small window (owner, 21-11-2026), first used by the quickfixes.
 
-    ┌────────┐  Name  v1.2.3   ● State  (i)                               (↻)
-    │  icon  │  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
-    │ 96 px  │  │  box   │ │  box   │ │  pill  │ │  pill  │ │  pill  │
-    └────────┘  └────────┘ └────────┘ └────────┘ └────────┘ └────────┘
+    Name  v1.2.3   ● State  (i)                               (↻)
+    ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
+    │  box   │ │  box   │ │  pill  │ │  pill  │ │  pill  │
+    └────────┘ └────────┘ └────────┘ └────────┘ └────────┘
     the page: whatever the card holds, which gives it its height
 
 The title row has the name with the version, the state, the info symbol with what the app does, and the refresh
@@ -14,8 +14,6 @@ A place takes its hover text when it is filled (MetricBox.set_value(), Pill's to
 width sets it after set_rows(): an exception, which is the owner's decision."""
 
 from __future__ import annotations
-
-from pathlib import Path
 
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
 
@@ -29,11 +27,10 @@ class CardWindow(QMainWindow):
     ROW_MAX = 5                         # boxes and pills on one row under the title
     HEIGHT = 420                        # to start with; a card resizes to what it holds
 
-    def __init__(self, logo: str | Path, name: str, version: str = "", info: str = "",
-                 parent: QWidget | None = None) -> None:
+    def __init__(self, name: str, version: str = "", info: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle(name)
-        self.header = AppHeader(logo, name, version)
+        self.header = AppHeader(name, version)
         self.state = StatusText()
         self.header.add_state(self.state)
         self.info = InfoButton(info)
@@ -49,8 +46,8 @@ class CardWindow(QMainWindow):
         self.resize(self.card_width(MetricBox.MIN_WIDTH), self.HEIGHT)
 
     def set_rows(self, *rows: list[QWidget]) -> None:
-        """The boxes and pills under the title, left to right: the first row beside the icon, each further one under
-        it."""
+        """The boxes and pills under the title, left to right: the first row under the title, each further one
+        under it."""
         for number, widgets in enumerate(rows):
             assert len(widgets) <= self.ROW_MAX, f"{len(widgets)} on one row"
             row = self.header.second_row if number == 0 else self.header.add_row()
@@ -70,8 +67,7 @@ class CardWindow(QMainWindow):
     def card_width(self, place: int) -> int:
         """The card's width with places of *place* pixels."""
         margins, gap = self.page.contentsMargins(), self.header.second_row.spacing()
-        return (margins.left() + margins.right() + AppHeader.LOGO_PX + self.header.spacing()
-                + self.ROW_MAX * place + (self.ROW_MAX - 1) * gap)
+        return (margins.left() + margins.right() + self.ROW_MAX * place + (self.ROW_MAX - 1) * gap)
 
     def refresh(self) -> None:
         raise NotImplementedError

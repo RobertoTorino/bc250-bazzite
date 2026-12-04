@@ -40,9 +40,9 @@ other.
 
   A header box or pill in the neutral state shows the blue as its edge (owner, 26-10-2026). It never shows the
   theme's dark edge color. The portal's pills are the exception (owner, 01-11-2026). They are rounded rectangles in a
-  row that ends level with the suite's icon. They take the theme's window color at 59 %, so the wallpaper shows
-  through. An active pill is solid and framed in the silver outline. A red button is the red, and `#b71c1c` when
-  pressed. Active red `#8b0000` is a toggled-on state, never an error. Under the pointer it is `#a00000`.
+  row. They take the theme's window color at 59 %, so the wallpaper shows through. An active pill is solid and framed
+  in the silver outline. A red button is the red, and `#b71c1c` when pressed. Active red `#8b0000` is a toggled-on
+  state, never an error. Under the pointer it is `#a00000`.
 - **Text in a state color sits on a dark surface** in the next lighter tint of the same hue. These are Material's 300
   tints:
   - red `#e57373`
@@ -739,7 +739,7 @@ Every icon of the suite and where it is used. `tools/design_icons.py` reads most
 
 | Icon | File | Used for |
 | --- | --- | --- |
-| <img src="portal/images/bc250-bazzite-suite.webp" width="48" alt=""> | `portal/images/bc250-bazzite-suite.webp` | The portal's header (a click opens the wiki), its window icon and its tray icon. |
+| <img src="portal/images/bc250-bazzite-suite.webp" width="48" alt=""> | `portal/images/bc250-bazzite-suite.webp` | The portal's window icon and its tray icon. |
 | <img src="portal/images/bc250-bazzite-suite-1024.webp" width="48" alt=""> | `portal/images/bc250-bazzite-suite-1024.webp` | The portal's intro. |
 | <img src="portal/images/bc250-bazzite-suite-128.png" width="48" alt=""> | `portal/images/bc250-bazzite-suite-128.png` | The portal's menu entry and Desktop icon. |
 | <img src="portal/images/apps/portal.webp" width="48" alt=""> | `portal/images/apps/portal.webp` | The portal's own tile. |
@@ -775,6 +775,7 @@ Drawn with QPainter in the portal's `glyphs.py`, in the theme's text color. Each
 | `minimize` | A bar: the portal hides in the system tray. As bold as the close symbol beside it. |
 | `close` | A cross: the portal's exit. |
 | `book` | An open book: the wiki. |
+| `play` | A play triangle in a circle: the Portal Tour. |
 | `globe` | A globe: the website. |
 | `changelog` | A clock: the changelog. |
 | `steam` | Steam: a disc with a piston's rod cut out of it, a large ring at its head and a small one at its foot. |

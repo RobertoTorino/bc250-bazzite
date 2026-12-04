@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3931 test functions (4486 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3930 test functions (4485 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
 
 ## Summary
 
@@ -43,7 +43,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 35 | 284 | 4.6 s |
-| [dev/dash](#devdash) | 6 | 50 | 3.3 s |
+| [dev/dash](#devdash) | 6 | 49 | 3.3 s |
 | [dev/deps](#devdeps) | 6 | 112 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
@@ -56,7 +56,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
 | [tools](#tools) | 44 | 272 | 11.1 s |
-| **All** | | **3931** | **182 s** |
+| **All** | | **3930** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -2272,7 +2272,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_a_screenshot_that_cannot_be_written_says_so` |  |  | A screenshot that cannot be written says so. |
 | `test_main_window.py` | `test_screenshot_names_never_overwrite` |  |  | Screenshot names never overwrite. |
 | `test_main_window.py` | `test_the_free_space_beside_the_health` |  |  | Owner, 28-11-2026: the drive's free space in the top row. |
-| `test_main_window.py` | `test_refresh_and_the_i_at_the_right_of_the_top_row` |  |  | Owner, 28-11-2026: no Refresh pill; the refresh symbol and then the i at the right end of the title row, and the window as wide as the four pills and the margin after them. |
+| `test_main_window.py` | `test_refresh_and_the_i_at_the_right_of_the_top_row` |  |  | Owner, 28-11-2026: no Refresh pill; the refresh symbol and then the i at the right end of the title row, and the window as wide as its widest row and the margin after it: the four pills, or the boxes under them once they have a drive's values (no icon, owner, 04-12-2026). |
 | `test_rated.py` | `test_rated_speeds` | 33 |  | Rated speeds. |
 | `test_rated.py` | `test_every_entry_is_a_pattern_with_sane_speeds` |  |  | Every entry is a pattern with sane speeds. |
 | `test_smart.py` | `test_the_boards_nvme_drive_gives_all_three_values` |  |  | The boards nvme drive gives all three values. |
@@ -3216,7 +3216,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_widgets.py` | `test_tooltip_filter_is_removed_when_the_app_quits` |  |  | Tooltip filter is removed when the app quits. |
 | `test_widgets.py` | `test_tooltip_filter_is_removed_by_uninstall` |  |  | The test sessions' teardown (conftest.py): the app's filter off, so it sees no more events. |
 | `test_widgets.py` | `test_manual_tooltip_uses_installed_instance` |  |  | Manual tooltip uses installed instance. |
-| `test_widgets.py` | `test_app_header_layout` |  |  | Icon at 96 px spanning the title row (name, version, states, actions) and the second row. |
+| `test_widgets.py` | `test_app_header_layout` |  |  | From the left edge, no icon (owner, 04-12-2026): the title row (name, version, states, actions) and the second row under it. |
 | `test_widgets.py` | `test_app_header_title_lines_up_with_the_second_row` |  |  | The title's text starts where the second row's does: no padding pushes it to the right. |
 | `test_widgets.py` | `test_a_wrapped_labels_minimum_height_follows_its_width` |  |  | A plain wrapped QLabel reports one line as its minimum, whatever it wraps to; a WrappedLabel reports the lines it needs at its width (owner, 24-10-2026: the Settings tab squeezed under a three-line introduction). |
 | `test_widgets.py` | `test_an_apps_own_theme` |  | 0.1 s | An app that is not a suite's (Nexus Releases) draws the widgets with its own theme: the surfaces, the muted text and the accent follow set_theme(), and create_app(theme=) sets it (owner, 26-10-2026: a Nexus app takes Nexus's design). |
@@ -3239,7 +3239,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/dash
 
-50 tests in 6 files, 3.3 s in a local run.
+49 tests in 6 files, 3.3 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3280,7 +3280,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_a_checkout_without_tools_or_apps` |  |  | A checkout without tools or apps. |
 | `test_main_window.py` | `test_start_runs_the_apps_script_in_its_folder_with_a_log` |  |  | Start runs the apps script in its folder with a log. |
 | `test_main_window.py` | `test_a_second_launch_opens_no_window` |  |  | A double-click on the Desktop icon starts the app twice: the second launch hands over to the first. |
-| `test_main_window.py` | `test_a_click_on_the_header_icon_opens_the_suites_wiki` |  | 0.2 s | A click on the header icon opens the suites wiki. |
 | `test_replace.py` | `test_nobody_open` |  |  | Nobody open. |
 | `test_replace.py` | `test_the_open_window_closes_when_asked_and_only_then` |  |  | The open window closes when asked and only then. |
 | `test_replace.py` | `test_a_dashboard_that_does_not_answer_is_ended` |  | 0.9 s | A dashboard that does not answer is ended. |
@@ -3861,8 +3860,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_bigpicture.py` | `test_no_pygame_means_no_controller_and_no_error` |  |  | No pygame means no controller and no error. |
 | `test_bigpicture.py` | `test_nearest_tile_in_a_direction` |  |  | Nearest tile in a direction. |
 | `test_bigpicture.py` | `test_view_has_a_tile_per_app_and_shows_each_state` |  | 0.3 s | View has a tile per app and shows each state. |
-| `test_bigpicture.py` | `test_the_view_is_the_window_with_the_suites_name_and_its_icon` |  |  | One view (owner, 01-11-2026): the window's central widget, the header with the suite's icon as high as the title and the line under it (owner, 02-12-2026), the suite's name as the title with the stage. |
-| `test_bigpicture.py` | `test_the_logo_plays_the_portal_tour_and_the_book_opens_the_wiki` |  |  | Owner, 14-11-2026: the icon plays the Portal Tour in the portal (the wiki's video), the book beside the name opens the wiki (owner, 29-11-2026: the name itself no longer does); a tour that cannot be played opens the wiki's Portal Tour page in the browser. |
+| `test_bigpicture.py` | `test_the_view_is_the_window_with_the_suites_name` |  |  | One view (owner, 01-11-2026): the window's central widget, the header without an icon (owner, 04-12-2026), the suite's name as the title with the stage. |
+| `test_bigpicture.py` | `test_the_play_symbol_plays_the_portal_tour_and_the_book_opens_the_wiki` |  |  | Owner, 14-11-2026: the play symbol beside the book (owner, 04-12-2026: in place of the icon) plays the Portal Tour in the portal (the wiki's video), the book opens the wiki (owner, 29-11-2026: the name itself no longer does); a tour that cannot be played opens the wiki's Portal Tour page in the browser. |
 | `test_bigpicture.py` | `test_the_portal_opens_with_the_intro_and_its_sound` |  | 0.3 s | The intro plays before the portal shows itself (owner, 01-11-2026): dark from its first frame, the suite's name in capitals; its sound plays; when it ends the focus is on the first tile and the controller listens. |
 | `test_bigpicture.py` | `test_a_skipped_intro_gets_no_welcome_and_sound_off_none_either` |  |  | The welcome follows only an intro that played to its end (owner, 20-11-2026): a skip stops the intro's sound and goes straight to the portal. |
 | `test_bigpicture.py` | `test_the_intro_draws_the_suites_name_in_capitals_and_the_1024_px_icon` |  | 0.2 s | The intro draws the suites name in capitals and the 1024 px icon. |
@@ -3873,7 +3872,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_bigpicture.py` | `test_escape_and_b_close_the_portal_but_skip_the_intro_first` |  | 0.4 s | Escape closes the portal (owner, 01-11-2026: "ESC does not close the board"), B too with nothing open, without a question (owner, 12-11-2026); while the intro plays, either skips it instead. |
 | `test_bigpicture.py` | `test_sound_off_is_kept_and_silences_the_intro` |  | 0.4 s | Sound off is kept and silences the intro. |
 | `test_bigpicture.py` | `test_without_an_audio_output_the_pill_is_disabled_with_a_reason` |  | 0.2 s | Without an audio output the pill is disabled with a reason. |
-| `test_bigpicture.py` | `test_the_header_has_big_symbols_under_the_icon_and_the_status` |  |  | Big symbols in place of the pills (owner, 05-11-2026): all the same square size, their row under the suite's icon from the left edge (owner, 02-12-2026), the wiki and the website first and the changelog last, the status' line between the icon and the row; ☰ at the top right, level with the title, then minimize (owner, 25-11-2026) and the close symbol in the corner (owner, 12-11-2026). |
+| `test_bigpicture.py` | `test_the_header_has_big_symbols_under_the_title_and_the_status` |  |  | Big symbols in place of the pills (owner, 05-11-2026): all the same square size, their row under the title from the left edge (owner, 02-12-2026; no icon, owner, 04-12-2026), the wiki, the Portal Tour and the website first and the changelog last, the status' line between the title and the row; ☰ at the top right, level with the title, then minimize (owner, 25-11-2026) and the close symbol in the corner (owner, 12-11-2026). |
 | `test_bigpicture.py` | `test_a_symbols_badge_and_its_disabled_look` |  | 0.2 s | The badge holds a short figure; a disabled symbol draws its glyph muted, an enabled one in the theme's text. |
 | `test_bigpicture.py` | `test_the_symbols_and_the_pills_work_as_before` |  | 0.2 s | The symbols and the pills work as before. |
 | `test_bigpicture.py` | `test_the_focus_reaches_the_symbols_and_back_with_the_controller` |  | 0.3 s | The focus reaches the symbols and back with the controller. |
@@ -4067,7 +4066,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_restart_that_cannot_start` |  | 0.2 s | Restart that cannot start. |
 | `test_window.py` | `test_no_restart_from_a_checkout` |  | 0.2 s | No restart from a checkout. |
 | `test_window.py` | `test_one_theme_for_every_app` |  | 0.6 s | The theme pill shows the chosen theme; a click takes the next one, for every app; its tooltip says when it shows. |
-| `test_window.py` | `test_the_header_is_an_apps_header_with_symbols` |  | 0.2 s | The suite's icon, spanning the name, ☰ and the close symbol at the top right and the row of big symbols (owner, 05-11-2026, in place of the pills): Refresh, Sys info, Install all apps and Install all updates, then the shortcuts (owner, 12-11-2026): Files, Steam, Discord, YouTube, Twitch, GitHub, Bluetooth, Network, Volume, Screen and Screenshot (owner, 02-12-2026), what each does in its tooltip, between the wiki and the website and the changelog (owner, 02-12-2026). |
+| `test_window.py` | `test_the_header_is_an_apps_header_with_symbols` |  | 0.2 s | The name from the left edge (owner, 04-12-2026: no icon), ☰ and the close symbol at the top right and the row of big symbols (owner, 05-11-2026, in place of the pills): Refresh, Sys info, Install all apps and Install all updates, then the shortcuts (owner, 12-11-2026): Files, Steam, Discord, YouTube, Twitch, GitHub, Bluetooth, Network, Volume, Screen and Screenshot (owner, 02-12-2026), what each does in its tooltip, between the wiki, the Portal Tour and the website and the changelog (owner, 02-12-2026). |
 | `test_window.py` | `test_the_sys_info_symbol_opens_one_window_read_each_time` |  | 0.2 s | Sys info (owner, 20-10-2026): a small window with what the system reports, read again each time it opens; Copy puts it on the clipboard as text. |
 | `test_window.py` | `test_the_wallpaper` |  | 0.4 s | A picture of at least 1920 x 1080 in 16:9 becomes the wallpaper (a copy in the portal's state folder); another is refused, with the rules (owner, 20-10-2026). |
 | `test_window.py` | `test_the_example_wallpaper` |  | 0.5 s | The portal ships an example wallpaper (owner, 20-10-2026) and starts with it (owner, 15-11-2026): it is the wallpaper until the user chooses a picture of their own or none, and No wallpaper is remembered. |

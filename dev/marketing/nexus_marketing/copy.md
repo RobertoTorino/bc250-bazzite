@@ -62,7 +62,7 @@ Small touches that make the board a joy to use, everywhere you look.
 - Record a game or take a screenshot with one key, in all seven emulators
 - The weather for your own place, with the forecast one click away
 - The on-screen keyboard at a press of R3
-- Check out The Portal's Tour with a click on the suite's icon
+- Check out The Portal's Tour with a click on the play symbol
 
 ## Safety
 

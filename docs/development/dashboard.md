@@ -37,8 +37,8 @@ answer within 5 seconds.
 
 ## The window
 
-The header holds the icon, the name and the checkout's last commit with its time. A development app has no
-version. A click on the icon opens the suite's wiki. Below the header are the tiles, then
+The header holds the name and the checkout's last commit with its time. It has no icon. A development app has no
+version. Below the header are the tiles, then
 [Test local apps](#test-local-apps). Under them, a line answers each click. It says which app started and where its
 log is, or why a tile is off.
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Reusable widgets: status pills, metric boxes, the logo, text dialogs and the rounded tooltip."""
+"""Reusable widgets: status pills, metric boxes, text dialogs and the rounded tooltip."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import sys
 from functools import lru_cache
 
 from PyQt6 import sip
-from PyQt6.QtCore import QEvent, QObject, QPoint, QRect, Qt, pyqtSignal
-from PyQt6.QtGui import QFontDatabase, QMouseEvent, QPixmap
+from PyQt6.QtCore import QEvent, QObject, QPoint, QRect, Qt
+from PyQt6.QtGui import QFontDatabase
 from PyQt6.QtWidgets import (
     QAbstractItemView, QAbstractSpinBox, QApplication, QComboBox, QDialog, QDialogButtonBox, QFrame, QHBoxLayout,
     QHeaderView, QLabel, QPlainTextEdit, QPushButton, QScrollBar, QSlider, QVBoxLayout, QWidget,
@@ -81,24 +81,6 @@ class MetricBox(QFrame):
         pills (owner, 26-10-2026)."""
         self.setStyleSheet(surface_style(BLUE if colour == GREY else colour)
                            + "QLabel { background:transparent; border:none; }")
-
-
-class ClickableLogo(QLabel):
-    clicked = pyqtSignal()
-
-    def __init__(self, path: str, size: int, parent: QWidget | None = None):
-        super().__init__(parent)
-        pix = QPixmap(path)
-        if not pix.isNull():
-            self.setPixmap(pix.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatio,
-                                      Qt.TransformationMode.SmoothTransformation))
-        self.setFixedSize(size, size)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-
-    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
-            self.clicked.emit()
-        super().mouseReleaseEvent(event)
 
 
 class Terminal(QPlainTextEdit):

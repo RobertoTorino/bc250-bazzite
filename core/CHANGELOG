@@ -1,3 +1,10 @@
+Changelog: 04-12-2026 09:39:47
+
+Breaking. AppHeader has no icon anymore. It takes the name and the version only and starts at the left edge. Its
+logo and LOGO_PX are gone. CardWindow and nexus.header() no longer take an icon either, and a card is as wide as a
+full row of places. ClickableLogo is gone, as nothing uses it. The owner asked for this on 04-12-2026 for the portal
+and every app.
+
 Changelog: 03-12-2026 16:14:37
 
 Version 6.15.1.

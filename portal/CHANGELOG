@@ -1,3 +1,9 @@
+Changelog: 04-12-2026 09:39:47
+
+Added. A play symbol beside the wiki's book in the row of symbols plays the Portal Tour. It takes the place of a
+click on the suite's icon. The header has no icon anymore, so the name starts at the left edge. The owner asked for
+both on 04-12-2026.
+
 Changelog: 04-12-2026 05:26:38
 
 Release 33.8.0. Pins bc250-pcsx2-v9.5.0.
