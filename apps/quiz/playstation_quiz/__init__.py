@@ -5,7 +5,7 @@ its apps (bc250_core, the same installer and launcher)."""
 
 APP_NAME = "BC-250 PlayStation Quiz"
 APP_ID = "bc250-playstation-quiz"
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 
 from pathlib import Path  # noqa: E402  (constants first, as the suite's apps do)
 

@@ -1,3 +1,7 @@
+Changelog: 05-12-2026 10:54:09
+
+Release 0.1.0.
+
 Changelog: 05-12-2026 03:45:09
 
 Fixed. The app's .gitignore opens with its SPDX-License-Identifier line.
