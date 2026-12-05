@@ -1,3 +1,7 @@
+Changelog: 06-12-2026 00:21:24
+
+Release 8.4.0.
+
 Changelog: 06-12-2026 00:02:27
 
 Added. Install puts in Xenia Canary build b18fd86, where it put in build 60622f4. Not tried on a board yet.

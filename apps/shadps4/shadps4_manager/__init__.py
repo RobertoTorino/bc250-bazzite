@@ -5,7 +5,7 @@ Mode."""
 
 APP_NAME = "BC-250 shadPS4 Manager"
 APP_ID = "bc250-shadps4-manager"
-__version__ = "10.4.0"
+__version__ = "10.5.0"
 
 from pathlib import Path
 

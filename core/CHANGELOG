@@ -1,3 +1,7 @@
+Changelog: 06-12-2026 00:21:24
+
+Version 7.4.0.
+
 Changelog: 05-12-2026 23:41:19
 
 Added. A theme has a portal field, a PortalColors. It holds the portal's own colors, such as its white boxes, the tab
