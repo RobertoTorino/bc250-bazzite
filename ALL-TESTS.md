@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3951 test functions (4486 cases counting the parametrized ones) in 46 test folders, and 47 installer tests.
+3996 test functions (4531 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -25,6 +25,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/fan](#appsfan) | 2 | 38 | 0.5 s |
 | [apps/gpu](#appsgpu) | 15 | 73 | 5.8 s |
 | [apps/kytyps5](#appskytyps5) | 8 | 81 |  |
+| [apps/led](#appsled) | 4 | 44 |  |
 | [apps/mesh](#appsmesh) | 5 | 49 | 3.1 s |
 | [apps/overlay](#appsoverlay) | 1 | 14 | 0.3 s |
 | [apps/password](#appspassword) | 2 | 22 | 0.6 s |
@@ -42,21 +43,21 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 12 | 106 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
-| [core](#core) | 36 | 290 | 4.6 s |
+| [core](#core) | 36 | 291 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 49 | 3.3 s |
 | [dev/deps](#devdeps) | 6 | 116 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
 | [dev/itests](#devitests) | 1 | 15 | 0.4 s |
-| [dev/marketing](#devmarketing) | 2 | 31 |  |
 | [dev/nrt](#devnrt) | 4 | 136 | 24.8 s |
 | [dev/sounds](#devsounds) | 2 | 22 | 0.7 s |
 | [dev/studio](#devstudio) | 6 | 65 |  |
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
+| [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
 | [tools](#tools) | 45 | 284 | 11.1 s |
-| **All** | | **3951** | **182 s** |
+| **All** | | **3996** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -86,7 +87,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `gpu.sh` | Exercise apps/gpu/install.sh. |
 | `itests.sh` | Exercise dev/itests/install.sh, Nexus Installer Tests's installer. |
 | `kytyps5.sh` | Exercise apps/kytyps5/install.sh. |
-| `marketing.sh` | Exercise dev/marketing/install.sh, Nexus Marketing for BC-250's installer. |
+| `led.sh` | Exercise apps/led/install.sh. |
 | `mesh.sh` | Exercise apps/mesh/install.sh. |
 | `not-installed.sh` | Every app's installer and the portal's, with --uninstall and with --uninstall --purge, on a computer where nothing of them is installed. |
 | `nrt.sh` | Exercise dev/nrt/install.sh (and tools/nrt.sh, which forwards to it). |
@@ -112,6 +113,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `vita3k.sh` | Exercise apps/vita3k/install.sh. |
 | `vram.sh` | Exercise apps/vram/install.sh. |
 | `webcam.sh` | Exercise apps/webcam/install.sh. |
+| `website.sh` | Exercise dev/website/install.sh, Nexus Website for BC-250's installer. |
 | `xenia.sh` | Exercise apps/xenia/install.sh. |
 
 ## apps/ace
@@ -1376,6 +1378,57 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_shortcuts.py` | `test_artwork_sizes_with_and_without_the_games_pictures` |  |  | Artwork sizes with and without the games pictures. |
 | `test_shortcuts.py` | `test_pictures_from_steamgriddb_in_place_of_the_drawn_ones` |  |  | Pictures from steamgriddb in place of the drawn ones. |
 | `test_shortcuts.py` | `test_a_shortcut_made_without_a_logo` |  |  | A shortcut made without a logo. |
+
+## apps/led
+
+44 tests in 4 files.
+
+| File | Test | Cases | Time | What it checks |
+|---|---|---|---|---|
+| `test_helper.py` | `test_read_turns_the_trigger_on_for_the_network_leds_only` |  |  | Read turns the trigger on for the network leds only. |
+| `test_helper.py` | `test_the_module_is_loaded_when_the_trigger_is_missing` |  |  | The module is loaded when the trigger is missing. |
+| `test_helper.py` | `test_apply_sets_and_checks` |  |  | Apply sets and checks. |
+| `test_helper.py` | `test_the_refused_first_half_of_traffic_is_expected` |  |  | The kernel answers "Operation not supported" to tx alone and keeps the value, as on the board. |
+| `test_helper.py` | `test_another_error_is_not_swallowed` |  |  | Another error is not swallowed. |
+| `test_helper.py` | `test_a_setting_the_chip_did_not_take_is_an_error` |  |  | A setting the chip did not take is an error. |
+| `test_helper.py` | `test_only_network_leds_and_their_own_conditions` |  |  | Only network leds and their own conditions. |
+| `test_helper.py` | `test_apply_turns_the_trigger_on_first` |  |  | Apply turns the trigger on first. |
+| `test_helper.py` | `test_command_and_answer` |  |  | Command and answer. |
+| `test_helper.py` | `test_it_runs_isolated_with_the_standard_library_only` |  |  | As root it starts with -I: no user site, no current folder, so it must not need the package. |
+| `test_helper.py` | `test_install_saves_the_leds_and_turns_the_service_on` |  |  | Install saves the leds and turns the service on. |
+| `test_helper.py` | `test_a_service_that_cannot_be_turned_on_is_said` |  |  | A service that cannot be turned on is said. |
+| `test_helper.py` | `test_uninstall_removes_only_its_own_files` |  |  | Uninstall removes only its own files. |
+| `test_helper.py` | `test_boot_sets_the_saved_leds` |  |  | Boot sets the saved leds. |
+| `test_helper.py` | `test_boot_waits_for_the_driver_and_gives_up` |  |  | Boot waits for the driver and gives up. |
+| `test_helper.py` | `test_boot_without_a_file_sets_nothing` |  |  | Boot without a file sets nothing. |
+| `test_leds.py` | `test_only_a_network_ports_leds_are_found` |  |  | Only a network ports leds are found. |
+| `test_leds.py` | `test_a_led_with_the_netdev_trigger_is_read` |  |  | A led with the netdev trigger is read. |
+| `test_leds.py` | `test_traffic_is_sent_and_received_together` |  |  | Traffic is sent and received together. |
+| `test_leds.py` | `test_leds_are_numbered_per_interface` |  |  | Leds are numbered per interface. |
+| `test_leds.py` | `test_no_leds_folder_is_no_leds` |  |  | No leds folder is no leds. |
+| `test_leds.py` | `test_labels_and_descriptions` |  |  | Labels and descriptions. |
+| `test_leds.py` | `test_link_of_the_port` |  |  | Link of the port. |
+| `test_lights.py` | `test_the_board_is_read_from_its_name` |  |  | The board is read from its name. |
+| `test_lights.py` | `test_a_bc250_port_with_another_number_of_leds_keeps_numbers` |  |  | A bc250 port with another number of leds keeps numbers. |
+| `test_lights.py` | `test_the_named_settings_follow_what_the_led_has` |  |  | The named settings follow what the led has. |
+| `test_lights.py` | `test_what_a_setting_does_now` |  |  | What a setting does now. |
+| `test_main_window.py` | `test_version_is_the_single_source` |  |  | Version is the single source. |
+| `test_main_window.py` | `test_icons_are_beside_the_package` |  |  | Icons are beside the package. |
+| `test_main_window.py` | `test_the_title_row_has_the_name_and_round_symbols_only` |  |  | The title row has the name and round symbols only. |
+| `test_main_window.py` | `test_the_lights_from_left_to_right` |  |  | The lights from left to right. |
+| `test_main_window.py` | `test_the_dots_show_what_is_on_now` |  |  | The dots show what is on now. |
+| `test_main_window.py` | `test_both_colors_of_the_right_light_are_dark` |  |  | Read on the board (owner, 05-12-2026): green and orange on together leave the right light off. |
+| `test_main_window.py` | `test_custom_opens_the_boxes_from_the_picked_setting` |  |  | Custom opens the boxes from the picked setting. |
+| `test_main_window.py` | `test_a_setting_without_a_name_is_custom` |  |  | A setting without a name is custom. |
+| `test_main_window.py` | `test_before_the_read_nothing_can_be_set` |  |  | Before the read nothing can be set. |
+| `test_main_window.py` | `test_read_shows_each_leds_setting` |  |  | Read shows each leds setting. |
+| `test_main_window.py` | `test_apply_sets_only_the_changed_leds` |  |  | Apply sets only the changed leds. |
+| `test_main_window.py` | `test_no_to_the_question_changes_nothing` |  |  | No to the question changes nothing. |
+| `test_main_window.py` | `test_restore_goes_back_to_the_first_read` |  |  | Restore goes back to the first read. |
+| `test_main_window.py` | `test_restore_also_removes_a_service_that_sets_the_first_read` |  |  | Restore also removes a service that sets the first read. |
+| `test_main_window.py` | `test_a_problem_is_said_and_the_leds_are_read_again` |  |  | A problem is said and the leds are read again. |
+| `test_main_window.py` | `test_another_board_gets_numbered_leds_and_no_fixed_lights` |  |  | Another board gets numbered leds and no fixed lights. |
+| `test_main_window.py` | `test_a_bc250_whose_port_shows_no_leds` |  |  | A bc250 whose port shows no leds. |
 
 ## apps/mesh
 
@@ -2947,7 +3000,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-290 tests in 36 files, 4.6 s in a local run.
+291 tests in 36 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3171,6 +3224,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_symbols.py` | `test_each_drawing_lies_inside_the_ring` |  |  | The sign is in the middle square, half the symbol, and the circle around it stays black. |
 | `test_symbols.py` | `test_the_info_symbol_is_cu_unlocks` |  |  | An italic i in silver in the ring, 28 px, its text in a silver frame, no style sheet of its own. |
 | `test_symbols.py` | `test_cores_info_button_keeps_its_look` |  |  | Only the managers change: core's InfoButton is still the filled 22 px i, framed in the accent. |
+| `test_symbols.py` | `test_the_ring_shows_in_every_suite_theme` |  |  | A dark theme's edge is as dark as its black window: the ring takes #333333 there, so it can be seen. |
 | `test_text.py` | `test_fmt_numbered_and_reordered` |  |  | Fmt numbered and reordered. |
 | `test_text.py` | `test_fmt_single_pass_and_out_of_range` |  |  | Fmt single pass and out of range. |
 | `test_text.py` | `test_fill_only_known_names` |  |  | Fill only known names. |
@@ -3487,44 +3541,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_runner.py` | `test_cancel_stops_the_current_test_and_skips_queued_tests` |  | 0.1 s | Cancel stops the current test and skips queued tests. |
 | `test_runner.py` | `test_installer_creates_desktop_entries_and_uninstalls_only_them` |  | 0.1 s | Installer creates desktop entries and uninstalls only them. |
 | `test_runner.py` | `test_a_second_launch_opens_no_window` |  |  | A double-click on the Desktop icon starts the app twice: the second launch hands over to the first. |
-
-## dev/marketing
-
-31 tests in 2 files.
-
-| File | Test | Cases | Time | What it checks |
-|---|---|---|---|---|
-| `test_article.py` | `test_copy_has_a_line_for_every_app_and_category` |  |  | A new app in the portal fails here until copy.md has its line (owner, 25-11-2026: kept in sync). |
-| `test_article.py` | `test_missing_names_an_app_without_a_line_and_a_line_for_nothing` |  |  | Missing names an app without a line and a line for nothing. |
-| `test_article.py` | `test_every_part_of_the_copy_is_there` |  |  | Every part of the copy is there. |
-| `test_article.py` | `test_the_page_shows_every_portal_app_and_no_development_app` |  |  | The page shows every portal app and no development app. |
-| `test_article.py` | `test_the_count_comes_from_the_portal` |  |  | The count comes from the portal. |
-| `test_article.py` | `test_the_page_links_the_release_the_wiki_the_video_and_github` |  |  | The page links the release the wiki the video and github. |
-| `test_article.py` | `test_the_license_and_the_disclaimer_are_the_readmes` |  |  | The license and the disclaimer are the readmes. |
-| `test_article.py` | `test_a_readme_link_points_at_the_repository` |  |  | A readme link points at the repository. |
-| `test_article.py` | `test_the_changes_board_mark_follows_apps_toml` |  |  | The changes board mark follows apps toml. |
-| `test_article.py` | `test_stills_and_hero_go_along_when_there_are_some` |  |  | Stills and hero go along when there are some. |
-| `test_article.py` | `test_write_puts_every_file_beside_the_page` |  |  | Write puts every file beside the page. |
-| `test_article.py` | `test_every_file_of_the_page_exists` |  |  | Every file of the page exists. |
-| `test_article.py` | `test_the_preview_is_one_file_with_nothing_beside_it` |  |  | A browser in a sandbox (a Flatpak) gets only the file it opens: the preview refers to no file beside it. |
-| `test_article.py` | `test_the_quickfix_card_has_only_its_line_from_the_copy` |  |  | The quickfix card is like every other card: its one line from copy.md, no list of names under it (owner, 26-11-2026). |
-| `test_article.py` | `test_and_more_sits_above_the_safety_band` |  |  | And more sits above the safety band. |
-| `test_article.py` | `test_changes_and_publish_touch_only_the_articles_files` |  |  | Changes and publish touch only the articles files. |
-| `test_article.py` | `test_publish_commands_commit_the_articles_files_and_push` |  |  | Run against a local bare repository: the commit has the article's files, its message, and reaches the remote. |
-| `test_article.py` | `test_unsent_lists_what_github_lacks_until_the_push` |  |  | An Export into the website's folder writes the article without a commit (owner, 30-11-2026: the app said Up to date). |
-| `test_article.py` | `test_unsent_is_empty_without_git` |  |  | Unsent is empty without git. |
-| `test_article.py` | `test_each_headline_line_in_the_copy_is_a_line_on_the_page` |  |  | copy.md sets where the headline breaks: a line there is a line on the page (owner, 25-11-2026). |
-| `test_article.py` | `test_the_specs_row_has_its_numbers_and_their_notes` |  |  | The board's numbers sit under the hero, a label with asterisks has its note at the bottom (owner, 26-11-2026), and a copy.md without the "Specs" part has no row. |
-| `test_main_window.py` | `test_a_row_for_every_app` |  |  | A row for every app. |
-| `test_main_window.py` | `test_current_stills_cannot_be_taken_again` |  |  | Current stills cannot be taken again. |
-| `test_main_window.py` | `test_export_never_takes_a_folder_that_is_there` |  |  | Export never takes a folder that is there. |
-| `test_main_window.py` | `test_export_writes_into_a_git_checkout_itself` |  |  | A git checkout, as the website's (owner, 26-11-2026): the article goes straight in, no dated folder. |
-| `test_main_window.py` | `test_publish_says_when_the_website_is_behind` |  |  | Publish says when the website is behind. |
-| `test_main_window.py` | `test_website_url_from_the_remote_or_the_cname` |  |  | Website url from the remote or the cname. |
-| `test_main_window.py` | `test_the_globe_is_on_with_a_website` |  |  | The globe is on with a website. |
-| `test_main_window.py` | `test_only_this_suites_website_and_its_own_settings` |  |  | The twin publishes only to its own suite's website, and keeps its folders under its own name in the settings file both twins share (owner, 26-11-2026: the PS5 article was pushed to the BC-250 website). |
-| `test_main_window.py` | `test_each_suite_has_its_own_preview_file` |  |  | Both suites' twins have the same app ID, so the preview is named after the suite (owner, 25-11-2026). |
-| `test_main_window.py` | `test_the_pencil_opens_copy_md` |  |  | The pencil beside the line that names copy.md opens the file in the default editor (owner, 26-11-2026). |
 
 ## dev/nrt
 
@@ -3846,6 +3862,44 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_results.py` | `test_a_problem_has_the_fields_of_the_tools_json` |  |  | The tool's Problem and this one stay alike: the --json file fills every field. |
 | `test_results.py` | `test_without_podman_nothing_else_is_asked` |  |  | Without podman nothing else is asked. |
 | `test_results.py` | `test_the_server_as_the_tool_sees_it` |  |  | The tool's own podman call and shared_server(), with podman replaced: no test runs podman. |
+
+## dev/website
+
+31 tests in 2 files.
+
+| File | Test | Cases | Time | What it checks |
+|---|---|---|---|---|
+| `test_article.py` | `test_copy_has_a_line_for_every_app_and_category` |  |  | A new app in the portal fails here until copy.md has its line (owner, 25-11-2026: kept in sync). |
+| `test_article.py` | `test_missing_names_an_app_without_a_line_and_a_line_for_nothing` |  |  | Missing names an app without a line and a line for nothing. |
+| `test_article.py` | `test_every_part_of_the_copy_is_there` |  |  | Every part of the copy is there. |
+| `test_article.py` | `test_the_page_shows_every_portal_app_and_no_development_app` |  |  | The page shows every portal app and no development app. |
+| `test_article.py` | `test_the_count_comes_from_the_portal` |  |  | The count comes from the portal. |
+| `test_article.py` | `test_the_page_links_the_release_the_wiki_the_video_and_github` |  |  | The page links the release the wiki the video and github. |
+| `test_article.py` | `test_the_license_and_the_disclaimer_are_the_readmes` |  |  | The license and the disclaimer are the readmes. |
+| `test_article.py` | `test_a_readme_link_points_at_the_repository` |  |  | A readme link points at the repository. |
+| `test_article.py` | `test_the_changes_board_mark_follows_apps_toml` |  |  | The changes board mark follows apps toml. |
+| `test_article.py` | `test_stills_and_hero_go_along_when_there_are_some` |  |  | Stills and hero go along when there are some. |
+| `test_article.py` | `test_write_puts_every_file_beside_the_page` |  |  | Write puts every file beside the page. |
+| `test_article.py` | `test_every_file_of_the_page_exists` |  |  | Every file of the page exists. |
+| `test_article.py` | `test_the_preview_is_one_file_with_nothing_beside_it` |  |  | A browser in a sandbox (a Flatpak) gets only the file it opens: the preview refers to no file beside it. |
+| `test_article.py` | `test_the_quickfix_card_has_only_its_line_from_the_copy` |  |  | The quickfix card is like every other card: its one line from copy.md, no list of names under it (owner, 26-11-2026). |
+| `test_article.py` | `test_and_more_sits_above_the_safety_band` |  |  | And more sits above the safety band. |
+| `test_article.py` | `test_changes_and_publish_touch_only_the_articles_files` |  |  | Changes and publish touch only the articles files. |
+| `test_article.py` | `test_publish_commands_commit_the_articles_files_and_push` |  |  | Run against a local bare repository: the commit has the article's files, its message, and reaches the remote. |
+| `test_article.py` | `test_unsent_lists_what_github_lacks_until_the_push` |  |  | An Export into the website's folder writes the article without a commit (owner, 30-11-2026: the app said Up to date). |
+| `test_article.py` | `test_unsent_is_empty_without_git` |  |  | Unsent is empty without git. |
+| `test_article.py` | `test_each_headline_line_in_the_copy_is_a_line_on_the_page` |  |  | copy.md sets where the headline breaks: a line there is a line on the page (owner, 25-11-2026). |
+| `test_article.py` | `test_the_specs_row_has_its_numbers_and_their_notes` |  |  | The board's numbers sit under the hero, a label with asterisks has its note at the bottom (owner, 26-11-2026), and a copy.md without the "Specs" part has no row. |
+| `test_main_window.py` | `test_a_row_for_every_app` |  |  | A row for every app. |
+| `test_main_window.py` | `test_current_stills_cannot_be_taken_again` |  |  | Current stills cannot be taken again. |
+| `test_main_window.py` | `test_export_never_takes_a_folder_that_is_there` |  |  | Export never takes a folder that is there. |
+| `test_main_window.py` | `test_export_writes_into_a_git_checkout_itself` |  |  | A git checkout, as the website's (owner, 26-11-2026): the article goes straight in, no dated folder. |
+| `test_main_window.py` | `test_publish_says_when_the_website_is_behind` |  |  | Publish says when the website is behind. |
+| `test_main_window.py` | `test_website_url_from_the_remote_or_the_cname` |  |  | Website url from the remote or the cname. |
+| `test_main_window.py` | `test_the_globe_is_on_with_a_website` |  |  | The globe is on with a website. |
+| `test_main_window.py` | `test_only_this_suites_website_and_its_own_settings` |  |  | The twin publishes only to its own suite's website, and keeps its folders under its own name in the settings file both twins share (owner, 26-11-2026: the PS5 article was pushed to the BC-250 website). |
+| `test_main_window.py` | `test_each_suite_has_its_own_preview_file` |  |  | Both suites' twins have the same app ID, so the preview is named after the suite (owner, 25-11-2026). |
+| `test_main_window.py` | `test_the_pencil_opens_copy_md` |  |  | The pencil beside the line that names copy.md opens the file in the default editor (owner, 26-11-2026). |
 
 ## portal
 

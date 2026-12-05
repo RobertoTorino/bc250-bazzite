@@ -11,13 +11,13 @@ the checkout. Each app opens in a window of its own:
 
 - [Nexus Release Tool](../nrt)
 - [Nexus Installer Tests](../itests)
-- [Nexus Marketing for BC-250](../marketing)
 - [Nexus Sound Lab](../sounds)
 - [Nexus Dependencies for BC-250](../deps)
 - [Nexus Flight Recorder](../flight)
 - [Nexus Garbage Remover](../garbage)
 - [Nexus TTS](../text)
 - [Nexus Text Check for BC-250](../textcheck)
+- [Nexus Website for BC-250](../website)
 - [Nexus Remix Studio](../studio)
 
 Other tiles open the suite's tools:

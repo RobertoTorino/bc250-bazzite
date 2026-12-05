@@ -52,11 +52,11 @@ in a window of its own, which keeps running when the dashboard closes.
 | **Nexus Flight Recorder** | What the board does, one line per second, kept for after a fault ([below](#flight-recorder)). |
 | **Nexus Garbage Remover** | The garbage on this machine, with its size, and Delete for it ([below](#garbage-remover)). |
 | **Nexus Installer Tests** | The suite's installer tests, one at a time ([below](#installer-tests)). |
-| **Nexus Marketing for BC-250** | Writes an article that presents the portal and its apps, as a web page to share ([below](#marketing)). |
 | **Nexus Remix Studio** | Mixes a voice with a synthesized background and saves the result ([below](#remix-studio)). |
 | **Nexus Sound Lab** | Short sound effects for the suite's windows, made from sliders ([below](#sound-lab)). |
 | **Nexus TTS** | Speaks an English text in a natural voice and saves it as a sound file ([below](#nexus-tts)). |
 | **Nexus Text Check for BC-250** | The suite's text check, with the files worst first and each file's problems ([below](#text-check)). |
+| **Nexus Website for BC-250** | Writes an article that presents the portal and its apps, as a web page to share ([below](#website)). |
 
 The other tiles work on the suite:
 
@@ -622,9 +622,9 @@ when the garbage grew by another GB. **Open** opens the window. The notification
 user timer, `nexus-garbage-remover-reminder.timer`, that `install.sh` adds and `--uninstall` removes.
 `systemctl --user disable --now nexus-garbage-remover-reminder.timer` switches it off.
 
-## Marketing
+## Website
 
-**Nexus Marketing for BC-250** (`dev/marketing/`) writes an article that presents the portal and every app in it.
+**Nexus Website for BC-250** (`dev/website/`) writes an article that presents the portal and every app in it.
 The article is a web page to share, in the suite's own design. It covers the portal and its apps only, never the
 development apps. It has these parts:
 
@@ -646,12 +646,12 @@ and the video's picture play the video itself. Only the footer's link opens the 
 opens its chapter of the wiki. An app that changes the board carries **Changes the board** on its card, in the portal's orange.
 
 The article keeps up with the suite by itself. The apps, their order, their categories and their marks come from
-`portal/apps.toml`. The words come from `dev/marketing/nexus_marketing/copy.md`, with a line for each category and
+`portal/apps.toml`. The words come from `dev/website/nexus_website/copy.md`, with a line for each category and
 each app. The window lists every app of the portal with its line. **Apps with a line** turns red when an app has
 none. The app's tests fail then too. The pencil after the line under the table opens `copy.md` in your
 text editor. Write the new line there, then click the round symbol to read it again.
 
-The pictures of the portal are stills of the real portal from this checkout, in `dev/marketing/images/shots/`.
+The pictures of the portal are stills of the real portal from this checkout, in `dev/website/images/shots/`.
 `tools/portal_shots.py` takes them offscreen, the way `tools/portal_tour.py` records the Portal Tour. **Screenshots** shows whether they
 are **Current**. It says **Out of date** when the portal changed since. Then the **Screenshots** pill takes them
 again. For the hero's background, put a picture named `hero.webp` in the app's `images` folder. Without one, the

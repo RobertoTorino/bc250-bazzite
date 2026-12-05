@@ -1,3 +1,16 @@
+Changelog: 05-12-2026 03:10:42
+
+Breaking. The development app Nexus Marketing for BC-250 is now Nexus Website for BC-250, in dev/website. Its
+installer test is tools/installer-tests/website.sh. The README, the Dashboard chapter of the wiki, whose section is
+now Website, tools/portal_shots.py and requirements-dev.txt follow. ALL-TESTS.md is written again.
+
+Changelog: 05-12-2026 03:02:11
+
+Added. BC-250 LED Manager (apps/led) is a new app in Sustainable. It sets what the LEDs of the Ethernet port show.
+It is listed in the wiki, the README, the bug report's App list and the Dependency catalog, which names it for
+pkexec. The wiki has a chapter for it, and the home page names it under Tuning. The Development chapter names
+symbols.ring(). DESIGN.md and ALL-TESTS.md are written again.
+
 Changelog: 05-12-2026 00:19:14
 
 Added. The wiki's chapters of the seven emulator managers describe the round symbols, the info symbol and the black

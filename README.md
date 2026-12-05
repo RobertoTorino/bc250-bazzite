@@ -52,6 +52,7 @@ This list follows the portal's categories.
 - <img src="portal/images/apps/fan.webp" width="20" height="20" alt=""/> **[BC-250 Fan Control](apps/fan)**: The fans, and a thermal guard. The guard warns, cools and shuts down cleanly at a critical temperature.
 - <img src="portal/images/apps/ssd.webp" width="20" height="20" alt=""/> **[BC-250 SSD Check](apps/ssd)**: The health, power cycles and power-on hours of the board's SSDs.
 - <img src="portal/images/apps/overlay.webp" width="20" height="20" alt=""/> **[BC-250 System Overlay](apps/overlay)**: CPU, GPU, refresh rate, fan and temperatures in a small window that stays on top.
+- <img src="portal/images/apps/led.webp" width="20" height="20" alt=""/> **[BC-250 LED Manager](apps/led)**: Sets what the Ethernet port's LEDs show.
 
 **Graphics**: graphics features for games.
 
@@ -104,10 +105,10 @@ The tools for working on the suite are not in the portal. They run from a checko
 - Nexus Dependencies for BC-250
 - Nexus Garbage Remover
 - Nexus Installer Tests
-- Nexus Marketing for BC-250
 - Nexus Sound Lab
 - Nexus TTS
 - Nexus Text Check for BC-250
+- Nexus Website for BC-250
 - Nexus Remix Studio
 - the video tours
 - the icons

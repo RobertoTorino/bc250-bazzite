@@ -41,6 +41,7 @@ body:
         - quickfix
         - password
         - kytyps5
+        - led
     validations:
       required: true
   - type: textarea

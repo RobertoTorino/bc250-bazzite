@@ -20,12 +20,12 @@ def test_the_icons_are_nexus_at_512_and_128_px():
 def test_the_checkout_is_the_suite_with_its_development_apps():
     assert checkout.suite_name(CHECKOUT) == "BC250 Bazzite Suite"
     apps = checkout.dev_apps(CHECKOUT)
-    assert [app.key for app in apps] == ["nrt", "deps", "flight", "garbage", "itests", "marketing",
-                                          "studio", "sounds", "text", "textcheck"]   # the release tool, then by name
+    assert [app.key for app in apps] == ["nrt", "deps", "flight", "garbage", "itests", "studio",
+                                          "sounds", "text", "textcheck", "website"]   # the release tool, then by name
     assert [app.name for app in apps] == ["Nexus Release Tool", "Nexus Dependencies for BC-250",
                                           "Nexus Flight Recorder", "Nexus Garbage Remover", "Nexus Installer Tests",
-                                          "Nexus Marketing for BC-250", "Nexus Remix Studio", "Nexus Sound Lab",
-                                          "Nexus TTS", "Nexus Text Check for BC-250"]
+                                          "Nexus Remix Studio", "Nexus Sound Lab", "Nexus TTS",
+                                          "Nexus Text Check for BC-250", "Nexus Website for BC-250"]
     assert all(app.icon is not None and app.icon.is_file() for app in apps)
     assert all(app.script.is_file() for app in apps)
     assert apps[1].log.name == "deps.log"
@@ -37,8 +37,8 @@ def test_the_window_lists_the_apps_then_the_suites_tools(qapp):
     assert window.windowTitle() == APP_NAME
     names = [window.tiles.item(i).text() for i in range(window.tiles.count())]
     assert names == ["Nexus Release Tool", "Nexus Dependencies for BC-250", "Nexus Flight Recorder",
-                     "Nexus Garbage Remover", "Nexus Installer Tests", "Nexus Marketing for BC-250",
-                     "Nexus Remix Studio", "Nexus Sound Lab", "Nexus TTS", "Nexus Text Check for BC-250",
+                     "Nexus Garbage Remover", "Nexus Installer Tests", "Nexus Remix Studio",
+                     "Nexus Sound Lab", "Nexus TTS", "Nexus Text Check for BC-250", "Nexus Website for BC-250",
                      "Portal video tour", "Apps video tour", "Convert icons", "Close issues"]
     enabled = [bool(window.tiles.item(i).flags() & Qt.ItemFlag.ItemIsEnabled) for i in range(window.tiles.count())]
     assert enabled == [True] * 14

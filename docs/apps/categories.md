@@ -51,6 +51,7 @@ Every app with its icon and its category.
 | ![](../assets/apps/fan.webp){ .app-icon } [BC-250 Fan Control](fan.md) | Sustainable |
 | ![](../assets/apps/ssd.webp){ .app-icon } [BC-250 SSD Check](ssd.md) | Sustainable |
 | ![](../assets/apps/overlay.webp){ .app-icon } [BC-250 System Overlay](overlay.md) | Sustainable |
+| ![](../assets/apps/led.webp){ .app-icon } [BC-250 LED Manager](led.md) | Sustainable |
 | ![](../assets/apps/upscaler.webp){ .app-icon } [BC-250 Upscaler Manager](upscaler.md) | Graphics |
 | ![](../assets/apps/ace.webp){ .app-icon } [BC-250 ACE Queues](ace.md) | Graphics |
 | ![](../assets/apps/mesh.webp){ .app-icon } [BC-250 Mesh Shaders](mesh.md) | Graphics |

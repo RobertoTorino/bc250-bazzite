@@ -151,6 +151,10 @@ launchers = ["~/.local/bin/bc250-kytyps5"]
 name = "BC-250 PlayStation Quiz"
 launchers = ["~/.local/bin/bc250-playstation-quiz"]
 
+[app.led]
+name = "BC-250 LED Manager"
+launchers = ["~/.local/bin/bc250-led"]
+
 [[tool]]
 name = "flashrom"
 rpm = "flashrom"
@@ -204,6 +208,11 @@ usage = "Password prompt for reading and writing CMOS."
 owner = "fan"
 need = "required"
 usage = "Password prompt for turning the thermal guard on, changing it and turning it off."
+
+[[tool.source]]
+owner = "led"
+need = "required"
+usage = "Password prompt for reading the Ethernet port's LEDs, setting them and restoring them."
 
 [[tool.source]]
 owner = "gpu"
@@ -1823,6 +1832,10 @@ specifier = ">=6.11,<7"
 
 [[dependency.source]]
 owner = "quiz"
+specifier = ">=6.11,<7"
+
+[[dependency.source]]
+owner = "led"
 specifier = ">=6.11,<7"
 
 [[dependency]]

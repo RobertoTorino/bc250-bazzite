@@ -1,3 +1,9 @@
+Changelog: 05-12-2026 02:52:27
+
+Fixed. A round symbol's ring shows in the Gunmetal and Warm themes. Their edge color is almost as dark as their black
+window, so the ring could not be seen. symbols.ring() gives #333333 in a dark theme, CU Unlock's line, and the theme's
+edge in a light one. The emulator managers and CU Unlock look the same as before, because their edge is #333333.
+
 Changelog: 05-12-2026 00:48:53
 
 Version 7.2.0.

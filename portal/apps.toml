@@ -678,3 +678,25 @@ install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-kytyps5"]
 launch = [["Open", "~/.local/bin/bc250-kytyps5"]]
+
+[apps.led]
+name = "BC-250 LED Manager"
+summary = "Sets what the Ethernet port's LEDs show."
+tag = "bc250-led-v0.1.0"
+sha256 = ""
+required = false
+changes_board = true
+board_change = """
+BC-250 LED Manager sets what the LEDs of the Ethernet port show. The setting is in the network chip. Read turns on
+the kernel's netdev trigger for those LEDs. That changes nothing they show. Apply writes the setting through that
+trigger and saves it in /etc/bc250-led. It also turns on bc250-led.service, a root system service that sets the saved
+LEDs again at each start-up. The service stays enabled across reboots and power offs. The chip itself forgets the
+setting at a restart. Nothing is written to the BIOS, the firmware, the CMOS or the kernel's arguments. No other LED
+of the board is touched. Restore sets the LEDs back to what they showed at the first read. It also removes the
+service and its files.
+"""
+category = "sustainable"
+install = ["bash install.sh"]
+uninstall = ["bash install.sh --uninstall"]
+detect = ["~/.local/bin/bc250-led"]
+launch = [["Open", "~/.local/bin/bc250-led"]]

@@ -43,6 +43,7 @@ never acts in it. The same apps as above leave the controller to what they do.
 | ![](../assets/apps/fan.webp){ .app-icon } [BC-250 Fan Control](fan.md) | A thermal guard that warns, cools and shuts down cleanly at a critical temperature, and the fans. **Changes the board.** |
 | ![](../assets/apps/ssd.webp){ .app-icon } [BC-250 SSD Check](ssd.md) | The health, power cycles and power-on hours of the board's SSDs. |
 | ![](../assets/apps/overlay.webp){ .app-icon } [BC-250 System Overlay](overlay.md) | CPU, GPU, refresh rate, fan and temperatures in a small window that stays on top. |
+| ![](../assets/apps/led.webp){ .app-icon } [BC-250 LED Manager](led.md) | Sets what the Ethernet port's LEDs show. |
 
 **Graphics**: graphics features for games.
 

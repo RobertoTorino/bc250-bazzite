@@ -1,0 +1,16 @@
+Changelog: 05-12-2026 03:02:11
+
+Added. BC-250 LED Manager sets what the LEDs of the Ethernet port show. It reads them from the kernel's netdev
+trigger, so it offers what the network chip supports. An LED can be off, on while connected, blinking with traffic
+or on at one link speed. Custom has a box for each link speed and one for traffic. The window lists the board's
+seven LEDs from left to right, each with a dot in its color that is lit when the LED is on now. The SSD, Blue, Power
+and GPU load LEDs cannot be set and are only listed. The right Ethernet LED has a row for green and one for orange,
+and the app says it is dark while both are on. Read, Apply and Restore run helper.py as root through pkexec. Apply
+saves the setting in /etc/bc250-led and turns on bc250-led.service, which sets the LEDs again at each start-up,
+because the chip forgets them at a restart. Restore sets the LEDs back to what they showed at the first read and
+removes the service. The title row has three round symbols: the state, read again and the info symbol with the
+version. Removing the app removes the service too. The owner approved the picture on 05-12-2026.
+
+Changelog: 05-12-2026 01:41:50
+
+Added. BC-250 LED Manager: the first version, written by tools/new_app.py from the architecture chapter.

@@ -1,3 +1,8 @@
+Changelog: 05-12-2026 03:10:42
+
+Fixed. The Dashboard names Nexus Website for BC-250, the new name of Nexus Marketing. Its tile comes last, because
+the tiles are ordered by name.
+
 Changelog: 04-12-2026 09:39:47
 
 Breaking. The header has no icon anymore, so the title starts at the left edge (owner, 04-12-2026). A click on the

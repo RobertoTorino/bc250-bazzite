@@ -1,3 +1,8 @@
+Changelog: 05-12-2026 03:02:11
+
+Added. The catalog has BC-250 LED Manager, with its launcher. It names the app for pkexec, the password prompt for
+reading, setting and restoring the Ethernet port's LEDs.
+
 Changelog: 04-12-2026 23:15:34
 
 Fixed. A window test reads cryptography's requirement from the catalog, where it named the old cap. It failed once

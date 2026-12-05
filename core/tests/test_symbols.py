@@ -86,3 +86,20 @@ def test_cores_info_button_keeps_its_look(qapp):
     """Only the managers change: core's InfoButton is still the filled 22 px i, framed in the accent."""
     button = widgets.InfoButton("text")
     assert button.width() == 22 and button.border() == widgets.accent() and "background:" in button.styleSheet()
+
+
+@pytest.mark.parametrize("name", ["gunmetal", "warm", "silver"])
+def test_the_ring_shows_in_every_suite_theme(qapp, name):
+    """A dark theme's edge is as dark as its black window: the ring takes #333333 there, so it can be seen."""
+    before = widgets.current_theme()
+    widgets.set_theme(theme.THEMES[name])
+    try:
+        design = theme.THEMES[name]
+        assert symbols.ring(design) == ("#333333" if design.dark else design.edge)
+        symbol = symbols.RoundSymbol("Read again", symbols.install)
+        image = symbol.grab().toImage()
+        edge, window = QColor(symbols.ring(design)), QColor(design.window)
+        top = image.pixelColor(symbol.SIZE // 2, 0)                    # on the ring
+        assert abs(top.red() - edge.red()) < abs(top.red() - window.red())
+    finally:
+        widgets.set_theme(before)

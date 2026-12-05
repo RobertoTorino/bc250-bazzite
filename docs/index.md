@@ -38,6 +38,7 @@ and the journal. [BIOS Reader](apps/bios.md) shows every BIOS setting, hidden me
 
 [GPU Manager](apps/gpu.md) tunes the GPU governor. Its GPU sweep finds your board's safe overclock and undervolt.
 [Persistent ACPI](apps/acpi.md) gives the CPU its C-states and frequency scaling.
+[LED Manager](apps/led.md) sets what the Ethernet port's LEDs show.
 </div>
 <div class="home-card" markdown>
 #### :material-lock-open-variant: Unlocks

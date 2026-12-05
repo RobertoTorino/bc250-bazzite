@@ -174,3 +174,8 @@ tile = "portal/images/apps/kytyps5.webp"
 category = "gaming"
 icons = ["apps/quiz/images/bc250-playstation-quiz"]
 tile = "portal/images/apps/quiz.webp"
+
+[led]
+category = "sustainable"
+icons = ["apps/led/images/bc250-led"]
+tile = "portal/images/apps/led.webp"

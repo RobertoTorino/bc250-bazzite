@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Round symbols for an app's title row, in BC-250 CU Unlock's look (owner, 03-12-2026): a circle in the window's
-color, a thin ring in the edge's color, silver under the mouse and with the focus, and a sign in the middle, 28 px.
+color, a thin ring (#333333 in a dark theme, the edge's color in a light one), silver under the mouse and with the focus, and a sign in the middle, 28 px.
 The emulator managers show their states with them in place of words (owner, 04-12-2026). A state symbol takes one
 color while all is well and another otherwise (gaming.py: the blue and the orange). An info symbol opens its text
 on a click, as core's InfoButton does. Each sign is drawn to the same square in the ring's center, so a letter and a
@@ -19,6 +19,13 @@ from .theme import muted
 from .widgets import InfoButton, current_theme, outline
 
 GRID = 64                       # the drawings' grid, as the portal's glyphs
+RING = "#333333"                # the ring on a dark window: CU Unlock's line
+
+
+def ring(theme) -> str:
+    """The ring's color in *theme*. A dark theme's own edge is as dark as its black window, so the ring takes
+    CU Unlock's line there. A light theme keeps its edge."""
+    return RING if theme.dark else theme.edge
 
 
 def _line(painter: QPainter, *points: tuple[float, float]) -> None:
@@ -96,7 +103,7 @@ class RoundSymbol(QToolButton):
         theme = current_theme()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(QPen(QColor(outline() if self.hasFocus() or self.underMouse() else theme.edge), 1))
+        painter.setPen(QPen(QColor(outline() if self.hasFocus() or self.underMouse() else ring(theme)), 1))
         painter.setBrush(QColor(theme.window))
         painter.drawEllipse(QRectF(0.5, 0.5, self.SIZE - 1, self.SIZE - 1))
         side = self.SIZE * self.SIGN
