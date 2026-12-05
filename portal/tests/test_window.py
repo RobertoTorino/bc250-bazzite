@@ -764,8 +764,8 @@ def test_tiles_flow_in_file_order(window, qapp):
 
 def test_a_category_per_tab_in_order(window):
     assert [window.big.bar.tabText(i) for i in range(window.big.bar.count())] == [
-        "Sustainable", "Graphics", "System", "Management", "Gaming"]     # no Development, no action tab
-    assert window.big.categories == ["sustainable", "graphics", "system", "management", "gaming"]
+        "Sustainable", "Graphics", "System", "Management", "Gaming", "Development"]     # Development last, no action tab
+    assert window.big.categories == ["sustainable", "graphics", "system", "management", "gaming", "development"]
     for key, tile in window.big.tiles.items():
         inside = [c for c, grid in window.big.grids.items() if grid.indexOf(tile) >= 0]
         assert inside in ([window.states[key].entry.category], []), key    # laid out once its category opens
@@ -802,17 +802,61 @@ def test_a_line_of_the_notice_goes_to_the_tile_of_its_app(window, home, qapp):
     assert window.big.current_category() == "sustainable" and window.focusWidget() is window.big.tiles["check"]
 
 
-def test_the_tools_of_the_development_tab_are_in_system(window):
-    """No Development tab (owner, 27-10-2026)."""
-    assert "development" not in window.big.categories
+def test_the_development_tab_holds_only_the_dashboards_tile(window):
+    """The Development tab (owner, 05-12-2026): one tile, Development Board, that starts Nexus Dashboard. It is not an
+    app: no state, no menu, no update, and no app of the manifest is on it."""
     assert "package" not in window.states                         # Nexus Deps, a Nexus app since 07-11-2026
+    assert not [e for e in window.tile_entries if e.category == "development"]
     assert window.big.bar.tabToolTip(window.big.categories.index("system")) == mw.CATEGORY_HINTS["system"]
+    window.big.bar.setCurrentIndex(window.big.categories.index("development"))
+    assert window.big.current_tiles() == [window.big.dashboard]
+    assert window.big.dashboard not in window.big.tiles.values()
+    assert window.big.dashboard.name == "Development Board"
+    assert window.big.hint.full == "Dashboard for development only."
+    assert window.big.bar.tabToolTip(window.big.categories.index("development")) == \
+        mw.CATEGORY_HINTS["development"]
+    window.big.dashboard.setFocus()
+    assert window.big.focused_tile() is None                       # Y and M have no app to act on
+    window.act("menu")
+    assert not window.apps_button.isEnabled()                      # no app to install on the tab
+
+
+def test_the_dashboards_tile_without_its_launcher(qapp, home, settings_dir, tmp_path, launched, monkeypatch):
+    """Without Nexus Dashboard's launcher the tile is gray, and a press says how to install it."""
+    monkeypatch.delenv("XDG_BIN_HOME", raising=False)
+    started, told = [], []
+    w = mw.MainWindow(load(MANIFEST), FakeSources(tmp_path / "work"), Records(tmp_path / "installed.json"),
+                      launch=lambda argv: (started.append(argv), True)[1])
+    monkeypatch.setattr(mw.QMessageBox, "information", lambda *a, **k: told.append(a[2]))
+    assert w.big.dashboard.toolTip() == mw.DASHBOARD_MISSING
+    w.big.dashboard.click()
+    assert told == [mw.DASHBOARD_MISSING] and started == []
+    w.close()
+
+
+def test_the_dashboards_tile_starts_its_launcher(qapp, home, settings_dir, tmp_path, launched, monkeypatch):
+    """With the launcher dev/dash/install.sh writes, a press starts it and brings its window to the front."""
+    monkeypatch.delenv("XDG_BIN_HOME", raising=False)
+    launcher = home / ".local" / "bin" / mw.DASHBOARD_LAUNCHER
+    launcher.write_text("#!/bin/sh\n")
+    launcher.chmod(0o755)
+    started, raised = [], []
+    w = mw.MainWindow(load(MANIFEST), FakeSources(tmp_path / "work"), Records(tmp_path / "installed.json"),
+                      launch=lambda argv: (started.append(argv), True)[1])
+    monkeypatch.setattr(w.raiser, "bring_to_front", lambda ids, pids=(): raised.append(tuple(ids)))
+    w.refresh()
+    assert w.big.dashboard.toolTip() == mw.DASHBOARD_FOUND
+    w.big.bar.setCurrentIndex(w.big.categories.index("development"))
+    w.big.dashboard.setFocus()
+    w.act("accept")                                               # A or Enter, as on an app's tile
+    assert started == [[str(launcher)]] and raised == [(mw.DASHBOARD_LAUNCHER,)]
+    w.close()
 
 
 def test_no_category_without_its_apps(qapp, home, settings_dir, tmp_path, launched):
     entries = [e for e in load(MANIFEST) if e.category != "gaming"]
     w = mw.MainWindow(entries, FakeSources(tmp_path / "work"), Records(tmp_path / "installed.json"))
-    assert w.big.categories == ["sustainable", "graphics", "system", "management"]
+    assert w.big.categories == ["sustainable", "graphics", "system", "management", "development"]
     w.close()
 
 

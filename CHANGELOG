@@ -1,3 +1,26 @@
+Changelog: 06-12-2026 00:04:21
+
+Fixed. tools/portal_tour.py stopped at the portal's Development tab with a KeyError. It names that tab Development,
+the label the portal gives it.
+
+Changelog: 05-12-2026 23:41:19
+
+Fixed. DESIGN.md's portal section lists the portal's own colors, read from PortalColors in core/bc250_core/theme.py.
+tools/make_design.py writes it. The Architecture and Development chapters name PORTAL_COLORS. ALL-TESTS.md is written
+again.
+
+Changelog: 05-12-2026 23:32:38
+
+Added. DESIGN.md has a section on the portal's sizes and fonts. tools/make_design.py reads it from
+portal/bc250_portal/design.py, with each value's comment. The Architecture chapter describes the portal's design
+file, and the Development chapter's Colors section names it. ALL-TESTS.md is written again.
+
+Changelog: 05-12-2026 23:14:14
+
+Fixed. The wiki's Portal, Apps and Dashboard chapters and the README describe the portal's Development tab and its
+Development Board tile. The tools for working on the suite are still no portal tiles. The Apps chapter lists the
+dashboard's tools as a list. ALL-TESTS.md is written again.
+
 Changelog: 05-12-2026 13:08:00
 
 Fixed. The wiki and DESIGN.md describe the apps' new design. Their text is silver, and their pills and symbols are

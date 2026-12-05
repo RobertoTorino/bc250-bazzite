@@ -1,3 +1,10 @@
+Changelog: 05-12-2026 23:41:19
+
+Added. A theme has a portal field, a PortalColors. It holds the portal's own colors, such as its white boxes, the tab
+strip's frame, the marks on a tile and the intro's and the tour's colors. PORTAL_COLORS holds their values, and every
+theme of PORTAL_THEMES carries it. The apps' themes carry it too, unused, since they come from the portal's. A theme
+the portal never uses has None. The owner asked for this on 05-12-2026.
+
 Changelog: 05-12-2026 13:35:44
 
 Version 7.3.0.

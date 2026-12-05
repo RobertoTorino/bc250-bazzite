@@ -13,6 +13,7 @@ The page has three parts:
 - The rules say what makes each design recognizable.
 - The color families say why each tint of a hue is there.
 - The listings after them say where each color is used.
+- The portal's colors, sizes and fonts come last but one, before the icons.
 
 ## The rules
 
@@ -711,9 +712,168 @@ Background colors:
 | ![#00ffff](design/colors/block-00ffff.svg) | `#00ffff` | Color wheel: cyan. |
 | ![#0000ff](design/colors/block-0000ff.svg) | `#0000ff` | Color wheel: blue. |
 | ![#ff00ff](design/colors/block-ff00ff.svg) | `#ff00ff` | Color wheel: magenta. |
-| ![#04060c](design/colors/block-04060c.svg) | `#04060c` | Portal: the intro's backdrop. |
-| ![#1b1b1b](design/colors/block-1b1b1b.svg) | `#1b1b1b` | Portal: the outline of the update badge on a tile. |
-| ![#808080](design/colors/block-808080.svg) | `#808080` | Portal: a category tab on hover (16 %). |
+| ![#04060c](design/colors/block-04060c.svg) | `#04060c` | Portal: the intro's backdrop, `PORTAL_COLORS.intro_backdrop`. |
+| ![#1b1b1b](design/colors/block-1b1b1b.svg) | `#1b1b1b` | Portal: the outline of the update badge on a tile, `PORTAL_COLORS.mark_edge`. |
+| ![#808080](design/colors/block-808080.svg) | `#808080` | Portal: a category tab on hover (16 %), `PORTAL_COLORS.tab_hover`. |
+
+## The portal's colors, sizes and fonts
+
+The portal's default design is `portal/bc250_portal/design.py`, beside its colors in `PORTAL_THEMES`. A size is in pixels on a window 1000 pixels high or higher. A lower window draws the view smaller. `Size(full, least)` is a size at full scale and the least it shrinks to. A share is a part of the screen.
+
+### The portal's own colors
+
+Every color of the portal is in `PORTAL_THEMES`. Its own colors are `PORTAL_COLORS`, a `PortalColors` in `core/bc250_core/theme.py`, the same in each of its themes. The rest come from the theme.
+
+| Name | Color | What it is |
+|---|---|---|
+| `box` | `white` | the box of the "i" and of the installed count beside the title |
+| `box_text` | `#1b1b1b` | the letter and the figure in such a box |
+| `line` | `white` | the line between the row of symbols and the category strip |
+| `on_orange` | `white` | text on the suite's orange: the stage, the banners, the intro's banner |
+| `tab_text` | `white` | the open category's name |
+| `tab_frame` | `white` | the open category's frame |
+| `tab_hover` | `rgba(128,128,128,40)` | a category's name under the mouse |
+| `tab_hover_frame` | `#a0a0a0` | the open category's frame and name under the mouse |
+| `mark_edge` | `#1b1b1b` | the outline of the dot and the circle on a tile, and of a symbol's badge |
+| `mark_text` | `white` | the sign in a tile's circle and the figure on a symbol's badge |
+| `bolt_edge` | `black` | the outline of a charging battery's bolt |
+| `intro_backdrop` | `#04060c` | behind the intro |
+| `intro_text` | `#ffffff` | the suite's name on the intro, and the light of its glow |
+| `tour_backdrop` | `black` | around the Portal Tour's video and under its keys' line |
+| `tour_text` | `#c0c0c0` | the Portal Tour's keys' line |
+
+### The scale
+
+| Name | Value | What it is |
+|---|---|---|
+| `FULL_HEIGHT` | `1000` | a window this high or higher is drawn at full size, a lower one smaller |
+| `SMALLEST` | `0.68` | 1280 x 720, the screen of a handheld, is about this |
+| `SYMBOL_SMALLEST` | `0.5` | the row's symbols on a narrow screen: never smaller than this part of their size |
+
+### The window
+
+| Name | Value | What it is |
+|---|---|---|
+| `MARGIN` | `48` | left and right |
+| `MARGIN_TOP, MARGIN_BOTTOM` | `28, 20` | over the header and under the keys' line |
+| `ROW_GAP` | `16` | between the header, the status, the symbols, the strip, the tiles and the keys' line |
+| `HEADER_GAP` | `12` | between the title and ☰, and between the parts of the title row |
+
+### The header: the title, the line under it and the boxes beside it
+
+| Name | Value | What it is |
+|---|---|---|
+| `TITLE_FONT` | `Size(44)` | the suite's name |
+| `HINT_FONT` | `Size(18, 13)` | the line under the title: what the open category is for |
+| `BOX_FONT` | `Size(14, 11)` | the orange stage box and the white installed box beside the title |
+| `BOX_RADIUS` | `6` | the boxes' corners |
+| `BOX_PAD` | `(2, 8)` | top and bottom, left and right |
+| `INFO_SIZE, INFO_SIDE` | `22, 24` | the "i" beside the title before its first set_side; then as high as the stage's box |
+| `INFO_RADIUS` | `0.26` | of the "i"'s side: its corners |
+| `INFO_FONT` | `0.72` | of the "i"'s side: its letter |
+| `BANNER_FONT` | `Size(16, 12)` | the orange line of a portal from a checkout, over the header |
+| `BANNER_PAD` | `(6, 10)` | not scaled |
+| `RESTART_FONT` | `16` | the title row's restart button, not scaled |
+
+### The status over the symbols
+
+| Name | Value | What it is |
+|---|---|---|
+| `STATUS_FONT` | `Size(22, 14)` | the weather, the loads and the clock |
+| `STATUS_GAP` | `8` | between the weather's symbol, its text and the rest of the line |
+| `PLACE_W` | `220` | the weather's place name in the status: at most this wide, else it ends in … |
+
+### The row of symbols
+
+| Name | Value | What it is |
+|---|---|---|
+| `SYMBOL_PX` | `78` | a header symbol (owner, 05-11-2026): a square this large, its glyph GLYPH_PX |
+| `SYMBOL_GAP` | `6` | between the row's symbols (owner, 25-11-2026: a compacter row, for Discord) |
+| `GLYPH_PX` | `56` | the glyph inside a symbol |
+| `SYMBOL_RADIUS` | `16` | the frame with the focus or under the mouse |
+| `BADGE_FONT` | `Size(15, 11)` | the figure on a symbol's corner |
+| `BADGE_PAD` | `(2, 10)` | around the figure: in height and in width |
+
+### A device's battery in the header (owner, 22-11-2026): upright, its level under it
+
+| Name | Value | What it is |
+|---|---|---|
+| `BATTERY_W, BATTERY_H` | `58, 84` | the battery with its level under it |
+| `BATTERY_FONT` | `Size(17, 10)` | the level, as 82% |
+
+### The updates' notice beside the installed count, and the orange banner beside the category strip
+
+| Name | Value | What it is |
+|---|---|---|
+| `NOTICE_FONT` | `Size(18, 13)` | the notice of updates, as 1 update |
+| `NOTICE_RADIUS` | `8` | the notice's and the banner's frame |
+| `NOTICE_PAD` | `(4, 10)` | around the notice: top and bottom, left and right |
+| `UPDATE_FONT` | `Size(18, 13)` | the banner of a newer portal |
+| `UPDATE_PAD` | `(4, 14)` | around the banner: top and bottom, left and right |
+
+### The category strip
+
+| Name | Value | What it is |
+|---|---|---|
+| `TAB_FONT` | `Size(24, 15)` | a category's name |
+| `TAB_PAD` | `(10, 26)` | around a category's name: top and bottom, left and right |
+| `TAB_RADIUS` | `10` | the corners of the open category's frame |
+| `TAB_EDGE` | `Size(2, 1)` | the white frame of the open category |
+| `TAB_GAP` | `6` | between the tabs, not scaled |
+
+### The tiles
+
+| Name | Value | What it is |
+|---|---|---|
+| `TILE_W, TILE_H` | `244, 294` | the state under the name about half as far from it as before (owner, 02-12-2026) |
+| `ICON_PX` | `184` | the icon on a tile |
+| `GAP` | `20` | between the tiles |
+| `TILE_RADIUS` | `22` | the frame with the focus or under the mouse |
+| `ICON_TOP` | `18` | the icon's distance from the tile's top |
+| `UPDATE_DOT` | `28` | the red dot of an update on the icon |
+| `REINSTALL_BADGE` | `36` | the circle of a reinstall on the icon |
+| `NAME_FONT` | `Size(22, 15)` | the app's name on its tile |
+| `NAME_GAP, NAME_H` | `12, 56` | the name under the icon: its distance from it and its room (two lines) |
+| `STATE_FONT` | `Size(15, 12)` | the state under the name, as Update |
+| `STATE_BOTTOM, STATE_H` | `38, 24` | the state's line: its distance from the tile's bottom and its height |
+
+### The Settings page
+
+| Name | Value | What it is |
+|---|---|---|
+| `PILL_W` | `300` | a pill on the Settings page: a rounded rectangle (owner, 01-11-2026) as wide as an emulator manager's pill (owner, 04-12-2026) |
+| `PILL_MIN_H` | `64` | the least height of a pill |
+| `PILL_RADIUS` | `16` | a pill's corners |
+| `PILL_ALPHA` | `150` | a pill that is not active (no focus, no mouse) shows the wallpaper through it |
+| `PILL_PAD` | `6` | around a pill's value and caption |
+| `PILL_VALUE_FONT` | `Size(22, 14)` | a pill's value |
+| `PILL_CAPTION_FONT` | `Size(13, 11)` | a pill's caption under its value |
+| `SETTING_H` | `84` | a pill on the Settings page: its value and its caption, this high (owner, 04-12-2026) |
+| `SETTING_COLUMNS` | `5` | the Settings page's pills in rows of this many (owner, 04-12-2026) |
+| `SETTING_GAPS` | `(24, 14)` | between the pills: across and down |
+| `SETTINGS_GAP` | `16` | between the Settings heading and the pills |
+
+### The line at the bottom that says what the keys do
+
+| Name | Value | What it is |
+|---|---|---|
+| `KEYS_FONT` | `Size(24, 16)` | what the keys and the buttons do |
+
+### The intro: its parts as a share of the screen
+
+| Name | Value | What it is |
+|---|---|---|
+| `LOGO_SHARE` | `0.26` | the intro's icon: this part of the screen's shorter side |
+| `INTRO_NAME` | `(0.055, 18)` | the suite's name: this part of the screen's height, at least this many px |
+| `INTRO_BANNER_FONT` | `(0.03, 14)` | the update banner on the intro |
+
+### The Sys info window and the Portal Tour
+
+| Name | Value | What it is |
+|---|---|---|
+| `VALUE_PX` | `300` | a value in the Sys info window wraps beyond this width |
+| `SECTION_GAP` | `8` | over a Sys info section's heading, but the first |
+| `TOUR_HINT_FONT, TOUR_HINT_PAD` | `16, 8` | the keys' line under the Portal Tour |
 
 ## Icons
 

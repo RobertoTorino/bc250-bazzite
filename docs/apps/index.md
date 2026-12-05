@@ -88,9 +88,18 @@ never acts in it. The same apps as above leave the controller to what they do.
 | ![](../assets/apps/kytyps5.webp){ .app-icon } [BC-250 KytyPS5 Manager](kytyps5.md) | PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam. |
 | ![](../assets/apps/quiz.webp){ .app-icon } [BC-250 PlayStation Quiz](quiz.md) | Play a PlayStation quiz against the clock, and keep your scores and trophies. |
 
-The tools for working on the suite run from a checkout of the repository and are not in the portal:
-[Nexus Dashboard for BC-250](../development/dashboard.md) opens them all (Nexus Release Tool, Nexus Dependencies for BC-250,
-Nexus Garbage Remover, Nexus Installer Tests, Nexus Sound Lab, Nexus TTS, Nexus Remix Studio, the video tours and the icons).
+The tools for working on the suite run from a checkout of the repository and are not portal tiles. The portal's
+Development tab opens [Nexus Dashboard for BC-250](../development/dashboard.md). The dashboard opens them all:
+
+- Nexus Release Tool
+- Nexus Dependencies for BC-250
+- Nexus Garbage Remover
+- Nexus Installer Tests
+- Nexus Sound Lab
+- Nexus TTS
+- Nexus Remix Studio
+- the video tours
+- the icons
 
 Apps that **change the board** (unlocks, the GPU governor, GPU overclocking, the ACPI override, the VRAM split,
 a patched GPU driver) change how the BC-250 runs. They are software-only and can be undone; the portal asks before it installs or opens them. Read an

@@ -106,3 +106,11 @@ def test_the_portal_keeps_its_own_design():
         assert app.text == portal.text
         assert replace(app, button=portal.button, button_low=portal.button_low, menu="") == portal
     assert theme.THEMES["silver"] == theme.PORTAL_THEMES["silver"]
+
+
+def test_every_portal_theme_holds_the_portals_own_colors():
+    """Every color of the portal is in PORTAL_THEMES (owner, 05-12-2026): its own ones the same in each theme."""
+    for portal in theme.PORTAL_THEMES.values():
+        assert portal.portal is theme.PORTAL_COLORS
+    assert theme.PORTAL_COLORS.tour_text == theme.SILVER_TEXT
+    assert theme.PORTAL_COLORS.box == "white" and theme.PORTAL_COLORS.box_text == "#1b1b1b"

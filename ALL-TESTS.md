@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3999 test functions (4534 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+4006 test functions (4541 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -43,7 +43,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 12 | 106 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
-| [core](#core) | 36 | 294 | 4.6 s |
+| [core](#core) | 36 | 295 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 49 | 3.3 s |
 | [dev/deps](#devdeps) | 6 | 116 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
@@ -55,9 +55,9 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 31 |  |
-| [portal](#portal) | 18 | 242 | 29.0 s |
+| [portal](#portal) | 19 | 248 | 29.0 s |
 | [tools](#tools) | 45 | 284 | 11.1 s |
-| **All** | | **3999** | **182 s** |
+| **All** | | **4006** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3000,7 +3000,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-294 tests in 36 files, 4.6 s in a local run.
+295 tests in 36 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3243,6 +3243,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_theme.py` | `test_hover_focus_and_chosen_borders_are_silver` |  |  | Every border under the mouse, with the focus or on the chosen tab is silver (owner, 05-11-2026), a darker silver on the light theme, never the accent; a theme without an outline of its own (Nexus's) keeps its accent. |
 | `test_theme.py` | `test_dark_themes_take_cu_unlocks_text_pills_and_menus` |  |  | The apps' dark themes have CU Unlock's silver text, its pills' sheen and a black menu (owner, 05-12-2026). |
 | `test_theme.py` | `test_the_portal_keeps_its_own_design` |  |  | The apps' design changes leave the portal alone (owner, 05-12-2026): its pills as before, with Qt's own menus. |
+| `test_theme.py` | `test_every_portal_theme_holds_the_portals_own_colors` |  |  | Every color of the portal is in PORTAL_THEMES (owner, 05-12-2026): its own ones the same in each theme. |
 | `test_updates.py` | `test_repo_slug` |  |  | Repo slug. |
 | `test_updates.py` | `test_version_tuple` |  |  | Version tuple. |
 | `test_updates.py` | `test_latest_without_prefix_uses_latest_endpoint` |  |  | Latest without prefix uses latest endpoint. |
@@ -3906,7 +3907,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## portal
 
-242 tests in 18 files, 29.0 s in a local run.
+248 tests in 19 files, 29.0 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3973,6 +3974,10 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_changelog.py` | `test_the_globe_opens_the_website` |  |  | The globe opens the website. |
 | `test_changelog.py` | `test_the_changelog_is_always_orange` |  |  | Orange whether opened or not (owner, 02-12-2026), the wiki and the website in the theme's text. |
 | `test_changelog.py` | `test_the_changelog_shows_the_portal_then_the_apps_newest_first` |  |  | The changelog shows the portal then the apps newest first. |
+| `test_design.py` | `test_a_size_scales_and_keeps_its_least` |  |  | A size scales and keeps its least. |
+| `test_design.py` | `test_the_view_takes_its_sizes_from_the_design` |  |  | The view's names are the design's, not copies: a change in design.py changes the view. |
+| `test_design.py` | `test_no_font_size_is_written_into_the_view` |  |  | Every font size of the view is a name of the design (owner, 05-12-2026): none is a number in the code. |
+| `test_design.py` | `test_no_color_is_written_into_the_view` |  |  | Every color of the view comes from the theme, its own ones from PORTAL_THEMES (owner, 05-12-2026). |
 | `test_desktop_icons.py` | `test_add_and_remove_only_the_apps_icons` |  |  | Add and remove only the apps icons. |
 | `test_desktop_icons.py` | `test_an_icon_without_a_menu_entry_is_not_the_suites` |  |  | An icon without a menu entry is not the suites. |
 | `test_desktop_icons.py` | `test_no_menu_or_desktop_folder` |  |  | No menu or desktop folder. |
@@ -4114,7 +4119,9 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_bazzite_test_is_the_first_tile_on_sustainable` |  | 0.2 s | Board Test is pinned as the first tile on Sustainable (owner, 20-10-2026). |
 | `test_window.py` | `test_the_portal_always_opens_on_the_first_category` |  | 0.3 s | Whatever category was open last (owner, 20-10-2026). |
 | `test_window.py` | `test_a_line_of_the_notice_goes_to_the_tile_of_its_app` |  | 0.2 s | A line of the notice goes to the tile of its app. |
-| `test_window.py` | `test_the_tools_of_the_development_tab_are_in_system` |  |  | No Development tab (owner, 27-10-2026). |
+| `test_window.py` | `test_the_development_tab_holds_only_the_dashboards_tile` |  |  | The Development tab (owner, 05-12-2026): one tile, Development Board, that starts Nexus Dashboard. |
+| `test_window.py` | `test_the_dashboards_tile_without_its_launcher` |  |  | Without Nexus Dashboard's launcher the tile is gray, and a press says how to install it. |
+| `test_window.py` | `test_the_dashboards_tile_starts_its_launcher` |  |  | With the launcher dev/dash/install.sh writes, a press starts it and brings its window to the front. |
 | `test_window.py` | `test_no_category_without_its_apps` |  | 0.2 s | No category without its apps. |
 | `test_window.py` | `test_portal_offer_names_the_app_updates` |  | 0.4 s | Portal offer names the app updates. |
 | `test_window.py` | `test_y_downloads_checks_and_installs_the_portal_then_restarts` |  | 0.2 s | Y (or a right click, or the banner) while a newer portal is out (owner, 04-11-2026, as the Windows Portable Suite's portal): its tarball downloaded and checked, unpacked with the tarball beside it (install.sh records the build), its install.sh run in a terminal, and the new portal started when that ended well. |
@@ -4300,7 +4307,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_icons.py` | `test_icon_copies_match_their_category` |  |  | Every copy in icons/categories.toml is its category's icon: run ../tools/sync_icons.py after changing icons/. |
 | `test_icons.py` | `test_category_has_every_size` | 4 |  | WebP for Qt and the wiki; the 128 px one PNG, for menu entries, Steam and notifications. |
 | `test_icons.py` | `test_every_app_icon_comes_from_a_category` |  |  | No app icon, portal tile or Big Picture category icon outside icons/categories.toml: one left there keeps an old icon. |
-| `test_icons.py` | `test_portal_tabs_follow_the_icon_categories` |  |  | An app's tab in the portal (category in portal/apps.toml) is the category of its icon, and the portal knows every category of icons/ (owner, 27-10-2026: no Development tab; its development icon went with BC-250 Installer Tests to dev/itests on 02-11-2026, where it takes Nexus's). |
+| `test_icons.py` | `test_portal_tabs_follow_the_icon_categories` |  |  | An app's tab in the portal (category in portal/apps.toml) is the category of its icon, and the portal knows every category of icons/ (owner, 27-10-2026: no development category; its development icon went with BC-250 Installer Tests to dev/itests on 02-11-2026, where it takes Nexus's). |
 | `test_installer_tests.py` | `test_every_app_has_an_installer_test` |  |  | Every app has an installer test. |
 | `test_installer_tests.py` | `test_every_portal_entry_and_checkout_tool_has_an_installer_test` |  |  | Every portal entry and checkout tool has an installer test. |
 | `test_installer_tests.py` | `test_every_installer_test_is_for_something_that_exists` |  |  | Every installer test is for something that exists. |

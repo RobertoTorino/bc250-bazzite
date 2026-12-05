@@ -99,7 +99,7 @@ from PyQt6.QtWidgets import (
 )
 
 from bc250_core import SUITE_MANUAL_URL, __version__ as CORE_VERSION, upstream
-from bc250_core.platform import bin_home, expand, launch_in_terminal
+from bc250_core.platform import bin_home, expand, launch_in_terminal, private
 from bc250_core.settings import open_settings
 from bc250_core.theme import BLUE, ORANGE, RED, muted, save_theme_name, theme_name
 from bc250_core.theme import PORTAL_THEMES as THEMES   # the portal's own design (owner, 05-12-2026)
@@ -110,6 +110,7 @@ from bc250_core.widgets import Pill, current_theme
 from . import audio, batteries, desktop_icons, glyphs, keyboard, kwin, music, pointer, shortcuts, status, sysinfo, tour
 from . import changelog, wallpaper, weather
 from .bigpicture import INTRO_BANNER, UPDATE_BANNER, BigPicture, HeaderPill, Intro, SymbolButton
+from .design import RESTART_FONT, SECTION_GAP, VALUE_PX
 from .gamepad import TOUCH_SPEED, Gamepad
 from .looks import VEIL
 from . import APP_ICONS, APP_ID, APP_NAME, INFO, ROOT, STAGE, STAGE_BADGE, STAGE_NOTE, __version__
@@ -166,7 +167,6 @@ PLACE_KEY = "portal/weather_place"
 TOUCH_KEY = "portal/touchpad_speed"
 WEBSITE_URL = "https://robertotorino.github.io/bc250-suite/"     # the suite's website (owner, 29-11-2026)
 TOUCH_SPEEDS = (50, 75, 100, 125, 150)    # % of gamepad.TOUCH_SPEED: the Touchpad pill's steps, a click the next
-VALUE_PX = 300                  # a value in the Sys info window wraps beyond this width
 SYSINFO_OPACITY = 85            # % of the window color behind the Sys info text: what lies behind shows through
 LAUNCH_ICON_FILES: dict[tuple[str, str], str] = {}  # (key, label): an icon of one way to open an app; else the app's
 # What each category holds (docs/apps/categories.md says the same): the tooltip of its tab.
@@ -179,7 +179,14 @@ CATEGORY_HINTS = {
                   "at boot and passwords.",
     "gaming": "Apps for playing games. They include the emulators, Remote Play with your console and PlayStation "
               "trivia.",
+    "development": "Nexus Dashboard for BC-250, the tools for working on the suite. It runs from a checkout of the "
+                   "repository.",
 }
+# The Development tab's tile starts Nexus Dashboard by the launcher its dev/dash/install.sh writes (owner, 05-12-2026)
+DASHBOARD_LAUNCHER = "nexus-dashboard-bc250"
+DASHBOARD_FOUND = "Open Nexus Dashboard for BC-250."
+DASHBOARD_MISSING = ("Nexus Dashboard for BC-250 is not installed. Run dev/dash/install.sh in a checkout of the "
+                     "suite.")
 
 BOARD_WARNING = (
     "<p><b>{name} changes how your BC-250 runs</b> (clocks, voltages, unlocked units or firmware tables).</p>"
@@ -375,7 +382,7 @@ class SysInfoDialog(QDialog):
             if grid is self.grids[0] and row and row + (len(rows) + 1) / 2 > half:     # the rest on the right
                 grid, row = self.grids[1], 0
             heading = QLabel(title)
-            heading.setStyleSheet("font-weight:700;" + (" margin-top:8px;" if row else ""))
+            heading.setStyleSheet("font-weight:700;" + (f" margin-top:{SECTION_GAP}px;" if row else ""))
             grid.addWidget(heading, row, 0, 1, 2)
             row += 1
             for key, value in rows:
@@ -610,6 +617,7 @@ class MainWindow(QMainWindow):
         self.changelog_window: ChangelogDialog | None = None
         self.big.tour_requested.connect(self.open_tour)
         self.big.weather_requested.connect(self.open_weather)
+        self.big.dashboard_requested.connect(self.open_dashboard)
         self.big.bar.currentChanged.connect(self._category_changed)
         self.big.notice.clicked.connect(self._notice_menu)
         self.big.installEventFilter(self)               # the intro follows its size
@@ -633,7 +641,7 @@ class MainWindow(QMainWindow):
         # The title row's red button: a restart into a portal installed while this one runs (a newer portal release
         # on GitHub is the orange banner beside the category strip).
         self.restart_button = QPushButton()
-        self.restart_button.setStyleSheet(f"color:{RED}; font-weight:700; font-size:16px;")
+        self.restart_button.setStyleSheet(f"color:{RED}; font-weight:700; font-size:{RESTART_FONT}px;")
         self.restart_button.clicked.connect(self.restart_portal)
         self.restart_button.hide()
         self.big.add_title_widget(self.restart_button)
@@ -866,6 +874,7 @@ class MainWindow(QMainWindow):
                 marked.append((entry, state))
         self.marked = marked
         self.show_notice(marked)
+        self.show_dashboard()
         self.show_counts()
         self.check_installed()
         self.show_update_banner()
@@ -2269,6 +2278,31 @@ class MainWindow(QMainWindow):
             self.started[command] = process             # the app's own process: its launcher execs it
         own = self.started[command]
         self.raiser.bring_to_front([PurePath(argv[0]).name], [own.pid] if own.poll() is None else [])
+
+    def dashboard_launcher(self) -> Path | None:
+        """Nexus Dashboard's launcher in ~/.local/bin; None when it is not installed."""
+        launcher = bin_home() / DASHBOARD_LAUNCHER
+        return launcher if launcher.is_file() and os.access(launcher, os.X_OK) else None
+
+    def show_dashboard(self) -> None:
+        """The Development tab's tile: gray, and its tooltip says how to install it, while the launcher is missing."""
+        found = self.dashboard_launcher() is not None
+        self.big.set_dashboard(found, DASHBOARD_FOUND if found else DASHBOARD_MISSING)
+
+    def open_dashboard(self) -> None:
+        """The Development tab's tile pressed: start Nexus Dashboard, its window to the front (kwin.py). An open
+        dashboard closes and the new one takes its place, as every start of it does. Without its launcher, say how to
+        install it."""
+        launcher = self.dashboard_launcher()
+        if launcher is None:
+            self.show_dashboard()
+            QMessageBox.information(self, APP_NAME, DASHBOARD_MISSING)
+            return
+        if not self.launch([str(launcher)]):
+            QMessageBox.critical(self, APP_NAME,
+                                 f"Nexus Dashboard for BC-250 could not be started ({private(launcher)}).")
+            return
+        self.raiser.bring_to_front([DASHBOARD_LAUNCHER])
 
     def _shortcut_clicked(self) -> None:
         self.open_shortcut(self.shortcuts[self.sender()])

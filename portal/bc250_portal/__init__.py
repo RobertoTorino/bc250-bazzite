@@ -22,6 +22,7 @@ LOGO_PATH = ROOT / "images" / f"{APP_ID}.webp"
 INTRO_LOGO = ROOT / "images" / f"{APP_ID}-1024.webp"      # the same picture at 1024 px, for the intro
 APP_ICONS = ROOT / "images" / "apps"                    # <key>.webp: the small icon on each app's card
 CATEGORY_ICONS = ROOT / "images" / "categories"         # <category>.webp: the 512 px icon, drawn on the tiles
+NEXUS_ICON = ROOT / "images" / "nexus.webp"             # the Development tab's tile: the Nexus icon, 512 px
 INFO = AppInfo(app_id=APP_ID, name=APP_NAME, version=__version__, logo=LOGO_PATH, tag_prefix="bc250-portal-v",
                settings_app=f"{APP_ID}-portal", settings_ini=True)
 

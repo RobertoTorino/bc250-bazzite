@@ -49,8 +49,8 @@
             "version": "VERSION"
           },
           "repo": "PCSX2/pcsx2",
-          "pin": "2.9.216",
-          "version": "2.9.216",
+          "pin": "2.9.217",
+          "version": "2.9.217",
           "name": "BC-250 PCSX2 Manager",
           "launcher": "~/.local/bin/bc250-pcsx2-manager"
         }
@@ -130,8 +130,8 @@
             "version": "VERSION"
           },
           "repo": "shadps4-emu/shadPS4",
-          "pin": "2026-12-02",
-          "version": "2026-12-02-e771049",
+          "pin": "2026-12-05",
+          "version": "2026-12-05-9c7b738",
           "name": "BC-250 shadPS4 Manager",
           "launcher": "~/.local/bin/bc250-shadps4-manager"
         }
@@ -153,8 +153,8 @@
             "version": "VERSION"
           },
           "repo": "Vita3K/Vita3K-builds",
-          "pin": "4521",
-          "version": "4521",
+          "pin": "4527",
+          "version": "4527",
           "name": "BC-250 Vita3K Manager",
           "launcher": "~/.local/bin/bc250-vita3k-manager"
         }
@@ -177,8 +177,8 @@
             "version": "VERSION"
           },
           "repo": "xenia-canary/xenia-canary",
-          "pin": "2026-12-02T19:28:35Z",
-          "version": "60622f4",
+          "pin": "2026-12-05T22:33:21Z",
+          "version": "b18fd86",
           "name": "BC-250 Xenia Manager",
           "launcher": "~/.local/bin/bc250-xenia-manager"
         }

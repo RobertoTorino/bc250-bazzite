@@ -253,6 +253,16 @@ pills and buttons have CU Unlock's black sheen, and every menu is black, a right
 holds the portal's themes. The portal keeps its own pills and Qt's own menus. It passes its theme to `create_app()`
 and `switch_theme()`. Nexus's development apps keep their own design, with its red and its filled symbols.
 
+Every color of the portal is in `PORTAL_THEMES`. Its own colors are `PORTAL_COLORS`, the same in each of its
+themes. They hold the white boxes, the tab strip's frame, the marks on a tile and the intro's and the tour's colors.
+The portal reads them with `colors()` in its `looks.py`. No color is written into the portal's code.
+
+The portal's sizes and fonts sit in one file, `portal/bc250_portal/design.py`. That file is the portal's default
+design, beside its colors in `PORTAL_THEMES`. It holds the tiles, the symbols, the tabs, the pills, the margins and
+every font size. Each size is in pixels on a window 1000 pixels high or higher. A lower window draws the view smaller.
+A font never shrinks below its own minimum, so it stays readable on a handheld. Change a size there, and the whole
+portal follows.
+
 A status box, pill or banner is the theme's surface, with its state or color as a thick left edge
 (`MetricBox.set_colour()`, `surface_style()`). It is never a filled box with white text. That way it reads in a
 light and a dark theme alike. Text takes the theme's colors (`THEME.text`, `muted()`), not white or a fixed gray.

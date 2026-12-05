@@ -81,7 +81,7 @@ shows its changes when the portal installed it from a release.
 
 **Board Test** and **Quickfix** are always installed with the portal. Every other app is optional. Below the header
 is a strip with a name for each [category](apps/categories.md): Sustainable, Graphics, System, Management and
-Gaming. The open category's name has a white frame with 4 rounded corners. Each app is a large tile under its
+Gaming. The Development tab comes last. The open category's name has a white frame with 4 rounded corners. Each app is a large tile under its
 category. The tiles run left to right in
 the order of `apps.toml`, as many to a row as the screen fits. Board Test is always the first tile on Sustainable,
 and the quickfixes come first on System. The tile with the focus has a silver frame. Move the focus with the arrow
@@ -128,6 +128,12 @@ keys, the d-pad or the stick, or point at a tile with the mouse. A tile has thes
 **The categories.** The line under the title says what the open category is for. [The apps](apps/index.md) lists the
 apps by category. To change the category, click a name in the strip. You can also press LB or RB on the controller,
 or Page Up and Page Down on the keyboard. The portal always opens on the first one, Sustainable.
+
+**The Development tab** is the last one in the strip. Its line under the title reads **Dashboard for development
+only.** It holds one tile, **Development Board**, with the Nexus icon. The tile is not an app. It has no menu, no
+Update and no state. Press it to open [Nexus Dashboard for BC-250](development/dashboard.md). The portal starts the
+dashboard's launcher, `~/.local/bin/nexus-dashboard-bc250`. The dashboard's `install.sh` writes that launcher. Without
+it, the icon is gray. Then a press says to run `dev/dash/install.sh` in a checkout of the suite.
 
 | Keyboard | Controller | Mouse | Does |
 |---|---|---|---|
@@ -205,8 +211,9 @@ nothing in the portal. You can get every button in two ways:
     The back buttons can take any of these keys too. The layout is Steam's, and it applies to every program outside
     a game.
 
-The tools for working on the suite are not in the portal. They are in `dev/` of the repository. They run from a
-checkout and have no release. [Nexus Dashboard for BC-250](development/dashboard.md) opens them all:
+The tools for working on the suite are not portal tiles, and the portal never installs them. They are in `dev/` of
+the repository. They run from a checkout and have no release. [Nexus Dashboard for BC-250](development/dashboard.md)
+opens them all:
 
 - Nexus Release Tool
 - Nexus Dependencies for BC-250, for the suite's packages and tools on this machine
@@ -218,7 +225,8 @@ checkout and have no release. [Nexus Dashboard for BC-250](development/dashboard
 - the video tours
 - the icons
 
-Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with its `install.sh`.
+Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with its `install.sh`. After that
+install, the Development tab's tile opens it too.
 
 - `apps/` may also contain standalone tools with a `.standalone` marker. They do not appear in `apps.toml`, and the
   portal does not install or open them.
@@ -301,7 +309,8 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   Its tooltip says how many. Click it to install them one after the other, the same way as **Install all updates**.
   You get one question with the list and the board warning. Each installer runs in its own terminal, and the badge
   shows which one of how many. The symbol is grayed out once every app of the category is installed. So a portal
-  installed for the first time fills a category with one click.
+  installed for the first time fills a category with one click. On the Development tab it is always grayed out,
+since that tab holds no apps.
 - **Files**, a symbol at the top, opens the desktop's file manager on your home folder. On Bazzite's KDE Plasma,
   that is Dolphin.
 - **Steam**, a symbol at the top, opens Steam. When Steam runs already, it brings Steam's window to the front.

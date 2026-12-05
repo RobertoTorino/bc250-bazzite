@@ -135,6 +135,7 @@ class Tour(Recorder):
     # --- the tour -------------------------------------------------------------------------------------------
     def run(self) -> None:
         from bc250_core.appinfo import SUITE_MANUAL_URL
+        from bc250_portal.bigpicture import DEVELOPMENT, DEVELOPMENT_LABEL
         from bc250_portal.main_window import CATEGORY_HINTS
         from bc250_portal.manifest import CATEGORIES
 
@@ -228,7 +229,8 @@ class Tour(Recorder):
         for index, category in enumerate(w.big.categories[1:], 1):
             self.move(self.tab_at(w.big.bar, index), 0.7)
             self.click(lambda i=index: w.big.bar.setCurrentIndex(i))
-            self.say(f"{CATEGORIES[category]}: {CATEGORY_HINTS[category]}")
+            label = DEVELOPMENT_LABEL if category == DEVELOPMENT else CATEGORIES[category]
+            self.say(f"{label}: {CATEGORY_HINTS[category]}")
             self.hold(3.8)
         self.say("")
         self.move(self.tab_at(w.big.bar, 0), 0.7)

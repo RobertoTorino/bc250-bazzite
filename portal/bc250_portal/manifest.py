@@ -17,7 +17,8 @@ CATEGORIES = {"sustainable": "Sustainable", "graphics": "Graphics", "system": "S
               "gaming": "Gaming"}
 # Categories of earlier portal releases, still read in their manifests (the tools compare with the last portal
 # release): development, the tab dropped with the checkout-only apps ([checkout.*]) on 27-10-2026 (owner). Its apps
-# have no tab here; tools/check_manifest.py refuses it in the current manifest.
+# have no tab here; tools/check_manifest.py refuses it in the current manifest. The Development tab of 05-12-2026
+# (bigpicture.DEVELOPMENT) holds no app, only Nexus Dashboard's tile.
 LEGACY_CATEGORIES = ("development",)
 # Apps renamed in the suite (old key: new key), for the record of a copy installed under the old key.
 RENAMED = {"ace-queues": "ace", "bazzite-datstation": "datstation",

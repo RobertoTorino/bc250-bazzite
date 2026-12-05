@@ -1,3 +1,29 @@
+Changelog: 05-12-2026 23:41:19
+
+Fixed. Every color of the portal comes from core's PORTAL_THEMES now. Its own colors are PORTAL_COLORS, read with
+colors() in looks.py. They were written into bigpicture.py and tour.py before. Nothing on screen changed, as a pixel
+comparison of 24 pictures shows. They cover three screen sizes, the tabs, the Settings page and the intro. They show
+a battery that charges, badges and a tile that needs a reinstall. The test tests/test_design.py checks that no color
+is written into the portal's code. The owner asked for this on 05-12-2026.
+
+Changelog: 05-12-2026 23:32:38
+
+Fixed. The portal's sizes and fonts sit in one file, portal/bc250_portal/design.py. It is the portal's default
+design, beside its colors in core's PORTAL_THEMES. It holds the tiles, the symbols, the tabs, the pills, the margins
+and every font size, each with what it is for. bigpicture.py, main_window.py and tour.py read them there. Nothing on
+screen changed, as a pixel comparison of 32 pictures shows. They cover four screen sizes, the tabs, the Settings page
+and the intro. The new test, tests/test_design.py, checks that no font size is written into the view. The owner asked
+for this on 05-12-2026.
+
+Changelog: 05-12-2026 23:14:14
+
+Added. The portal has a Development tab, the last one in the strip. Its line under the title reads "Dashboard for
+development only." It holds one tile, Development Board, with the Nexus icon (portal/images/nexus.webp). The tile is
+not an app. It has no menu, no Update and no state. A press starts Nexus Dashboard for BC-250 through the launcher
+that dev/dash/install.sh writes, ~/.local/bin/nexus-dashboard-bc250. Without that launcher the icon is gray, and a
+press says to run dev/dash/install.sh. Install all apps is grayed out on the tab. The owner asked for this on
+05-12-2026. It undoes part of the change of 27-10-2026, which dropped the Development tab.
+
 Changelog: 05-12-2026 13:35:44
 
 Release 35.4.0. Pins bc250-check-v6.3.0, bc250-quickfix-v2.3.0, bc250-gpu-v0.12.0, bc250-upscaler-v7.3.0, bc250-compute-v2.9.0, bc250-cores-v3.3.0, bc250-acpi-v1.2.0, bc250-overlay-v6.3.0, bc250-bios-v5.3.0, bc250-ace-v5.3.0, bc250-mesh-v5.3.0, bc250-vram-v7.3.0, bc250-fan-v5.3.0, bc250-cec-v5.3.0, bc250-sftp-v6.3.0, bc250-turing-v3.3.0, bc250-webcam-v3.3.0, bc250-controller-v3.3.0, bc250-rpcs3-v10.3.0, bc250-consoles-v6.4.0, bc250-clb-v5.4.0, bc250-shadps4-v10.4.0, bc250-datstation-v7.3.0, bc250-quiz-v1.3.0, bc250-ppsspp-v8.3.0, bc250-pcsx2-v10.3.0, bc250-vita3k-v8.4.0, bc250-xenia-v8.3.0, bc250-ssd-v5.3.0, bc250-btpair-v3.3.0, bc250-password-v2.3.0, bc250-kytyps5-v1.3.0, bc250-led-v0.2.0.

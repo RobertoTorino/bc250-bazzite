@@ -9,7 +9,8 @@ suite. Its tiles start the development apps of the checkout, each in a window of
 tools. Below the tiles, Test local apps starts the suite's own apps and its wiki from the checkout.
 
 Like every development app, the dashboard runs from the checkout it lives in. It takes Nexus's design and icon. It
-has no releases of its own, so nothing of it is in the portal.
+has no releases of its own, so the portal never installs it. The portal's Development tab has one tile,
+**Development Board**, that opens the dashboard. That tile needs the launcher that `dev/dash/install.sh` writes.
 
 The suite's own scripts stay in `tools/`, and the dashboard runs them there. A tile turns gray where it does not run
 on this system. Its tooltip says why.

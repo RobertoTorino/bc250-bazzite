@@ -535,9 +535,9 @@ OTHER_BLOCKS = [
     ("#00ffff", "Color wheel: cyan."),
     ("#0000ff", "Color wheel: blue."),
     ("#ff00ff", "Color wheel: magenta."),
-    ("#04060c", "Portal: the intro's backdrop."),
-    ("#1b1b1b", "Portal: the outline of the update badge on a tile."),
-    ("#808080", "Portal: a category tab on hover (16 %)."),
+    ("#04060c", "Portal: the intro's backdrop, `PORTAL_COLORS.intro_backdrop`."),
+    ("#1b1b1b", "Portal: the outline of the update badge on a tile, `PORTAL_COLORS.mark_edge`."),
+    ("#808080", "Portal: a category tab on hover (16 %), `PORTAL_COLORS.tab_hover`."),
 ]
 
 def section(title, intro, text_rows, block_rows):
@@ -547,6 +547,51 @@ def section(title, intro, text_rows, block_rows):
     if block_rows:
         parts += ["Background colors:\n", blocks(block_rows)]
     return "\n".join(p for p in parts if p)
+
+
+PORTAL_DESIGN = "portal/bc250_portal/design.py"     # the portal's sizes and fonts (owner, 05-12-2026)
+THEME_FILE = "core/bc250_core/theme.py"             # PortalColors: the portal's own colors in PORTAL_THEMES
+_COLOR = re.compile(r'^    ([a-z_]+): str = "([^"]+)"\s+# (.*)$')
+_VALUE = re.compile(r"^([A-Z][A-Z_0-9]*(?:, [A-Z][A-Z_0-9]*)*) = (.+?)(?:\s+# (.*))?$")
+
+
+def portal_colors(root: Path = ROOT) -> list[str]:
+    """The table of the portal's own colors, read from PortalColors in core's theme.py: a row for each with its
+    comment."""
+    lines = (root / THEME_FILE).read_text(encoding="utf-8").split("class PortalColors:", 1)[1].split("\n\n\n")[0]
+    rows = [m.groups() for m in map(_COLOR.match, lines.splitlines()) if m]
+    return ["### The portal's own colors", "",
+            "Every color of the portal is in `PORTAL_THEMES`. Its own colors are `PORTAL_COLORS`, a `PortalColors` in "
+            f"`{THEME_FILE}`, the same in each of its themes. The rest come from the theme.", "",
+            "| Name | Color | What it is |", "|---|---|---|", *(f"| `{n}` | `{v}` | {c} |" for n, v, c in rows), ""]
+
+
+def portal_sizes(root: Path = ROOT) -> str:
+    """DESIGN.md's section on the portal's colors, sizes and fonts: its own colors (portal_colors), then its sizes
+    and fonts read from its design.py, a table for each of its groups (a comment line of its own), a row for each value
+    with its comment."""
+    out = ["## The portal's colors, sizes and fonts", "",
+           f"The portal's default design is `{PORTAL_DESIGN}`, beside its colors in `PORTAL_THEMES`. A size is in "
+           "pixels on a window 1000 pixels high or higher. A lower window draws the view smaller. `Size(full, least)` "
+           "is a size at full scale and the least it shrinks to. A share is a part of the screen.", "",
+           *portal_colors(root)]
+    rows: list[list[str]] = []
+    started = False
+    for line in (root / PORTAL_DESIGN).read_text(encoding="utf-8").splitlines():
+        if line.startswith("# ") and not line.startswith("# SPDX"):
+            started = True
+            if rows:
+                out += ["| Name | Value | What it is |", "|---|---|---|",
+                        *(f"| `{n}` | `{v}` | {c} |" for n, v, c in rows), ""]
+                rows = []
+            out += [f"### {line[2:]}", ""]
+        elif started and (match := _VALUE.match(line)):
+            rows.append([match[1], match[2], match[3] or ""])
+        elif started and rows and line.strip().startswith("# "):
+            rows[-1][2] += " " + line.strip()[2:]
+    if rows:
+        out += ["| Name | Value | What it is |", "|---|---|---|", *(f"| `{n}` | `{v}` | {c} |" for n, v, c in rows), ""]
+    return "\n".join(out)
 
 
 def build() -> dict[str, str]:
@@ -566,6 +611,7 @@ The page has three parts:
 - The rules say what makes each design recognizable.
 - The color families say why each tint of a hue is there.
 - The listings after them say where each color is used.
+- The portal's colors, sizes and fonts come last but one, before the icons.
 """, RULES, families(), """## The apps
 
 The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app, and
@@ -595,6 +641,7 @@ Gunmetal, Silver and Warm.
     out.append(section("Upscaler", "", UPSCALER_TEXT, UPSCALER_BLOCKS))
     out.append(section("BC-250 Board Test (check)", "", CHECK_TEXT, CHECK_BLOCKS))
     out.append(section("Other apps", "", OTHER_TEXT, OTHER_BLOCKS))
+    out.append(portal_sizes())
     out.append(design_icons.section(ROOT))
     FILES["DESIGN.md"] = "\n".join(out).rstrip("\n") + "\n"
     return dict(FILES)

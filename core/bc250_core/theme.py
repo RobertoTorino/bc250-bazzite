@@ -26,6 +26,28 @@ FONT_DIR = Path(__file__).resolve().parent / "fonts"
 
 
 @dataclass(frozen=True)
+class PortalColors:
+    """The portal's own colors, the same in each of its themes (owner, 05-12-2026: every color of the portal in
+    PORTAL_THEMES). Its sizes and fonts are the portal's design.py."""
+
+    box: str = "white"                      # the box of the "i" and of the installed count beside the title
+    box_text: str = "#1b1b1b"               # the letter and the figure in such a box
+    line: str = "white"                     # the line between the row of symbols and the category strip
+    on_orange: str = "white"                # text on the suite's orange: the stage, the banners, the intro's banner
+    tab_text: str = "white"                 # the open category's name
+    tab_frame: str = "white"                # the open category's frame
+    tab_hover: str = "rgba(128,128,128,40)"     # a category's name under the mouse
+    tab_hover_frame: str = "#a0a0a0"        # the open category's frame and name under the mouse
+    mark_edge: str = "#1b1b1b"              # the outline of the dot and the circle on a tile, and of a symbol's badge
+    mark_text: str = "white"                # the sign in a tile's circle and the figure on a symbol's badge
+    bolt_edge: str = "black"                # the outline of a charging battery's bolt
+    intro_backdrop: str = "#04060c"         # behind the intro
+    intro_text: str = "#ffffff"             # the suite's name on the intro, and the light of its glow
+    tour_backdrop: str = "black"            # around the Portal Tour's video and under its keys' line
+    tour_text: str = "#c0c0c0"              # the Portal Tour's keys' line
+
+
+@dataclass(frozen=True)
 class Theme:
     label: str
     dark: bool
@@ -42,20 +64,24 @@ class Theme:
     menu: str = ""      # a menu's background, a right-click one too; "" leaves Qt's own
     red: str = ""       # a failure's color; "" is our orange, as in the suite (owner, 05-12-2026: no red)
     round_symbols: bool = True      # the info and refresh symbols in CU Unlock's look; False: filled in the accent
+    portal: PortalColors | None = None  # the portal's own colors (PORTAL_THEMES); None in a theme the portal never uses
 
 
 # The dark themes' window is black, as CU Unlock's (owner, 04-12-2026). The light Silver keeps its own.
 SILVER_TEXT = "#c0c0c0"                 # the text of the dark themes, as CU Unlock's (owner, 05-12-2026)
 BLACK_SHEEN = ("#1a1a1a", "#0a0a0a")    # a pill's sheen, top and bottom, as CU Unlock's
 # The portal's themes: the portal has a design of its own, and the apps' design changes leave it alone (owner,
-# 05-12-2026). Its text is silver too. The portal passes them to create_app() and switch_theme().
+# 05-12-2026). Its text is silver too. The portal passes them to create_app() and switch_theme(). Every color of the
+# portal is here (owner, 05-12-2026): its own ones in PORTAL_COLORS, the same in each theme.
+PORTAL_COLORS = PortalColors(tour_text=SILVER_TEXT)
 PORTAL_THEMES: dict[str, Theme] = {
     "gunmetal": Theme("Gunmetal", True, "#000000", "#22262a", "#292d32", SILVER_TEXT, "#4a5058", "#3b4048",
-                      "#14171a", "#7e97ad", "#ffffff", "#c0c4c9"),
+                      "#14171a", "#7e97ad", "#ffffff", "#c0c4c9", portal=PORTAL_COLORS),
     "silver": Theme("Silver", False, "#d5d8dc", "#eceef0", "#e2e5e8", "#1e2226", "#eef0f2", "#c4c8cd",
-                    "#8d9298", "#5f7f9c", "#ffffff", "#7d8389"),    # a darker silver: light silver vanishes here
+                    "#8d9298", "#5f7f9c", "#ffffff", "#7d8389",      # a darker silver: light silver vanishes here
+                    portal=PORTAL_COLORS),
     "warm": Theme("Warm", True, "#000000", "#292826", "#302e2b", SILVER_TEXT, "#57534d", "#45423d",
-                  "#181716", "#b59a6e", "#1b1a18", "#c0c4c9"),
+                  "#181716", "#b59a6e", "#1b1a18", "#c0c4c9", portal=PORTAL_COLORS),
 }
 # The apps' themes: the portal's, with CU Unlock's pills' sheen and a black menu in the dark ones (owner,
 # 05-12-2026). Silver is the portal's.

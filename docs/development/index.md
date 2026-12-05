@@ -358,7 +358,8 @@ also says where each color is used:
 Each color shows a sample from `design/colors/`. `tools/make_design.py` writes DESIGN.md and the samples from the
 listing in the script. To change a color, change the listing and run the script. Never edit DESIGN.md itself.
 DESIGN.md also lists every icon of the suite and where it is used. `tools/design_icons.py` reads that part from the
-repository.
+repository. The portal's sizes and fonts come from `portal/bc250_portal/design.py`, read with their comments. To
+change a size, change it in that file and run the script.
 
 ```bash
 python3 tools/make_design.py            # write DESIGN.md and its samples
@@ -691,7 +692,7 @@ as its `AppInfo`.
 | Module | What it holds | Merged from |
 |---|---|---|
 | `appinfo` | `AppInfo`, with the ID, name, version, logo, tag prefix and settings names |
-| `theme` | The suite's theme. Its `THEMES` holds the apps' themes. Its `PORTAL_THEMES` holds the portal's. It has `theme_name()`, `save_theme_name()`, `apply_theme()`, `surface_style()` and `muted()`. It also holds `STATE_COLORS`, `ring()` and `HOVER_STYLESHEET`. The bundled Inter font and `header_font()` are there too. Its `RED` is our orange. Its `LED_RED` is a real LED's red. `GRAY_WINDOW` holds the dark themes' gray window for the apps that keep it. | every app and the portal |
+| `theme` | The suite's theme. Its `THEMES` holds the apps' themes. Its `PORTAL_THEMES` holds the portal's. The portal's own colors, the same in each of its themes, are `PORTAL_COLORS`, a `PortalColors`. It has `theme_name()`, `save_theme_name()`, `apply_theme()`, `surface_style()` and `muted()`. It also holds `STATE_COLORS`, `ring()` and `HOVER_STYLESHEET`. The bundled Inter font and `header_font()` are there too. Its `RED` is our orange. Its `LED_RED` is a real LED's red. `GRAY_WINDOW` holds the dark themes' gray window for the apps that keep it. | every app and the portal |
 | `text` | `fmt()` (`%1` placeholders), `fill()` (`{name}` placeholders), `plain_tooltip()`, `window_title()` | governor, upscaler |
 | `widgets` | The round symbols `RoundSymbol`, `InfoButton`, `RefreshButton` and `ShareButton`. The others are `AppHeader` (the window header), `about()`, `StatusPill`, `StatusText`, `MetricBox`, `Pill`, `same_width()`, `Terminal`, `TextDialog`, `RoundedToolTip`, `WheelGuard`, `show_tooltip()`, `page_header()`, `hint_label()`, `accent_button()`, `set_button_active()`. `StatusText` is a state beside a title. With a name, it shows the name alone and a green or orange dot, with the state in its tooltip. The info symbol of `AppHeader` holds the version. The `RoundSymbol` is CU Unlock's round symbol of 28 px. The info, refresh and share symbols take it. `Pill` is a `MetricBox` that is a button | governor + helixsr's Wayland tooltip + board-test's manual tooltips |
 | `app` | `create_app()` / `run_app()` / `exec_app()`, which set the names, Fusion with the theme, the tooltip, the wheel guard, the icon and SIGTERM | the apps' `__main__` |

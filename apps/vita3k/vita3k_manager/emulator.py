@@ -30,13 +30,13 @@ from bc250_core.updates import Fetch, ReleaseInfo, github_fetch
 
 from . import APP_ID, __version__
 
-BUILD = 4521                            # Vita3K's build number, counted over its whole history
+BUILD = 4527                            # Vita3K's build number, counted over its whole history
 VERSION = str(BUILD)                    # how the app names it; also the folder it is installed in
 SEMVER = "0.2.1"                        # what it calls itself (Vita3K --version: v0.2.1 4464-586891c5)
-COMMIT = "00f3e746c315ad0ff044c11617f5a03a104cae91"
+COMMIT = "ff6d378eeb354c44ce6bc30e375ef751044c3c00"
 ASSET = "Vita3K-x86_64.AppImage"        # the same name in every build's release
-SHA256 = "8bbb15a2c0af85e44513f899357f914e021248c074456abba26587b7991fb274"
-SIZE = 90909075                         # bytes: how the app tells that the AppImage was replaced by another build
+SHA256 = "82092c028d859caf49de610514fbc0f6dc710806b046007e0f59759a0a244652"
+SIZE = 90922391                         # bytes: how the app tells that the AppImage was replaced by another build
 SIZE_MB = round(SIZE / (1 << 20))       # for the question before downloading
 MEMBER = "vita3k.AppImage"              # the name it is installed under, the same for every build
 REPO = "Vita3K/Vita3K"
