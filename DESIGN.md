@@ -33,7 +33,7 @@ other.
   has these colors:
   - green `#2e7d32` for ok
   - orange `#ef6c00` for warn
-  - red `#c62828` for bad
+  - orange `#ef6c00` for bad too, since there is no red (owner, 05-12-2026)
   - blue `#1565c0` for info
   - yellow `#fdd835` for running
   - gray `#3a3f4b` for neutral
@@ -41,12 +41,11 @@ other.
   A header box or pill in the neutral state shows the blue as its edge (owner, 26-10-2026). It never shows the
   theme's dark edge color. The portal's pills are the exception (owner, 01-11-2026). They are rounded rectangles in a
   row. They take the theme's window color at 59 %, so the wallpaper shows through. An active pill is solid and framed
-  in the silver outline. A red button is the red, and `#b71c1c` when pressed. Active red `#8b0000` is a toggled-on
-  state, never an error. Under the pointer it is `#a00000`.
+  in the silver outline. A button that deletes is the orange, and `#f57c00` when pressed. A toggled-on state is the
+  orange too, `#f57c00` under the pointer.
 - **Text in a state color sits on a dark surface** in the next lighter tint of the same hue. These are Material's 300
   tints:
-  - red `#e57373`
-  - orange `#ffb74d`
+  - orange `#ffb74d`, for errors too
   - green `#81c784`
   - blue `#64b5f6`
   - purple `#ce93d8`
@@ -58,6 +57,7 @@ other.
   - the pure colors of the light bar and the color wheel in BC-250 Controller Manager
   - a game's own artwork
   - the gaming blue `#0a55b0` of the gaming apps, in the emulator managers
+  - the red `#c62828` of a real LED in BC-250 LED Manager, `LED_RED` in `theme.py`
 
   The emulator managers' icon has been a brushed steel controller with a blue light since 03-12-2026.
 - **Anything else is a deviation.** Color families below lists each one with the app it is in. A new color goes
@@ -72,7 +72,8 @@ other.
   Their design comes from core's `nexus.py`, a theme for core's widgets. An app sets it with
   `create_app(theme=NEXUS)`. The theme has ink surfaces, silver text and the teal accent.
 - **Their states**, such as the working tree and a build, use the apps' state family, since a build passes or fails
-  there too.
+  there too. A failure stays red, `#c62828`, Nexus's own `RED` in `nexus.py`. Their info and refresh symbols stay
+  filled in the teal.
 
 ## Color families
 
@@ -90,11 +91,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 
 | Color | Hex | Kind | Where and why |
 | --- | --- | --- | --- |
-| ![#c62828](design/colors/block-c62828.svg) | `#c62828` | the family | Bad: failed, an error or a problem. The red buttons use it too. |
-| ![#b71c1c](design/colors/block-b71c1c.svg) | `#b71c1c` | the family | A red button pressed or under the pointer, in the bisect apps and **Clean up logs**. |
-| ![#8b0000](design/colors/block-8b0000.svg) | `#8b0000` | the family | Active red: a toggle button while its state is on, in BC-250 GPU Manager and BC-250 ACE Queues. It is not an error. |
-| ![#a00000](design/colors/block-a00000.svg) | `#a00000` | the family | Active red under the pointer. |
-| ![#e57373](design/colors/block-e57373.svg) | `#e57373` | text tint | Red text on a dark surface. The check app uses it for findings, the log, in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error labels. SFTP Tools uses it for password advice not followed. |
+| ![#c62828](design/colors/block-c62828.svg) | `#c62828` | hardware | A real LED's red in BC-250 LED Manager, `LED_RED`. It is also Nexus's failure color and a line of Board Test's graphs. The apps and the portal have no red. |
 | ![#e8505b](design/colors/block-e8505b.svg) | `#e8505b` | brand or icon | PlayStation's circle, for BC-250 Controller Manager's circle button and DatStation's circle symbol. |
 | ![#ff2020](design/colors/block-ff2020.svg) | `#ff2020` | hardware | The light bar's red. The color wheel's red is `#ff0000`. |
 
@@ -102,9 +99,10 @@ There is no deviation. The last ones were unified on 26-10-2026.
 
 | Color | Hex | Kind | Where and why |
 | --- | --- | --- | --- |
-| ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | the family | Warn. |
+| ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | the family | Warn and bad: failed, an error or a problem. The buttons that delete use it too, and a toggle button while its state is on. |
+| ![#f57c00](design/colors/block-f57c00.svg) | `#f57c00` | the family | Those buttons pressed or under the pointer. |
 | ![#fdd835](design/colors/block-fdd835.svg) | `#fdd835` | the family | Running. |
-| ![#ffb74d](design/colors/block-ffb74d.svg) | `#ffb74d` | text tint | Orange text on a dark surface. The check app uses it for warnings, the log, in-game checks and middle scores. SFTP Manager uses it for its password warning. |
+| ![#ffb74d](design/colors/block-ffb74d.svg) | `#ffb74d` | text tint | Orange text on a dark surface. The check app uses it for warnings and errors, the log, in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error labels. SFTP Tools uses it for password advice not followed. |
 | ![#ffd166](design/colors/block-ffd166.svg) | `#ffd166` | brand or icon | DatStation's PS News symbol. |
 | ![#ffd700](design/colors/block-ffd700.svg) | `#ffd700` | brand or icon | BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze `#cd7f32`. |
 | ![#ffff00](design/colors/block-ffff00.svg) | `#ffff00` | hardware | The color wheel's yellow. |
@@ -157,13 +155,13 @@ Gunmetal, Silver and Warm.
 
 Text colors:
 
-- `#d9dde2` Text on every surface.
+- `#c0c0c0` Text on every surface, silver as in CU Unlock, in the apps and the portal.
 
-  ![Sample text in #d9dde2](design/colors/text-d9dde2.svg)
+  ![Sample text in #c0c0c0](design/colors/text-c0c0c0.svg)
 
-- `#6d6f71` Muted text: versions, hints, placeholders and disabled buttons. It mixes the text and window colors.
+- `#606060` Muted text: hints, placeholders and disabled buttons. It mixes the text and window colors.
 
-  ![Sample text in #6d6f71](design/colors/text-6d6f71.svg)
+  ![Sample text in #606060](design/colors/text-606060.svg)
 
 - `#ffffff` Text on the accent (selected rows and items).
 
@@ -180,9 +178,13 @@ Background colors:
 | ![#000000](design/colors/block-000000.svg) | `#000000` | Window and dialog background, and the selected tab. It is black, as in CU Unlock. |
 | ![#22262a](design/colors/block-22262a.svg) | `#22262a` | Text fields, lists, tables, tooltips, progress bars and scroll bars. |
 | ![#292d32](design/colors/block-292d32.svg) | `#292d32` | Every other row of a list or table. |
-| ![#4a5058](design/colors/block-4a5058.svg) | `#4a5058` | Button face, top of its sheen. Scroll bar handles use it too. |
-| ![#3b4048](design/colors/block-3b4048.svg) | `#3b4048` | Button face, bottom of its sheen. |
-| ![#606872](design/colors/block-606872.svg) | `#606872` | Palette light, the button face 30 % lighter. |
+| ![#1a1a1a](design/colors/block-1a1a1a.svg) | `#1a1a1a` | The apps' pills and buttons, top of their sheen, as in CU Unlock. Scroll bar handles use it too. |
+| ![#0a0a0a](design/colors/block-0a0a0a.svg) | `#0a0a0a` | The apps' pills and buttons, bottom of their sheen. |
+| ![#4a5058](design/colors/block-4a5058.svg) | `#4a5058` | The portal's pills and buttons, top of their sheen. |
+| ![#3b4048](design/colors/block-3b4048.svg) | `#3b4048` | The portal's pills and buttons, bottom of their sheen. |
+| ![#222222](design/colors/block-222222.svg) | `#222222` | Palette light, the apps' button face 30 % lighter. |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | The apps' menus, a right-click menu too. |
+| ![#333333](design/colors/block-333333.svg) | `#333333` | A menu's edge and a round symbol's ring. |
 | ![#14171a](design/colors/block-14171a.svg) | `#14171a` | Borders and shadows. |
 | ![#7e97ad](design/colors/block-7e97ad.svg) | `#7e97ad` | Accent: selection, progress. |
 | ![#c0c4c9](design/colors/block-c0c4c9.svg) | `#c0c4c9` | Silver outline: the border under the mouse, with the focus and of the chosen tab or item (owner, 05-11-2026). |
@@ -225,13 +227,13 @@ Background colors:
 
 Text colors:
 
-- `#e3dfd8` Text on every surface.
+- `#c0c0c0` Text on every surface, silver as in CU Unlock, in the apps and the portal.
 
-  ![Sample text in #e3dfd8](design/colors/text-e3dfd8.svg)
+  ![Sample text in #c0c0c0](design/colors/text-c0c0c0.svg)
 
-- `#72706c` Muted text: versions, hints, placeholders and disabled buttons.
+- `#606060` Muted text: hints, placeholders and disabled buttons.
 
-  ![Sample text in #72706c](design/colors/text-72706c.svg)
+  ![Sample text in #606060](design/colors/text-606060.svg)
 
 - `#1b1a18` Text on the accent.
 
@@ -248,9 +250,13 @@ Background colors:
 | ![#000000](design/colors/block-000000.svg) | `#000000` | Window and dialog background, and the selected tab. It is black, as in CU Unlock. |
 | ![#292826](design/colors/block-292826.svg) | `#292826` | Text fields, lists, tables, tooltips, progress bars and scroll bars. |
 | ![#302e2b](design/colors/block-302e2b.svg) | `#302e2b` | Every other row of a list or table. |
-| ![#57534d](design/colors/block-57534d.svg) | `#57534d` | Button face, top of its sheen. Scroll bar handles use it too. |
-| ![#45423d](design/colors/block-45423d.svg) | `#45423d` | Button face, bottom of its sheen. |
-| ![#716c64](design/colors/block-716c64.svg) | `#716c64` | Palette light, the button face 30 % lighter. |
+| ![#1a1a1a](design/colors/block-1a1a1a.svg) | `#1a1a1a` | The apps' pills and buttons, top of their sheen, as in CU Unlock. Scroll bar handles use it too. |
+| ![#0a0a0a](design/colors/block-0a0a0a.svg) | `#0a0a0a` | The apps' pills and buttons, bottom of their sheen. |
+| ![#57534d](design/colors/block-57534d.svg) | `#57534d` | The portal's pills and buttons, top of their sheen. |
+| ![#45423d](design/colors/block-45423d.svg) | `#45423d` | The portal's pills and buttons, bottom of their sheen. |
+| ![#222222](design/colors/block-222222.svg) | `#222222` | Palette light, the apps' button face 30 % lighter. |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | The apps' menus, a right-click menu too. |
+| ![#333333](design/colors/block-333333.svg) | `#333333` | A menu's edge and a round symbol's ring. |
 | ![#181716](design/colors/block-181716.svg) | `#181716` | Borders and shadows. |
 | ![#b59a6e](design/colors/block-b59a6e.svg) | `#b59a6e` | Accent: selection, progress. |
 | ![#c0c4c9](design/colors/block-c0c4c9.svg) | `#c0c4c9` | Silver outline: the border under the mouse, with the focus and of the chosen tab or item (owner, 05-11-2026). |
@@ -265,9 +271,9 @@ Text colors:
 
   ![Sample text in #2e7d32](design/colors/text-2e7d32.svg)
 
-- `#c62828` Red: Failed, errors and problems in every app. Examples are the emulator managers' status lines, the Nexus Release Tool's bad tags, the upscaler's problems and a folder that is missing.
+- `#ef6c00` Orange: Failed, errors and problems in every app and the portal. There is no red (owner, 05-12-2026). Examples are the upscaler's problems and a folder that is missing.
 
-  ![Sample text in #c62828](design/colors/text-c62828.svg)
+  ![Sample text in #ef6c00](design/colors/text-ef6c00.svg)
 
 - `#ffffff` Bright text, the palette's BrightText. It is the text on the state colors.
 
@@ -279,14 +285,14 @@ Background colors:
 | --- | --- | --- |
 | ![#2e7d32](design/colors/block-2e7d32.svg) | `#2e7d32` | Green, ok. It colors a state's edge or dot, an unlocked CU and a pressed controller button. |
 | ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | Orange, warn. |
-| ![#c62828](design/colors/block-c62828.svg) | `#c62828` | Red, bad. It also colors the red buttons of the bisect apps and **Clean up logs**. |
-| ![#b71c1c](design/colors/block-b71c1c.svg) | `#b71c1c` | The red buttons under the pointer or pressed, in the bisect apps and **Clean up logs**. |
+| ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | Orange, bad too: `RED` in `theme.py` is this orange. It also colors the bisect apps' Start over and **Clean up logs**. |
+| ![#f57c00](design/colors/block-f57c00.svg) | `#f57c00` | Those buttons under the pointer or pressed. |
 | ![#1565c0](design/colors/block-1565c0.svg) | `#1565c0` | Blue, info. |
 | ![#3a3f4b](design/colors/block-3a3f4b.svg) | `#3a3f4b` | Gray, neutral. |
 | ![#6a1b9a](design/colors/block-6a1b9a.svg) | `#6a1b9a` | Purple, the logo's purple. |
-| ![#fdd835](design/colors/block-fdd835.svg) | `#fdd835` | Yellow, running: never confused with a failed (red) state. |
-| ![#8b0000](design/colors/block-8b0000.svg) | `#8b0000` | Active red: a toggle button while its state is on, in BC-250 GPU Manager and BC-250 ACE Queues. |
-| ![#a00000](design/colors/block-a00000.svg) | `#a00000` | Active red on hover. |
+| ![#fdd835](design/colors/block-fdd835.svg) | `#fdd835` | Yellow, running: never confused with a failed (orange) state. |
+| ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | Active: a toggle button while its state is on, in BC-250 GPU Manager and BC-250 ACE Queues. |
+| ![#f57c00](design/colors/block-f57c00.svg) | `#f57c00` | Active on hover. |
 | ![#424242](design/colors/block-424242.svg) | `#424242` | Off: a locked CU, a core without a state. |
 | ![#1d4f91](design/colors/block-1d4f91.svg) | `#1d4f91` | Steam artwork: the accent when an icon gives no bright color. |
 
@@ -493,17 +499,18 @@ Text colors:
 
   ![Sample text in #2e7d32](design/colors/text-2e7d32.svg)
 
-- `#c62828` Wrong answers: the count. It also shows that little time is left.
+- `#ef6c00` Wrong answers: the count. It also shows that little time is left.
 
-  ![Sample text in #c62828](design/colors/text-c62828.svg)
+  ![Sample text in #ef6c00](design/colors/text-ef6c00.svg)
 
 Background colors:
 
 | Color | Hex | Used for |
 | --- | --- | --- |
-| ![#000000](design/colors/block-000000.svg) | `#000000` | The window's background. |
-| ![#111418](design/colors/block-111418.svg) | `#111418` | Tiles, cards and the menu. |
-| ![#1a1e25](design/colors/block-1a1e25.svg) | `#1a1e25` | The top of a button's gradient, which ends in the tile color. |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | The window's background and the menu. |
+| ![#111418](design/colors/block-111418.svg) | `#111418` | Tiles and cards. |
+| ![#1a1a1a](design/colors/block-1a1a1a.svg) | `#1a1a1a` | The top of a button's gradient, as CU Unlock's pills. |
+| ![#0a0a0a](design/colors/block-0a0a0a.svg) | `#0a0a0a` | The bottom of a button's gradient. |
 | ![#262b33](design/colors/block-262b33.svg) | `#262b33` | The edge of tiles and cards. |
 | ![#0b0d10](design/colors/block-0b0d10.svg) | `#0b0d10` | Lists, tables and a pressed button. |
 | ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: a tile's left edge, the primary button, the time bar and the selection. |

@@ -187,7 +187,7 @@ class MainWindow(QMainWindow):
         elif s.tested:
             test = f"<span style='color:#2e7d32'><b>Passed</b></span> {escape(s.get('Test')[len('passed '):])}."
         elif s.test_failed:
-            test = f"<span style='color:#c62828'><b>Failed</b></span> {escape(s.get('Test')[len('failed '):])}."
+            test = f"<span style='color:#ef6c00'><b>Failed</b></span> {escape(s.get('Test')[len('failed '):])}."
         else:
             test = f"{escape(s.get('Test')).capitalize()}. Games only use the driver once it passed on this kernel."
         self.test_state.setText(test)

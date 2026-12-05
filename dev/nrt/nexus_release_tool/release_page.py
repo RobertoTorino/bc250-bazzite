@@ -21,7 +21,8 @@ from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import (QComboBox, QFrame, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox,
                              QPushButton, QScrollArea, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
-from bc250_core.theme import GREEN, GREY, ORANGE, RED
+from bc250_core.nexus import RED   # Nexus keeps its red
+from bc250_core.theme import GREEN, GREY, ORANGE
 from bc250_core.updates import UpdateChecker
 from bc250_core.widgets import MetricBox, accent_button
 

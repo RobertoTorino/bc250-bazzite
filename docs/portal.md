@@ -18,12 +18,12 @@ none.
 
 - The suite's name at the left edge, with **In active development** in orange.
 - Two white boxes beside the name, the **i** and the number of installed apps. They are described below.
-- The red notice of updates, after the boxes. It shows only when an app has an update or needs a reinstall.
+- The orange notice of updates, after the boxes. It shows only when an app has an update or needs a reinstall.
 - A line that says in a few words what the open category is for.
 - **☰ Settings** at the top right, then **– Minimize** and **✕ Exit** in the corner. **– Minimize** hides the
   portal in the system tray. **✕ Exit** closes the portal.
 - A battery for each connected device with one, left of **☰ Settings**. It shows a controller, a mouse, a keyboard
-  or a headset. The level is under it, and the fill turns red at 20 % or less. A yellow bolt means the device is
+  or a headset. The level is under it, and the fill turns orange at 20 % or less. A yellow bolt means the device is
   charging. Hover a battery to see the device's name. Without such a device, no battery shows.
 
 Under them is the status, one line:
@@ -100,8 +100,8 @@ keys, the d-pad or the stick, or point at a tile with the mouse. A tile has thes
   **Updates** below describes.
 - **The tile's menu** holds every action. It is black, as the window is. Right-click the tile, or press the Menu key or M. On the controller, press
   the left button of the four. That is X on an XBOX controller and Square on a PlayStation one. The menu has **Open**, or the app's
-  two windows. It has **Install**, an arrow into a tray. That entry reads **Update**, in red, when an update is
-  waiting. It reads **Reinstall** for an installed app, in red with a circular arrow when its version is unknown.
+  two windows. It has **Install**, an arrow into a tray. That entry reads **Update**, in orange, when an update is
+  waiting. It reads **Reinstall** for an installed app, in orange with a circular arrow when its version is unknown.
   Then comes **Uninstall**, a bin. Last comes **Shortcut to Desktop**, which puts this one app's icon on the
   Desktop. What you cannot do now is grayed out, such as a shortcut that is on the Desktop already. Board Test and
   the quickfixes have no Uninstall. The portal's own uninstall removes them.
@@ -109,8 +109,8 @@ keys, the d-pad or the stick, or point at a tile with the mouse. A tile has thes
   [BC-250 Quickfix](apps/quickfix.md) is an app of small quickfixes, each for one job. Pressing a quickfix's tile
   opens that quickfix's window. A quickfix that changes the board says so under its name and asks first. Reinstall
   in its menu reinstalls the whole app, since every quickfix's tile shows the app's state.
-- **A red dot** in the icon and **Update** under the name mean that an update is available.
-- **A red circular arrow** in the icon and **Reinstall needed** under the name mean that you should reinstall the
+- **An orange dot** in the icon and **Update** under the name mean that an update is available.
+- **An orange circular arrow** in the icon and **Reinstall needed** under the name mean that you should reinstall the
   app. The app is installed, but not by this portal. It was installed by hand, or under an earlier name of the app.
   So the portal does not know its version. Reinstall in its menu installs the version this portal pins. An app
   installed from a checkout of the repository without its version recorded shows it too.
@@ -118,7 +118,7 @@ keys, the d-pad or the stick, or point at a tile with the mouse. A tile has thes
   to read its popup. The popup says what the app touches and what stays after a restart or a power off. It also says
   what the app never touches and how you undo the change. It is the same text that opens the app's chapter of this
   wiki.
-- **App not available**, in red under the name, means that this app's release was withdrawn because of a problem.
+- **App not available**, in orange under the name, means that this app's release was withdrawn because of a problem.
   The problem may be privacy, security or another reason. Hover over the tile to read which. You cannot install or
   open the app. When it is installed, the portal says so at start. Then the portal removes the app with the app's
   own uninstaller in a terminal. If that fails, Uninstall stays in its menu, so you can try again.
@@ -234,12 +234,12 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   exactly those tarballs from the suite's GitHub releases. It checks each one against the SHA-256 pinned there. Until
   one is pinned, it checks against the release's `SHA256SUMS`. Then it unpacks the tarball, and it never writes
   outside its folder.
-- **Updates:** a red dot marks every app whose installed version differs from the one this portal pins. Update in its
-  menu installs the pinned version. An app installed from a checkout of the repository counts as well. The portal
+- **Updates:** an orange dot marks every app whose installed version differs from the one this portal pins. Update in
+  its menu installs the pinned version. An app installed from a checkout of the repository counts as well. The portal
   records the checkout's version of it and compares that with the one it pins. A portal that runs from a checkout
-  shows what it installed from there as installed, whatever it pins. The red notice beside the name counts
+  shows what it installed from there as installed, whatever it pins. The orange notice beside the name counts
   these apps and the apps that need a reinstall, for example **● 2 updates, 1 reinstall**. Press it to list each one
-  with its category and versions. Choose one to go to its tile. A category with such an app shows their number in red
+  with its category and versions. Choose one to go to its tile. A category with such an app shows their number in orange
   after its name. So you see them also when their category is not open. To install an update, press Y on its tile.
   You can also choose **Update** in its menu.
 - **Portal updates:** newer app versions come with a newer portal release. At start, the portal looks for one on
@@ -250,7 +250,7 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   The portal downloads the release and checks it against the release's `SHA256SUMS`. Then it runs the release's
   `install.sh` in a terminal. The installer asks for your sudo password for Board Test's copy to `/opt`. The banner
   says **DOWNLOADING THE UPDATE…** and then **INSTALLING THE UPDATE…**. When the installer has ended well, the portal
-  starts again as the new version. The installed apps it updates then show the red dot. When the installer fails, the
+  starts again as the new version. The installed apps it updates then show the orange dot. When the installer fails, the
   terminal stays open with what happened, and Y tries again. While an app installs, the portal update waits for it.
 
     The portal also offers a release built again under its own version. The tooltip then says **a new build of this
@@ -268,11 +268,11 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
   tile follows. The tile leaves out the programs an app pins. These are shadPS4, PPSSPP, RPCS3, Vita3K, PCSX2's
   stable release, Xenia and DirectMesh. A newer one of those comes with a new version of the app, as an update
   above.
-- **Restart: portal x.y.z is installed** is a red button. You may install a newer portal by hand while a portal
+- **Restart: portal x.y.z is installed** is an orange button. You may install a newer portal by hand while a portal
   window is open, with its `install.sh` in a terminal. That window keeps running the old portal, with its old app
   versions. Starting the portal again only brings that window to the front. When you come back to the window, it
   sees the newer portal and shows this button. Click it to restart into the new portal. The new portal then shows the
-  red dot on the apps it updates. While an app installs or uninstalls, the button waits for it to end.
+  orange dot on the apps it updates. While an app installs or uninstalls, the button waits for it to end.
 - **Installed apps**, in the white box beside the **i**, says how many of the portal's apps are installed, for
   example **12/27 installed**. An app that is not available anymore is not counted.
 - **The status**, the line over the symbols, has three parts:
@@ -289,7 +289,7 @@ Start Nexus Dashboard for BC-250 from the checkout, or give it a menu entry with
     the desktop among them. Or it reads GPU Governor's corrected metrics, when GPU Governor has set them up. What the
     system does not report is left out of the line.
 
-- **Install all updates**, a symbol at the top, is active when the notice names any app. A red badge on it says how
+- **Install all updates**, a symbol at the top, is active when the notice names any app. An orange badge on it says how
   many, and its tooltip says what it does. Click it to install them all, updates and reinstalls, one after the
   other. The portal asks once, with the list. It warns when one of them changes the board. Each app's installer runs
   in its own terminal, as a single install does. When one asks for your password, type it in that terminal. The
@@ -619,8 +619,8 @@ For a release by hand, follow these steps before the portal tag:
     unless its checksum matches the pin. Without `--source release`, a portal installed from a checkout installs the
     apps from the checkout.
 
-3. The apps whose pin changed show a red dot and a red **Update** in their menu. Update them, then open each one and
-   check that it starts and works. Afterward, the red dots and the update count in the header are gone.
+3. The apps whose pin changed show an orange dot and an orange **Update** in their menu. Update them, then open each one and
+   check that it starts and works. Afterward, the orange dots and the update count in the header are gone.
 4. When all is good, tag the portal (step 5). When something is wrong, fix the app and release a new patch version
    of it (steps 1 to 4). Nothing has reached users yet.
 
@@ -690,4 +690,4 @@ describes. It works out each version from the CHANGELOG entries. GitHub then bui
 It pins the release in `apps.toml` with its checksum and makes the portal a draft. After your device test, it
 publishes the portal. You never change a `VERSION` by hand.
 
-Users then see the new tile. An installed app whose version differs from the pinned one gets the red update dot.
+Users then see the new tile. An installed app whose version differs from the pinned one gets the orange update dot.

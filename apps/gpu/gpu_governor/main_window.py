@@ -17,6 +17,7 @@ from PyQt6.QtWidgets import (
 )
 
 from bc250_core.theme import OUTLINE
+from bc250_core.widgets import InfoButton, about
 
 from . import APP_ID, APP_NAME, DISPLAY_NAME, LOGO_PATH, __version__, fmt
 from .backends import CyanSkillfishBackend, GovernorConfig, PerformanceState
@@ -74,9 +75,14 @@ class MainWindow(QMainWindow):
         header = QHBoxLayout()
         header_right = QVBoxLayout()
         header_right.setSpacing(6)
-        title = QLabel(f"{APP_NAME}  <span style='color:#9aa0a6; font-size:14px;'>v{__version__}</span>")
+        title = QLabel(APP_NAME)                        # the version is in the info symbol (owner, 05-12-2026)
         title.setStyleSheet(header_font() + "font-size:24px; font-weight:800;")
-        header_right.addWidget(title)
+        title_row = QHBoxLayout()
+        title_row.addWidget(title)
+        title_row.addStretch(1)
+        self.about = InfoButton(about(APP_NAME, __version__), "The version")
+        title_row.addWidget(self.about)
+        header_right.addLayout(title_row)
         boxes = QHBoxLayout()
         boxes.setSpacing(8)
         self.box_load = MetricBox("GPU load", BLUE)

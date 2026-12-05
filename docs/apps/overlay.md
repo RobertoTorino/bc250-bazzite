@@ -40,8 +40,7 @@ does not include it. [VRM Sensors](quickfix.md#vrm-sensors) in BC-250 Quickfix b
 Without the module these rows show "—", and hovering one says why.
 The power is the voltage times the current.
 
-A row shows "—" when the board or kernel does not offer its value. Temperatures turn orange from 80 °C and red
-from 90 °C. The values update every second.
+A row shows "—" when the board or kernel does not offer its value. Temperatures turn orange from 80 °C. The values update every second.
 
 ## Using it
 

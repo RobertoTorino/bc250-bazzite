@@ -38,6 +38,8 @@ from PyQt6.QtWidgets import (
     QSpinBox, QVBoxLayout, QWidget,
 )
 
+from bc250_core.widgets import about as about_text
+
 from . import APP_NAME, __version__, notify, progress, results, resume, share
 from .cu_map import LEGEND, CuMap
 from .gate import check as gate_check
@@ -269,11 +271,12 @@ class MainWindow(QWidget):
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()
-        title = QLabel(f"{APP_NAME}  <span style='color:{muted()}; font-size:14px;'>v{__version__}</span>")
+        title = QLabel(APP_NAME)                        # the version is in the info symbol (owner, 05-12-2026)
         title.setStyleSheet(header_font() + "font-size:24px; font-weight:800;")
         title_row.addWidget(title)
         title_row.addStretch(1)
-        self.info = InfoButton(ABOUT, "What CU Unlock does")   # the round symbols' look (design.py)
+        # The round symbols' look (design.py), the version first in its text
+        self.info = InfoButton(about_text(APP_NAME, __version__, ABOUT), "The version and what CU Unlock does")
         title_row.addWidget(self.info)
         self.refresh_button = RefreshButton("Reads the test's results and the boot unlock again")
         self.refresh_button.clicked.connect(self.refresh)

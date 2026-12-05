@@ -1,18 +1,17 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Masked sudo password prompt, the About dialog, and the header's status box and state (copies of core's
+"""Masked sudo password prompt, the info symbol's text, and the header's status box and state (copies of core's
 MetricBox and StatusText: this app is not on core). The sudo password is returned once and never persisted."""
 
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QDialog, QDialogButtonBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget,
 )
 
 from bc250_core.theme import BLUE, STATE_COLORS, header_font, surface_style
 
-from . import APP_NAME, LOGO_PATH, REPO_URL, __version__, window_title
+from . import REPO_URL, window_title
 
 
 class SudoDialog(QDialog):
@@ -29,7 +28,7 @@ class SudoDialog(QDialog):
         layout.addWidget(text)
         if message:
             err = QLabel(message)
-            err.setStyleSheet("color:#e57373; font-weight:600;")
+            err.setStyleSheet("color:#ffb74d; font-weight:600;")
             err.setWordWrap(True)
             layout.addWidget(err)
         self.edit = QLineEdit()
@@ -55,45 +54,10 @@ class SudoDialog(QDialog):
         return password if ok else None
 
 
-class AboutDialog(QDialog):
-    def __init__(self, parent: QWidget | None = None):
-        super().__init__(parent)
-        self.setWindowTitle(window_title("about"))
-        self.setModal(True)
-        layout = QVBoxLayout(self)
-
-        top = QHBoxLayout()
-        if LOGO_PATH.is_file():
-            icon = QLabel()
-            icon.setPixmap(QPixmap(str(LOGO_PATH)).scaled(
-                64, 64, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
-            top.addWidget(icon)
-        names = QVBoxLayout()
-        name_label = QLabel(f"<b>{APP_NAME}</b>")
-        name_label.setStyleSheet("font-size:16px;")
-        names.addWidget(name_label)
-        names.addWidget(QLabel(f"Version {__version__}"))
-        top.addLayout(names)
-        top.addStretch(1)
-        layout.addLayout(top)
-
-        desc = QLabel(
-            "A PyQt6 front-end for bc250-acpi-override.sh. It installs the ACPI tables from e-tho/bc250-acpi-fix "
-            "as a GRUB early initrd. That gives the BC-250 CPU idle states and frequency scaling."
-        )
-        desc.setWordWrap(True)
-        layout.addWidget(desc)
-
-        link = QLabel(f'<a href="{REPO_URL}">{REPO_URL}</a>')
-        link.setOpenExternalLinks(True)
-        link.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
-        layout.addWidget(link)
-
-        layout.addWidget(QLabel("License: GPL-3.0-or-later."))
-
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
-        buttons.accepted.connect(self.accept)
-        layout.addWidget(buttons)
+# What the info symbol shows under the version (owner, 05-12-2026: the About window became the info symbol)
+ABOUT = ("A PyQt6 front-end for bc250-acpi-override.sh. It installs the ACPI tables from e-tho/bc250-acpi-fix "
+         "as a GRUB early initrd. That gives the BC-250 CPU idle states and frequency scaling.<br><br>"
+         f'<a href="{REPO_URL}">{REPO_URL}</a><br><br>License: GPL-3.0-or-later.')
 
 
 class MetricBox(QFrame):

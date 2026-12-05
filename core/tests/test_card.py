@@ -18,12 +18,13 @@ class Card(CardWindow):
 def test_card_has_the_symbols_in_the_title_row_and_no_pill_there(qapp, tmp_path):
     card = Card(tmp_path)
     row = [card.header.title_row.itemAt(i).widget() for i in range(card.header.title_row.count())]
-    assert row == [card.header.title, card.state, card.info, None, card.refresh_button]      # None: the stretch
+    # The info symbol at the right end, with the version (owner, 05-12-2026); None: the stretch
+    assert row == [card.header.title, card.state, None, card.refresh_button, card.info]
     assert isinstance(card.refresh_button, RefreshButton) and card.refresh_button.width() == InfoButton.SIZE
     assert card.windowTitle() == "Example" and not card.info.isHidden()
+    assert card.header.title.text() == "Example" and "Version " in card.info.text_
     card.refresh_button.click()
     assert card.reads == 1
-    assert Card(tmp_path, info="").info.isHidden()                       # no text: no symbol
 
 
 def test_card_rows_hold_five_even_places_and_give_the_width(qapp, tmp_path):

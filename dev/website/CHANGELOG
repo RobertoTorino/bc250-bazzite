@@ -1,3 +1,7 @@
+Changelog: 05-12-2026 13:08:00
+
+Fixed. A failure stays red. The red comes from core's nexus.py now, since the suite's red is orange.
+
 Changelog: 05-12-2026 03:10:42
 
 Breaking. Nexus Marketing for BC-250 is now Nexus Website for BC-250. Its folder is dev/website, its package

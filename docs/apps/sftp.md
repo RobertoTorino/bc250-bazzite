@@ -50,7 +50,7 @@ The window's header shows three states:
 - the state of `sshd` on the host that the Server Manager connects to
 
 Beside them, **Connect** connects the SFTP Client, and disconnects it again. The password advice stands at the
-right of the password field. As you type, it shows what is still missing. After the app logs an error, a red dot
+right of the password field. As you type, it shows what is still missing. After the app logs an error, an orange dot
 appears at the right of the title. Click it to open the log.
 
 **Profiles.** *Save profile* keeps the host, port, user name and key path under a name. The app never saves

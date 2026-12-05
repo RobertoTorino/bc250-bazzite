@@ -23,7 +23,7 @@ from bc250_core import window_title
 from bc250_core.settings import SettingsStore
 from bc250_core.theme import GREEN, GREY, ORANGE, RED
 from bc250_core.updates import UpdateChecker, failure_text
-from bc250_core.widgets import (AppHeader, InfoButton, MetricBox, RefreshButton,
+from bc250_core.widgets import (AppHeader, MetricBox, RefreshButton,
                                 StatusText, Terminal, hint_label, same_width)
 
 from . import APP_NAME, INFO, __version__, bluez, boot, plasma, runner
@@ -151,8 +151,8 @@ class MainWindow(QMainWindow):
         same_width([self.bluetooth_box, self.boot_box, self.battery_box, self.login_box])
         for box in (self.bluetooth_box, self.boot_box, self.battery_box, self.login_box):
             header.add_second(box)
-        self.about = InfoButton(ABOUT, "What this app does")
-        header.add_state(self.about)                 # beside the state, as on a card (owner, 21-11-2026)
+        header.set_info(ABOUT, "The version and what this app does")   # the version, then what it does
+        self.about = header.info
         header.second_row.addStretch(1)
 
         listed = QGroupBox("Devices to pair after boot")

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import os
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -39,16 +39,30 @@ class Theme:
     accent: str         # selection, the page's main action
     accent_text: str    # text on the accent
     outline: str = ""   # the border on hover, focus and selection (owner, 05-11-2026: silver); "" takes the accent
+    menu: str = ""      # a menu's background, a right-click one too; "" leaves Qt's own
+    red: str = ""       # a failure's color; "" is our orange, as in the suite (owner, 05-12-2026: no red)
+    round_symbols: bool = True      # the info and refresh symbols in CU Unlock's look; False: filled in the accent
 
 
 # The dark themes' window is black, as CU Unlock's (owner, 04-12-2026). The light Silver keeps its own.
-THEMES: dict[str, Theme] = {
-    "gunmetal": Theme("Gunmetal", True, "#000000", "#22262a", "#292d32", "#d9dde2", "#4a5058", "#3b4048",
+SILVER_TEXT = "#c0c0c0"                 # the text of the dark themes, as CU Unlock's (owner, 05-12-2026)
+BLACK_SHEEN = ("#1a1a1a", "#0a0a0a")    # a pill's sheen, top and bottom, as CU Unlock's
+# The portal's themes: the portal has a design of its own, and the apps' design changes leave it alone (owner,
+# 05-12-2026). Its text is silver too. The portal passes them to create_app() and switch_theme().
+PORTAL_THEMES: dict[str, Theme] = {
+    "gunmetal": Theme("Gunmetal", True, "#000000", "#22262a", "#292d32", SILVER_TEXT, "#4a5058", "#3b4048",
                       "#14171a", "#7e97ad", "#ffffff", "#c0c4c9"),
     "silver": Theme("Silver", False, "#d5d8dc", "#eceef0", "#e2e5e8", "#1e2226", "#eef0f2", "#c4c8cd",
                     "#8d9298", "#5f7f9c", "#ffffff", "#7d8389"),    # a darker silver: light silver vanishes here
-    "warm": Theme("Warm", True, "#000000", "#292826", "#302e2b", "#e3dfd8", "#57534d", "#45423d",
+    "warm": Theme("Warm", True, "#000000", "#292826", "#302e2b", SILVER_TEXT, "#57534d", "#45423d",
                   "#181716", "#b59a6e", "#1b1a18", "#c0c4c9"),
+}
+# The apps' themes: the portal's, with CU Unlock's pills' sheen and a black menu in the dark ones (owner,
+# 05-12-2026). Silver is the portal's.
+THEMES: dict[str, Theme] = {
+    name: replace(t, button=BLACK_SHEEN[0], button_low=BLACK_SHEEN[1], menu=t.window) if t.dark
+    else t
+    for name, t in PORTAL_THEMES.items()
 }
 DEFAULT_THEME = "gunmetal"
 # The dark themes' gray window before 04-12-2026, for the apps that keep it (PlayStation Quiz).
@@ -81,9 +95,20 @@ def save_theme_name(name: str, path: Path | None = None) -> None:
 THEME = THEMES[theme_name()]
 
 # Result colors and the logo's purple. A state shows as a colored edge or dot on the theme's surfaces.
-GREEN, ORANGE, RED, BLUE, GREY = "#2e7d32", "#ef6c00", "#c62828", "#1565c0", "#3a3f4b"
+GREEN, ORANGE, BLUE, GREY = "#2e7d32", "#ef6c00", "#1565c0", "#3a3f4b"
+RED = ORANGE                    # no red: our orange takes its place, in the apps and the portal (owner, 05-12-2026)
+LED_RED = "#c62828"             # a red that is a fact, not a state: the color of a real LED
 PURPLE = "#6a1b9a"
 ACCENT = THEME.accent
+
+
+RING = "#333333"                        # CU Unlock's line: the round symbols' ring and the menus' edge
+
+
+def ring(theme: Theme = THEME) -> str:
+    """The thin line of a round symbol and a menu in *theme*. A dark theme's own edge is as dark as its black
+    window, so it takes CU Unlock's line there. A light theme keeps its edge."""
+    return RING if theme.dark else theme.edge
 
 
 def outline(theme: Theme = THEME) -> str:
@@ -94,7 +119,7 @@ def outline(theme: Theme = THEME) -> str:
 
 OUTLINE = outline()
 YELLOW = "#fdd835"                      # "running": never confused with a failed (red) state
-ACTIVE_RED, ACTIVE_RED_HOVER = "#8b0000", "#a00000"
+ACTIVE_RED, ACTIVE_RED_HOVER = ORANGE, "#f57c00"      # a switch that is on: orange, lighter under the mouse
 STATE_COLORS = {"ok": GREEN, "warn": ORANGE, "bad": RED, "info": BLUE, "neutral": GREY}
 
 # The outline on hover for every input control (the bisect and unlock GUIs apply it app-wide).
@@ -152,7 +177,7 @@ def palette(theme: Theme = THEME) -> QPalette:
 
 def stylesheet(theme: Theme = THEME) -> str:
     """The theme's controls: buttons and tabs with a sheen, thin borders, the outline on hover, focus and the chosen
-    tab, the accent on selection."""
+    tab, the accent on selection, and a menu in the theme's menu color (the apps' dark themes: black)."""
     return f"""
 QPushButton, QToolButton {{
     background:{_sheen(theme)}; border:1px solid {theme.edge}; border-radius:5px; padding:4px 14px;
@@ -188,6 +213,18 @@ QScrollBar::handle:horizontal {{
 }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width:0; height:0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background:none; }}
+""" + _menu(theme)
+
+
+def _menu(theme: Theme) -> str:
+    """A menu in the theme's menu color, with a thin ring as its edge; nothing in a theme without one."""
+    if not theme.menu:
+        return ""
+    return f"""QMenu {{ background:{theme.menu}; color:{theme.text}; border:1px solid {ring(theme)}; padding:4px; }}
+QMenu::item {{ padding:5px 18px; border-radius:4px; background:transparent; }}
+QMenu::item:selected {{ background:{theme.accent}; color:{theme.accent_text}; }}
+QMenu::item:disabled {{ color:{muted(theme)}; }}
+QMenu::separator {{ height:1px; background:{ring(theme)}; margin:4px 8px; }}
 """
 
 

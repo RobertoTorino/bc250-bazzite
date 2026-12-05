@@ -81,7 +81,7 @@ the app needs no root.
     - its backup power failed
     - SMART says it is failing
 
-- The **Health** box is green, orange at 0 % and red when the drive reports a problem. At 0 % the drive has used
+- The **Health** box is green, and orange at 0 % or when the drive reports a problem. At 0 % the drive has used
   its rated endurance. Many drives keep working long after that, but make sure your backup is current.
 - The small **i** explains the values.
 

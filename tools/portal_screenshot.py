@@ -103,8 +103,9 @@ def main(argv: list[str]) -> int:
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PyQt6 import sip
         from bc250_core.app import create_app
+        from bc250_core.theme import PORTAL_THEMES, theme_name
         from bc250_portal import INFO
-        app = create_app(INFO)                          # the portal's own theme, as on a board
+        app = create_app(INFO, theme=PORTAL_THEMES[theme_name()])     # the portal's own theme, as on a board
         image = render(home)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     saved = image.save(str(args.out), "WEBP", WEBP_QUALITY)

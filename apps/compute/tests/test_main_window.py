@@ -97,7 +97,8 @@ def test_the_suite_header(qapp, results):
     w = window()
     labels = w.findChildren(QLabel)
     assert not [label for label in labels if label.pixmap() is not None and not label.pixmap().isNull()]   # no icon
-    assert any("BC-250 CU Unlock" in label.text() and "v" + BISECT_VERSION in label.text() for label in labels)
+    assert any(label.text() == "BC-250 CU Unlock" for label in labels)        # no version in the title
+    assert f"Version {BISECT_VERSION}" in w.info.text_                      # it is in the info symbol
     assert [b.caption.text() for b in w.boxes] == ["Active now", "Boot unlock", "Attempts done", "Test"]
     assert isinstance(w.info, RoundSymbol)                      # the round info symbol
     assert w.refresh_button.text() == "\u21bb" and w.refresh_button.width() == w.info.width()

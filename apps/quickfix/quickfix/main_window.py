@@ -8,7 +8,7 @@ from __future__ import annotations
 from PyQt6.QtWidgets import QGridLayout, QMainWindow, QVBoxLayout, QWidget
 
 from bc250_core.theme import ORANGE
-from bc250_core.widgets import ActionPill, AppHeader, InfoButton, StatusText, hint_label, same_width
+from bc250_core.widgets import ActionPill, AppHeader, StatusText, hint_label, same_width
 
 from . import APP_NAME, __version__
 from .catalog import QUICKFIXES
@@ -28,7 +28,7 @@ class MainWindow(QMainWindow):
         header = AppHeader(APP_NAME, __version__)
         self.state = StatusText()
         header.add_state(self.state)
-        header.add_state(InfoButton(ABOUT))
+        header.set_info(ABOUT)                          # the version, then what it does
         self.state.set_status(f"{len(QUICKFIXES)} quickfixes", "ok")
         contents = QWidget()
         layout = QVBoxLayout(contents)

@@ -126,8 +126,8 @@ about your system, so read it before you post it. For security problems, see [SE
 * **Run all tests** runs every test except the benchmark (42), the disk speed test (43) and the internet speed
   test (44). The stress test runs along only when **Include stress test (41) in run** is checked.
 * You can also open a category on the left and run one test, or all tests of that category.
-* A test button turns **yellow** while it runs. Then it turns **green** (passed), **orange** (warning),
-  **red** (failure) or **blue** (information only).
+* A test button turns **yellow** while it runs. Then it turns **green** (passed), **orange** (warning
+  or failure) or **blue** (information only).
 * The output appears in the terminal of the page. Fix suggestions appear in the **Hints** panel next to it.
 * The boxes at the top count the latest result of every test and give a **health score**. Click
   **Warnings**, **Failures** or **Info / hints** to see what is behind the number.
@@ -267,7 +267,7 @@ The test buttons show that result too, and their tooltip has its date. Behind **
 Click a test name to open its page, or **Show in log** to open the run log at that test.
 
 * **Health score:** passed and info tests count 100%, warnings 50% and failures 0%, averaged over the tests
-  that ran. Green from 90%, orange from 70%, red below.
+  that ran. Green from 90%, orange below.
 * **CPU score** (purple) and **GPU score** (blue) show the last performance benchmark (test 42). 100 is your
   board in its stock configuration. Hover for details.
 
@@ -371,7 +371,7 @@ On the **History** page, **From** / **to** pick the dates and **All dates** show
   its log and full report. Click a test name to open its page.
 * **Two runs selected** (Ctrl-click or Shift-click): side by side, with the older run on the left. You see the
   counts and configuration, the tests whose result changed and every measurement with the difference.
-* Green is better, red is worse. Differences under 2% count as the same, as measurement noise.
+* Green is better, orange is worse. Differences under 2% count as the same, as measurement noise.
 * Uncheck **Only differences** to see every test.
 
 A typical use is to run everything and the benchmark, then change something, such as a CU unlock, the BIOS, the
@@ -381,7 +381,7 @@ kernel or the governor. Then run them again and compare the two runs.
 
 Before every run the app checks the test files. They must be exactly the ones that came with this version, and
 only an administrator can change them. **Why `/opt`?** above explains this. If the check fails, no tests run,
-since they would run with administrator rights. A red bar at the top says so. Then reinstall the app.
+since they would run with administrator rights. An orange bar at the top says so. Then reinstall the app.
 
 ### Graphs
 

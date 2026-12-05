@@ -37,7 +37,8 @@ RECOMMENDED_VRAM_MIB = 6144       # manual: the split with a documented fix for 
 VRAM_TOLERANCE_MIB = 64
 OTHER_VRAM_SHARE = 0.5            # another split works, but is not the recommended one
 LOG_BONUS = 0.25                  # Extended: +25% of the weight per doubling above the default
-TEXT_GREEN, TEXT_ORANGE, TEXT_RED, TEXT_GREY = "#81c784", "#ffb74d", "#e57373", "#9aa0a6"
+TEXT_GREEN, TEXT_ORANGE, TEXT_GREY = "#81c784", "#ffb74d", "#9aa0a6"
+TEXT_RED = TEXT_ORANGE                  # no red: our orange takes its place (owner, 05-12-2026)
 TEXT_YELLOW = "#fdd835"
 HARDWARE, CONFIGURATION = "Hardware", "Configuration"
 

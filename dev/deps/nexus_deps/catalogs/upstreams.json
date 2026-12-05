@@ -49,8 +49,8 @@
             "version": "VERSION"
           },
           "repo": "PCSX2/pcsx2",
-          "pin": "2.9.210",
-          "version": "2.9.210",
+          "pin": "2.9.216",
+          "version": "2.9.216",
           "name": "BC-250 PCSX2 Manager",
           "launcher": "~/.local/bin/bc250-pcsx2-manager"
         }
@@ -153,8 +153,8 @@
             "version": "VERSION"
           },
           "repo": "Vita3K/Vita3K-builds",
-          "pin": "4518",
-          "version": "4518",
+          "pin": "4521",
+          "version": "4521",
           "name": "BC-250 Vita3K Manager",
           "launcher": "~/.local/bin/bc250-vita3k-manager"
         }

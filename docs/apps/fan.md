@@ -28,7 +28,7 @@ The top row has four boxes:
 - the **fan** speed
 - the state of the **thermal guard**
 
-A temperature box turns orange at the warning limit and red at the cooling limit. The names in brackets are the
+A temperature box turns orange from the warning limit. The names in brackets are the
 sensors the readings come from. `edge` is amdgpu's and `Tctl` is k10temp's.
 
 Under **Thermal guard** you set the limits and turn the guard on or off.

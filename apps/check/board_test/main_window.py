@@ -16,6 +16,8 @@ from PyQt6.QtWidgets import (
     QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from bc250_core.widgets import InfoButton, about
+
 from . import APP_NAME, DISPLAY_NAME, __version__, plain_tooltip
 from .bench import BASELINE_NAME, BASELINE_PATH, BenchSettings, load_history, scores_for
 from .disk import DiskSettings
@@ -96,9 +98,14 @@ class MainWindow(QMainWindow):
         header = QHBoxLayout()
         header_right = QVBoxLayout()
         header_right.setSpacing(6)
-        title = QLabel(f"{APP_NAME}  <span style='color:#9aa0a6; font-size:14px;'>v{__version__}</span>")
+        title = QLabel(APP_NAME)                        # the version is in the info symbol (owner, 05-12-2026)
         title.setStyleSheet(header_font() + "font-size:24px; font-weight:800;")
-        header_right.addWidget(title)
+        title_row = QHBoxLayout()
+        title_row.addWidget(title)
+        title_row.addStretch(1)
+        self.about = InfoButton(about(APP_NAME, __version__), "The version")
+        title_row.addWidget(self.about)
+        header_right.addLayout(title_row)
         self.stats = StatsBar(len(TESTS))
         self.stats.details_requested.connect(self.show_findings)
         self.stats.system_score_requested.connect(self._show_system_score)

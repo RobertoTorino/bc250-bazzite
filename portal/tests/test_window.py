@@ -1151,7 +1151,7 @@ def test_one_theme_for_every_app(window, home):
             pill.click()
             qapp.processEvents()                # a window not shown yet takes the palette on its next event
             name = theme.theme_name()
-            now = theme.THEMES[name]
+            now = theme.PORTAL_THEMES[name]                    # the portal's own (owner, 05-12-2026)
             seen.append((name, pill.value.text()))
             assert widgets.current_theme() is now
             assert qapp.palette().color(QPalette.ColorRole.Window).name() == now.window

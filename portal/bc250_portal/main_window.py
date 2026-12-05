@@ -101,7 +101,8 @@ from PyQt6.QtWidgets import (
 from bc250_core import SUITE_MANUAL_URL, __version__ as CORE_VERSION, upstream
 from bc250_core.platform import bin_home, expand, launch_in_terminal
 from bc250_core.settings import open_settings
-from bc250_core.theme import BLUE, ORANGE, RED, THEMES, muted, save_theme_name, theme_name
+from bc250_core.theme import BLUE, ORANGE, RED, muted, save_theme_name, theme_name
+from bc250_core.theme import PORTAL_THEMES as THEMES   # the portal's own design (owner, 05-12-2026)
 from bc250_core.updates import ReleaseInfo, UpdateChecker, failure_text, version_tuple
 from bc250_core.app import switch_theme
 from bc250_core.widgets import Pill, current_theme

@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from bc250_core.theme import BLUE, GREEN, ORANGE, RED
+from bc250_core.theme import BLUE, GREEN, LED_RED, ORANGE
 
 from .leds import LINK, TRAFFIC, Led, label
 
@@ -31,10 +31,10 @@ class Light:
 
 
 BC250 = (
-    Light("SSD", RED, "Blinks red"),
+    Light("SSD", LED_RED, "Blinks red"),
     Light("Blue", BLUE, "Bright blue"),
     Light("Power", GREEN, "Green"),
-    Light("GPU load", RED, "Red, green under heavy GPU load"),
+    Light("GPU load", LED_RED, "Red, green under heavy GPU load"),
     Light("Ethernet, left", GREEN, led=3),
     Light("Ethernet, right, green", GREEN, led=1, pair=2),
     Light("Ethernet, right, orange", ORANGE, led=2, pair=1),

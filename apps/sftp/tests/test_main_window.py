@@ -333,7 +333,7 @@ def test_the_password_rules_always_show_at_the_right(qapp) -> None:
     assert tab.connection.password_requirements.parent() is tab and tab.connection.password_requirements.isVisibleTo(tab)
     tab.close()
     fields.password.setText("abc")
-    assert rules.text().startswith("✗ Missing: 8 characters, 1 uppercase") and "#e57373" in rules.styleSheet()
+    assert rules.text().startswith("✗ Missing: 8 characters, 1 uppercase") and "#ffb74d" in rules.styleSheet()
     assert rules.text().count("\n") == 1 and warning.isVisibleTo(fields)
     fields.password.setText("Abcdefg1!")
     assert rules.text().startswith("✓") and "#81c784" in rules.styleSheet()

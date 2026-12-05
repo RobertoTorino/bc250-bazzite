@@ -8,7 +8,8 @@ BC-250 Quickfix gives you quickfixes, small windows for one job each. They come 
 them together with itself and Board Test, and keeps them. In the portal's **System** tab, each quickfix is a tile of
 its own. The app's menu entry, **BC-250 Quickfix**, lists them all in one window.
 
-Every quickfix's window has the suite's header. It shows the quickfix's name with the version, and its state.
+Every quickfix's window has the suite's header. It shows the quickfix's name and its state. The info symbol at its
+right end shows the version.
 The status boxes and the pills are on the rows under it.
 The round arrow at the right end of the title row reads the state again.
 The small round **i** beside the state says what the quickfix contains and does.

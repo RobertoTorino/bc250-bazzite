@@ -1,3 +1,12 @@
+Changelog: 05-12-2026 13:08:00
+
+Fixed. The wiki and DESIGN.md describe the apps' new design. Their text is silver, and their pills and symbols are
+CU Unlock's. Their menus are black. The version is in the info symbol. Orange takes the place of red, in the portal
+too. The Portal chapter's reds are orange. The Architecture and Development chapters describe the apps' and the
+portal's themes, the info symbol and Nexus's red. tools/make_design.py lists the new colors.
+tools/portal_screenshot.py and tools/portal_tour.py start the portal with its own theme. ALL-TESTS.md is written
+again. The owner asked for this on 05-12-2026.
+
 Changelog: 05-12-2026 03:45:09
 
 Fixed. The BC-250 page of the wiki's History has no In motion section anymore. Its short video and the

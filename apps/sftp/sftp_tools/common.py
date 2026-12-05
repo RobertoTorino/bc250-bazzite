@@ -124,7 +124,7 @@ class ErrorIndicator(QPushButton):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setToolTip("Errors found check the logs")
         self.setStyleSheet(
-            "QPushButton { background-color: #c62828; border: none;"
+            "QPushButton { background-color: #ef6c00; border: none;"
             " border-radius: 8px; }"
         )
         self.hide()
@@ -261,7 +261,7 @@ class ConnectionFields(QGroupBox):
             _is_valid, error_msg = validate_password_requirements(password)
             if error_msg:       # "Password must have: at least 8 characters, at least 1 number": the list alone
                 missing = error_msg.removeprefix("Password must have: ").replace("at least ", "")
-                self._show_rules(f"✗ Missing: {missing}", "#e57373")
+                self._show_rules(f"✗ Missing: {missing}", "#ffb74d")
             else:
                 self._show_rules("✓ The password follows the advice", "#81c784")
             self.password_requirements.show()

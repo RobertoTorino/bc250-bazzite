@@ -132,9 +132,9 @@ def set_button_active(button: QPushButton, active: bool) -> None:
     if active:
         # Setting the border makes the stylesheet paint the whole button, so the fill is solid instead of being
         # blended over the native gradient. No font change, so the text weight matches the neighbors.
-        button.setStyleSheet("QPushButton { background:#8b0000; color:white; border:1px solid #8b0000; "
+        button.setStyleSheet("QPushButton { background:#ef6c00; color:white; border:1px solid #ef6c00; "
                              "border-radius:3px; }"
-                             f"QPushButton:hover {{ background:#a00000; border-color:{OUTLINE}; }}")
+                             f"QPushButton:hover {{ background:#f57c00; border-color:{OUTLINE}; }}")
     else:
         button.setStyleSheet("")
 

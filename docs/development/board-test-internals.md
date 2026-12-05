@@ -71,7 +71,7 @@ sudo rpm-ostree rebase ostree-unverified-image:containers-storage:localhost/bazz
   place of "Re-run with --bench".
 * The GUI parses the output per `[TEST NN]` block. The worst tag in a block sets the button color. The order is
   `ERROR` > `WARNING` > `SUCCESS` > `INFO`. The colors are:
-    * red for an error
+    * orange for an error
     * orange for a warning
     * green for OK
     * blue for info
@@ -89,7 +89,7 @@ sudo rpm-ostree rebase ostree-unverified-image:containers-storage:localhost/bazz
     * passed and info at 100%
     * warnings at 50%
     * failures at 0%
-* The score is green at ≥ 90% and orange at ≥ 70%. Below 70% it turns red.
+* The score is green at ≥ 90%. Below 90% it turns orange.
 * **Settings** is the last item in the navigation. It opens a panel over the window with these sections:
     * *Privacy* explains what the app stores and what reaches the internet. It also has the privacy options.
     * *General* has the notifications and the copy of the reports to the Desktop.

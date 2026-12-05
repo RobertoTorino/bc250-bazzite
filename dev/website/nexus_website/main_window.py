@@ -34,10 +34,10 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from bc250_core.nexus import header as nexus_header
+from bc250_core.nexus import RED, header as nexus_header
 from bc250_core.platform import private
 from bc250_core.settings import open_settings
-from bc250_core.theme import GREEN, GREY, ORANGE, RED
+from bc250_core.theme import GREEN, GREY, ORANGE
 from bc250_core.widgets import ActionPill, InfoButton, MetricBox, RefreshButton, StatusText, Terminal, accent, hint_label
 from bc250_core.widgets import same_width
 

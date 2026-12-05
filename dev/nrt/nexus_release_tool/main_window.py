@@ -37,9 +37,9 @@ from PyQt6.QtWidgets import (QApplication, QComboBox, QFrame, QHBoxLayout, QLabe
                              QPushButton, QSizePolicy, QSystemTrayIcon, QTabWidget, QVBoxLayout, QWidget)
 
 from bc250_core.platform import launch_in_terminal
-from bc250_core.theme import BLUE, GREEN, GREY, ORANGE, RED
+from bc250_core.theme import BLUE, GREEN, GREY, ORANGE
 from bc250_core.updates import UpdateChecker
-from bc250_core.nexus import header as nexus_header
+from bc250_core.nexus import RED, header as nexus_header
 from bc250_core.widgets import MetricBox, Pill, accent_button, same_width
 
 from . import APP_NAME, CHECKOUT, HEADER_NAME, LOGO_PATH

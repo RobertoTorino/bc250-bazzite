@@ -46,7 +46,7 @@ LINK_ON_DARK = "#5B93DA"                # #0A55B0 is too dark to read as a link 
 DISABLED = "#80808080"                  # 50 % gray: a disabled button, readable as such on light and dark
 # The managers' theme, CU Unlock's black design with the blue as its accent; create_app() takes it.
 THEME = Theme("Gaming", True, window="#000000", base="#050505", alt="#0c0c0c", text=SILVER, button="#1a1a1a",
-              button_low="#0a0a0a", edge=LINE, accent=BLUE, accent_text=SILVER, outline=SILVER)
+              button_low="#0a0a0a", edge=LINE, accent=BLUE, accent_text=SILVER, outline=SILVER, menu="#000000")
 OUTLINE = SILVER
 
 def tinted(colour: str, amount: float = 0.1) -> str:

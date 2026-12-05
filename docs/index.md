@@ -90,7 +90,7 @@ They work beside the system Mesa.
 
 The portal installs, opens, updates and removes the apps. It runs fullscreen, and you use it with the keyboard,
 the mouse or a controller. Each app is a tile. Press a tile to open its app. The tile's menu installs or removes the
-app. A red dot shows an update. The portal marks the apps that **change the board**. It asks before it installs or
+app. An orange dot shows an update. The portal marks the apps that **change the board**. It asks before it installs or
 opens them.
 
 [About the portal](portal.md){ .md-button }

@@ -13,10 +13,11 @@ from PyQt6.QtWidgets import (
 )
 
 from bc250_core.theme import BLUE, STATE_COLORS, header_font, muted
+from bc250_core.widgets import InfoButton, about
 
 from . import APP_NAME, __version__
 from .runner import ScriptRunner
-from .widgets import AboutDialog, MetricBox, StatusText, SudoDialog
+from .widgets import ABOUT, MetricBox, StatusText, SudoDialog
 
 NEEDS_CONFIRMATION = 3      # bc250-acpi-override.sh: a warning needs "Continue anyway?" (--yes)
 
@@ -70,16 +71,14 @@ class MainWindow(QWidget):
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()
-        title = QLabel(f"{APP_NAME}  <span style='color:{muted()}; font-size:14px;'>v{__version__}</span>")
+        title = QLabel(APP_NAME)                        # the version is in the info symbol (owner, 05-12-2026)
         title.setStyleSheet(header_font() + "font-size:24px; font-weight:800;")
         title_row.addWidget(title)
         self.banner = StatusText()                      # the override's state, beside the title
         title_row.addWidget(self.banner)
         title_row.addStretch(1)
-        about_btn = QPushButton("About")
-        about_btn.setFlat(True)
-        about_btn.clicked.connect(self._on_about)
-        title_row.addWidget(about_btn)
+        self.about = InfoButton(about(APP_NAME, __version__, ABOUT), "The version and what the app does")
+        title_row.addWidget(self.about)
         right.addLayout(title_row)
         boxes = QHBoxLayout()
         boxes.setSpacing(8)
@@ -145,8 +144,6 @@ class MainWindow(QWidget):
         QSettings().setValue("main_window/geometry", self.saveGeometry())
         super().closeEvent(event)
 
-    def _on_about(self) -> None:
-        AboutDialog(self).exec()
 
     def _set_banner(self, state: str | None) -> None:
         """The override's state beside the title and in the Override box: green installed, orange incomplete."""

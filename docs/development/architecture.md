@@ -142,15 +142,16 @@ port. Such an app hands those arguments to the open window instead of losing the
 
 ## The window
 
-Every window starts with the same header. It starts at the left edge and has no icon. The first row has the name
-with the version, then the app's states. The second row has the status boxes and the action pills.
+Every window starts with the same header. It starts at the left edge and has no icon. The first row has the name,
+then the app's states. Its right end holds the actions and the info symbol. The title shows no version. A click on
+the info symbol shows the version and what the app does. The second row has the status boxes and the action pills.
 
 A row holds five boxes and pills at most.
 The rest goes on a row under it, which `header.add_row()` gives.
 No action pill stands alone in the first row.
 
 ```
-BC-250 Example  v0.1.0   ● Ready
+BC-250 Example   ● Ready                              (↻) (i)
 ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
 │  6.0 GiB │ │   on     │ │  1.0.0.0 │ │    —     │
 └──────────┘ └──────────┘ └──────────┘ └──────────┘
@@ -161,9 +162,10 @@ Apps on core build it with `AppHeader`:
 ```python
 from bc250_core.widgets import AppHeader, MetricBox, StatusText
 
-header = AppHeader(APP_NAME, __version__)
+header = AppHeader(APP_NAME, __version__, ABOUT)   # the info symbol: the version, then ABOUT
 self.badge = StatusText()
 header.add_state(self.badge)               # beside the title
+header.add_action(self.refresh_button)     # at the right end, before the info symbol
 for box in (self.vram_box, self.gtt_box):
     header.add_second(box)                 # the second row, left to right
 header.add_second(self.apply_pill)         # the action pills after the boxes
@@ -176,16 +178,16 @@ layout.addLayout(header)
 A card is a small window with a few boxes and pills. `CardWindow` in core's `card.py` is its template:
 
 ```
-BC-250 Example  v0.1.0   ● Ready  (i)                          (↻)
+BC-250 Example   ● Ready                              (↻) (i)
 ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
 │  box   │ │  box   │ │  pill  │ │  pill  │ │  pill  │
 └────────┘ └────────┘ └────────┘ └────────┘ └────────┘
 the page: what the card holds
 ```
 
-- **The title row** holds the name with the version, the state and the info symbol. The refresh symbol sits at its
-  right end.
-- **The info symbol** says what the app does. In other windows it holds a text the window has no room for.
+- **The title row** holds the name and the state. The refresh symbol and the info symbol sit at its right end.
+- **The info symbol** shows the version and what the app does. In other windows it holds a text the window has no
+  room for.
 - **The rows** hold five boxes and pills at most. They are all as wide as the widest.
 - **The width** is exactly a full row, so the fifth place ends at the right border. A place is 120 px at least.
 - **The height** is what the page holds.
@@ -211,16 +213,20 @@ Persistent ACPI, CU Unlock, Core Unlock, GPU Manager and Upscaler build the same
 the same sizes:
 
 - no icon, the title at the left edge
-- a 24 px bold title, with the version in gray at 14 px
+- a 24 px bold title without the version
+- the info symbol with the version in the title row
 - 6 px between the rows
 
 Below the header, the rest of the window uses core's widgets:
 
 - `MetricBox` shows figures.
 - `StatusPill` and `StatusText` show states: `ok`, `warn`, `bad`, `info` and `neutral`, in the theme's colors.
+  There is no red. A failure is orange, `#ef6c00`, and `RED` in `theme.py` is that orange. `LED_RED` is for a
+  real color, such as a red LED.
 - `hint_label()` gives a short line under a control.
-- `InfoButton` holds an explanation that would take up too much room. It is a small round "i" at the end of the
-  control's row. A click opens the text below it, with its links. The text stays until you click elsewhere.
+- `InfoButton` holds an explanation that would take up too much room. It is a round "i" in a thin ring, 28 px, at
+  the end of the control's row. `RefreshButton` and `ShareButton` have the same look, which is CU Unlock's.
+  A click opens the text below it, with its links. The text stays until you click elsewhere.
 - `ActionPill` is an action. It shows the action in large type and what it works on under it, as the status boxes
   look. An action is never a small button.
 - `accent_button()` is the page's main action.
@@ -241,6 +247,11 @@ from before, `GRAY_WINDOW` in `theme.py`. The theme gives their colors to these 
 - the buttons
 - the tabs
 - the fields
+
+The text of gunmetal and warm is silver, `#c0c0c0`. `THEMES` holds the apps' themes. In gunmetal and warm their
+pills and buttons have CU Unlock's black sheen, and every menu is black, a right-click menu too. `PORTAL_THEMES`
+holds the portal's themes. The portal keeps its own pills and Qt's own menus. It passes its theme to `create_app()`
+and `switch_theme()`. Nexus's development apps keep their own design, with its red and its filled symbols.
 
 A status box, pill or banner is the theme's surface, with its state or color as a thick left edge
 (`MetricBox.set_colour()`, `surface_style()`). It is never a filled box with white text. That way it reads in a

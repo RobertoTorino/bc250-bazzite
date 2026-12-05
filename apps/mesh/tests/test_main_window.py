@@ -236,7 +236,7 @@ def test_the_window_is_a_card_with_two_rows_of_even_places_and_the_steps_beside_
     boxes and pills, and the four steps: a box that only names the step, with where it stands beside it."""
     header = window.header
     title = [header.title_row.itemAt(i).widget() for i in range(header.title_row.count())]
-    assert title == [header.title, window.pill, window.info, None, window.refresh_button]   # None: the stretch
+    assert title == [header.title, window.pill, None, window.refresh_button, window.info]   # None: the stretch
     assert "What it changes" in window.info.text_ and header.second_row.itemAt(0).widget() is window.system
     page = [window.page.itemAt(i) for i in range(window.page.count())]
     assert page[1].widget() is window.auto_check and "mesh shaders" in page[2].widget().text()

@@ -26,7 +26,7 @@ The header shows the controller the window is looking at:
 | **Bluetooth off in** | For a controller on Bluetooth, the time left before it switches off unused. **Switch Bluetooth off when unused** sets that time. Any button, stick or trigger starts it over. The box shows **Cable** on the USB cable, **Never** when that setting is on **Never**, and "—" when the service is not running. |
 
 At the right end of the header, the battery stands as a phone shows it, with the percentage inside it. Five modules
-fill from the bottom up for the level. They are green, orange at 20 % or less, and red at 10 % or less. While the
+fill from the bottom up for the level. They are green, and orange at 20 % or less. While the
 controller charges, the modules above its level fill one after another, upward, in green. The controller reports its
 level in steps of 10 %.
 

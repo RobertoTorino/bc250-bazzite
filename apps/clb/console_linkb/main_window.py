@@ -198,7 +198,7 @@ class MainWindow(QMainWindow):
         self.output.appendPlainText(privacy.mask(text, [self.gamertag], [c.id for c in self.consoles]))
 
     def say(self, text: str, error: bool = False) -> None:
-        self.running.setStyleSheet("font-weight:600;" + ("color:#c62828;" if error else ""))
+        self.running.setStyleSheet("font-weight:600;" + ("color:#ef6c00;" if error else ""))
         self.running.setText(text)
         if text:
             self.log(text)

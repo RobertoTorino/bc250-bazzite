@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The card: the template of a small window (owner, 21-11-2026), first used by the quickfixes.
 
-    Name  v1.2.3   ● State  (i)                               (↻)
+    Name   ● State                                       (↻) (i)
     ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
     │  box   │ │  box   │ │  pill  │ │  pill  │ │  pill  │
     └────────┘ └────────┘ └────────┘ └────────┘ └────────┘
     the page: whatever the card holds, which gives it its height
 
-The title row has the name with the version, the state, the info symbol with what the app does, and the refresh
-symbol at the right end. No pill stands in that row. Under it are the rows of boxes and pills, five on a row at
+The title row has the name, the state, the refresh symbol and at the right end the info symbol with the version and
+what the app does. No pill stands in that row. Under it are the rows of boxes and pills, five on a row at
 most, all as wide as the widest. The card is as wide as a full row, so the fifth place ends at the right border.
 A place takes its hover text when it is filled (MetricBox.set_value(), Pill's tooltip). A card that needs another
 width sets it after set_rows(): an exception, which is the owner's decision."""
@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
 
-from .widgets import AppHeader, InfoButton, MetricBox, RefreshButton, StatusText, same_width
+from .widgets import AppHeader, MetricBox, RefreshButton, StatusText, same_width
 
 
 class CardWindow(QMainWindow):
@@ -30,12 +30,10 @@ class CardWindow(QMainWindow):
     def __init__(self, name: str, version: str = "", info: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle(name)
-        self.header = AppHeader(name, version)
+        self.header = AppHeader(name, version, info)
         self.state = StatusText()
         self.header.add_state(self.state)
-        self.info = InfoButton(info)
-        self.info.setVisible(bool(info))
-        self.header.add_state(self.info)
+        self.info = self.header.info                # the version and what the app does, at the right end
         self.refresh_button = RefreshButton()
         self.refresh_button.clicked.connect(lambda: self.refresh())
         self.header.add_action(self.refresh_button)

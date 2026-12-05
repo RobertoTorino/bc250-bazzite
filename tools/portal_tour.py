@@ -81,6 +81,7 @@ class Tour(Recorder):
         from PyQt6.QtWidgets import QApplication
 
         from bc250_core.app import create_app
+        from bc250_core.theme import PORTAL_THEMES, theme_name
         from bc250_portal import INFO, LOGO_PATH, MANIFEST, audio, music, state_dir
         from bc250_portal.gamepad import Gamepad
         from bc250_portal.manifest import load
@@ -91,7 +92,7 @@ class Tour(Recorder):
         self.cues: list[tuple[float, Path, float]] = []     # the sounds under the video: second, file, volume
         self.music_at = 0.0                                 # the music starts when the welcome has ended
         self.until = 0                                      # the frame the caption is spoken or read by
-        app = QApplication.instance() or create_app(INFO, [])
+        app = QApplication.instance() or create_app(INFO, [], theme=PORTAL_THEMES[theme_name()])   # the portal's own
         for fmt in (QSettings.Format.NativeFormat, QSettings.Format.IniFormat):
             QSettings.setPath(fmt, QSettings.Scope.UserScope, str(home / ".config"))
         entries = load(MANIFEST)

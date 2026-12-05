@@ -22,8 +22,10 @@ SILVER = "#c0c0c0"                      # the text
 TEAL = "#17b6a7"                        # the accent: selection, focus, hover, the main action
 EDGE = "#66808080"                      # the page's dimmed silver at 40 %: borders and the neutral edge
 
+RED = "#c62828"                         # a failure: Nexus keeps its red, the suite's apps have orange
+# Nexus keeps its own look (owner, 26-10-2026): its red, and the info and refresh symbols filled in the teal
 NEXUS = Theme("Nexus", True, window=INK, base=MAIN, alt=INK, text=SILVER, button=MAIN, button_low=INK, edge=EDGE,
-              accent=TEAL, accent_text=INK)
+              accent=TEAL, accent_text=INK, red=RED, round_symbols=False)
 
 
 def amsterdam_now(now: datetime.datetime | None = None) -> datetime.datetime:

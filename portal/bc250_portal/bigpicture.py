@@ -224,9 +224,16 @@ def title_frame(side: int) -> str:
 
 class TitleInfo(InfoButton):
     """The "i" beside the title, a dark letter in a white box as high as the stage's box beside it (owner,
-    02-12-2026)."""
+    02-12-2026). The portal's own: it keeps its style sheet, not core's round symbol (owner, 05-12-2026: the apps'
+    design changes are not the portal's)."""
 
+    SIZE = 22
     side = 24
+
+    def __init__(self, text: str, tooltip: str = "What this does", parent: QWidget | None = None):
+        super().__init__(text, tooltip, parent)
+        self.setFixedSize(self.SIZE, self.SIZE)
+        self.restyle()
 
     def set_side(self, side: int) -> None:
         self.side = side
@@ -237,6 +244,10 @@ class TitleInfo(InfoButton):
         self.setStyleSheet(
             title_frame(self.side) + f" QToolButton {{ color:#1b1b1b; font-weight:800; font-family:Georgia, serif;"
             f" font-style:italic; font-size:{round(self.side * 0.72)}px; }}")
+
+    def paintEvent(self, event) -> None:  # noqa: N802 (Qt override)
+        """Drawn by its style sheet, as a plain tool button, not as core's round symbol."""
+        QToolButton.paintEvent(self, event)
 
 
 class HeaderPill(Pill):

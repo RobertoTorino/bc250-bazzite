@@ -82,10 +82,27 @@ def test_the_info_symbol_is_cu_unlocks(gaming_theme):
     symbol.popup.close()
 
 
-def test_cores_info_button_keeps_its_look(qapp):
-    """Only the managers change: core's InfoButton is still the filled 22 px i, framed in the accent."""
-    button = widgets.InfoButton("text")
-    assert button.width() == 22 and button.border() == widgets.accent() and "background:" in button.styleSheet()
+def test_cores_symbols_are_cu_unlocks(qapp):
+    """Every app's symbols take CU Unlock's look (owner, 05-12-2026): core's info, refresh and share symbols are
+    round symbols of 28 px, drawn without a style sheet. The info text keeps its frame in the accent."""
+    for symbol in (widgets.InfoButton("text"), widgets.RefreshButton(), widgets.ShareButton()):
+        assert isinstance(symbol, widgets.RoundSymbol)
+        assert symbol.width() == symbol.height() == 28 and symbol.styleSheet() == ""
+    assert widgets.InfoButton("text").border() == widgets.accent()
+    assert symbols.InfoSymbol("text").border() == widgets.outline()
+
+
+@pytest.mark.parametrize("cls", ["InfoButton", "RefreshButton", "ShareButton"])
+def test_cores_symbols_draw_a_ring_on_the_window(qapp, cls):
+    """The circle is the window's color and its edge the ring, as CU Unlock's."""
+    symbol = getattr(widgets, cls)(*(["text"] if cls == "InfoButton" else []))
+    design = widgets.current_theme()
+    image = symbol.grab().toImage()
+    edge, window = QColor(theme.ring(design)), QColor(design.window)
+    top = image.pixelColor(symbol.SIZE // 2, 0)                         # on the ring
+    assert abs(top.red() - edge.red()) < abs(top.red() - window.red())
+    inside = image.pixelColor(3, symbol.SIZE // 2 + 6)                  # inside the ring, beside the sign
+    assert inside.name() == window.name()
 
 
 @pytest.mark.parametrize("name", ["gunmetal", "warm", "silver"])

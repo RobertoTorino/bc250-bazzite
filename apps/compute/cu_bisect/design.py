@@ -18,7 +18,7 @@ from . import share
 
 BLACK = Theme("Black", True, window=share.WINDOW, base="#050505", alt="#0c0c0c", text=share.TEXT,
               button="#1a1a1a", button_low="#0a0a0a", edge=share.EDGE, accent="#a8a9ad", accent_text="#000000",
-              outline=share.TEXT)
+              outline=share.TEXT, menu=share.WINDOW)        # a black menu, a right-click one too
 
 ACCENT = BLACK.accent
 SYMBOL, SYMBOL_TEXT, SYMBOL_EDGE = share.WINDOW, share.TEXT, share.EDGE    # the round symbols (InfoButton and others)

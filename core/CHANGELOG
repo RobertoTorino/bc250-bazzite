@@ -1,3 +1,15 @@
+Changelog: 05-12-2026 13:08:00
+
+Added. The apps' design takes more of CU Unlock's look. The text of Gunmetal and Warm is silver, #c0c0c0. THEMES
+holds the apps' themes. In Gunmetal and Warm their pills and buttons have CU Unlock's sheen, #1a1a1a to #0a0a0a, and
+every menu is black, a right-click menu too. PORTAL_THEMES holds the portal's themes, with its own pills and Qt's
+menus. A theme has three new fields, menu, red and round_symbols. RED is our orange, #ef6c00. LED_RED is the red of
+a real LED. A switch that is on is orange too. widgets.RoundSymbol draws CU Unlock's round symbol of 28 px.
+InfoButton, RefreshButton and the new ShareButton use it. AppHeader shows no version in the title. Its info symbol
+at the right end shows the version and what the app does, through about() and set_info(). A card's info symbol moved
+there too. symbols.py builds on RoundSymbol, and ring() moved to theme.py. gaming.THEME has the black menu. Nexus
+keeps its red and its filled symbols, through its theme and nexus.RED. The owner asked for this on 05-12-2026.
+
 Changelog: 05-12-2026 10:54:09
 
 Version 7.2.1.

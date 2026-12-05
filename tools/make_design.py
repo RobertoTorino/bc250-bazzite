@@ -94,17 +94,20 @@ def blocks(rows):
 
 THEMES = [
     ("Gunmetal (dark, the default)",
-     [("#d9dde2", "Text on every surface."),
-      ("#6d6f71", "Muted text: versions, hints, placeholders and disabled buttons. It mixes the text and "
-                  "window colors."),
+     [("#c0c0c0", "Text on every surface, silver as in CU Unlock, in the apps and the portal."),
+      ("#606060", "Muted text: hints, placeholders and disabled buttons. It mixes the text and window colors."),
       ("#ffffff", "Text on the accent (selected rows and items)."),
       ("#7e97ad", "Links.")],
      [("#000000", "Window and dialog background, and the selected tab. It is black, as in CU Unlock."),
       ("#22262a", "Text fields, lists, tables, tooltips, progress bars and scroll bars."),
       ("#292d32", "Every other row of a list or table."),
-      ("#4a5058", "Button face, top of its sheen. Scroll bar handles use it too."),
-      ("#3b4048", "Button face, bottom of its sheen."),
-      ("#606872", "Palette light, the button face 30 % lighter."),
+      ("#1a1a1a", "The apps' pills and buttons, top of their sheen, as in CU Unlock. Scroll bar handles use it too."),
+      ("#0a0a0a", "The apps' pills and buttons, bottom of their sheen."),
+      ("#4a5058", "The portal's pills and buttons, top of their sheen."),
+      ("#3b4048", "The portal's pills and buttons, bottom of their sheen."),
+      ("#222222", "Palette light, the apps' button face 30 % lighter."),
+      ("#000000", "The apps' menus, a right-click menu too."),
+      ("#333333", "A menu's edge and a round symbol's ring."),
       ("#14171a", "Borders and shadows."),
       ("#7e97ad", "Accent: selection, progress."),
       ("#c0c4c9", "Silver outline: the border under the mouse, with the focus and of the chosen tab or item "
@@ -125,16 +128,20 @@ THEMES = [
       ("#7d8389", "Silver outline, darker on the light theme. It colors the border under the mouse, the border "
                   "with the focus and the border of the chosen tab or item.")]),
     ("Warm (dark)",
-     [("#e3dfd8", "Text on every surface."),
-      ("#72706c", "Muted text: versions, hints, placeholders and disabled buttons."),
+     [("#c0c0c0", "Text on every surface, silver as in CU Unlock, in the apps and the portal."),
+      ("#606060", "Muted text: hints, placeholders and disabled buttons."),
       ("#1b1a18", "Text on the accent."),
       ("#b59a6e", "Links.")],
      [("#000000", "Window and dialog background, and the selected tab. It is black, as in CU Unlock."),
       ("#292826", "Text fields, lists, tables, tooltips, progress bars and scroll bars."),
       ("#302e2b", "Every other row of a list or table."),
-      ("#57534d", "Button face, top of its sheen. Scroll bar handles use it too."),
-      ("#45423d", "Button face, bottom of its sheen."),
-      ("#716c64", "Palette light, the button face 30 % lighter."),
+      ("#1a1a1a", "The apps' pills and buttons, top of their sheen, as in CU Unlock. Scroll bar handles use it too."),
+      ("#0a0a0a", "The apps' pills and buttons, bottom of their sheen."),
+      ("#57534d", "The portal's pills and buttons, top of their sheen."),
+      ("#45423d", "The portal's pills and buttons, bottom of their sheen."),
+      ("#222222", "Palette light, the apps' button face 30 % lighter."),
+      ("#000000", "The apps' menus, a right-click menu too."),
+      ("#333333", "A menu's edge and a round symbol's ring."),
       ("#181716", "Borders and shadows."),
       ("#b59a6e", "Accent: selection, progress."),
       ("#c0c4c9", "Silver outline: the border under the mouse, with the focus and of the chosen tab or item "
@@ -143,21 +150,22 @@ THEMES = [
 
 STATE_TEXT = [
     ("#2e7d32", "Green: Passed, a valid entry."),
-    ("#c62828", "Red: Failed, errors and problems in every app. Examples are the emulator managers' status lines, the "
-                "Nexus Release Tool's bad tags, the upscaler's problems and a folder that is missing."),
+    ("#ef6c00", "Orange: Failed, errors and problems in every app and the portal. There is no red (owner, "
+                "05-12-2026). Examples are the upscaler's problems and a folder that is missing."),
     ("#ffffff", "Bright text, the palette's BrightText. It is the text on the state colors."),
 ]
 STATE_BLOCKS = [
     ("#2e7d32", "Green, ok. It colors a state's edge or dot, an unlocked CU and a pressed controller button."),
     ("#ef6c00", "Orange, warn."),
-    ("#c62828", "Red, bad. It also colors the red buttons of the bisect apps and **Clean up logs**."),
-    ("#b71c1c", "The red buttons under the pointer or pressed, in the bisect apps and **Clean up logs**."),
+    ("#ef6c00", "Orange, bad too: `RED` in `theme.py` is this orange. It also colors the bisect apps' Start over and "
+                "**Clean up logs**."),
+    ("#f57c00", "Those buttons under the pointer or pressed."),
     ("#1565c0", "Blue, info."),
     ("#3a3f4b", "Gray, neutral."),
     ("#6a1b9a", "Purple, the logo's purple."),
-    ("#fdd835", "Yellow, running: never confused with a failed (red) state."),
-    ("#8b0000", "Active red: a toggle button while its state is on, in BC-250 GPU Manager and BC-250 ACE Queues."),
-    ("#a00000", "Active red on hover."),
+    ("#fdd835", "Yellow, running: never confused with a failed (orange) state."),
+    ("#ef6c00", "Active: a toggle button while its state is on, in BC-250 GPU Manager and BC-250 ACE Queues."),
+    ("#f57c00", "Active on hover."),
     ("#424242", "Off: a locked CU, a core without a state."),
     ("#1d4f91", "Steam artwork: the accent when an icon gives no bright color."),
 ]
@@ -222,7 +230,7 @@ other.
   has these colors:
   - green `#2e7d32` for ok
   - orange `#ef6c00` for warn
-  - red `#c62828` for bad
+  - orange `#ef6c00` for bad too, since there is no red (owner, 05-12-2026)
   - blue `#1565c0` for info
   - yellow `#fdd835` for running
   - gray `#3a3f4b` for neutral
@@ -230,12 +238,11 @@ other.
   A header box or pill in the neutral state shows the blue as its edge (owner, 26-10-2026). It never shows the
   theme's dark edge color. The portal's pills are the exception (owner, 01-11-2026). They are rounded rectangles in a
   row. They take the theme's window color at 59 %, so the wallpaper shows through. An active pill is solid and framed
-  in the silver outline. A red button is the red, and `#b71c1c` when pressed. Active red `#8b0000` is a toggled-on
-  state, never an error. Under the pointer it is `#a00000`.
+  in the silver outline. A button that deletes is the orange, and `#f57c00` when pressed. A toggled-on state is the
+  orange too, `#f57c00` under the pointer.
 - **Text in a state color sits on a dark surface** in the next lighter tint of the same hue. These are Material's 300
   tints:
-  - red `#e57373`
-  - orange `#ffb74d`
+  - orange `#ffb74d`, for errors too
   - green `#81c784`
   - blue `#64b5f6`
   - purple `#ce93d8`
@@ -247,6 +254,7 @@ other.
   - the pure colors of the light bar and the color wheel in BC-250 Controller Manager
   - a game's own artwork
   - the gaming blue `#0a55b0` of the gaming apps, in the emulator managers
+  - the red `#c62828` of a real LED in BC-250 LED Manager, `LED_RED` in `theme.py`
 
   The emulator managers' icon has been a brushed steel controller with a blue light since 03-12-2026.
 - **Anything else is a deviation.** Color families below lists each one with the app it is in. A new color goes
@@ -261,30 +269,28 @@ other.
   Their design comes from core's `nexus.py`, a theme for core's widgets. An app sets it with
   `create_app(theme=NEXUS)`. The theme has ink surfaces, silver text and the teal accent.
 - **Their states**, such as the working tree and a build, use the apps' state family, since a build passes or fails
-  there too.
+  there too. A failure stays red, `#c62828`, Nexus's own `RED` in `nexus.py`. Their info and refresh symbols stay
+  filled in the teal.
 """
 
 # The hues of the BC250 Bazzite Suite: every tint in use, what it is and why. kind: family, tint, brand, hardware,
 # deviation. A deviation is a second color for a job the family already has a color for.
 FAMILIES = [
     ("Red", [
-        ("#c62828", "family", "Bad: failed, an error or a problem. The red buttons use it too."),
-        ("#b71c1c", "family", "A red button pressed or under the pointer, in the bisect apps and **Clean up logs**."),
-        ("#8b0000", "family", "Active red: a toggle button while its state is on, in BC-250 GPU Manager and BC-250 "
-                              "ACE Queues. It is not an error."),
-        ("#a00000", "family", "Active red under the pointer."),
-        ("#e57373", "tint", "Red text on a dark surface. The check app uses it for findings, the log, in-game checks, "
-                            "history and scores. ACPI, CU Unlock and Core Unlock use it for error labels. SFTP "
-                            "Tools uses it for password advice not followed."),
+        ("#c62828", "hardware", "A real LED's red in BC-250 LED Manager, `LED_RED`. It is also Nexus's failure color "
+                                "and a line of Board Test's graphs. The apps and the portal have no red."),
         ("#e8505b", "brand", "PlayStation's circle, for BC-250 Controller Manager's circle button and DatStation's circle "
                              "symbol."),
         ("#ff2020", "hardware", "The light bar's red. The color wheel's red is `#ff0000`."),
     ]),
     ("Orange and yellow", [
-        ("#ef6c00", "family", "Warn."),
+        ("#ef6c00", "family", "Warn and bad: failed, an error or a problem. The buttons that delete use it too, and a "
+                              "toggle button while its state is on."),
+        ("#f57c00", "family", "Those buttons pressed or under the pointer."),
         ("#fdd835", "family", "Running."),
-        ("#ffb74d", "tint", "Orange text on a dark surface. The check app uses it for warnings, the log, in-game "
-                            "checks and middle scores. SFTP Manager uses it for its password warning."),
+        ("#ffb74d", "tint", "Orange text on a dark surface. The check app uses it for warnings and errors, the log, "
+                            "in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error "
+                            "labels. SFTP Tools uses it for password advice not followed."),
         ("#ffd166", "brand", "DatStation's PS News symbol."),
         ("#ffd700", "brand", "BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze "
                              "`#cd7f32`."),
@@ -422,12 +428,13 @@ QUIZ_TEXT = [
     ("#c0c0c0", "Silver stars."),
     ("#cd7f32", "Bronze stars."),
     ("#2e7d32", "Right answers: the count and the feedback."),
-    ("#c62828", "Wrong answers: the count. It also shows that little time is left."),
+    ("#ef6c00", "Wrong answers: the count. It also shows that little time is left."),
 ]
 QUIZ_BLOCKS = [
-    ("#000000", "The window's background."),
-    ("#111418", "Tiles, cards and the menu."),
-    ("#1a1e25", "The top of a button's gradient, which ends in the tile color."),
+    ("#000000", "The window's background and the menu."),
+    ("#111418", "Tiles and cards."),
+    ("#1a1a1a", "The top of a button's gradient, as CU Unlock's pills."),
+    ("#0a0a0a", "The bottom of a button's gradient."),
     ("#262b33", "The edge of tiles and cards."),
     ("#0b0d10", "Lists, tables and a pressed button."),
     ("#0a55b0", "Gaming blue: a tile's left edge, the primary button, the time bar and the selection."),

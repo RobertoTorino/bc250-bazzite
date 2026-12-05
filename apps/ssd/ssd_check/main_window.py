@@ -24,7 +24,7 @@ from PyQt6.QtWidgets import (QComboBox, QGridLayout, QHBoxLayout, QLabel, QMainW
 
 from bc250_core.platform import private, show_in_folder
 from bc250_core.theme import GREEN, GREY, ORANGE, RED
-from bc250_core.widgets import (AppHeader, InfoButton, MetricBox, Pill, RefreshButton, RoundedToolTip, StatusText,
+from bc250_core.widgets import (AppHeader, MetricBox, Pill, RefreshButton, RoundedToolTip, StatusText,
                                 accent, hint_label, same_width)
 
 from . import APP_NAME, __version__, smart, speedtest
@@ -130,8 +130,8 @@ class MainWindow(QMainWindow):
         self.refresh_button = RefreshButton("Read the drives again")
         self.refresh_button.clicked.connect(lambda: self.refresh())
         header.add_action(self.refresh_button)
-        self.about = InfoButton(ABOUT, "About these values")
-        header.add_action(self.about)
+        header.set_info(ABOUT, "The version and about these values")
+        self.about = header.info
         # The top row (owner, 05-11-2026): the health, the free space, the serial and the speed test, as Wi-Fi
         # Driver's and the portal's. The serial shows in a popup, so the pill keeps its width.
         self.health_box = MetricBox("Health")

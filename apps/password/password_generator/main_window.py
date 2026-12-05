@@ -14,7 +14,7 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtWidgets import QLabel, QMainWindow, QVBoxLayout, QWidget
 
 from bc250_core.theme import GREEN, GREY, surface_style
-from bc250_core.widgets import (ActionPill, AppHeader, InfoButton, MetricBox, StatusText, current_theme,
+from bc250_core.widgets import (ActionPill, AppHeader, MetricBox, StatusText, current_theme,
                                           hint_label, same_width)
 
 from . import APP_NAME, __version__
@@ -49,7 +49,7 @@ class MainWindow(QMainWindow):
         header = AppHeader(APP_NAME, __version__)
         self.state = StatusText()
         header.add_state(self.state)
-        header.add_state(InfoButton(ABOUT))
+        header.set_info(ABOUT)                          # the version, then what it does
         self.new_buttons: dict[int, ActionPill] = {}
         for length, where in ((SHORT, "With a second sign-in step"), (LONG, "The password is the only step")):
             button = ActionPill(f"{length} characters", where,

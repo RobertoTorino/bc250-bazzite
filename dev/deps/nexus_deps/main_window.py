@@ -20,9 +20,9 @@ from PyQt6.QtWidgets import (
 )
 
 from bc250_core import SUITE_MANUAL_URL
-from bc250_core.nexus import header as nexus_header
+from bc250_core.nexus import RED, header as nexus_header
 from bc250_core.text import window_title
-from bc250_core.theme import BLUE, GREEN, GREY, ORANGE, RED, header_font, surface_style
+from bc250_core.theme import BLUE, GREEN, GREY, ORANGE, header_font, surface_style
 from bc250_core.updates import UpdateChecker
 from bc250_core.widgets import (
     InfoButton, MetricBox, StatusPill, Terminal, accent, current_theme, hint_label, outline,

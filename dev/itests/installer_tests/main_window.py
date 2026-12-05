@@ -23,8 +23,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from bc250_core.theme import GREEN, RED
-from bc250_core.nexus import header as nexus_header
+from bc250_core.nexus import RED, header as nexus_header
+from bc250_core.theme import GREEN
 from bc250_core.widgets import InfoButton, hint_label
 
 from . import APP_NAME, CHECKOUT

@@ -21,7 +21,7 @@ from .history import DESKTOP_DIR, History, RunSummary
 from .runner import ERROR, INFO, SUCCESS, WARNING
 
 MUTED = "#9aa0a6"
-BETTER, WORSE = "#81c784", "#e57373"
+BETTER, WORSE = "#81c784", "#ffb74d"
 STATUS_COLOR = {SUCCESS: BETTER, WARNING: LEVEL_COLOR[WARNING], ERROR: LEVEL_COLOR[ERROR], INFO: LEVEL_COLOR[INFO]}
 STATUS_TEXT = {SUCCESS: "passed", WARNING: "warning", ERROR: "failure", INFO: "info"}
 SEVERITY = {SUCCESS: 0, INFO: 0, WARNING: 1, ERROR: 2}
@@ -390,7 +390,7 @@ class HistoryPage(QWidget):
                 if col >= 2:
                     item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 self.table.setItem(i, col, item)
-            for col, value, color in ((4, run.warnings, "#ef6c00"), (5, run.failures, "#c62828")):
+            for col, value, color in ((4, run.warnings, "#ef6c00"), (5, run.failures, "#ef6c00")):
                 if value:
                     self.table.item(i, col).setForeground(QColor(color))
             badge = self.table.item(i, 7)

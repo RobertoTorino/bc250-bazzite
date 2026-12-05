@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-3996 test functions (4531 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+3999 test functions (4534 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
 
 ## Summary
 
@@ -43,7 +43,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 12 | 106 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
-| [core](#core) | 36 | 291 | 4.6 s |
+| [core](#core) | 36 | 294 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 49 | 3.3 s |
 | [dev/deps](#devdeps) | 6 | 116 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
@@ -57,7 +57,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 18 | 242 | 29.0 s |
 | [tools](#tools) | 45 | 284 | 11.1 s |
-| **All** | | **3996** | **182 s** |
+| **All** | | **3999** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3000,7 +3000,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-291 tests in 36 files, 4.6 s in a local run.
+294 tests in 36 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3223,7 +3223,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_symbols.py` | `test_a_state_symbol_names_what_the_state_leaves_out` |  |  | A state symbol names what the state leaves out. |
 | `test_symbols.py` | `test_each_drawing_lies_inside_the_ring` |  |  | The sign is in the middle square, half the symbol, and the circle around it stays black. |
 | `test_symbols.py` | `test_the_info_symbol_is_cu_unlocks` |  |  | An italic i in silver in the ring, 28 px, its text in a silver frame, no style sheet of its own. |
-| `test_symbols.py` | `test_cores_info_button_keeps_its_look` |  |  | Only the managers change: core's InfoButton is still the filled 22 px i, framed in the accent. |
+| `test_symbols.py` | `test_cores_symbols_are_cu_unlocks` |  |  | Every app's symbols take CU Unlock's look (owner, 05-12-2026): core's info, refresh and share symbols are round symbols of 28 px, drawn without a style sheet. |
+| `test_symbols.py` | `test_cores_symbols_draw_a_ring_on_the_window` |  |  | The circle is the window's color and its edge the ring, as CU Unlock's. |
 | `test_symbols.py` | `test_the_ring_shows_in_every_suite_theme` |  |  | A dark theme's edge is as dark as its black window: the ring takes #333333 there, so it can be seen. |
 | `test_text.py` | `test_fmt_numbered_and_reordered` |  |  | Fmt numbered and reordered. |
 | `test_text.py` | `test_fmt_single_pass_and_out_of_range` |  |  | Fmt single pass and out of range. |
@@ -3240,6 +3241,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_theme.py` | `test_surface_style` |  |  | Surface style. |
 | `test_theme.py` | `test_muted_lies_between_text_and_window` | 3 |  | Muted lies between text and window. |
 | `test_theme.py` | `test_hover_focus_and_chosen_borders_are_silver` |  |  | Every border under the mouse, with the focus or on the chosen tab is silver (owner, 05-11-2026), a darker silver on the light theme, never the accent; a theme without an outline of its own (Nexus's) keeps its accent. |
+| `test_theme.py` | `test_dark_themes_take_cu_unlocks_text_pills_and_menus` |  |  | The apps' dark themes have CU Unlock's silver text, its pills' sheen and a black menu (owner, 05-12-2026). |
+| `test_theme.py` | `test_the_portal_keeps_its_own_design` |  |  | The apps' design changes leave the portal alone (owner, 05-12-2026): its pills as before, with Qt's own menus. |
 | `test_updates.py` | `test_repo_slug` |  |  | Repo slug. |
 | `test_updates.py` | `test_version_tuple` |  |  | Version tuple. |
 | `test_updates.py` | `test_latest_without_prefix_uses_latest_endpoint` |  |  | Latest without prefix uses latest endpoint. |
@@ -3275,7 +3278,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_widgets.py` | `test_tooltip_filter_is_removed_when_the_app_quits` |  |  | Tooltip filter is removed when the app quits. |
 | `test_widgets.py` | `test_tooltip_filter_is_removed_by_uninstall` |  |  | The test sessions' teardown (conftest.py): the app's filter off, so it sees no more events. |
 | `test_widgets.py` | `test_manual_tooltip_uses_installed_instance` |  |  | Manual tooltip uses installed instance. |
-| `test_widgets.py` | `test_app_header_layout` |  |  | From the left edge, no icon (owner, 04-12-2026): the title row (name, version, states, actions) and the second row under it. |
+| `test_widgets.py` | `test_app_header_layout` |  |  | From the left edge, no icon (owner, 04-12-2026): the title row (name, states, actions and the info symbol with the version, owner 05-12-2026) and the second row under it. |
 | `test_widgets.py` | `test_app_header_title_lines_up_with_the_second_row` |  |  | The title's text starts where the second row's does: no padding pushes it to the right. |
 | `test_widgets.py` | `test_a_wrapped_labels_minimum_height_follows_its_width` |  |  | A plain wrapped QLabel reports one line as its minimum, whatever it wraps to; a WrappedLabel reports the lines it needs at its width (owner, 24-10-2026: the Settings tab squeezed under a three-line introduction). |
 | `test_widgets.py` | `test_an_apps_own_theme` |  | 0.1 s | An app that is not a suite's (Nexus Releases) draws the widgets with its own theme: the surfaces, the muted text and the accent follow set_theme(), and create_app(theme=) sets it (owner, 26-10-2026: a Nexus app takes Nexus's design). |

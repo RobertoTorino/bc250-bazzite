@@ -38,6 +38,7 @@ from PyQt6.QtWidgets import (
 )
 
 from bc250_core.theme import ACCENT, BLUE, GREEN, GREY, ORANGE, RED, header_font, muted, surface_style
+from bc250_core.widgets import about as about_text
 
 from . import APP_NAME, __version__, notify, progress, results, resume, share
 from .core_map import LEGEND, CoreMap
@@ -279,14 +280,11 @@ class MainWindow(QWidget):
         right = QVBoxLayout()
         right.setSpacing(6)
         title_row = QHBoxLayout()
-        title = QLabel(f"{APP_NAME}  <span style='color:{muted()}; font-size:14px;'>v{__version__}</span>")
+        title = QLabel(APP_NAME)                        # the version is in the info symbol (owner, 05-12-2026)
         title.setStyleSheet(header_font() + "font-size:24px; font-weight:800;")
         title_row.addWidget(title)
         title_row.addStretch(1)
-        self.info = InfoButton(ABOUT, "What Core Unlock does")
-        self.info.setStyleSheet(
-            f"QToolButton {{ border:none; border-radius:{InfoButton.SIZE // 2}px; background:{ACCENT}; color:white; "
-            "font-weight:800; font-family:Georgia, serif; font-style:italic; padding:0; }")
+        self.info = InfoButton(about_text(APP_NAME, __version__, ABOUT), "The version and what Core Unlock does")
         title_row.addWidget(self.info)
         self.refresh_button = RefreshButton("Reads the test's results, the cores and the boot unlock again")
         self.refresh_button.clicked.connect(self.refresh)

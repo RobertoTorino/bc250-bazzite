@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Round symbols for an app's title row, in BC-250 CU Unlock's look (owner, 03-12-2026): a circle in the window's
-color, a thin ring (#333333 in a dark theme, the edge's color in a light one), silver under the mouse and with the focus, and a sign in the middle, 28 px.
-The emulator managers show their states with them in place of words (owner, 04-12-2026). A state symbol takes one
+color, a thin ring (#333333 in a dark theme, the edge's color in a light one), silver under the mouse and with the
+focus, and a sign in the middle, 28 px. Core's RoundSymbol (widgets.py) draws them, every app's info, refresh and
+share symbols too (owner, 05-12-2026). This module adds the drawn signs. The emulator managers show their states with them in place of words (owner, 04-12-2026). A state symbol takes one
 color while all is well and another otherwise (gaming.py: the blue and the orange). An info symbol opens its text
 on a click, as core's InfoButton does. Each sign is drawn to the same square in the ring's center, so a letter and a
 drawing are one size and centered alike. The drawings are the portal's glyphs (install, globe, Steam) on the same
@@ -12,20 +13,14 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from PyQt6.QtCore import QPointF, QRectF, Qt
-from PyQt6.QtGui import QColor, QFont, QImage, QPainter, QPainterPath, QPen, QPolygonF
-from PyQt6.QtWidgets import QToolButton, QWidget
+from PyQt6.QtGui import QColor, QImage, QPainter, QPen, QPolygonF
+from PyQt6.QtWidgets import QWidget
 
-from .theme import muted
-from .widgets import InfoButton, current_theme, outline
+from .theme import RING, ring  # noqa: F401 (the ring's color, kept here for the managers)
+from .widgets import InfoButton, outline
+from .widgets import RoundSymbol as _RoundSymbol
 
 GRID = 64                       # the drawings' grid, as the portal's glyphs
-RING = "#333333"                # the ring on a dark window: CU Unlock's line
-
-
-def ring(theme) -> str:
-    """The ring's color in *theme*. A dark theme's own edge is as dark as its black window, so the ring takes
-    CU Unlock's line there. A light theme keeps its edge."""
-    return RING if theme.dark else theme.edge
 
 
 def _line(painter: QPainter, *points: tuple[float, float]) -> None:
@@ -80,38 +75,18 @@ def steam(painter: QPainter, colour: QColor) -> None:
 Drawing = Callable[[QPainter, QColor], None]
 
 
-class RoundSymbol(QToolButton):
-    """A round symbol of the title row: a thin ring and a sign in the middle, its text as a letter or *drawing*.
-    The ring is silver under the mouse and with the focus, the sign gray while the symbol is off."""
-
-    SIZE = 28
-    SIGN = 0.5                  # the sign's square, as a part of SIZE
+class RoundSymbol(_RoundSymbol):
+    """Core's round symbol with a *drawing* for its sign, or its text as a letter when it has none."""
 
     def __init__(self, tooltip: str = "", drawing: Drawing | None = None, parent: QWidget | None = None):
-        super().__init__(parent)
+        super().__init__(tooltip, parent)
         self.drawing = drawing
-        self.setToolTip(tooltip)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFixedSize(self.SIZE, self.SIZE)
 
-    def colour(self) -> str:
-        """The sign's color: the theme's text, gray while off."""
-        theme = current_theme()
-        return theme.text if self.isEnabled() else muted(theme)
-
-    def paintEvent(self, event) -> None:  # noqa: N802 (Qt override)
-        theme = current_theme()
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(QPen(QColor(outline() if self.hasFocus() or self.underMouse() else ring(theme)), 1))
-        painter.setBrush(QColor(theme.window))
-        painter.drawEllipse(QRectF(0.5, 0.5, self.SIZE - 1, self.SIZE - 1))
-        side = self.SIZE * self.SIGN
-        centre = QPointF(self.SIZE / 2, self.SIZE / 2)
+    def draw_sign(self, painter: QPainter, centre: QPointF, side: float, colour: QColor) -> None:
         if self.drawing is not None:
-            self.draw_drawing(painter, centre, side, QColor(self.colour()))
+            self.draw_drawing(painter, centre, side, colour)
         else:
-            self.draw_letter(painter, centre, side, QColor(self.colour()))
+            self.draw_letter(painter, centre, side, colour)
 
     def draw_drawing(self, painter: QPainter, centre: QPointF, side: float, colour: QColor) -> None:
         """The drawing, from its 64 x 64 grid, scaled to *side* and centered on *center*. Drawn on an image of its
@@ -129,21 +104,6 @@ class RoundSymbol(QToolButton):
         self.drawing(sign, colour)
         sign.end()
         painter.drawImage(QRectF(centre.x() - side / 2, centre.y() - side / 2, side, side), image)
-
-    def draw_letter(self, painter: QPainter, centre: QPointF, side: float, colour: QColor) -> None:
-        """The button's text as a shape, scaled to fit *side* and centered on *center*."""
-        font = QFont(self.font())
-        font.setWeight(QFont.Weight.ExtraBold)
-        path = QPainterPath()
-        path.addText(0, 0, font, self.text())
-        box = path.boundingRect()
-        scale = side / max(box.width(), box.height())
-        painter.translate(centre)
-        painter.scale(scale, scale)
-        painter.translate(-box.center())
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(colour)
-        painter.drawPath(path)
 
 
 class StateSymbol(RoundSymbol):
@@ -173,28 +133,7 @@ class StateSymbol(RoundSymbol):
 
 
 class InfoSymbol(InfoButton):
-    """Core's InfoButton as a round symbol: an italic "i" in the ring, 28 px. Its text opens below it in a frame of
-    the outline's silver, as BC-250 CU Unlock's."""
-
-    SIZE = RoundSymbol.SIZE
-    SIGN = RoundSymbol.SIGN
-
-    def __init__(self, text: str, tooltip: str = "What this does", parent: QWidget | None = None):
-        super().__init__(text, tooltip, parent)
-        self.drawing = None
-        font = QFont("Georgia")                     # the italic serif "i"
-        font.setStyleHint(QFont.StyleHint.Serif)
-        font.setItalic(True)
-        self.setFont(font)
-
-    def restyle(self) -> None:
-        """Drawn in paintEvent, in the theme the widgets draw with: no style sheet."""
-        self.setStyleSheet("")
+    """Core's InfoButton with its text framed in the outline's silver, as BC-250 CU Unlock's."""
 
     def border(self) -> str:
         return outline()
-
-    colour = RoundSymbol.colour
-    paintEvent = RoundSymbol.paintEvent
-    draw_letter = RoundSymbol.draw_letter
-    draw_drawing = RoundSymbol.draw_drawing

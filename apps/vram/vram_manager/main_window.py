@@ -132,7 +132,7 @@ class MainWindow(QMainWindow):
         header = AppHeader(APP_NAME, __version__)
         self.badge = StatusText()
         header.add_state(self.badge)
-        header.add_action(InfoButton(ABOUT, "About the learning steps"))
+        header.set_info(ABOUT, "The version and about the learning steps")
         refresh = RefreshButton()
         refresh.clicked.connect(self.refresh)
         header.add_action(refresh)
