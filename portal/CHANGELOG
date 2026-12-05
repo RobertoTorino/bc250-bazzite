@@ -1,3 +1,9 @@
+Changelog: 05-12-2026 03:45:09
+
+Fixed. The orange box beside the suite's name reads In active development instead of Beta.
+The menu of a tile is black, as the window is. It was the gray of the lists. The Portal chapter of the wiki
+says both.
+
 Changelog: 05-12-2026 03:34:40
 
 Release 35.3.0. Pins bc250-led-v0.1.0.

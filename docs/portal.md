@@ -16,7 +16,7 @@ none.
 
 **The header** holds these parts:
 
-- The suite's name at the left edge, with the **Beta** stage in orange.
+- The suite's name at the left edge, with **In active development** in orange.
 - Two white boxes beside the name, the **i** and the number of installed apps. They are described below.
 - The red notice of updates, after the boxes. It shows only when an app has an update or needs a reinstall.
 - A line that says in a few words what the open category is for.
@@ -60,7 +60,7 @@ symbols smaller when the row would not fit otherwise. A thin white line runs und
 
 The line at the bottom says what the keys and the controller's buttons do.
 
-**Beside the name** are two white boxes, as high as the **Beta** box:
+**Beside the name** are two white boxes, as high as the orange box:
 
 - **i**: the portal's version with the date and time of its release, the core's version, and where the apps
   install from
@@ -98,7 +98,7 @@ keys, the d-pad or the stick, or point at a tile with the mouse. A tile has thes
 - **Update** installs the tile's update or reinstall at once. Press Y on the controller, or U on the keyboard. An
   app that changes the board asks first. While a newer portal is out, Y updates the portal instead, as
   **Updates** below describes.
-- **The tile's menu** holds every action. Right-click the tile, or press the Menu key or M. On the controller, press
+- **The tile's menu** holds every action. It is black, as the window is. Right-click the tile, or press the Menu key or M. On the controller, press
   the left button of the four. That is X on an XBOX controller and Square on a PlayStation one. The menu has **Open**, or the app's
   two windows. It has **Install**, an arrow into a tray. That entry reads **Update**, in red, when an update is
   waiting. It reads **Reinstall** for an installed app, in red with a circular arrow when its version is unknown.

@@ -1,3 +1,8 @@
+Changelog: 05-12-2026 03:45:09
+
+Fixed. The BC-250 page of the wiki's History has no In motion section anymore. Its short video and the
+video's poster are removed.
+
 Changelog: 05-12-2026 03:10:42
 
 Breaking. The development app Nexus Marketing for BC-250 is now Nexus Website for BC-250, in dev/website. Its

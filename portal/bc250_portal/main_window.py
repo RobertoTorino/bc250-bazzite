@@ -111,7 +111,7 @@ from . import changelog, wallpaper, weather
 from .bigpicture import INTRO_BANNER, UPDATE_BANNER, BigPicture, HeaderPill, Intro, SymbolButton
 from .gamepad import TOUCH_SPEED, Gamepad
 from .looks import VEIL
-from . import APP_ICONS, APP_ID, APP_NAME, INFO, ROOT, STAGE, STAGE_NOTE, __version__
+from . import APP_ICONS, APP_ID, APP_NAME, INFO, ROOT, STAGE, STAGE_BADGE, STAGE_NOTE, __version__
 from .manifest import CATEGORIES, AppEntry
 from .portal_update import PortalUpdate
 
@@ -598,7 +598,7 @@ class MainWindow(QMainWindow):
         self.tile_entries = [tile for entry in entries for tile in entry.tiles()]
         self.by_key = {entry.key: entry for entry in entries}
         self.states: dict[str, AppState] = {tile.tile: AppState(tile) for tile in self.tile_entries}
-        self.big = BigPicture(self.tile_entries, CATEGORIES, CATEGORY_HINTS, STAGE, STAGE_NOTE)
+        self.big = BigPicture(self.tile_entries, CATEGORIES, CATEGORY_HINTS, STAGE_BADGE, STAGE_NOTE)
         self.big.set_veil(self.transparency())
         self.big.open_requested.connect(self._open_tile)
         self.big.menu_requested.connect(self._tile_menu)
@@ -1890,6 +1890,9 @@ class MainWindow(QMainWindow):
         state = self.state_of(entry)
         ink = self.palette().color(QPalette.ColorRole.WindowText).name()
         menu = QMenu(self)
+        colors = menu.palette()                         # the window's black, not the lists' gray (owner, 05-12-2026)
+        colors.setColor(QPalette.ColorRole.Base, QColor(current_theme().window))
+        menu.setPalette(colors)
         if entry.launch:
             for label, command in entry.launch:
                 action = menu.addAction(state.launch_icon(label), label if len(entry.launch) > 1 else "Open")

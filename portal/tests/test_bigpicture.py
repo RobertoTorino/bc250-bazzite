@@ -256,7 +256,7 @@ def test_the_view_is_the_window_with_the_suites_name(made):
     assert "Portal Tour" in big.tour_button.toolTip() and "wiki" in big.wiki_button.toolTip()
     assert f"{APP_NAME} {mw.__version__}" in window.big.info.text_
     import bc250_portal
-    assert window.big.stage.text() == bc250_portal.STAGE
+    assert window.big.stage.text() == bc250_portal.STAGE_BADGE
     assert window.big.stage.toolTip() == bc250_portal.STAGE_NOTE
     assert window.big.stage.isVisibleTo(window) == bool(bc250_portal.STAGE)
     assert "verified using checksums" in window.big.info.text_ and mw.CORE_VERSION in window.big.info.text_
@@ -758,6 +758,7 @@ def test_the_tile_menu_holds_every_action(made, monkeypatch, home):
     menu = window.tile_menu(gpu)
     assert names(menu) == [("Open", True), ("Update", True), ("Uninstall", True), ("Shortcut to Desktop", False)]
     assert menu.actions()[2].toolTip().startswith("Update BC-250 GPU Manager v")
+    assert menu.palette().color(mw.QPalette.ColorRole.Base) == QColor(mw.current_theme().window)     # black
     check = window.entries[0]                                  # check goes with the portal: no Uninstall
     assert [a.text() for a in window.tile_menu(check).actions() if not a.isSeparator()] == [
         "Open", "Install", "Shortcut to Desktop"]

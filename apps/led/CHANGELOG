@@ -1,3 +1,7 @@
+Changelog: 05-12-2026 03:45:09
+
+Fixed. The app's .gitignore opens with its SPDX-License-Identifier line.
+
 Changelog: 05-12-2026 03:02:11
 
 Added. BC-250 LED Manager sets what the LEDs of the Ethernet port show. It reads them from the kernel's netdev

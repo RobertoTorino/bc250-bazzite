@@ -8,6 +8,7 @@ __version__ = "35.3.0"
 # active development. The README's badge and the wiki's home page say the same (tools/tests/test_stage.py).
 STAGE = "Beta"
 STAGE_NOTE = "The suite is in active development. Features and layout may still change between releases."
+STAGE_BADGE = "In active development" if STAGE else ""    # the header's orange box (owner, 05-12-2026)
 
 from pathlib import Path
 
