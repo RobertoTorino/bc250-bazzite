@@ -1,3 +1,7 @@
+Changelog: 06-12-2026 04:23:36
+
+Release 7.4.1.
+
 Changelog: 06-12-2026 03:51:30
 
 Fixed. The comments in upscaler/acquire.py name Nexus Dependencies as what reports a newer HelixSR, where they named a
