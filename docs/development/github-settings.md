@@ -86,7 +86,6 @@ Two things guard a release:
   `permissions:` block:
     - `release.yml` writes releases
     - `docs.yml` publishes the wiki
-    - `upstream.yml` writes the Upstream review issue
 
     `release.yml` also uses that token to push its *Pin ...* commit to main and to make the app tags. The rulesets
     allow this as they are. No rule covers new tags. The rules guard main only against deletion and force pushes.

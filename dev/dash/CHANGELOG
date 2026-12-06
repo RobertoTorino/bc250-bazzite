@@ -1,3 +1,8 @@
+Changelog: 06-12-2026 03:59:13
+
+Fixed. The Close issues tile and its dialog no longer name the weekly Upstream review and Backlog review. The
+weekly upstream workflow is gone, and the repository has no backlog workflow (owner, 06-12-2026).
+
 Changelog: 06-12-2026 01:50:55
 
 Added. A tile for Nexus Improvements for BC-250, which the dashboard finds by itself, and its line in the About text.

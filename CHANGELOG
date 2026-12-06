@@ -1,3 +1,26 @@
+Changelog: 06-12-2026 04:14:32
+
+Fixed. The wiki's Privacy page names the KytyPS5 Manager among the managers that ask GitHub for the emulator's
+newest release when their window opens. The page left it out (owner, 06-12-2026).
+
+Changelog: 06-12-2026 04:08:46
+
+Fixed. The disclaimer names KytyPS5-Native among the emulators, in the wiki's hook (tools/mkdocs/disclaimer.py), the
+READMEs and the apps' wiki chapters (owner, 06-12-2026).
+
+Changelog: 06-12-2026 04:06:34
+
+Fixed. tools/text_check.py no longer skips MIGRATION.md, a file that does not exist (owner, 06-12-2026).
+
+Changelog: 06-12-2026 03:51:30
+
+Fixed. tools/check_upstream.py, its test and the weekly Upstream workflow (.github/workflows/upstream.yml) are
+removed (owner, 06-12-2026). Nexus Dependencies checks every upstream now, in its window and its hourly reminder: see
+dev/deps/CHANGELOG. tools/move_pin.py and tools/move_requirement.py hold the code they took from the removed tool, and
+work as before. The tests of the package caps moved to tools/tests/test_move_requirement.py. The wiki's Development
+chapter (the layout, the development machine's GNU patch, Upstream releases an app pins or follows), its GitHub
+settings page and the Dashboard chapter (Close issues, Dependencies) are in step. ALL-TESTS.md is written again.
+
 Changelog: 06-12-2026 01:50:55
 
 Added. Nexus Improvements for BC-250 (dev/improvements/), a development app that fills in the improvements table,

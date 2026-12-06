@@ -1,3 +1,12 @@
+Changelog: 06-12-2026 03:51:30
+
+Added. Pinned releases: Nexus Dependencies now checks the other releases the apps pin (nexus_deps/pins.py; owner,
+06-12-2026). A card each for HelixSR, DirectMesh, Mesa with the ACE Queues patch, FFmpeg and libva, the speedtest CLI
+and the bc250_vrm module, under a new Pinned releases heading. Webcam firmware is a card under Firmware, and Emulator
+downloads, the files the KytyPS5, Vita3K, Xenia and shadPS4 Managers download, a card under Emulators. A card that
+moved shows By hand with a row per thing that moved, and its i says what to do. The hourly reminder names what moved
+once. The checks came from tools/check_upstream.py, which is gone. The wiki's Dashboard chapter describes the cards.
+
 Changelog: 05-12-2026 13:08:00
 
 Fixed. A failure stays red. The red comes from core's nexus.py now, since the suite's red is orange.

@@ -1,3 +1,7 @@
+Changelog: 06-12-2026 04:06:34
+
+Fixed. A comment in rated.py no longer names MIGRATION.md and a weekly backlog review, which do not exist.
+
 Changelog: 06-12-2026 00:21:24
 
 Release 5.4.0.

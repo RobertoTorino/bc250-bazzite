@@ -164,6 +164,7 @@ def test_remind_opens_the_app_on_a_click(monkeypatch):
     monkeypatch.setattr(entry, "read_state", lambda: waiting)
     monkeypatch.setattr(entry, "read_sources", lambda: ())
     monkeypatch.setattr(entry, "read_upstreams", lambda section: ())         # Sony is not asked from a test
+    monkeypatch.setattr(entry, "read_pins", lambda section: ())              # nor GitHub
     monkeypatch.setattr(entry, "notify", lambda title, text, icon, actions: "open")
     monkeypatch.setattr(entry, "checkout_stamp", lambda checkout: "")  # git is not started
     monkeypatch.setattr(entry.subprocess, "Popen", lambda argv, **kw: started.append(argv))

@@ -14,7 +14,6 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import check_upstream  # noqa: E402
 import move_requirement  # noqa: E402
 
 FILE = [{"filename": "x.whl", "yanked": False}]
@@ -84,8 +83,8 @@ def test_the_new_cap_is_just_above_the_release(bound, latest, new):
 
 
 def test_a_less_or_equal_cap_is_refused():
-    requirement = check_upstream.Requirement("alpha", "cryptography", ">=42,<=51.0", Path("requirements.txt"))
-    with pytest.raises(check_upstream.CheckError, match="no plain < cap"):
+    requirement = move_requirement.Requirement("alpha", "cryptography", ">=42,<=51.0", Path("requirements.txt"))
+    with pytest.raises(move_requirement.CheckError, match="no plain < cap"):
         move_requirement.raised(requirement, "51.1")
 
 
@@ -174,7 +173,7 @@ def test_without_a_venv_the_tests_do_not_pass(tmp_path):
 def test_a_cap_that_cannot_be_rewritten_changes_no_file(tmp_path):
     root = suite(tmp_path)
     write(root / move_requirement.CATALOG, CATALOG.replace('"beta"\nspecifier = ">=42,<51"', '"beta"\nspecifier = "x"'))
-    with pytest.raises(check_upstream.CheckError, match="the catalog has no cryptography >=42,<51 for beta"):
+    with pytest.raises(move_requirement.CheckError, match="the catalog has no cryptography >=42,<51 for beta"):
         move_requirement.move("cryptography", pypi("51.0.1"), suite=root)
     assert (root / "apps" / "alpha" / "requirements.txt").read_text() == "PyQt6>=6.11,<7\ncryptography>=44,<51\n"
 
@@ -182,6 +181,40 @@ def test_a_cap_that_cannot_be_rewritten_changes_no_file(tmp_path):
 def test_main_needs_a_package_the_apps_require(monkeypatch, capsys):
     assert move_requirement.main([]) == 2 and "Name the Python packages" in capsys.readouterr().err
     monkeypatch.setattr(move_requirement, "move", lambda name, dry_run: (_ for _ in ()).throw(
-        check_upstream.CheckError(f"no app requires {name}")))
+        move_requirement.CheckError(f"no app requires {name}")))
     assert move_requirement.main(["leftpad"]) == 2
     assert "leftpad could not be moved: no app requires leftpad" in capsys.readouterr().err
+
+
+# --- What the suite requires, and PyPI's latest release --------------------------------------------------------------------------------------
+
+def pypi_releases(releases: dict[str, list[dict]]):
+    """PyPI's JSON for every package: its releases and their files."""
+    def get(url: str) -> bytes:
+        assert url.startswith("https://pypi.org/pypi/") and url.endswith("/json")
+        return json.dumps({"info": {}, "releases": releases}).encode()
+    return get
+
+
+def test_the_requirements_are_read_from_the_portal_core_and_the_apps():
+    found = move_requirement.requirements()
+    owners = {(r.owner, r.name) for r in found}
+    assert {("portal", "PyQt6"), ("core", "PyQt6"), ("consoles", "cryptography"), ("sftp", "paramiko")} <= owners
+    consoles = next(r for r in found if r.owner == "consoles" and r.name == "cryptography")
+    assert consoles.path == move_requirement.SUITE / "apps" / "consoles" / "requirements.txt"
+    assert consoles.written == "cryptography" + consoles.specifier
+
+
+@pytest.mark.parametrize("version, specifier, left_out", [
+    ("51.0.1", ">=42,<51", True), ("50.0.2", ">=42,<51", False), ("51", ">=42,<51", True),
+    ("6.12.1", ">=6.11,<6.12", True), ("6.12.0", "<=6.12", False), ("6.12.1", "<=6.12", True),
+    ("99.0", ">=1.0", False)])
+def test_a_cap_leaves_out_what_is_above_it(version, specifier, left_out):
+    assert move_requirement.above_cap(version, specifier) is left_out
+
+
+def test_pypi_latest_skips_pre_releases_and_yanked_files():
+    get = pypi_releases({"50.0.2": FILE, "51.0.1": FILE, "52.0.0rc1": FILE, "52.0.0": [{"yanked": True}], "49.0": []})
+    assert move_requirement.pypi_latest("cryptography", get) == "51.0.1"
+    with pytest.raises(move_requirement.CheckError, match="no release of cryptography"):
+        move_requirement.pypi_latest("cryptography", pypi_releases({"1.0b1": FILE}))

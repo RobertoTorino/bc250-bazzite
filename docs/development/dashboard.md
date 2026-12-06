@@ -103,7 +103,7 @@ started. The computer's firewall has to let them in.
 
 ## Close issues
 
-The **Close issues** dialog shows the open issues on GitHub, such as the weekly Upstream review. Each issue has a
+The **Close issues** dialog shows the open issues on GitHub. Each issue has a
 checkbox. **Run** closes the checked ones with `gh issue close`, one after the other. It adds your comment when you
 write one. Their output shows below. When one fails, the ones after it stay open. Double-click an issue to open it
 on GitHub.
@@ -391,7 +391,8 @@ those. The card also lists the packages missing from the venv. The venv's `pytho
 so.
 
 Bazzite's updater still installs the image, the Flatpaks and Homebrew's packages every night by itself. Update only
-does it sooner. **Updates** in the header counts the updates, with the firmware's and the emulators' below.
+does it sooner. **Updates** in the header counts the updates, with the firmware's, the emulators' and the pinned
+releases' below.
 
 The **i** beside each card's name says what its Update does. It also says how to handle what goes wrong, such as
 going back to the version before, or keeping one package where it is. What needs care is said on the card itself,
@@ -420,6 +421,7 @@ and an i that says how to handle it. None of it is installed from here.
 | PS4 system software | Sony's PS4 update list | A new version since the last look. Update it on the console. |
 | PS5 system software | Sony's PS5 system software page | A new version since the last look. Update it on the console. |
 | PlayStation Portal | Sony's PlayStation Portal system software page | A new version since the last look. The Portal updates itself when it is online. |
+| Webcam firmware | each firmware file at its pinned commit on GitHub, and on the repository's default branch | A file that is gone, replaced, or changed on the default branch. A new pin comes with a release of BC-250 Webcam Manager. |
 
 Sony's versions are news once. The first look learns them, and a later one shows what changed.
 
@@ -453,10 +455,32 @@ describes the tool.
 GitHub answers 60 requests an hour without a sign-in. Signed in with `gh auth login`, it answers 5,000. Nexus
 Dependencies sends the token of that sign-in to GitHub's API only and stores none of it.
 
+The **Emulator downloads** card checks the files the managers download. For KytyPS5, Vita3K and Xenia, the pinned
+release must still have its file, with the pinned SHA-256. For shadPS4, the newest nightly must have the Linux SDL
+zip with a SHA-256, or **Install** fails.
+
 The list is `dev/deps/nexus_deps/catalogs/upstreams.json`. It is written by hand. The names and launchers of the apps
 in it are read from the portal's `apps.toml`. An emulator's repository and tested build are read from its
 manager's `emulator.py`. After an app is renamed or a pin changes, `dev/deps/run.sh --sync-upstreams` brings
 the list in line. CI fails until it is.
+
+**Pinned releases** follow. These are the other releases the apps pin. Each is read from the app's own file in the
+checkout and asked at its upstream. The code is `dev/deps/nexus_deps/pins.py`.
+
+| Card | Asked | What moved means |
+|---|---|---|
+| HelixSR | the latest stable release on GitHub, its notes and the fallback release | A newer release or major version, another fallback in the notes, or a fallback without its zip |
+| DirectMesh | the newest `directmesh-v<version>` tag on GitHub | A newer release than Mesh Shaders pins |
+| Mesa | Mesa's tags on GitLab, and the files the ACE Queues patch touches at the newest release | A newer release than Mesh Shaders builds, or an ACE Queues patch that no longer applies |
+| FFmpeg and libva | FFmpeg's release tags and libva's latest release on GitHub | A newer FFmpeg on the pinned branch, a newer branch, or a newer libva |
+| speedtest CLI | Ookla's Homebrew formula | A newer release than Board Test's development tool installs |
+| bc250_vrm module | the tags of `Hexxeh/bc250-vrm-dkms` | A tag with a higher version, or a pinned tag that is gone or points at another commit |
+
+A card that moved shows **By hand**, with a row per thing that moved, as pinned → new. Its i says what to do for
+each and where the pin is written. Nothing is installed or changed from here. A new pin comes with a release of the
+app, after a try on a board. The hourly reminder names what moved once. An app that is not in the checkout has no
+card. The Mesa card needs `patch` for the ACE Queues patch.
+[Upstream releases an app pins or follows](index.md#upstream-releases-an-app-pins-or-follows) describes each pin.
 
 **Python packages** are checked where each app runs. Nexus Dependencies finds every installed app by its launcher. It reads
 the package versions in that app's Python environment, the suite's shared one or the app's own. A card shows the
@@ -522,6 +546,7 @@ a desktop notification says so. It names any of these:
 - a venv left on an older Python
 - the firmware with news, each piece of news once
 - a newer emulator build on GitHub, once
+- a pinned release that moved, once
 - Python packages missing or to update
 - tools an installed app needs
 

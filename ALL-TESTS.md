@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4018 test functions (4553 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4006 test functions (4531 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -45,7 +45,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 36 | 295 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 49 | 3.3 s |
-| [dev/deps](#devdeps) | 6 | 116 | 7.4 s |
+| [dev/deps](#devdeps) | 7 | 136 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
 | [dev/improvements](#devimprovements) | 2 | 12 |  |
@@ -57,8 +57,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 19 | 248 | 29.0 s |
-| [tools](#tools) | 45 | 284 | 11.1 s |
-| **All** | | **4018** | **182 s** |
+| [tools](#tools) | 44 | 252 | 11.1 s |
+| **All** | | **4006** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3360,7 +3360,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/deps
 
-116 tests in 6 files, 7.4 s in a local run.
+136 tests in 7 files, 7.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3422,6 +3422,26 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_fixes.py` | `test_a_flattened_image_installs_with_dnf_and_a_checkbox_per_package` |  |  | No ostree (a PS5 image): the Fedora package with dnf through pkexec, there at once, no rpm-ostree. |
 | `test_fixes.py` | `test_chosen_keeps_the_checked_packages_and_a_kernel_restarts` |  |  | Chosen keeps the checked packages and a kernel restarts. |
 | `test_fixes.py` | `test_move_cap_runs_the_checkouts_tool_for_a_package_above_a_cap` |  |  | Move cap (owner, 04-12-2026): the checkout's tools/move_requirement.py, when a cap leaves the release out. |
+| `test_pins.py` | `test_the_helixsr_constants_are_read_from_acquire_py` |  |  | The helixsr constants are read from acquire py. |
+| `test_pins.py` | `test_helixsr_in_step` |  |  | Helixsr in step. |
+| `test_pins.py` | `test_a_newer_helixsr` |  |  | A newer helixsr. |
+| `test_pins.py` | `test_a_new_helixsr_major_is_not_offered` |  |  | A new helixsr major is not offered. |
+| `test_pins.py` | `test_the_fallback_the_notes_name` |  |  | The fallback the notes name. |
+| `test_pins.py` | `test_a_fallback_without_its_zip` |  |  | A fallback without its zip. |
+| `test_pins.py` | `test_directmesh_takes_its_own_tags_only` |  |  | Directmesh takes its own tags only. |
+| `test_pins.py` | `test_the_pins_are_read_from_the_apps` |  |  | The pins are read from the apps. |
+| `test_pins.py` | `test_mesa_a_newer_release_and_the_ace_patch` |  |  | A release candidate is no release; the ACE patch is tried on the files it touches at the newest release. |
+| `test_pins.py` | `test_patch_applies_tries_it_for_real` |  |  | Patch applies tries it for real. |
+| `test_pins.py` | `test_ffmpeg_and_libva` |  |  | A point release on the pinned branch, a newer branch and a newer libva are each a row; a development tag (n8.1-dev) is no release. |
+| `test_pins.py` | `test_webcam_firmware` |  |  | The file at the pinned commit, and the same file on the default branch: changed or gone there is a row. |
+| `test_pins.py` | `test_speedtest` |  |  | Speedtest. |
+| `test_pins.py` | `test_vrm_module` |  |  | Vrm module. |
+| `test_pins.py` | `test_the_pinned_files_of_the_emulator_managers` |  |  | The pinned files of the emulator managers. |
+| `test_pins.py` | `test_a_nightly_install_cannot_take` |  |  | A nightly install cannot take. |
+| `test_pins.py` | `test_a_card_for_a_pin_in_step_and_for_one_that_moved` |  |  | A card for a pin in step and for one that moved. |
+| `test_pins.py` | `test_a_card_that_could_not_be_asked_and_an_app_the_checkout_lacks` |  |  | A card that could not be asked and an app the checkout lacks. |
+| `test_pins.py` | `test_the_cards_groups_and_the_apps_they_name` |  |  | The cards groups and the apps they name. |
+| `test_pins.py` | `test_the_reminder_names_what_moved_once` |  |  | The reminder names what moved once. |
 | `test_system.py` | `test_every_source_with_its_updates_and_its_step` |  |  | Every source with its updates and its step. |
 | `test_system.py` | `test_everything_current` |  |  | Everything current. |
 | `test_system.py` | `test_a_venv_left_on_an_older_python_says_so` |  |  | Bazzite's image moved python3 to 3.15: the venv's python follows it, without the packages it had for 3.14. |
@@ -4183,7 +4203,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-284 tests in 45 files, 11.1 s in a local run.
+252 tests in 44 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4228,41 +4248,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_check_manifest.py` | `test_no_checkout_tables` |  |  | The portal lists only released apps (owner, 27-10-2026): the tools that run from the checkout are started there, not from a Development tab. |
 | `test_check_manifest.py` | `test_checkout_table_change_needs_a_patch_bump` |  |  | Checkout table change needs a patch bump. |
 | `test_check_release.py` | `test_draft_uses_homebrews_gh` |  |  | Draft uses homebrews gh. |
-| `test_check_upstream.py` | `test_the_shadps4_constants_are_read_from_emulator_py` |  |  | The shadps4 constants are read from emulator py. |
-| `test_check_upstream.py` | `test_shadps4_in_step` |  |  | The newest nightly has its Linux zip with a SHA-256: Install can take it (owner, 28-11-2026: nightlies). |
-| `test_check_upstream.py` | `test_a_newer_nightly_is_no_drift` |  |  | A newer nightly is no drift. |
-| `test_check_upstream.py` | `test_a_nightly_install_cannot_take_is_drift` |  |  | A nightly install cannot take is drift. |
-| `test_check_upstream.py` | `test_the_kytyps5_pin_is_read_from_emulator_py_and_matches_it` |  |  | The kytyps5 pin is read from emulator py and matches it. |
-| `test_check_upstream.py` | `test_kytyps5_in_step` |  |  | Kytyps5 in step. |
-| `test_check_upstream.py` | `test_a_newer_kytyps5_gives_what_the_pin_needs` |  |  | A newer kytyps5 gives what the pin needs. |
-| `test_check_upstream.py` | `test_the_pinned_kytyps5_archive_replaced` |  |  | The pinned kytyps5 archive replaced. |
-| `test_check_upstream.py` | `test_exit_codes` |  |  | Exit codes. |
-| `test_check_upstream.py` | `test_the_helixsr_constants_are_read_from_acquire_py` |  |  | The helixsr constants are read from acquire py. |
-| `test_check_upstream.py` | `test_helixsr_in_step` |  |  | Helixsr in step. |
-| `test_check_upstream.py` | `test_a_newer_helixsr` |  |  | A newer helixsr. |
-| `test_check_upstream.py` | `test_a_new_helixsr_major_is_not_offered` |  |  | A new helixsr major is not offered. |
-| `test_check_upstream.py` | `test_the_fallback_the_notes_name` | 4 |  | The fallback the notes name. |
-| `test_check_upstream.py` | `test_a_fallback_without_its_zip` |  |  | A fallback without its zip. |
-| `test_check_upstream.py` | `test_the_pins_are_read_from_the_apps` | 4 |  | The pins are read from the apps. |
-| `test_check_upstream.py` | `test_a_newer_release_moves_a_pin` | 3 |  | A newer release moves a pin. |
-| `test_check_upstream.py` | `test_directmesh_takes_its_own_tags_only` |  |  | Directmesh takes its own tags only. |
-| `test_check_upstream.py` | `test_the_report_for_the_issue` |  |  | The report for the issue. |
-| `test_check_upstream.py` | `test_the_builds_are_read_from_the_apps` | 2 |  | The builds are read from the apps. |
-| `test_check_upstream.py` | `test_vita3k_a_higher_build_number_is_newer` |  |  | Vita3k a higher build number is newer. |
-| `test_check_upstream.py` | `test_xenia_a_build_published_later_is_newer` |  |  | Xenia a build published later is newer. |
-| `test_check_upstream.py` | `test_the_pinned_appimage` | 2 |  | The pinned appimage. |
-| `test_check_upstream.py` | `test_the_new_pins_are_read_from_the_apps` |  |  | The new pins are read from the apps. |
-| `test_check_upstream.py` | `test_mesa_a_newer_release_and_the_ace_patch` |  |  | A release candidate is no release; the ACE patch is tried on the files it touches at the newest release. |
-| `test_check_upstream.py` | `test_patch_applies_tries_it_for_real` |  |  | Patch applies tries it for real. |
-| `test_check_upstream.py` | `test_ffmpeg_and_libva` |  |  | A point release on the pinned branch, a newer branch and a newer libva are each a line; a development tag (n8.1-dev) is no release. |
-| `test_check_upstream.py` | `test_webcam_firmware` |  |  | The file at the pinned commit, and the same file on the default branch: changed or gone there is a line. |
-| `test_check_upstream.py` | `test_speedtest` |  |  | Speedtest. |
-| `test_check_upstream.py` | `test_vrm_module` |  |  | Vrm module. |
-| `test_check_upstream.py` | `test_the_requirements_are_read_from_the_portal_core_and_the_apps` |  |  | The requirements are read from the portal core and the apps. |
-| `test_check_upstream.py` | `test_a_cap_leaves_out_what_is_above_it` |  |  | A cap leaves out what is above it. |
-| `test_check_upstream.py` | `test_pypi_latest_skips_pre_releases_and_yanked_files` |  |  | Pypi latest skips pre releases and yanked files. |
-| `test_check_upstream.py` | `test_a_release_above_a_cap_is_drift_with_the_apps_it_leaves_out` |  |  | A release above a cap is drift with the apps it leaves out. |
-| `test_check_upstream.py` | `test_a_check_with_a_report_per_package_counts_each` |  |  | A check with a report per package counts each. |
 | `test_check_versions.py` | `test_cargo_lock_entry_of_the_crate_itself` |  |  | Cargo lock entry of the crate itself. |
 | `test_check_versions.py` | `test_copies_with_a_comment_are_read_and_odd_ones_reported` |  |  | Copies with a comment are read and odd ones reported. |
 | `test_check_versions.py` | `test_the_suite_passes` |  | 0.2 s | The suite passes. |
@@ -4377,6 +4362,9 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_move_requirement.py` | `test_without_a_venv_the_tests_do_not_pass` |  |  | Without a venv the tests do not pass. |
 | `test_move_requirement.py` | `test_a_cap_that_cannot_be_rewritten_changes_no_file` |  |  | A cap that cannot be rewritten changes no file. |
 | `test_move_requirement.py` | `test_main_needs_a_package_the_apps_require` |  |  | Main needs a package the apps require. |
+| `test_move_requirement.py` | `test_the_requirements_are_read_from_the_portal_core_and_the_apps` |  |  | The requirements are read from the portal core and the apps. |
+| `test_move_requirement.py` | `test_a_cap_leaves_out_what_is_above_it` |  |  | A cap leaves out what is above it. |
+| `test_move_requirement.py` | `test_pypi_latest_skips_pre_releases_and_yanked_files` |  |  | Pypi latest skips pre releases and yanked files. |
 | `test_new_app.py` | `test_defaults` |  |  | Defaults. |
 | `test_new_app.py` | `test_writes_the_app_and_lists_it_everywhere` |  | 0.1 s | Writes the app and lists it everywhere. |
 | `test_new_app.py` | `test_names_are_the_owners` |  | 0.1 s | Names are the owners. |

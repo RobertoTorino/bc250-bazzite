@@ -27,7 +27,7 @@ apps/<name>/                  one folder per app, each with its own VERSION, CHA
 core/bc250_core/              the shared Python package the apps bundle at release time (see bc250_core below)
 tools/                        release and CI (build_release, stage_app, check_versions, check_manifest, pin_app,
                               tag-release.sh, ci_state, ci_matrix, check-release.sh, ci-local.sh), all_tests, new_app,
-                              sync_icons (the category icons), check_upstream, move_pin, move_requirement, the
+                              sync_icons (the category icons), move_pin, move_requirement, the
                               screenshot and tour scripts, mkdocs/ (the wiki's hooks and design panel), tests/ and
                               installer-tests/
 dev/<name>/                   the development apps, run from the checkout and never released: dev/dash/ is Nexus
@@ -44,8 +44,7 @@ install.sh                    the portal's installer for a checkout
 test.sh                       runs every test folder (core, tools, dev/, the portal and the apps)
 SYSTEM                        the system the suite is made for: bazzite
 TAG_PREFIX                    the prefix of every release tag: bc250-
-.github/workflows/            ci.yml (every check), release.yml (a release), docs.yml (the wiki on GitHub Pages),
-                              upstream.yml (the weekly upstream check)
+.github/workflows/            ci.yml (every check), release.yml (a release), docs.yml (the wiki on GitHub Pages)
 ```
 
 ## Set up and test
@@ -234,7 +233,7 @@ Each one serves one tool or one kind of work. Without it, that tool does not run
 | Node.js | the design panel's test, `tools/tests/test_design_panel.py` | `brew install node` |
 | GitHub CLI (`gh`) | runs and releases from a terminal, and Nexus Release Tool's sign-in | `brew install gh` |
 | actionlint | a changed workflow in `.github/workflows/`, checked before the push with `actionlint` at the root | `brew install actionlint` |
-| GNU patch (`patch`) | `tools/check_upstream.py` tries the ACE Queues patch on Mesa's newest release, and its test skips without it | `brew install gpatch` |
+| GNU patch (`patch`) | Nexus Dependencies tries the ACE Queues patch on Mesa's newest release, and its test skips without it | `brew install gpatch` |
 | mawk | Board Test's `tests/test_awk.py`, which runs each awk program under gawk and mawk, the awk of Debian and Ubuntu | `brew install mawk` |
 | ffmpeg | the video tours, `tools/record-tour.sh` and `tools/record-app-tour.sh` | comes with Bazzite |
 | Nexus TTS's speech engine | the voice of the Portal Tour, `tools/record-tour.sh` | **Set up the speech engine** in [Nexus TTS](dashboard.md#nexus-tts). It needs uv (`brew install uv`) or a Python from 3.10 to 3.13 |
@@ -479,24 +478,12 @@ says why GitHub's **Latest** release is always the newest portal.
 
 ### Upstream releases an app pins or follows
 
-`tools/check_upstream.py` compares what the apps pin or follow with their upstreams. Each one is described below.
-The tool exits with 0 when every one is in step, 1 when one moved and 2 when one could not be checked. The Upstream
-workflow (`.github/workflows/upstream.yml`) runs it every Monday. You can also start the workflow by hand.
+[Nexus Dependencies](dashboard.md#deps) compares what the apps pin or follow with their upstreams. Each one is
+described below. It has a card for each, and its hourly reminder names what moved once. It only reads from the
+upstreams, and it changes nothing in the checkout by itself.
 
-What moved goes into the open **Upstream review** issue. When none is open, the workflow opens a new one. Otherwise,
-it updates the list in the open issue and adds a comment. That notifies everyone who watches the repository. The
-workflow never closes the issue. Close it once every item on it is handled on `main`. If you close it sooner, next Monday's
-run opens a new issue for the items left. **Close issues** in [Nexus Dashboard for BC-250](dashboard.md#close-issues)
-closes it. A command with a gh login does it too:
-
-```bash
-gh issue list                                                  # the open issues, with their numbers
-gh issue close <number> --comment "PPSSPP pinned at 1.20."     # close one, saying how it was handled
-```
-
-The run fails only when an upstream could not be checked. A moved pin means a new version of the app is due, with
-the new pin tried on the board first. Until then, users can choose the newer build themselves in the manager's
-version manager.
+A moved pin means a new version of the app is due, with the new pin tried on the board first. Until then, users can
+choose a newer emulator build themselves in the manager's version manager.
 
 `tools/move_pin.py` moves an emulator manager's pin to the upstream's newest build:
 
@@ -524,16 +511,16 @@ The BC-250 shadPS4 Manager pins no build. It installs shadPS4's newest nightly. 
 GitHub, a pre-release named after its date and commit, and deletes it when the next one comes. So **Install** asks
 GitHub for that nightly and checks it against the SHA-256 GitHub publishes. `VERSION`, `TAG`, `ASSET`, `SHA256` and
 `PUBLISHED` in `apps/shadps4/shadps4_manager/emulator.py` are the nightly that version of the app was made with. The
-window's texts and the version manager's **Tested** mark use them. The tool compares the newest nightly's date with
-`PUBLISHED`. A new shadPS4 can change what the app relies on, such as its `config.json` or the shadNet protocol. So
+window's texts and the version manager's **Tested** mark use them. Nexus Dependencies compares the newest nightly's
+date with `PUBLISHED`. It also checks that the newest nightly has the Linux SDL zip with a SHA-256. A new shadPS4 can change what the app relies on, such as its `config.json` or the shadNet protocol. So
 a newer nightly also needs a look at what changed.
 
 BC-250 KytyPS5 Manager was tried with one KytyPS5-Native release. It is pinned in
 `apps/kytyps5/kytyps5_manager/emulator.py` as `VERSION`, `PUBLISHED`, `SIZE_MB` and `SHA256`. KytyPS5-Native names
-a release after its date and commit, so the tool compares the dates. It checks these:
+a release after its date and commit, so Nexus Dependencies compares the dates. It checks these:
 
-- a release published later than the pinned one, with its Linux archive and the SHA-256 GitHub publishes for it
-- the SHA-256 of the pinned archive
+- a release published later than the pinned one
+- the SHA-256 GitHub publishes for the pinned archive
 
 A new KytyPS5-Native can change its options, the files in its archive or its GPU helper. So a new pin also needs a
 look at what changed, and a try on the board.
@@ -546,9 +533,9 @@ its nightlies on GitHub. The pin is `VERSION` or `LANDMARK` in the app's `emulat
 `apps/mesh/bc250-mesh-shaders.sh`. RPCS3's `emulator.py` also holds the size of the pinned AppImage (`SIZE`). By that
 size, the app sees that RPCS3 replaced itself with another build. So a new pin moves it too.
 
-The same tool reports a newer stable release than the pin. For PCSX2, that is a newer nightly. For DirectMesh, that is
-the newest `directmesh-v<version>` tag. A tag with more after the version is a development candidate, and the tool
-skips it. The apps check the checksum of what they download themselves. The governor has no pin in the repository. Its
+Nexus Dependencies reports a newer stable release than the pin. For PCSX2, that is a newer nightly. For DirectMesh,
+that is the newest `directmesh-v<version>` tag. A tag with more after the version is a development candidate, and it
+is skipped. The apps check the checksum of what they download themselves. The governor has no pin in the repository. Its
 version is the one COPR built. The GPU Manager compares the installed package with filippor's latest release.
 
 The BC-250 Upscaler Manager pins no HelixSR release. It gets the latest release of one major version
@@ -559,7 +546,7 @@ these values:
 - `KNOWN_VERSION`, the newest release the app was checked against
 - `FALLBACK_VERSION`
 
-The same tool reports these:
+Nexus Dependencies reports these:
 
 - a newer stable release
 - a newer major version
@@ -572,9 +559,9 @@ try on the board. Then `KNOWN_VERSION` moves. Users do not get a newer major ver
 The BC-250 Vita3K Manager was tried with one Vita3K build. It is pinned in `apps/vita3k/vita3k_manager/emulator.py` as
 `BUILD`, `SEMVER`, `COMMIT`, `SHA256` and `SIZE`. Vita3K has no stable releases. Every change is a build, kept as a
 release of `Vita3K/Vita3K-builds` tagged with its number. Each release has `Vita3K-x86_64.AppImage` and the SHA-256
-GitHub publishes for it. Builds come almost daily. The tool reports the newest build when it is past the pin, with
-how many builds later it is. It also reports a pinned AppImage that is gone from GitHub or was replaced. The app
-itself already tells its users when a newer build is out. So a report is a reminder, not a fault. Move the pin when
+GitHub publishes for it. Builds come almost daily. Nexus Dependencies reports the newest build when it is past the
+pin. It also reports a pinned AppImage that is gone from GitHub or was replaced. The app itself already tells its
+users when a newer build is out. So a report is a reminder, not a fault. Move the pin when
 a build is worth trying. A new pin takes the asset's digest and size from that release. It also needs a look at what
 the app relies on in Vita3K's source at the new build:
 
@@ -597,8 +584,9 @@ pin replaces it with the new build's file, renamed for it.
 The BC-250 Xenia Manager was tried with one Xenia Canary build. It is pinned in `apps/xenia/xenia_manager/emulator.py` as
 `BUILD`, `COMMIT`, `PUBLISHED`, `SHA256` and `SIZE`. Xenia has no stable releases either. Every change is a release
 of `xenia-canary/xenia-canary`, tagged with its commit. Each release has `xenia_canary_linux.AppImage` and the
-SHA-256 GitHub publishes for it. A tag is no number. So the app and the tool take a release published after
-`PUBLISHED` as a newer build. The tool also reports a pinned AppImage that is gone or replaced, as for Vita3K. A new
+SHA-256 GitHub publishes for it. A tag is no number. So the app and Nexus Dependencies take a release published
+after `PUBLISHED` as a newer build. Nexus Dependencies also reports a pinned AppImage that is gone or replaced, as for
+Vita3K. A new
 pin takes the asset's digest and size and the release's date. It also needs a look at what the app relies on in
 Xenia's source at the new commit:
 
@@ -613,29 +601,29 @@ BC-250 Mesh Shaders builds RADV from one Mesa release, `MESA_VER` in `apps/mesh/
 patch and the suite's patch for that release are in `apps/mesh/mesa/`. BC-250 ACE Queues builds RADV from the
 system's Mesa with one patch (`apps/ace/mesa/gfx1013-ace-queue.patch`).
 
-The tool takes Mesa's newest release from its tags on GitLab. A release candidate does not count as a release. The
-tool reports the release when it is newer than `MESA_VER`. It also tries the ACE patch on it with
+Nexus Dependencies takes Mesa's newest release from its tags on GitLab. A release candidate does not count as a
+release. It reports the release when it is newer than `MESA_VER`. It also tries the ACE patch on it with
 `patch -p1 --dry-run`, on the files the patch touches, fetched at that release. A patch that no longer applies stops
 ACE Queues building once Bazzite ships that Mesa. A new Mesh Shaders pin needs DirectMesh's patch for the new release.
 It also needs the suite's patch moved to that release.
 
 BC-250 PS Remote Play builds FFmpeg from one release (`FFMPEG_VERSION`, `FFMPEG_SHA256` in
 `apps/consoles/native/ffmpeg/build.sh`). Where the system has no libva headers, it takes them from one release
-(`LIBVA_VERSION`, `LIBVA_SHA256`). The tool reads FFmpeg's release tags, `n<version>` on its GitHub mirror. It also
-reads libva's latest release. It reports these:
+(`LIBVA_VERSION`, `LIBVA_SHA256`). Nexus Dependencies reads FFmpeg's release tags, `n<version>` on its GitHub mirror.
+It also reads libva's latest release. It reports these:
 
 - a newer FFmpeg on the pinned branch, which brings its fixes
 - a newer FFmpeg branch, a bigger move that touches the decoder calls of the native core
 - a newer libva, which only matters for its headers, as the libraries stay the system's
 
 BC-250 Webcam Manager downloads each camera's firmware from one commit of a GitHub repository (`PINNED` in
-`apps/webcam/webcam/firmware.py`). The tool downloads the file at that commit, which must still have the pinned
-SHA-256. It also downloads the same file on the repository's default branch. It reports the file when it changed
+`apps/webcam/webcam/firmware.py`). Nexus Dependencies downloads the file at that commit, which must still have the
+pinned SHA-256. It also downloads the same file on the repository's default branch. It reports the file when it changed
 there or is gone.
 
 BC-250 Board Test runs whichever speedtest CLI is installed. Its development tool installs one release of Ookla's
-(`SPEEDTEST_VERSION` in `apps/check/development/tools/install-requirements.sh`). Ookla publishes no API. So the tool
-reads the version from Ookla's Homebrew formula. The same script installs Prime95's mprime. It takes the release
+(`SPEEDTEST_VERSION` in `apps/check/development/tools/install-requirements.sh`). Ookla publishes no API. So Nexus
+Dependencies reads the version from Ookla's Homebrew formula. The same script installs Prime95's mprime. It takes the release
 that mersenne.org's download page lists, with the SHA-256 listed there. `MPRIME_URL` and `MPRIME_SHA256` in the
 script are one known release. The script uses them only when the page cannot be read. Nexus Dependencies compares
 `~/mprime/.release` with the page.
@@ -643,15 +631,14 @@ script are one known release. The script uses them only when the page cannot be 
 BC-250 Quickfix's VRM Sensors brings the source of the `bc250_vrm` kernel module in `apps/quickfix/quickfix/vrm`.
 The files are those of one tag of `Hexxeh/bc250-vrm-dkms`, unchanged.
 `VRM_TAG`, `VRM_COMMIT` and `VRM_SHA256` in `apps/quickfix/quickfix/system.py` name the tag, its commit and each
-file's SHA-256. The tool reports a tag with a higher version, and a pinned tag that is gone or points at another
-commit. A new pin replaces the files and the three constants. First read the changes and try the module on the board.
+file's SHA-256. Nexus Dependencies reports a tag with a higher version, and a pinned tag that is gone or points at
+another commit. A new pin replaces the files and the three constants. First read the changes and try the module on the board.
 `Kbuild` and `bc250-quickfix-vrm.sh` in that folder are the suite's own.
 
 The portal, core and every app cap each Python package they require below a version, such as
 `cryptography>=42,<52`. The requirements are in `portal/requirements.txt`, `core/pyproject.toml` and each
-`apps/<key>/requirements.txt`. The tool asks PyPI for the latest release of each package. A pre-release does not count.
-It reports a release that an app's cap leaves out, with the apps it leaves out. Nexus Dependencies shows such a
-package as **Update available**.
+`apps/<key>/requirements.txt`. Nexus Dependencies asks PyPI for the latest release of each package. A pre-release does
+not count. It shows a release that an app's cap leaves out as **Update available**, with the apps it leaves out.
 
 `tools/move_requirement.py` raises the caps to take PyPI's latest release:
 
@@ -678,12 +665,6 @@ catalog or the requirements instead.
 The tool ends with the lines that still name the old specifier, such as sample data in a test. Look at those by hand.
 The tool changes the working tree only. Try the app on a board before the release.
 In Nexus Dependencies, **Move cap** on a package's card runs it for that package.
-
-```bash
-python3 tools/check_upstream.py            # all of them
-python3 tools/check_upstream.py helixsr    # one: shadps4, kytyps5, helixsr, ppsspp, pcsx2, rpcs3, directmesh,
-                                                          # vita3k, xenia, mesa, ffmpeg, webcam, speedtest, vrm or pypi
-```
 
 ## bc250_core
 

@@ -22,8 +22,8 @@ website you open does.
 
 - The [portal](portal.md) downloads the apps you install from the suite's releases. At start, it asks whether a
   newer portal release is out.
-- The shadPS4, RPCS3, PPSSPP, PCSX2, Vita3K and Xenia Managers ask for the emulator's newest release when their
-  window opens. They download the release you install.
+- The shadPS4, KytyPS5, RPCS3, PPSSPP, PCSX2, Vita3K and Xenia Managers ask for the emulator's newest release when
+  their window opens. They download the release you install.
 - [BC-250 Upscaler Manager](apps/upscaler.md), [BC-250 Mesh Shaders](apps/mesh.md) and the
   [GPU Manager](apps/gpu.md) look for a newer release of what they install at start. You can turn this off in each
   app's settings.

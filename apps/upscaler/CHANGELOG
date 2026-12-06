@@ -1,3 +1,8 @@
+Changelog: 06-12-2026 03:51:30
+
+Fixed. The comments in upscaler/acquire.py name Nexus Dependencies as what reports a newer HelixSR, where they named a
+tool that is gone. Nothing in the app changed.
+
 Changelog: 06-12-2026 00:21:24
 
 Release 7.4.0.

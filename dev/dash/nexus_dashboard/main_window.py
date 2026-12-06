@@ -231,8 +231,8 @@ class MainWindow(QMainWindow):
                      f"This checkout has no {RECORD_APP_TOUR.as_posix()}.")),
             Tile("icons", "Convert icons", LOGO_ICON, "Make a category's icons from new images, and their copies "
                  "in the suite's apps", off=off_icons),
-            Tile("issues", "Close issues", LOGO_ICON, "The open issues on GitHub, such as the weekly Upstream "
-                 "review. Check the ones you have handled, and Run closes them (gh issue close)"),
+            Tile("issues", "Close issues", LOGO_ICON, "The open issues on GitHub. Check the ones you have handled, and Run "
+                 "closes them (gh issue close)"),
         ]
         return found
 

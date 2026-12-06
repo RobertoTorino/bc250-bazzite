@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The Nexus Dependencies window: Bazzite's update state (bazzite.py) and the machine's updates (system.py) on top,
-the firmware and the emulators (upstreams.py), then the Python packages and the external tools, with Fix (fixes.py)
+the firmware and the emulators (upstreams.py), the pinned releases (pins.py), then the Python packages and the
+external tools, with Fix (fixes.py)
 for what is missing, outdated or newer. In Nexus's design (create_app(theme=NEXUS)): the colors come from the theme
 the widgets draw with, not the suite's."""
 
@@ -36,6 +37,7 @@ from .dependencies import (
 )
 from .fixes import RESTART, Plan, Step, cap_step, plan as fix_plan
 from .system import Source, Update, read_sources, steps as system_steps, summary as system_summary
+from .pins import read as read_pins
 from .upstreams import read as read_upstreams
 
 
@@ -783,7 +785,7 @@ class DependencyWindow(QMainWindow):
         self._bazzite = bazzite or read_state
         self.system_worker = UpdateChecker(self)
         self.system_worker.finished.connect(self._system_read)
-        self._system = system or (lambda: read_sources() + read_upstreams("seen"))
+        self._system = system or (lambda: read_sources() + read_upstreams("seen") + read_pins("seen"))
         self.system_cards: dict[str, SystemCard] = {}
         self.apps = apps
         self._check = check or (lambda: check_all(_catalog(dependencies), tools, apps, INFO.user_agent))
@@ -882,6 +884,13 @@ class DependencyWindow(QMainWindow):
         self.emulators_layout = QVBoxLayout()
         self.emulators_layout.setSpacing(10)
         cards_layout.addLayout(self.emulators_layout)
+        self.pins_heading = QLabel("Pinned releases")
+        self.pins_heading.setStyleSheet(header_font() + "font-size:18px; font-weight:700;")
+        self.pins_heading.hide()                # shown when the check has cards for it
+        cards_layout.addWidget(self.pins_heading)
+        self.pins_layout = QVBoxLayout()
+        self.pins_layout.setSpacing(10)
+        cards_layout.addLayout(self.pins_layout)
         packages_heading = QLabel("Python packages")
         packages_heading.setStyleSheet(header_font() + "font-size:18px; font-weight:700;")
         cards_layout.addWidget(packages_heading)
@@ -951,10 +960,11 @@ class DependencyWindow(QMainWindow):
         for source in sources:
             card = SystemCard(source, self.update_source)
             self.system_cards[source.key] = card
-            {"apps": self.apps_layout, "emulators": self.emulators_layout}.get(
+            {"apps": self.apps_layout, "emulators": self.emulators_layout, "pins": self.pins_layout}.get(
                 source.group, self.system_layout).addWidget(card)
         self.apps_heading.setVisible(any(source.group == "apps" for source in sources))
         self.emulators_heading.setVisible(any(source.group == "emulators" for source in sources))
+        self.pins_heading.setVisible(any(source.group == "pins" for source in sources))
         count = sum(len(source.updates) for source in sources if source.outdated)
         failed = [source.name for source in sources if source.error]
         tip = system_summary(sources) or "Nothing newer on this machine."

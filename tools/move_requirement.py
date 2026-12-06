@@ -5,7 +5,7 @@
     python3 tools/move_requirement.py cryptography [paramiko] ...
     python3 tools/move_requirement.py --dry-run cryptography      # say what would change, write nothing
 
-For each package named it asks PyPI for the latest release, as tools/check_upstream.py pypi does. Each requirement
+For each package named it asks PyPI for the latest release, as Nexus Dependencies' card does. Each requirement
 whose upper bound leaves that release out gets a new bound just above it, with as many parts as the old one: "<51"
 becomes "<52" for 51.0.1, "<6.12" becomes "<6.13" for 6.12.1. The lower bound stays. It writes the new specifier
 where the requirement is (apps/<key>/requirements.txt, portal/requirements.txt, core/pyproject.toml) and in Nexus
@@ -25,23 +25,114 @@ test failed."""
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
 import sys
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import check_upstream  # noqa: E402
-from check_upstream import SUITE, CheckError, Fetch, Requirement, fetch  # noqa: E402
-from move_pin import add_entry, now  # noqa: E402
+from move_pin import SUITE, CheckError, Fetch, _version, add_entry, fetch, now  # noqa: E402
 
+PYPI = "https://pypi.org/pypi/{name}/json"
+PORTAL_REQUIREMENTS = SUITE / "portal" / "requirements.txt"
+CORE_PROJECT = SUITE / "core" / "pyproject.toml"
+REQUIREMENT = re.compile(r"([A-Za-z0-9_.-]+)(.*)")          # as Nexus Dependencies' catalog test reads them
+CAP = re.compile(r"\s*(<=?)\s*(\d+(?:\.\d+)*)\s*")          # the upper bound: "<51", "<=6.12"
+PLAIN_RELEASE = re.compile(r"\d+(?:\.\d+)*")                 # no pre-release, no post or dev release
 CATALOG = Path("dev") / "deps" / "nexus_deps" / "catalogs" / "bc250-bazzite.toml"
 LOOK_IN = ("apps", "core", "portal", "dev", "docs", "tools")    # where a line may still name an old specifier
 SKIP_DIRS = {"__pycache__", "site-packages", "node_modules", ".git"}
 VENVS = (".venv-linux/bin/python", ".venv/bin/python")           # as ./test.sh picks it
+
+
+@dataclass
+class Requirement:
+    """One requirement line: who has it, the package, its specifier as written and the file it is in."""
+    owner: str                                  # the app's key, "portal" or "core"
+    name: str
+    specifier: str
+    path: Path
+
+    @property
+    def written(self) -> str:
+        return self.name + self.specifier
+
+
+def normalized(name: str) -> str:
+    """A package's name as PyPI compares them: PyQt6-Charts is pyqt6_charts."""
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def _requirement_lines(path: Path, owner: str) -> list[Requirement]:
+    found = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        text = line.strip()
+        if not text or text.startswith("#"):
+            continue
+        match = REQUIREMENT.fullmatch(text)
+        if not match:
+            raise CheckError(f"{path}: cannot read the requirement {text}")
+        found.append(Requirement(owner, match[1], match[2], path))
+    return found
+
+
+def requirements(suite: Path = SUITE) -> list[Requirement]:
+    """What the portal, core and every app require of PyPI, read from their files."""
+    found = _requirement_lines(suite / PORTAL_REQUIREMENTS.relative_to(SUITE), "portal")
+    core = suite / CORE_PROJECT.relative_to(SUITE)
+    for text in tomllib.loads(core.read_text(encoding="utf-8"))["project"].get("dependencies", []):
+        match = REQUIREMENT.fullmatch(text)
+        if not match:
+            raise CheckError(f"{core}: cannot read the requirement {text}")
+        found.append(Requirement("core", match[1], match[2], core))
+    for app in sorted((suite / "apps").iterdir()):
+        if (app / "requirements.txt").is_file():
+            found += _requirement_lines(app / "requirements.txt", app.name)
+    return found
+
+
+def cap(specifier: str) -> tuple[str, str] | None:
+    """A specifier's upper bound, as ("<", "51"); None when it has none."""
+    for part in specifier.split(","):
+        match = CAP.fullmatch(part)
+        if match:
+            return match[1], match[2]
+    return None
+
+
+def _padded(a: tuple[int, ...], b: tuple[int, ...]) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    width = max(len(a), len(b))
+    return a + (0,) * (width - len(a)), b + (0,) * (width - len(b))
+
+
+def above_cap(version: str, specifier: str) -> bool:
+    """Whether *version* is left out by the specifier's upper bound: 51.0.1 by "<51", 6.12.1 by "<=6.12"."""
+    bound = cap(specifier)
+    if bound is None:
+        return False
+    have, limit = _padded(_version(version), _version(bound[1]))
+    return have >= limit if bound[0] == "<" else have > limit
+
+
+def pypi_latest(name: str, get: Fetch = fetch) -> str:
+    """PyPI's latest release of a package: the highest plain version with a file that is not yanked."""
+    data = json.loads(get(PYPI.format(name=name)))
+    releases = [version for version, files in (data.get("releases") or {}).items()
+                if PLAIN_RELEASE.fullmatch(version) and any(not f.get("yanked") for f in files)]
+    if not releases:
+        raise CheckError(f"PyPI has no release of {name}")
+    return max(releases, key=_version)
+
+
+def app_names(suite: Path = SUITE) -> dict[str, str]:
+    """An owner's name as the portal shows it."""
+    manifest = tomllib.loads((suite / "portal" / "apps.toml").read_text(encoding="utf-8"))["apps"]
+    return {"portal": "the portal", "core": "core"} | {key: entry["name"] for key, entry in manifest.items()}
 
 
 @dataclass
@@ -65,20 +156,20 @@ class Moved:
 def new_cap(bound: str, latest: str) -> str:
     """The cap just above *latest*, with as many parts as *bound*: ("51", "51.0.1") is "52"."""
     width = len(bound.split("."))
-    parts = (list(check_upstream._version(latest)) + [0] * width)[:width]
+    parts = (list(_version(latest)) + [0] * width)[:width]
     parts[-1] += 1
     return ".".join(str(p) for p in parts)
 
 
 def raised(requirement: Requirement, latest: str) -> str:
     """The requirement's specifier with its cap moved above *latest*."""
-    bound = check_upstream.cap(requirement.specifier)
+    bound = cap(requirement.specifier)
     if bound is None or bound[0] != "<":
         raise CheckError(f"{requirement.written} in {requirement.path.name} has no plain < cap to raise: change it by "
                          "hand")
     parts = requirement.specifier.split(",")
     for at, part in enumerate(parts):
-        if check_upstream.CAP.fullmatch(part):
+        if CAP.fullmatch(part):
             parts[at] = part.replace(bound[1], new_cap(bound[1], latest), 1)
     return ",".join(parts)
 
@@ -178,17 +269,17 @@ def entry(sentences: list[str]) -> str:
 def move(name: str, get: Fetch = fetch, dry_run: bool = False, suite: Path = SUITE, stamp: str | None = None,
          test: bool = True) -> Moved:
     """Raises the caps on package *name*, says what it did, and runs the tests of what changed."""
-    group = [r for r in check_upstream.requirements(suite)
-             if check_upstream.normalized(r.name) == check_upstream.normalized(name)]
+    group = [r for r in requirements(suite)
+             if normalized(r.name) == normalized(name)]
     if not group:
         raise CheckError(f"no app requires {name}")
     title = group[0].name
-    latest = check_upstream.pypi_latest(title, get)
-    raises = [Raise(r, raised(r, latest)) for r in group if check_upstream.above_cap(latest, r.specifier)]
+    latest = pypi_latest(title, get)
+    raises = [Raise(r, raised(r, latest)) for r in group if above_cap(latest, r.specifier)]
     if not raises:
         print(f"{title}: {latest} is PyPI's latest release, and every requirement takes it.")
         return Moved(False)
-    names = check_upstream.app_names(suite)
+    names = app_names(suite)
 
     # Every new text first: a requirement that cannot be rewritten changes no file.
     texts: dict[Path, str] = {}
