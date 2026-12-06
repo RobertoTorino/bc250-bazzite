@@ -1,3 +1,18 @@
+Changelog: 06-12-2026 06:28:27
+
+Fixed. The Portal Tour chooses Example wallpaper in the Wallpaper pill's menu again, before it moves Transparency
+(owner, 06-12-2026). The portal starts without a wallpaper since 04-12-2026, so the tour's slider was off and nothing
+changed behind it. A caption says the example fills the screen under a veil of the theme's color. The wiki's Portal
+Tour page says the portal in the video starts without a wallpaper and chooses the example.
+
+Changelog: 06-12-2026 06:24:13
+
+Fixed. The Portal Tour's caption on the Wallpaper pill says "the portal's example" (owner, 06-12-2026). It said "the
+example the portal starts with", and the portal starts without a wallpaper since 04-12-2026. The voice says the A
+button as the letter's name and "Settings" for ☰: SPOKEN in tools/tour_frames.py has "A or Enter" and "☰". The voice
+said the button as the article "a" and did not say ☰ at all, as the engine's phonemes showed. The captions on screen
+keep A and ☰. The wiki's Development chapter names the two.
+
 Changelog: 06-12-2026 05:53:15
 
 Added. Red has one exception (owner, 06-12-2026): core's ALARM_RED, for the second step of a state that has two.

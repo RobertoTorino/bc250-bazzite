@@ -254,11 +254,20 @@ class Tour(Recorder):
         self.move(self.at(w.settings_button), 0.6)
         self.click(w.toggle_settings)
         self.hold(0.6)
-        self.say("The Wallpaper pill: your own picture, the example the portal starts with, one used before, or none.")
+        self.say("The Wallpaper pill: your own picture, the portal's example, one used before, or none.")
         self.move(self.at(w.wallpaper_pill))
         self.click(lambda: self.open_menu())
         self.hold(2.5)
+        # the portal starts without a wallpaper, so the tour chooses the example: the slider needs a picture
+        self.say("The example fills the screen, under a veil of the theme's color so the text stays readable.")
+        example = next(a for a in self.popup.actions() if a.text() == "Example wallpaper")
+        self.move(self.at_action(example), 0.6)
+        self.click(lambda: (self.popup.close(), w.example_wallpaper()))
+        self.popup = None
+        self.hold(3.5)
         self.say("Transparency sets the veil of the theme's color over it, and the view changes while you move it.")
+        self.move(self.at(w.wallpaper_pill), 0.6)
+        self.click(lambda: self.open_menu())
         slider = w.transparency_slider
         self.move(self.at_slider(slider, slider.value()), 0.5)
         self.hold(0.6)

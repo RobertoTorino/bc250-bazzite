@@ -406,8 +406,8 @@ The music is `tools/sounds/the_quiet_engine_remix.ogg`, made with generative AI 
 A voice reads every caption out. Nexus TTS's speech engine makes it, in its default voice. Set the engine up once in
 [Nexus TTS](dashboard.md#nexus-tts) with **Set up the speech engine**. The music plays quietly under the voice. A
 caption stays on screen until the voice has spoken it. The tour spells a few words another way for the voice, so it
-says them right. The list is `SPOKEN` in `tools/tour_frames.py`. With `--no-voice` the tour has no voice. The music
-then plays at full volume. Without the voice, a caption stays until there was time to read it.
+says them right. It says the A button as the letter's name, and "Settings" for ☰. The list is `SPOKEN` in
+`tools/tour_frames.py`. With `--no-voice` the tour has no voice. The music then plays at full volume. Without the voice, a caption stays until there was time to read it.
 
 The picture, the caption and the voice keep together. What the tour does after a caption is that caption's picture.
 It shows while the voice speaks the caption. The next caption waits until the voice has finished. A tip or a menu stays

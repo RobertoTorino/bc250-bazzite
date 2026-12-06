@@ -4,8 +4,8 @@
 
 # Portal Tour
 
-The Portal Tour is a four-minute video of the portal. A voice reads every caption out. The portal in the video uses
-its example wallpaper. The video shows:
+The Portal Tour is a four-minute video of the portal. A voice reads every caption out. The portal in the video starts
+without a wallpaper and then chooses its example. The video shows:
 
 - the intro, with its sound and the welcome
 - the header and its symbols
@@ -14,7 +14,7 @@ its example wallpaper. The video shows:
 - the tip that pops up over a tile, and the tile's menu
 - the categories
 - the focus as a controller moves it
-- the wallpaper's transparency
+- the example wallpaper and its transparency
 - the three themes
 
 It also shows two clicks in the header. A click on the play symbol plays this tour in the portal. A click on the
