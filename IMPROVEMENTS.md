@@ -50,7 +50,7 @@
 | 45 | Nexus Dashboard for BC-250: Portal video tour | Records the portal's video tour from the checkout. It runs about four minutes, with a voice and music, at 1080p or 4K. | | |
 | 46 | Nexus Dashboard for BC-250: Apps video tour | Records a short video tour of each app you check, from the checkout. Each runs about 40 seconds, with music, at 1080p or 4K. | | |
 | 47 | Nexus Dashboard for BC-250: Convert icons | Makes a category's icons from new images, and their copies in the suite's apps. | | |
-| 48 | Nexus Dashboard for BC-250: Close issues | Shows the open issues on GitHub and closes the ones you check. | | |
+| 48 | Nexus Dashboard for BC-250: Close issues | Shows the open issues on GitHub and closes the ones you check. | This can be dropped. | Open |
 | 49 | Nexus Dependencies for BC-250 | Shows the Python packages and external tools of the suite's apps installed on this machine, which apps use them, and what is missing or must be updated. | | |
 | 50 | Nexus Flight Recorder | Writes down what the board does, one line per second, so the minutes before a fault are there afterward. | | |
 | 51 | Nexus Garbage Remover | Finds the garbage on this machine and deletes the places you check. | | |

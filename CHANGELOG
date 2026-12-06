@@ -1,3 +1,36 @@
+Changelog: 06-12-2026 05:53:15
+
+Added. Red has one exception (owner, 06-12-2026): core's ALARM_RED, for the second step of a state that has two.
+System Overlay draws a temperature from 90 °C in it and the Controller Manager a battery at 10 % or less: see their
+CHANGELOGs and core's. DESIGN.md (tools/make_design.py) and the wiki's Architecture page name the exception, and the
+two apps' chapters say red again. tools/tests/test_color_words.py lets the two chapters name it. The comments and
+docstrings of the other apps and core say orange where the code draws orange. ALL-TESTS.md is written again.
+
+Changelog: 06-12-2026 05:35:14
+
+Fixed. In the Portal Tour the app with an update is System Overlay, a tile of the first view's top row (owner,
+06-12-2026). It was the shadPS4 Manager, on the Gaming tab, so no dot was on screen while the caption named it. The
+pointer goes to the dot first, then to the notice. tools/tests/test_color_words.py also reads the texts the apps and
+core show, and the wiki's pages for the people using the suite. Its FACTS names the files with a red that is a fact:
+the remote's red key, the light bar, the board's LEDs, the Turing screen's own red and Nexus Dependencies' red. The
+wiki's Development chapter says so.
+
+Changelog: 06-12-2026 05:25:47
+
+Fixed. The Portal Tour's picture, caption and voice keep together (owner, 06-12-2026). The pointer went on to the
+next symbol while the voice still spoke, and a menu, the Settings page and a category opened only after the voice had
+named them. In tools/portal_tour.py what follows a say() is now that caption's picture, and it shows while the caption
+is spoken. The next say() waits for the voice, with or without it, and a tip or a menu stays until then. click() and
+fade() no longer wait. The stills of Silver and Warm have their captions spoken. The caption about updates says an
+orange dot, not a red one, and the pointer goes to the tile with the dot when it is in the top row.
+tools/portal_tour.py --timeline prints what the tour does at which second without recording, and names where the
+three part, as out_of_sync() in tools/tour_frames.py finds it. --pace gives it a voice of so many seconds a word. A
+recording prints the same faults. tools/tests/test_tour_sync.py runs the timeline at a fast and a slow voice.
+tools/tests/test_color_words.py fails on a color word that core's theme.py no longer draws, in the tours' scripts, the
+portal's code and tiles, the website's copy and the wiki's Portal pages. The tour's fingerprint covers core's theme.py
+too, so a changed color makes the wiki's video out of date. The wiki's Development chapter says so, and DESIGN.md and
+ALL-TESTS.md are written again. The wiki's video is out of date until it is recorded again.
+
 Changelog: 06-12-2026 04:46:25
 
 Added. The improvements table has a row for each tool of Nexus Dashboard: Portal video tour, Apps video tour, Convert

@@ -86,7 +86,7 @@ def test_several_drives_are_chosen_from_the_list_and_kept_on_refresh(qapp):
     w.close()
 
 
-def test_a_warning_turns_the_state_and_the_health_red(qapp):
+def test_a_warning_turns_the_state_and_the_health_orange(qapp):
     objects = dict(FakeBus().objects)
     objects[SAMSUNG] = {**objects[SAMSUNG], smart.NVME: {**objects[SAMSUNG][smart.NVME],
                                                          "SmartCriticalWarning": v("as", ["spare"])}}

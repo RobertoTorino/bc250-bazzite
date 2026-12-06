@@ -318,7 +318,7 @@ def test_connect_is_a_pill_in_the_header(qapp, monkeypatch) -> None:
 
 def test_the_password_rules_always_show_at_the_right(qapp) -> None:
     """In the SFTP Client the rules sit at the right of the form from the start, in muted text, and turn into what
-    is missing (red) or a check (green) as a password is typed; the warning shows and hides as before. The Server
+    is missing (orange) or a check (green) as a password is typed; the warning shows and hides as before. The Server
     Manager's form keeps the rules under the password, shown while one is typed."""
     server = common.ConnectionFields()
     assert server.password_requirements.parent() is server and not server.password_requirements.isVisibleTo(server)

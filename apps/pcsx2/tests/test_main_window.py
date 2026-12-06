@@ -815,7 +815,7 @@ def test_the_state_lines_links_take_a_click(qapp, folders):
 def test_unmute_bazzites_volume(qapp, folders, tmp_path):
     """Unmute beside PCSX2 settings (owner, 24-10-2026; under the games since 29-11-2026): shown while PCSX2 is muted
     there only; a click runs core's unmute off the window and the button follows what WirePlumber stored; a failure
-    is said in red."""
+    is said in orange."""
     state = tmp_path / "state" / "wireplumber" / "stream-properties"
     state.parent.mkdir(parents=True)
     state.write_text('[stream-properties]\nOutput/Audio:application.name:PCSX2={"volume":1.000000, "mute":true}\n')

@@ -1,3 +1,8 @@
+Changelog: 06-12-2026 05:53:15
+
+Fixed. A temperature is red again from 90 °C, in core's ALARM_RED (owner, 06-12-2026). Since 05-12-2026 it was the
+same orange as from 80 °C, so the second step did not show. The wiki's chapter says so.
+
 Changelog: 06-12-2026 00:21:24
 
 Release 6.4.0.

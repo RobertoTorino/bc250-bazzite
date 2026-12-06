@@ -1,3 +1,9 @@
+Changelog: 06-12-2026 05:53:15
+
+Added. theme.py has ALARM_RED, #c62828, the one exception to "no red" (owner, 06-12-2026). It is the second step of a
+state that has two, past the orange one, so the steps differ. System Overlay and the Controller Manager use it. Two
+comments say orange where the code draws orange.
+
 Changelog: 06-12-2026 00:21:24
 
 Version 7.4.0.

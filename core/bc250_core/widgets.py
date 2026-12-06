@@ -540,8 +540,8 @@ class ShareButton(RoundSymbol):
 
 
 def set_button_active(button: QPushButton, active: bool) -> None:
-    """Fill a plain toggle button red while the state it switches is on; otherwise leave it in the native look.
-    The height is frozen at the native size hint on first use, so the red style cannot change the size."""
+    """Fill a plain toggle button orange while the state it switches is on; otherwise leave it in the native look.
+    The height is frozen at the native size hint on first use, so the orange style cannot change the size."""
     if button.property("activeRed") is None:
         button.setFixedHeight(button.sizeHint().height())
     if button.property("activeRed") == active:

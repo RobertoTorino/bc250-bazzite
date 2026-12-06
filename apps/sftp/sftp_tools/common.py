@@ -112,7 +112,7 @@ def trust_unknown_host(parent: QWidget, error: UnknownHostKeyError) -> bool:
 
 
 class ErrorIndicator(QPushButton):
-    """Red dot shown after an error has been logged; click to open the log."""
+    """Orange dot shown after an error has been logged; click to open the log."""
 
     _error_logged = pyqtSignal()
 
@@ -255,7 +255,7 @@ class ConnectionFields(QGroupBox):
 
     def _update_password_requirements(self) -> None:
         # The rules are advice (advise_on_password). Beside the form: the rules in the theme's muted text until a password is typed without a key, then what
-        # is missing in red or a check in green. Under the password: the same, but nothing until one is typed.
+        # is missing in orange or a check in green. Under the password: the same, but nothing until one is typed.
         password = self.password.text()
         if password and not self.key_filename.text().strip():
             _is_valid, error_msg = validate_password_requirements(password)

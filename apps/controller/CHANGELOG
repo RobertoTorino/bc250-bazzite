@@ -1,3 +1,8 @@
+Changelog: 06-12-2026 05:53:15
+
+Fixed. The battery is red again at 10 % or less, in core's ALARM_RED (owner, 06-12-2026). Since 05-12-2026 it was the
+same orange as at 20 % or less, so the second step did not show. The wiki's chapter says so.
+
 Changelog: 06-12-2026 00:21:24
 
 Release 3.4.0.

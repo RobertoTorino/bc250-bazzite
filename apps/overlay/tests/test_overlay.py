@@ -6,7 +6,7 @@ from __future__ import annotations
 from PyQt6.QtCore import Qt
 
 from bc250_core.sensors import Fan, Rail, Reading, Sensors
-from bc250_core.theme import ORANGE, RED
+from bc250_core.theme import ALARM_RED, ORANGE
 from system_overlay import overlay
 from conftest import Clock, gpu_metrics, proc_stat, write
 
@@ -36,10 +36,10 @@ def test_format_reading():
         "refresh": ("3840 × 2160 · 150 % · 60 Hz", ""),             # the Screen row
         "fan": ("1169 RPM", ""),
         "cpu_temp": ("72 °C", ""),
-        "gpu_temp": ("91 °C", RED),
+        "gpu_temp": ("91 °C", ALARM_RED),
         "vrm_temp": ("85 °C", ORANGE),
         "cpu_vrm_temp": ("47 °C", ""),
-        "gpu_vrm_temp": ("90 °C", RED),
+        "gpu_vrm_temp": ("90 °C", ALARM_RED),
         "nvme_temp": ("40 °C", ""),
         "net": ("↓ 2.1 MB/s · ↑ 80.0 KB/s", ""),
         "disk": ("R 150.0 MB/s · W 0 B/s", ""),

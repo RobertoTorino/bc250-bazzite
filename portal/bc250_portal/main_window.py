@@ -5,8 +5,8 @@ edge (owner, 04-12-2026: no icon): the name with the version and the stage, a li
 for, ☰, minimize (to the system tray; owner, 25-11-2026) and the close symbol at the top right, and under them a row
 of big symbols (owner, 05-11-2026: in
 place of the pills): Refresh, Sys info (a small window with what the system reports about the board, sysinfo.py),
-Install all apps and Install all updates (the counts in their tooltips, the updates waiting on a red badge), then the
-shortcuts (owner, 12-11-2026; shortcuts.py): Files (the file manager), Steam, Discord (in Brave Browser;
+Install all apps and Install all updates (the counts in their tooltips, the updates waiting on an orange badge), then
+the shortcuts (owner, 12-11-2026; shortcuts.py): Files (the file manager), Steam, Discord (in Brave Browser;
 owner, 25-11-2026), YouTube (in Brave Browser), Twitch (in Brave Browser;
 owner, 25-11-2026), GitHub
 (in the desktop's browser; owner, 18-11-2026), and the
@@ -34,12 +34,12 @@ do); the portal watches for the exit file the terminal writes and then refreshes
 well closes by itself (owner, 26-10-2026); one that failed stays open with what happened until Enter is pressed. An
 app that changes the board (unlocks, governor, ACPI) gets a warning before it is installed or opened.
 
-Updates: a red dot marks every tile whose installed app differs from the version this portal pins, a red circular
-arrow every installed app the portal has no record of (installed by hand, or under an earlier name of the app: its
+Updates: an orange dot marks every tile whose installed app differs from the version this portal pins, an orange
+circular arrow every installed app the portal has no record of (installed by hand, or under an earlier name of the app: its
 version is unknown, so it needs a reinstall). An app installed from a checkout is recorded with the checkout's
 version of it: a portal from a release compares that with the version it pins, as it does a tag (an older record
 without the version needs a reinstall); a portal from a checkout shows it as installed, whatever the pin, since the
-checkout is what it installs. The red notice beside the installed count counts them; a click lists each one, and
+checkout is what it installs. The orange notice beside the installed count counts them; a click lists each one, and
 choosing one goes to its tile. A category's name counts those on it, so none goes unseen on a category that is not
 open. At start the portal looks for a newer portal release on GitHub (which is how newer app versions arrive): an
 orange banner on the intro and beside the category strip says so, and Y (or a click on the banner) downloads it,
@@ -232,8 +232,8 @@ def short_name(name: str) -> str:
 
 class AppState:
     """What the portal knows of one app, as its tile shows it: its short name, whether it is installed, its state
-    (Not installed, Installed, Update, Reinstall needed, App not available, or what runs on it), the red dot (an
-    update) or the red circular arrow (a reinstall is needed), what its menu offers, and the text on hover."""
+    (Not installed, Installed, Update, Reinstall needed, App not available, or what runs on it), the orange dot (an
+    update) or the orange circular arrow (a reinstall is needed), what its menu offers, and the text on hover."""
 
     def __init__(self, entry: AppEntry):
         self.entry = entry
@@ -638,7 +638,7 @@ class MainWindow(QMainWindow):
                            + f" · core {CORE_VERSION}"
                            + (f"<br>{escape(STAGE_NOTE)}" if STAGE else "") + f"</p><p>{escape(source)}</p>")
 
-        # The title row's red button: a restart into a portal installed while this one runs (a newer portal release
+        # The title row's orange button: a restart into a portal installed while this one runs (a newer portal release
         # on GitHub is the orange banner beside the category strip).
         self.restart_button = QPushButton()
         self.restart_button.setStyleSheet(f"color:{RED}; font-weight:700; font-size:{RESTART_FONT}px;")
@@ -972,7 +972,7 @@ class MainWindow(QMainWindow):
                 for outside in recorded[entry.key]]
 
     def show_notice(self, marked: list[tuple[AppEntry, str]]) -> None:
-        """The red notice beside the installed count: how many apps have an update or need a reinstall; its menu
+        """The orange notice beside the installed count: how many apps have an update or need a reinstall; its menu
         names each one, and choosing one goes to its tile. On each category's name the number of them on it. An
         update outside the suite that an installed app can install now is on the app's tile (owner, 02-12-2026: its
         orange notice is gone)."""
@@ -987,10 +987,10 @@ class MainWindow(QMainWindow):
         count = ", ".join([f"{updates} update{'s' if updates != 1 else ''}"] * bool(updates)
                           + [f"{reinstalls} reinstall{'s' if reinstalls != 1 else ''}"] * bool(reinstalls))
         self.big.notice.set_notice(f"● {count}" if marked else "", (
-            "Updates are apps whose installed version differs from the one this portal pins. Each has a red dot in "
+            "Updates are apps whose installed version differs from the one this portal pins. Each has an orange dot in "
             "its icon, and Update in its menu installs the pinned version. Reinstalls are apps the portal did not "
             "install, so their version is unknown. They were installed by hand, or under an earlier name of the app. "
-            "Each has a red circular arrow in its icon, and Reinstall in its menu. Click to list them, then choose "
+            "Each has an orange circular arrow in its icon, and Reinstall in its menu. Click to list them, then choose "
             "one to go to its tile.")
             if marked else "")
         for state in self.states.values():
@@ -1185,7 +1185,7 @@ class MainWindow(QMainWindow):
         self.restart_button.setEnabled(not busy)
         self.restart_button.setToolTip(
             f"Portal {version} was installed while this window runs portal {__version__}. Restart to use it. "
-            "Then you get its app versions, and the red dot on the apps it updates."
+            "Then you get its app versions, and the orange dot on the apps it updates."
             + ("\n\nAfter the install or uninstall that is running now." if busy else ""))
         self.restart_button.show()
 

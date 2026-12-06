@@ -35,6 +35,9 @@ other.
   - green `#2e7d32` for ok
   - orange `#ef6c00` for warn
   - orange `#ef6c00` for bad too, since there is no red (owner, 05-12-2026)
+  - red `#c62828`, `ALARM_RED` in `theme.py`, as the one exception (owner, 06-12-2026): the second step of a state
+    that has two. These are a temperature from 90 °C in System Overlay and a battery at 10 % or less in BC-250
+    Controller Manager.
   - blue `#1565c0` for info
   - yellow `#fdd835` for running
   - gray `#3a3f4b` for neutral
@@ -92,7 +95,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 
 | Color | Hex | Kind | Where and why |
 | --- | --- | --- | --- |
-| ![#c62828](design/colors/block-c62828.svg) | `#c62828` | hardware | A real LED's red in BC-250 LED Manager, `LED_RED`. It is also Nexus's failure color and a line of Board Test's graphs. The apps and the portal have no red. |
+| ![#c62828](design/colors/block-c62828.svg) | `#c62828` | hardware | A real LED's red in BC-250 LED Manager, `LED_RED`. It is also Nexus's failure color and a line of Board Test's graphs. The apps and the portal have no red, but for `ALARM_RED`: a temperature from 90 °C in System Overlay and a battery at 10 % or less in BC-250 Controller Manager. |
 | ![#e8505b](design/colors/block-e8505b.svg) | `#e8505b` | brand or icon | PlayStation's circle, for BC-250 Controller Manager's circle button and DatStation's circle symbol. |
 | ![#ff2020](design/colors/block-ff2020.svg) | `#ff2020` | hardware | The light bar's red. The color wheel's red is `#ff0000`. |
 
@@ -830,7 +833,7 @@ Every color of the portal is in `PORTAL_THEMES`. Its own colors are `PORTAL_COLO
 | `GAP` | `20` | between the tiles |
 | `TILE_RADIUS` | `22` | the frame with the focus or under the mouse |
 | `ICON_TOP` | `18` | the icon's distance from the tile's top |
-| `UPDATE_DOT` | `28` | the red dot of an update on the icon |
+| `UPDATE_DOT` | `28` | the orange dot of an update on the icon |
 | `REINSTALL_BADGE` | `36` | the circle of a reinstall on the icon |
 | `NAME_FONT` | `Size(22, 15)` | the app's name on its tile |
 | `NAME_GAP, NAME_H` | `12, 56` | the name under the icon: its distance from it and its room (two lines) |

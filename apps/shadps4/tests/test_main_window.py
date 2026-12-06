@@ -151,7 +151,7 @@ def test_installed_with_games(qapp, folders):
     assert window.emulator_box.value.text() == "nightly"                       # too long for the box
     assert window.emulator_state.text() == "Installed. Uninstall with the Uninstall button."           # the state alone (owner)
     assert window.emulator_state.toolTip() == f"shadPS4 {emulator.VERSION} is in use."
-    # Ok in green or Missing sys modules in red (owner, 24-10-2026), the count and the folder in the tooltip.
+    # Ok in green or Missing sys modules in orange (owner, 24-10-2026), the count and the folder in the tooltip.
     assert window.modules_state.text() == f"<b style='color:{style.BAD};'>Missing sys modules</b>"
     assert str(folders["shad_home"] / "sys_modules") in window.modules_state.toolTip()
     assert window.table.rowCount() == 2 and window.steam_box.value.text() == "0"
@@ -816,7 +816,7 @@ def test_covers_with_the_suites_key(qapp, folders, monkeypatch, tmp_path):
 def test_unmute_bazzites_volume(qapp, folders, tmp_path):
     """Unmute (owner, 24-10-2026; under the games since 29-11-2026): shown while shadPS4 is muted there only; a
     click runs core's unmute off the window and the button follows what WirePlumber stored; a failure is said in
-    red."""
+    orange."""
     state = tmp_path / "state" / "wireplumber" / "stream-properties"
     state.parent.mkdir(parents=True)
     state.write_text('[stream-properties]\nOutput/Audio:application.name:shadPS4={"volume":1.000000, "mute":true}\n')

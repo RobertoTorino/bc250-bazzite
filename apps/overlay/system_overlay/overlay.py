@@ -14,7 +14,7 @@ from PyQt6.QtWidgets import QGridLayout, QLabel, QMenu, QWidget
 
 from bc250_core.sensors import Rail, Reading, Sensors
 from bc250_core.settings import SettingsStore, restore_geometry, save_geometry
-from bc250_core.theme import ACCENT, ORANGE, RED, header_font
+from bc250_core.theme import ACCENT, ALARM_RED, ORANGE, header_font
 
 from . import APP_NAME, INFO
 
@@ -45,7 +45,7 @@ class OverlaySettings(SettingsStore):
 def _temp(value: float | None) -> tuple[str, str]:
     if value is None:
         return DASH, ""
-    colour = RED if value >= HOT else ORANGE if value >= WARM else ""
+    colour = ALARM_RED if value >= HOT else ORANGE if value >= WARM else ""
     return f"{value:.0f} °C", colour
 
 

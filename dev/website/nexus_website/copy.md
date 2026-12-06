@@ -39,7 +39,7 @@ The portal runs fullscreen. It works as well on a TV with a controller as on a m
 
 - A big tile for every app, sharp on a 4K screen
 - The keyboard, the mouse or a controller, all alike
-- A red dot as soon as an update is out
+- An orange dot as soon as an update is out
 - Install all apps or all updates with one press
 - Shortcuts to Steam, Discord, YouTube, Twitch, GitHub and the screenshot app
 - Any app on your Desktop with a right click

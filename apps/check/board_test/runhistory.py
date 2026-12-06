@@ -177,7 +177,7 @@ def render_compare(a: RunSummary, ra: dict[str, tuple[str, int]], ma: dict[str, 
             f"{TH}{_e(b.started[:16])}<br><span style='font-weight:normal;'>{_e(scope_text(b))}</span></th>{TH}Change</th></tr>")
     parts = ["<h2 style='margin-bottom:0;'>Comparison</h2>",
              f"<p style='color:{MUTED}; margin-top:2px;'>Older run on the left, newer on the right. Green is better, "
-             f"red is worse; differences under {SAME_WITHIN:.0%} count as the same.</p>", "<h3>Summary</h3>", TABLE, head]
+             f"orange is worse; differences under {SAME_WITHIN:.0%} count as the same.</p>", "<h3>Summary</h3>", TABLE, head]
     sa, sb = health(a), health(b)
     rows = [("Health score", f"{_e(sa)}%", f"{_e(sb)}%", sa, sb, True),
             ("Passed", a.passed, b.passed, a.passed, b.passed, True),

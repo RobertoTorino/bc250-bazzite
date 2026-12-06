@@ -409,14 +409,35 @@ caption stays on screen until the voice has spoken it. The tour spells a few wor
 says them right. The list is `SPOKEN` in `tools/tour_frames.py`. With `--no-voice` the tour has no voice. The music
 then plays at full volume. Without the voice, a caption stays until there was time to read it.
 
+The picture, the caption and the voice keep together. What the tour does after a caption is that caption's picture.
+It shows while the voice speaks the caption. The next caption waits until the voice has finished. A tip or a menu stays
+open until then too.
+
+`python3 tools/portal_tour.py --timeline` records nothing. It prints what the tour does at which second. It also names
+each place where the picture, the caption and the voice part, and then ends with exit code 1. It uses the speech
+engine's voice. With `--pace 0.4`, it uses a voice of 0.4 seconds a word instead. The tests run it that way, at a fast
+and a slow pace. A recording prints the same faults when its voice brings them out.
+
+`tools/tests/test_color_words.py` reads the color words in these texts:
+
+- the tours' scripts
+- the portal's code and tiles
+- the texts the apps and core show
+- the website's copy
+- the wiki's pages for the people using the suite
+
+It fails on a color that core's `theme.py` no longer draws. A red that is a fact stays, such as an LED's. The test's
+`FACTS` names each file that has one.
+
 `tools/record-tour.sh --wiki` also writes these files:
 
 - the copy on the [Portal Tour](../portal-tour.md) page, `docs/videos/portal-tour.mp4`, at 1280 × 720 and about 12 MB
 - its poster
 - a fingerprint of the portal it was recorded from, `tools/portal-tour.stamp`
 
-The fingerprint covers the portal's code and pictures and the tour's script. It also covers the names, categories
-and marks of the portal's tiles in `portal/apps.toml`. It leaves out their tags and checksums.
+The fingerprint covers the portal's code and pictures, core's colors in `theme.py` and the tour's script. It also
+covers the names, categories and marks of the portal's tiles in `portal/apps.toml`. It leaves out their tags and
+checksums.
 
 The video shows no version number, so a release does not make it out of date. While it is out of date,
 [Nexus Release Tool](releases.md) shows an orange banner with **Record new video now**. Its Start new release waits

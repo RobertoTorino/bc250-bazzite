@@ -1,3 +1,9 @@
+Changelog: 06-12-2026 05:35:14
+
+Fixed. Two texts say orange where they said red (owner, 06-12-2026). The suite's red has been orange since 05-12-2026.
+The free space box's tip says "The box turns orange below 10% free." The comparison of two runs says "Green is better,
+orange is worse", as the wiki's chapter already did.
+
 Changelog: 06-12-2026 00:21:24
 
 Release 6.4.0.

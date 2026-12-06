@@ -318,7 +318,7 @@ class BigTile(QAbstractButton):
         self._shown: tuple[int, float, int] | None = None   # what the scaled copy was made for: side, ratio, picture
         self._scaled = QPixmap()
         self.scale = 1.0
-        self.marker = ""                    # "update": a red dot on the icon; "reinstall": the red circular arrow
+        self.marker = ""                    # "update": an orange dot on the icon; "reinstall": the circular arrow
         self.setFixedSize(self.sizeHint())
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -430,7 +430,7 @@ class BigTile(QAbstractButton):
 
 
 class BatteryMark(QWidget):
-    """A connected device's battery (owner, 22-11-2026): upright, filled to its level, green, or red from LOW %
+    """A connected device's battery (owner, 22-11-2026): upright, filled to its level, green, or orange from LOW %
     down, a bolt while it charges, the level under it, the device in the tooltip. No action, so no focus."""
 
     def __init__(self, device: Device):
@@ -928,7 +928,7 @@ class BigPicture(Backdrop):
         return self._art[name]
 
     def set_counts(self, counts: dict[str, int]) -> None:
-        """On each category's tab, in red, how many of its apps the notice names, so none goes unseen on a
+        """On each category's tab, in orange, how many of its apps the notice names, so none goes unseen on a
         category that is not open."""
         for index, category in enumerate(self.categories):
             n = counts.get(category, 0)
@@ -955,7 +955,7 @@ class BigPicture(Backdrop):
                 + ("" if text == RED else f"QTabBar::tab:selected:hover {{ color:{look.tab_hover_frame}; }}"))
 
     def _style_tabs(self) -> None:
-        """The style sheet sets the open tab's text, over its tab text color: red while its category has a count
+        """The style sheet sets the open tab's text, over its tab text color: orange while its category has a count
         (owner, 02-12-2026), as the other tabs show theirs."""
         style = self.tab_style(RED if self.current_category() in self.counted else colors().tab_text)
         if self.bar.styleSheet() != style:

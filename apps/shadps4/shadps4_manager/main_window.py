@@ -564,7 +564,7 @@ class MainWindow(QMainWindow):
         self.show_sound()
 
     def show_steam(self) -> None:
-        """Steam's state beside the title, green while it runs and is signed in, red otherwise."""
+        """Steam's state beside the title, green while it runs and is signed in, orange otherwise."""
         on = steam.signed_in(self.steam_dir)
         if on == self._steam_on:
             return
@@ -666,7 +666,7 @@ class MainWindow(QMainWindow):
         self.version_state.setText(escape(self.version) if self.version else "—")   # whole: the pill shortens it
         self.version_state.setToolTip(tip)
 
-        m = self.modules                        # Ok in green or Missing sys modules in red (owner, 24-10-2026)
+        m = self.modules                        # Ok in green or Missing sys modules in orange (owner, 24-10-2026)
         needed = len(userdata.NEEDED)
         if m.complete:
             self.modules_state.setText(f"<b style='color:{style.GREEN};'>Ok</b>")

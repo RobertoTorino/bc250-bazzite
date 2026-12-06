@@ -1,3 +1,9 @@
+Changelog: 06-12-2026 05:25:47
+
+Fixed. The portal's texts say orange where they said red (owner, 06-12-2026). The suite's red has been orange since
+05-12-2026. The updates notice's tip names an orange dot and an orange circular arrow. The Restart button's tip names
+the orange dot. The comments say orange too, and the test of the dot is named test_orange_dot_and_count_for_updates.
+
 Changelog: 06-12-2026 04:23:36
 
 Release 35.6.1. Pins bc250-upscaler-v7.4.1, bc250-rpcs3-v10.4.1, bc250-consoles-v6.5.1, bc250-clb-v5.5.1, bc250-shadps4-v10.5.1, bc250-ppsspp-v8.4.1, bc250-pcsx2-v10.4.1, bc250-vita3k-v8.5.1, bc250-xenia-v8.5.1, bc250-ssd-v5.4.1, bc250-kytyps5-v1.4.1.

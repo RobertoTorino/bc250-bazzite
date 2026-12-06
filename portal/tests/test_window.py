@@ -316,7 +316,7 @@ def tab_text(window, category: str) -> str:
     return window.big.bar.tabText(window.big.categories.index(category))
 
 
-def test_red_dot_and_count_for_updates(window, home):
+def test_orange_dot_and_count_for_updates(window, home):
     for name in ("bc250-governor-manager", "bc250-upscaler"):
         (home / ".local" / "bin" / name).write_text("#!/bin/sh\n")
     window.records.set("gpu", "gpu-v0.0.9")              # older than the pin: an update
@@ -332,7 +332,7 @@ def test_red_dot_and_count_for_updates(window, home):
     assert "HelixSR" not in window.big.notice.text()
     assert tab_text(window, "sustainable") == "Sustainable  ● 1"                # the count on its tab
     assert tab_text(window, "graphics") == "Graphics"
-    bar = window.big.bar                                # red, also on the open tab (owner, 02-12-2026)
+    bar = window.big.bar                                # orange, also on the open tab (owner, 02-12-2026)
     assert bar.currentIndex() == window.big.categories.index("sustainable") and f"color:{mw.RED};" in bar.styleSheet()
     window.records.set("gpu", entry_of(window, "gpu").tag)
     window.refresh()

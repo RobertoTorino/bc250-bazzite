@@ -580,7 +580,7 @@ class MainWindow(QMainWindow):
         self.show_sound()
 
     def show_steam(self) -> None:
-        """Steam's state beside the title, green while it runs and is signed in, red otherwise."""
+        """Steam's state beside the title, green while it runs and is signed in, orange otherwise."""
         on = steam.signed_in(self.steam_dir)
         if on == self._steam_on:
             return

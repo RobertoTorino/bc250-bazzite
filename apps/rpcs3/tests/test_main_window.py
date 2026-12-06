@@ -917,7 +917,7 @@ def test_another_build_installed_than_the_app_brings(qapp, folders):
 def test_unmute_bazzites_volume(qapp, folders, tmp_path, monkeypatch):
     """Unmute in the row under the games (owner, 24-10-2026 beside Bazzite's volume, 29-11-2026 in the row): shown
     while RPCS3 is muted there only; a click runs core's unmute off the window and the row follows what WirePlumber
-    stored; a failure is said in red."""
+    stored; a failure is said in orange."""
     state = tmp_path / "state" / "wireplumber" / "stream-properties"
     state.parent.mkdir(parents=True)
     state.write_text('[stream-properties]\nOutput/Audio:application.name:RPCS3={"volume":1.000000, "mute":true}\n')

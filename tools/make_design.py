@@ -231,6 +231,9 @@ other.
   - green `#2e7d32` for ok
   - orange `#ef6c00` for warn
   - orange `#ef6c00` for bad too, since there is no red (owner, 05-12-2026)
+  - red `#c62828`, `ALARM_RED` in `theme.py`, as the one exception (owner, 06-12-2026): the second step of a state
+    that has two. These are a temperature from 90 °C in System Overlay and a battery at 10 % or less in BC-250
+    Controller Manager.
   - blue `#1565c0` for info
   - yellow `#fdd835` for running
   - gray `#3a3f4b` for neutral
@@ -278,7 +281,9 @@ other.
 FAMILIES = [
     ("Red", [
         ("#c62828", "hardware", "A real LED's red in BC-250 LED Manager, `LED_RED`. It is also Nexus's failure color "
-                                "and a line of Board Test's graphs. The apps and the portal have no red."),
+                                "and a line of Board Test's graphs. The apps and the portal have no red, but for "
+                                "`ALARM_RED`: a temperature from 90 °C in System Overlay and a battery at 10 % or "
+                                "less in BC-250 Controller Manager."),
         ("#e8505b", "brand", "PlayStation's circle, for BC-250 Controller Manager's circle button and DatStation's circle "
                              "symbol."),
         ("#ff2020", "hardware", "The light bar's red. The color wheel's red is `#ff0000`."),
