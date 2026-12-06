@@ -762,7 +762,9 @@ then stops the LanguageTool it started for that check.
 ## Improvements
 
 **Nexus Improvements for BC-250** (`dev/improvements/`) fills in the improvements table. The table is
-`IMPROVEMENTS.md` in the root of the checkout. Each suite has a table of its own. It has a row for each app, with these columns:
+`IMPROVEMENTS.md` in the root of the checkout. Each suite has a table of its own. It has a row for each app.
+Each fix of BC-250 Quickfix has a row of its own, named after the app. So has each tool of the dashboard.
+A row has these columns:
 
 - **Number**
 - **App name**

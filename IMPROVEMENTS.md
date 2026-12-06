@@ -47,14 +47,18 @@
 | 42 | BC-250 KytyPS5 Manager | PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam. | | |
 | 43 | BC-250 LED Manager | Sets what the Ethernet port's LEDs show. | | |
 | 44 | Nexus Dashboard for BC-250 | One door to the tools for working on the suite. Its tiles start the development apps of the checkout. | | |
-| 45 | Nexus Dependencies for BC-250 | Shows the Python packages and external tools of the suite's apps installed on this machine, which apps use them, and what is missing or must be updated. | | |
-| 46 | Nexus Flight Recorder | Writes down what the board does, one line per second, so the minutes before a fault are there afterward. | | |
-| 47 | Nexus Garbage Remover | Finds the garbage on this machine and deletes the places you check. | | |
-| 48 | Nexus Improvements for BC-250 | Fills in this table: choose an app, type its improvements and status, and save them into its row. | | |
-| 49 | Nexus Installer Tests | Runs the suite's installer tests one at a time, with their live output and each one's result. | | |
-| 50 | Nexus Release Tool | The suite's release front end. It writes the versions, CHANGELOG entries, pins and portal bump of a release. | NRT simplified, Just pills for the steps:<br>1 Git pull<br>2 Commit (no changelog text anymore)<br>3 Push<br>4 Run CI again<br>5 Start new release<br>6 Stop run<br>7 Resume run<br>8 Device test<br>9 Publish<br>10 Not ok<br>11 Pull<br>12 Open the run<br>Rows with 4 or 5 pills each, depends on how it looks in the UI.<br>If text is missing now it goes into the popup on hover.<br>Github build info moves to the bottom in a bigger window.<br>Commands stay.<br>We should end up with a much more compact design. | Open |
-| 51 | Nexus Sound Lab | Makes and tries short sound effects for the suite's windows. | | |
-| 52 | Nexus Remix Studio | Mixes a voice with a synthesized background and saves the result as a sound file. | | |
-| 53 | Nexus TTS | Speaks an English text in a natural voice and saves the speech as a sound file. | | |
-| 54 | Nexus Text Check for BC-250 | Shows what the suite's text check finds, with the files worst first and their problems per check. | | |
-| 55 | Nexus Website for BC-250 | Writes an article that presents the portal and every app in it. | | |
+| 45 | Nexus Dashboard for BC-250: Portal video tour | Records the portal's video tour from the checkout. It runs about four minutes, with a voice and music, at 1080p or 4K. | | |
+| 46 | Nexus Dashboard for BC-250: Apps video tour | Records a short video tour of each app you check, from the checkout. Each runs about 40 seconds, with music, at 1080p or 4K. | | |
+| 47 | Nexus Dashboard for BC-250: Convert icons | Makes a category's icons from new images, and their copies in the suite's apps. | | |
+| 48 | Nexus Dashboard for BC-250: Close issues | Shows the open issues on GitHub and closes the ones you check. | | |
+| 49 | Nexus Dependencies for BC-250 | Shows the Python packages and external tools of the suite's apps installed on this machine, which apps use them, and what is missing or must be updated. | | |
+| 50 | Nexus Flight Recorder | Writes down what the board does, one line per second, so the minutes before a fault are there afterward. | | |
+| 51 | Nexus Garbage Remover | Finds the garbage on this machine and deletes the places you check. | | |
+| 52 | Nexus Improvements for BC-250 | Fills in this table: choose an app, type its improvements and status, and save them into its row. | | |
+| 53 | Nexus Installer Tests | Runs the suite's installer tests one at a time, with their live output and each one's result. | | |
+| 54 | Nexus Release Tool | The suite's release front end. It writes the versions, CHANGELOG entries, pins and portal bump of a release. | NRT simplified, Just pills for the steps:<br>1 Git pull<br>2 Commit (no changelog text anymore)<br>3 Push<br>4 Run CI again<br>5 Start new release<br>6 Stop run<br>7 Resume run<br>8 Device test<br>9 Publish<br>10 Not ok<br>11 Pull<br>12 Open the run<br>Rows with 4 or 5 pills each, depends on how it looks in the UI.<br>If text is missing now it goes into the popup on hover.<br>Github build info moves to the bottom in a bigger window.<br>Commands stay.<br>We should end up with a much more compact design. | Open |
+| 55 | Nexus Sound Lab | Makes and tries short sound effects for the suite's windows. | | |
+| 56 | Nexus Remix Studio | Mixes a voice with a synthesized background and saves the result as a sound file. | | |
+| 57 | Nexus TTS | Speaks an English text in a natural voice and saves the speech as a sound file. | | |
+| 58 | Nexus Text Check for BC-250 | Shows what the suite's text check finds, with the files worst first and their problems per check. | | |
+| 59 | Nexus Website for BC-250 | Writes an article that presents the portal and every app in it. | | |

@@ -1,3 +1,9 @@
+Changelog: 06-12-2026 04:46:25
+
+Added. The improvements table has a row for each tool of Nexus Dashboard: Portal video tour, Apps video tour, Convert
+icons and Close issues. They follow the dashboard's row, named as Quickfix's fixes are, and the rows after them moved
+up four numbers. The wiki's Improvements section says so (owner, 06-12-2026).
+
 Changelog: 06-12-2026 04:14:32
 
 Fixed. The wiki's Privacy page names the KytyPS5 Manager among the managers that ask GitHub for the emulator's
