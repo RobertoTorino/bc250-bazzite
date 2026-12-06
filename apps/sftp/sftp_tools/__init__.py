@@ -4,7 +4,7 @@ Bazzite host from another computer."""
 
 APP_NAME = "BC-250 SFTP Manager"
 APP_ID = "bc250-sftp-tools"
-__version__ = "6.4.0"
+__version__ = "6.5.0"
 
 from pathlib import Path
 
