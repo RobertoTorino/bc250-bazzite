@@ -1,3 +1,8 @@
+Changelog: 06-12-2026 09:15:38
+
+Fixed. The About text no longer says that a click on the icon in the header opens the suite's wiki. The header
+has no icon since 04-12-2026 (owner, 06-12-2026).
+
 Changelog: 06-12-2026 03:59:13
 
 Fixed. The Close issues tile and its dialog no longer name the weekly Upstream review and Backlog review. The

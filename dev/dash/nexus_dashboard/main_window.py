@@ -58,7 +58,7 @@ ABOUT = ("<p>One place for the tools for working on the suite.</p>"
          "<p>A tile turns gray where it does not run here.</p>"
          "<p><b>Test local apps</b> sits below the tiles. It starts the suite's portal and apps as they are in this "
          "checkout, so you can try them before their release. Its last icon serves the suite's wiki from the "
-         "checkout. A click on the icon in the header opens the suite's wiki.</p>")
+         "checkout.</p>")
 LOCAL_ABOUT = (
     "Click an app to start it from this checkout and try it before its release. The dashboard starts it with "
     "<code>python -m</code>, this venv and the checkout's core, as <code>run.sh</code> starts a development app. "
