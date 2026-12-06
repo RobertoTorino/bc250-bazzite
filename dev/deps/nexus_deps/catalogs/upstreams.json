@@ -177,8 +177,8 @@
             "version": "VERSION"
           },
           "repo": "xenia-canary/xenia-canary",
-          "pin": "2026-12-05T22:33:21Z",
-          "version": "b18fd86",
+          "pin": "2026-12-06T02:16:35Z",
+          "version": "886f7ec",
           "name": "BC-250 Xenia Manager",
           "launcher": "~/.local/bin/bc250-xenia-manager"
         }
