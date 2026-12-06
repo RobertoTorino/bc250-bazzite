@@ -85,7 +85,7 @@ Gaming. The Development tab comes last. The open category's name has a white fra
 category. The tiles run left to right in
 the order of `apps.toml`, as many to a row as the screen fits. Board Test is always the first tile on Sustainable,
 and the quickfixes come first on System. The tile with the focus has a silver frame. Move the focus with the arrow
-keys, the d-pad or the stick, or point at a tile with the mouse. A tile has these parts:
+keys, the d-pad or the joystick, or point at a tile with the mouse. A tile has these parts:
 
 - **The icon** is its category's. The portal draws it from a 512 px picture, so it stays sharp on a 4K screen. The
   icon is gray while the app is not installed. Hover over the tile to see what the app does, its state and the
@@ -137,13 +137,13 @@ it, the icon is gray. Then a press says to run `dev/dash/install.sh` in a checko
 
 | Keyboard | Controller | Mouse | Does |
 |---|---|---|---|
-| Arrow keys | D-pad or left stick | Point | Move the focus between the tiles, the symbols and the notice |
+| Arrow keys | D-pad or left joystick | Point | Move the focus between the tiles, the symbols and the notice |
 | Enter | A | Click | Open the app, press a symbol, open the notice |
 | U | Y | | Update or reinstall the tile's app. While a newer portal is out, update the portal |
 | Menu key, M | X, or Square on a PlayStation controller | Right click | The tile's menu with Open, Install, Update, Reinstall, Uninstall and Shortcut to Desktop |
 | Page Up, Page Down (or Q, E) | LB, RB | Click a name | The category before and after |
 | S | ☰ (Start) | Click ☰ | The Settings page, and back from it |
-| K | R3 (the right stick pressed) | | Show or hide Bazzite's on-screen keyboard, Plasma Keyboard. R3 also works in a question or the file dialog |
+| K | R3 (the right joystick pressed) | | Show or hide Bazzite's on-screen keyboard, Plasma Keyboard. R3 also works in a question or the file dialog |
 | Escape | B | Click ✕ | Close a menu or a question. On the Settings page, go back to the apps. Else, exit the portal |
 
 **The TV remote.** Your TV's remote moves the focus in the portal too, over HDMI, with no setup. Its arrows
@@ -153,11 +153,11 @@ work as the arrow keys do.
 question or Settings page is open. The portal closes at once, without a question. Only while a download or an
 install runs, it first asks *Do you really want to exit the Portal?* It also says what exiting does to the job. A
 download stops. An installer finishes in its terminal window, but the portal does not record it. **No** has the focus
-there. To exit, move to **Yes** with the arrow keys, the d-pad or the stick, and press Enter or A. B or Escape
+there. To exit, move to **Yes** with the arrow keys, the d-pad or the joystick, and press Enter or A. B or Escape
 answers No.
 
 **Questions.** A question has buttons such as Yes and No, or Install and Cancel. The arrow keys, the d-pad and the
-stick move between the buttons. Press Enter or A for the button with the focus.
+joystick move between the buttons. Press Enter or A for the button with the focus.
 
 **The on-screen keyboard.** R3 shows Plasma Keyboard, the desktop's virtual keyboard, so you can type with the
 controller. You need it for a file name when you choose a wallpaper, for example. Bazzite shows the keyboard only
@@ -349,7 +349,7 @@ since that tab holds no apps.
   Start, or Options on a PlayStation controller. The Settings page takes the place of the category strip and the
   tiles, under the same header. It holds the nine settings below, as pills in rows of five. Hold the pointer over a
   pill to read what it does. On a small screen, the page scrolls and follows the focus. Move between the settings with the arrow keys, the d-pad or
-  the stick. Press A or Enter to change one. B, Escape or ☰ again goes back to the apps.
+  the joystick. Press A or Enter to change one. B, Escape or ☰ again goes back to the apps.
 - **Icons on Desktop**, on the Settings page, says Yes or No. Click it to switch. When it is on, every installed app
   has an icon on the Desktop. When it is off, only the portal's icon is there, and you start the apps from the
   portal. The apps stay in the app menu either way. So KDE's search and Steam's **Add a Non-Steam Game** still find

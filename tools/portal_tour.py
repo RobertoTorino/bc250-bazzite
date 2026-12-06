@@ -348,7 +348,7 @@ class Tour(Recorder):
         pointer, self.pointer = self.pointer, (-100, -100)
         w.big.focus_first()
         self.pump()
-        self.say("The d-pad, the stick or the arrow keys move the focus; A or Enter opens the app, X its menu, Y updates.")
+        self.say("The d-pad, the joystick or the arrow keys move the focus; A or Enter opens the app, X its menu, Y updates.")
         self.hold(1.2)
         for direction in ("right", "right", "right", "right", "left", "left"):     # the top row: above the captions
             self.press(lambda: w.big.move_focus(direction))

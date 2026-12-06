@@ -1,3 +1,9 @@
+Changelog: 06-12-2026 07:12:55
+
+Fixed. The Portal Tour's voice says CEC letter by letter (owner, 06-12-2026): SPOKEN in tools/tour_frames.py has
+"CEC". It said the word as "sek", as the engine's phonemes showed. The caption on the controller says "the joystick"
+where it said "the stick", and the voice reads it so. The wiki's Development chapter names CEC.
+
 Changelog: 06-12-2026 06:28:27
 
 Fixed. The Portal Tour chooses Example wallpaper in the Wallpaper pill's menu again, before it moves Transparency
