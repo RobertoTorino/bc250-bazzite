@@ -52,7 +52,7 @@
 | 47 | Nexus Garbage Remover | Finds the garbage on this machine and deletes the places you check. | | |
 | 48 | Nexus Improvements for BC-250 | Fills in this table: choose an app, type its improvements and status, and save them into its row. | | |
 | 49 | Nexus Installer Tests | Runs the suite's installer tests one at a time, with their live output and each one's result. | | |
-| 50 | Nexus Release Tool | The suite's release front end. It writes the versions, CHANGELOG entries, pins and portal bump of a release. | | |
+| 50 | Nexus Release Tool | The suite's release front end. It writes the versions, CHANGELOG entries, pins and portal bump of a release. | NRT simplified, Just pills for the steps:<br>1 Git pull<br>2 Commit (no changelog text anymore)<br>3 Push<br>4 Run CI again<br>5 Start new release<br>6 Stop run<br>7 Resume run<br>8 Device test<br>9 Publish<br>10 Not ok<br>11 Pull<br>12 Open the run<br>Rows with 4 or 5 pills each, depends on how it looks in the UI.<br>If text is missing now it goes into the popup on hover.<br>Github build info moves to the bottom in a bigger window.<br>Commands stay.<br>We should end up with a much more compact design. | Open |
 | 51 | Nexus Sound Lab | Makes and tries short sound effects for the suite's windows. | | |
 | 52 | Nexus Remix Studio | Mixes a voice with a synthesized background and saves the result as a sound file. | | |
 | 53 | Nexus TTS | Speaks an English text in a natural voice and saves the speech as a sound file. | | |
