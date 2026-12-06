@@ -1004,5 +1004,6 @@ Characters of the font that the apps use as icons in labels and buttons.
 | Bazzite DatStation | ← ○ □ ◇ ◆ |
 | Every app on core | ✓ ● ↻ |
 | Nexus Dependencies for BC-250 | ✓ ✗ |
+| Nexus Improvements for BC-250 | ● |
 | Nexus Installer Tests | ✓ ✗ |
 | Nexus Release Tool | ✓ ▶ ● ↓ ↑ |

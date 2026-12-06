@@ -1,3 +1,10 @@
+Changelog: 06-12-2026 01:50:55
+
+Added. Nexus Improvements for BC-250 (dev/improvements/), a development app that fills in the improvements table,
+IMPROVEMENTS.md, with its installer test tools/installer-tests/improvements.sh. The table moved from the workspace
+into the root of the checkout, so each suite keeps its own (owner, 06-12-2026). The wiki's Dashboard chapter has the
+app's section, and the Development chapter, the READMEs, DESIGN.md and requirements-dev.txt list it.
+
 Changelog: 06-12-2026 00:04:21
 
 Fixed. tools/portal_tour.py stopped at the portal's Development tab with a KeyError. It names that tab Development,

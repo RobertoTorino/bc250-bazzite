@@ -1,0 +1,7 @@
+Changelog: 06-12-2026 01:50:55
+
+Added. Nexus Improvements for BC-250, a development app that fills in the improvements table, IMPROVEMENTS.md in the
+root of the checkout (owner, 06-12-2026). Each suite keeps its own table. Choose an app, type its improvements, one
+per line, and choose its status, Open or Done. Save writes them into the app's row and leaves the rest of the file as
+it is. Save is off while nothing has changed. Choosing another app or closing with changes not saved asks first. Open…
+opens another table.

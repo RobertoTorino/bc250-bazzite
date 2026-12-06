@@ -35,7 +35,8 @@ dev/<name>/                   the development apps, run from the checkout and ne
                               dev/itests/ Nexus Installer Tests, dev/sounds/ Nexus Sound Lab,
                               dev/deps/ Nexus Dependencies for BC-250, dev/text/ Nexus TTS, dev/studio/ Nexus Remix Studio,
                               dev/garbage/ Nexus Garbage Remover, dev/flight/ Nexus Flight Recorder,
-                              dev/textcheck/ Nexus Text Check for BC-250
+                              dev/textcheck/ Nexus Text Check for BC-250,
+                              dev/improvements/ Nexus Improvements for BC-250
 docs/ mkdocs.yml              this wiki (MkDocs Material)
 icons/                        the category icons
 DESIGN.md design/colors/      every color of the suite and its samples (tools/make_design.py writes them)

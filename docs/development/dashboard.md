@@ -52,6 +52,7 @@ in a window of its own, which keeps running when the dashboard closes.
 | **Nexus Dependencies for BC-250** | The suite's Python packages and tools on this machine, what is missing or outdated, and Fix for it ([below](#deps)). |
 | **Nexus Flight Recorder** | What the board does, one line per second, kept for after a fault ([below](#flight-recorder)). |
 | **Nexus Garbage Remover** | The garbage on this machine, with its size, and Delete for it ([below](#garbage-remover)). |
+| **Nexus Improvements for BC-250** | The improvements table, filled in one app at a time ([below](#improvements)). |
 | **Nexus Installer Tests** | The suite's installer tests, one at a time ([below](#installer-tests)). |
 | **Nexus Remix Studio** | Mixes a voice with a synthesized background and saves the result ([below](#remix-studio)). |
 | **Nexus Sound Lab** | Short sound effects for the suite's windows, made from sliders ([below](#sound-lab)). |
@@ -732,3 +733,32 @@ its output in red. Without Vale, for example, it says `This tool needs Vale: bre
 
 A long check never holds up the window. When you close the window during a check, the app ends the tool. The tool
 then stops the LanguageTool it started for that check.
+
+## Improvements
+
+**Nexus Improvements for BC-250** (`dev/improvements/`) fills in the improvements table. The table is
+`IMPROVEMENTS.md` in the root of the checkout. Each suite has a table of its own. It has a row for each app, with these columns:
+
+- **App name**
+- **Description**
+- **Improvements needed**
+- **Status**
+
+The apps of the table are listed on the left. A dot marks an app that has improvements or a status already. Choose
+an app to see its name and description on the right. Type its improvements in the box, one per line. Choose its
+status, **Open** or **Done**.
+
+**Save** writes the improvements and the status into the app's row. Ctrl+S does the same. The rest of the file stays
+as it is. Each line of the box becomes `<br>` in the row, and a `|` becomes `\|`. **Save** is off while nothing has
+changed.
+
+The app reads the file again before it saves. A change made elsewhere in the meantime stays. The round symbol at the
+right of the title reads the table again.
+
+When you choose another app or close the window with changes not saved, the app asks first:
+
+- **Save** saves the changes and goes on.
+- **Discard** drops the changes and goes on.
+- **Cancel** stays on the app with your changes.
+
+**Open…** opens another table with the same columns. Without a table, the window says so. The box is then off.

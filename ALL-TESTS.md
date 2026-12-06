@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4006 test functions (4541 cases counting the parametrized ones) in 47 test folders, and 48 installer tests.
+4018 test functions (4553 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -48,6 +48,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/deps](#devdeps) | 6 | 116 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
+| [dev/improvements](#devimprovements) | 2 | 12 |  |
 | [dev/itests](#devitests) | 1 | 15 | 0.4 s |
 | [dev/nrt](#devnrt) | 4 | 136 | 24.8 s |
 | [dev/sounds](#devsounds) | 2 | 22 | 0.7 s |
@@ -57,7 +58,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 19 | 248 | 29.0 s |
 | [tools](#tools) | 45 | 284 | 11.1 s |
-| **All** | | **4006** | **182 s** |
+| **All** | | **4018** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -85,6 +86,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `flight.sh` | Exercise dev/flight/install.sh, Nexus Flight Recorder's installer. |
 | `garbage.sh` | Exercise dev/garbage/install.sh, Nexus Garbage Remover's installer. |
 | `gpu.sh` | Exercise apps/gpu/install.sh. |
+| `improvements.sh` | Exercise dev/improvements/install.sh, Nexus Improvements for BC-250's installer. |
 | `itests.sh` | Exercise dev/itests/install.sh, Nexus Installer Tests's installer. |
 | `kytyps5.sh` | Exercise apps/kytyps5/install.sh. |
 | `led.sh` | Exercise apps/led/install.sh. |
@@ -3523,6 +3525,25 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_garbage.py` | `test_it_tells_from_a_gigabyte_once_a_day` |  |  | It tells from a gigabyte once a day. |
 | `test_garbage.py` | `test_the_users_places_go_alone_and_the_systems_with_one_password` |  |  | The users places go alone and the systems with one password. |
 | `test_garbage.py` | `test_the_window_lists_the_places_checked` |  |  | The window lists the places checked. |
+
+## dev/improvements
+
+12 tests in 2 files.
+
+| File | Test | Cases | Time | What it checks |
+|---|---|---|---|---|
+| `test_main_window.py` | `test_the_app_reads_the_table_in_the_checkout` |  |  | The app reads the table in the checkout. |
+| `test_main_window.py` | `test_the_window_lists_the_apps_and_shows_the_first` |  |  | The window lists the apps and shows the first. |
+| `test_main_window.py` | `test_save_writes_the_row_and_marks_the_app` |  |  | Save writes the row and marks the app. |
+| `test_main_window.py` | `test_moving_on_with_changes_asks_first` |  |  | Moving on with changes asks first. |
+| `test_main_window.py` | `test_closing_with_changes_can_be_canceled` |  |  | Closing with changes can be canceled. |
+| `test_main_window.py` | `test_without_a_table_the_window_says_so` |  |  | Without a table the window says so. |
+| `test_table.py` | `test_the_rows_are_the_apps_without_the_heading` |  |  | The rows are the apps without the heading. |
+| `test_table.py` | `test_text_becomes_a_cell_on_one_line_and_back` |  |  | Text becomes a cell on one line and back. |
+| `test_table.py` | `test_an_empty_row_is_written_as_the_table_has_it` |  |  | An empty row is written as the table has it. |
+| `test_table.py` | `test_save_changes_only_the_apps_row` |  |  | Save changes only the apps row. |
+| `test_table.py` | `test_save_reads_the_file_again_so_other_changes_stay` |  |  | Save reads the file again so other changes stay. |
+| `test_table.py` | `test_save_of_an_app_without_a_row_changes_nothing` |  |  | Save of an app without a row changes nothing. |
 
 ## dev/itests
 

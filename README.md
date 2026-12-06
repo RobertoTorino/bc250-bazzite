@@ -104,6 +104,7 @@ The portal's Development tab opens **[Nexus Dashboard for BC-250](dev/dash)**, w
 - Nexus Release Tool
 - Nexus Dependencies for BC-250
 - Nexus Garbage Remover
+- Nexus Improvements for BC-250
 - Nexus Installer Tests
 - Nexus Sound Lab
 - Nexus TTS
