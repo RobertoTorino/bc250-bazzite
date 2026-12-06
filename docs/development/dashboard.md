@@ -739,6 +739,7 @@ then stops the LanguageTool it started for that check.
 **Nexus Improvements for BC-250** (`dev/improvements/`) fills in the improvements table. The table is
 `IMPROVEMENTS.md` in the root of the checkout. Each suite has a table of its own. It has a row for each app, with these columns:
 
+- **Number**
 - **App name**
 - **Description**
 - **Improvements needed**
@@ -749,7 +750,7 @@ an app to see its name and description on the right. Type its improvements in th
 status, **Open** or **Done**.
 
 **Save** writes the improvements and the status into the app's row. Ctrl+S does the same. The rest of the file stays
-as it is. Each line of the box becomes `<br>` in the row, and a `|` becomes `\|`. **Save** is off while nothing has
+as it is. The app's number doesn't change. Each line of the box becomes `<br>` in the row, and a `|` becomes `\|`. **Save** is off while nothing has
 changed.
 
 The app reads the file again before it saves. A change made elsewhere in the meantime stays. The round symbol at the

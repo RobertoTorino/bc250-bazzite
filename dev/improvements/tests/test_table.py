@@ -10,10 +10,10 @@ from nexus_improvements import table
 TABLE = """<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Improvements per app
 
-| App name | Description | Improvements needed | Status |
-|---|---|---|---|
-| BC-250 Board Test | Read-only diagnostics, stress test and benchmarks. | | |
-| BC-250 Fan Control | The fans. | Quieter at idle<br>A curve for \\| pipes | Open |
+| Number | App name | Description | Improvements needed | Status |
+|---|---|---|---|---|
+| 1 | BC-250 Board Test | Read-only diagnostics, stress test and benchmarks. | | |
+| 2 | BC-250 Fan Control | The fans. | Quieter at idle<br>A curve for \\| pipes | Open |
 """
 
 
@@ -21,7 +21,7 @@ def test_the_rows_are_the_apps_without_the_heading():
     rows = table.parse(TABLE)
 
     assert [row.name for row in rows] == ["BC-250 Board Test", "BC-250 Fan Control"]
-    assert rows[0].line == 5
+    assert (rows[0].line, rows[0].number, rows[1].number) == (5, "1", "2")
     assert rows[0].description == "Read-only diagnostics, stress test and benchmarks."
     assert (rows[0].improvements, rows[0].status, rows[0].filled) == ("", "", False)
     assert rows[1].improvements == "Quieter at idle\nA curve for | pipes"
@@ -52,7 +52,7 @@ def test_save_changes_only_the_apps_row(tmp_path):
 
     lines, before = path.read_text(encoding="utf-8").split("\n"), TABLE.split("\n")
     assert [i for i, (a, b) in enumerate(zip(lines, before)) if a != b] == [5]
-    assert lines[5] == ("| BC-250 Board Test | Read-only diagnostics, stress test and benchmarks. "
+    assert lines[5] == ("| 1 | BC-250 Board Test | Read-only diagnostics, stress test and benchmarks. "
                         "| Faster start<br>A \\| in a line | Done |")
     assert len(lines) == len(before)
     assert (saved.improvements, saved.status) == ("Faster start\nA | in a line", "Done")

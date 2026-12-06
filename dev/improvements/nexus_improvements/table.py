@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The improvements table: a Markdown table with the columns App name, Description, Improvements needed and Status.
+"""The improvements table: a Markdown table with the columns Number, App name, Description, Improvements needed and
+Status.
 A row is read into plain text and written back on its own line, so the rest of the file stays as it is. A line break
 in a cell is <br>, and a pipe is \\|."""
 
@@ -9,15 +10,16 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-COLUMNS = ("App name", "Description", "Improvements needed", "Status")
+COLUMNS = ("Number", "App name", "Description", "Improvements needed", "Status")
 _SPLIT = re.compile(r"(?<!\\)\|")
 
 
 @dataclass
 class Row:
-    """One app's row: its line in the file and its four cells as plain text."""
+    """One app's row: its line in the file and its five cells as plain text."""
 
     line: int
+    number: str
     name: str
     description: str
     improvements: str
@@ -40,13 +42,13 @@ def to_cell(text: str) -> str:
 
 
 def parse(text: str) -> list[Row]:
-    """The app rows of the table: the lines with four cells, without the heading and the line under it."""
+    """The app rows of the table: the lines with five cells, without the heading and the line under it."""
     rows = []
     for index, line in enumerate(text.split("\n")):
         if not line.startswith("|") or line.startswith("|---"):
             continue
         cells = _SPLIT.split(line.strip())[1:-1]
-        if len(cells) != len(COLUMNS) or cells[0].strip() == COLUMNS[0]:
+        if len(cells) != len(COLUMNS) or cells[1].strip() == COLUMNS[1]:
             continue
         rows.append(Row(index, *(to_text(cell) for cell in cells)))
     return rows
@@ -54,7 +56,7 @@ def parse(text: str) -> list[Row]:
 
 def line_of(row: Row) -> str:
     """The row as its line in the table. An empty cell is one space, as the table has it."""
-    cells = (row.name, row.description, row.improvements, row.status)
+    cells = (row.number, row.name, row.description, row.improvements, row.status)
     return "|" + "|".join(f" {to_cell(cell)} " if cell.strip() else " " for cell in cells) + "|"
 
 

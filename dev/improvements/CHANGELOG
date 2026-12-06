@@ -1,3 +1,8 @@
+Changelog: 06-12-2026 02:33:50
+
+Breaking. The improvements table has a new first column, Number. Nexus Improvements reads the five columns and keeps
+each app's number when it saves. A table with the four old columns shows no apps.
+
 Changelog: 06-12-2026 01:50:55
 
 Added. Nexus Improvements for BC-250, a development app that fills in the improvements table, IMPROVEMENTS.md in the
