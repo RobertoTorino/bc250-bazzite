@@ -475,8 +475,8 @@ launch = [["Open", "~/.local/bin/bc250-vita3k-manager"]]
 [apps.xenia]
 name = "BC-250 Xenia Manager"
 summary = "XBOX 360 games with the Xenia emulator, which is experimental on Linux. It sets up a tested Xenia build, finds your games and adds them to Steam."
-tag = "bc250-xenia-v8.4.0"
-sha256 = "31bf42aa9ec78846d9426de8651a617d9eda9c4a6c72d37120fbe007102828a7"
+tag = "bc250-xenia-v8.5.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
