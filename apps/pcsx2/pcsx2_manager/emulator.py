@@ -30,11 +30,11 @@ from bc250_core.updates import Fetch, ReleaseInfo, github_fetch, version_tuple
 
 from . import APP_ID, __version__, catalogue
 
-VERSION = "2.9.217"                     # a nightly (owner, 28-11-2026: the nightly builds)
+VERSION = "2.9.221"                     # a nightly (owner, 28-11-2026: the nightly builds)
 TAG = f"v{VERSION}"
 ASSET = f"pcsx2-{TAG}-linux-appimage-x64-Qt.AppImage"
-SHA256 = "3a4aff334eefeafd8b2d10c64448415ea49e27a851f5bb32639601be706289a9"
-SIZE = 60594680                         # bytes: how the app tells that PCSX2 replaced itself with another build
+SHA256 = "522fd22a165b62814db11337aff04088616ca2db6984331a6b0996d6f04d595b"
+SIZE = 60598776                         # bytes: how the app tells that PCSX2 replaced itself with another build
 SIZE_MB = round(SIZE / (1 << 20))       # for the question before downloading
 MEMBER = "pcsx2.AppImage"               # the name it is installed under, the same for every version
 REPO = "PCSX2/pcsx2"
@@ -112,7 +112,7 @@ def sha256(path: Path) -> str:
 
 def tested() -> Build:
     """The build this version of the app was tried with."""
-    return Build(VERSION, TAG, "2026-12-05", builds.PRERELEASE, URL, ASSET, SHA256, SIZE, RELEASE_PAGE)
+    return Build(VERSION, TAG, "2026-12-08", builds.PRERELEASE, URL, ASSET, SHA256, SIZE, RELEASE_PAGE)
 
 
 def install(home: Path, fetch: Download = download, progress: Progress | None = None) -> str:

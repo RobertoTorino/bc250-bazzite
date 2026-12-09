@@ -21,8 +21,8 @@
             "version": "VERSION"
           },
           "repo": "superkeka/KytyPS5-Native",
-          "pin": "2026-12-02",
-          "version": "2026-12-02-9782895",
+          "pin": "2026-12-06",
+          "version": "2026-12-06-3c09c3f",
           "name": "BC-250 KytyPS5 Manager",
           "launcher": "~/.local/bin/bc250-kytyps5"
         }
@@ -49,8 +49,8 @@
             "version": "VERSION"
           },
           "repo": "PCSX2/pcsx2",
-          "pin": "2.9.217",
-          "version": "2.9.217",
+          "pin": "2.9.221",
+          "version": "2.9.221",
           "name": "BC-250 PCSX2 Manager",
           "launcher": "~/.local/bin/bc250-pcsx2-manager"
         }
@@ -72,8 +72,8 @@
             "version": "VERSION"
           },
           "repo": "hrydgard/ppsspp",
-          "pin": "1.20.4",
-          "version": "1.20.4",
+          "pin": "2.0",
+          "version": "2.0",
           "name": "BC-250 PPSSPP Manager",
           "launcher": "~/.local/bin/bc250-ppsspp-manager"
         }
@@ -130,8 +130,8 @@
             "version": "VERSION"
           },
           "repo": "shadps4-emu/shadPS4",
-          "pin": "2026-12-05",
-          "version": "2026-12-05-9c7b738",
+          "pin": "2026-12-08",
+          "version": "2026-12-08-6e1902d",
           "name": "BC-250 shadPS4 Manager",
           "launcher": "~/.local/bin/bc250-shadps4-manager"
         }
@@ -153,8 +153,8 @@
             "version": "VERSION"
           },
           "repo": "Vita3K/Vita3K-builds",
-          "pin": "4527",
-          "version": "4527",
+          "pin": "4550",
+          "version": "4550",
           "name": "BC-250 Vita3K Manager",
           "launcher": "~/.local/bin/bc250-vita3k-manager"
         }
@@ -177,8 +177,8 @@
             "version": "VERSION"
           },
           "repo": "xenia-canary/xenia-canary",
-          "pin": "2026-12-06T02:16:35Z",
-          "version": "886f7ec",
+          "pin": "2026-12-06T23:01:44Z",
+          "version": "47c5fe5",
           "name": "BC-250 Xenia Manager",
           "launcher": "~/.local/bin/bc250-xenia-manager"
         }
