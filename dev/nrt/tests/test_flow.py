@@ -988,8 +988,9 @@ def test_the_time_boxes_are_in_the_header_as_wide_as_its_pills(release_window):
     assert page.time_now.caption.text() == "Current release"
 
 
-def test_the_steps_are_twelve_numbered_pills(release_window, monkeypatch):
-    """Owner, 11-12-2026: "Just pills for the steps", in rows of four; no titles and no lines beside them. A pill
+def test_the_steps_are_numbered_pills(release_window, monkeypatch):
+    """Owner, 11-12-2026: "Just pills for the steps", in rows of five; no titles and no lines beside them. Finished
+    is a box with nothing to press, and no pill is number 13, so the last one is 14. A pill
     keeps its name whatever its step does now, its caption says that, and the text that stood beside a step is its
     tooltip. Open the run opens the last release's run."""
     from PyQt6.QtGui import QDesktopServices
@@ -999,10 +1000,13 @@ def test_the_steps_are_twelve_numbered_pills(release_window, monkeypatch):
     page = w.release_page
     assert [pill.text() for pill in page.pills] == [
         "1  Git pull", "2  Commit", "3  Push", "4  Run CI again", "5  Start release", "6  Stop run",
-        "7  Resume run", "8  Device test", "9  Publish", "10  Not OK", "11  Pull", "12  Open run"]
-    assert all(type(pill).__name__ == "ActionPill" for pill in page.pills)
+        "7  Resume run", "8  Device test", "9  Publish", "10  Not OK", "11  Finished", "12  Pull",
+        "14  Open run"]
+    assert [release_page.pill_number(place) for place in (1, 12, 13, 14)] == [1, 12, 14, 15]
+    assert all(type(pill).__name__ == "ActionPill" for pill in page.pills if pill is not page.ready_box)
+    assert type(page.ready_box).__name__ == "StepBox" and not hasattr(page.ready_box, "clicked")
     grid = page.findChild(QGridLayout)
-    assert grid.rowCount() == 3 and grid.columnCount() == release_page.PILLS_A_ROW == 4
+    assert grid.rowCount() == 3 and grid.columnCount() == release_page.PILLS_A_ROW == 5
     assert len({pill.minimumWidth() for pill in page.pills}) == 1
     assert not hasattr(page, "titles") and not hasattr(page, "details") and not hasattr(page, "marks")
     page.show_state()
@@ -1031,6 +1035,18 @@ def test_the_ticker_is_a_box_under_the_pills_with_every_run_and_its_jobs(release
     assert page.video_banner.isHidden() and page.slow_banner.isHidden()
     assert page.banners.minimumHeight() == page.video_banner.sizeHint().height() > 0
     assert page.video_banner.parent() is page.slow_banner.parent() is page.why_not.parent() is page.banners
+    # The pills are at the same height before GitHub's runs are in (the ticker hidden) and after (owner,
+    # 11-12-2026: they jumped up when the window opened)
+    from PyQt6.QtWidgets import QApplication
+    w.ticker.show_runs([], False)
+    w.show()
+    QApplication.processEvents()
+    assert w.ticker.isHidden()
+    before = page.pills[0].mapTo(w, page.pills[0].rect().topLeft()).y()
+    w.ticker.show_runs([_run("a" * 40, "ci.yml", "CI")], False)
+    QApplication.processEvents()
+    assert not w.ticker.isHidden() and page.pills[0].mapTo(w, page.pills[0].rect().topLeft()).y() == before
+    assert page.banners.height() == page.banners.minimumHeight()
     assert w.ticker.layout().contentsMargins().left() == w.ticker.layout().contentsMargins().right() == \
         main_window.TICKER_MARGINS[0]
     run = _run("a" * 40, "ci.yml", "CI")
@@ -1109,9 +1125,11 @@ def test_the_last_step_waits_until_github_runs_nothing_more(release_window, monk
     monkeypatch.setattr(w.build, "runs", [wiki, release])
     page.show_state()
     assert flow.current_step(page.facts) == "ready" and page.states["ready"] == "now"
-    # All runs finished has no pill of its own: Pull's tooltip gives its line, and Pull's edge is its state
-    assert page.finish_button.toolTip().startswith("All runs finished: GitHub still runs Wiki on main.")
-    assert "Bring in the pin commit: " in page.finish_button.toolTip() and ORANGE in page.finish_button.styleSheet()
+    # All runs finished is the box Finished, with nothing to press: lit, with an orange edge, while it is the step
+    assert page.ready_box.toolTip().startswith("All runs finished: GitHub still runs Wiki on main.")
+    assert page.ready_box.isEnabled() and ORANGE in page.ready_box.styleSheet()
+    assert page.ready_box.caption.text() == "Waiting for 1 run"
+    assert page.finish_button.toolTip().startswith("Bring in the pin commit: ")
     assert page.states["finish"] != "done"
     assert page.lines["ready"] == "GitHub still runs Wiki on main. Wait until it finishes. Nothing to press."
     assert not page.finish_button.isEnabled() and page.lines["finish"] != flow.READY

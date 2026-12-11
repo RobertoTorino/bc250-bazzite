@@ -66,21 +66,24 @@ The rules are in [semantic versioning](architecture.md#versions-changelogs-and-r
 override it. The portal's version says **auto**. The tool works it out when it writes the release. It is at least
 what the app releases need. You can type it too.
 
-The release tab holds the release's steps as twelve numbered pills, in rows of four. They are in the order you do
-them:
+The release tab holds the release's steps as numbered pills, in rows of five. They are in the order you do them.
+No pill is number 13, so the last one is 14:
 
-1. Git pull
-2. Commit
-3. Push
-4. Run CI again
-5. Start release
-6. Stop run
-7. Resume run
-8. Device test
-9. Publish
-10. Not OK
-11. Pull
-12. Open run
+- **1** Git pull
+- **2** Commit
+- **3** Push
+- **4** Run CI again
+- **5** Start release
+- **6** Stop run
+- **7** Resume run
+- **8** Device test
+- **9** Publish
+- **10** Not OK
+- **11** Finished
+- **12** Pull
+- **14** Open run
+
+**Finished** is a box with nothing to press. It is lit while the release waits for GitHub's last runs.
 
 The left edge of a pill says where its step stands:
 
@@ -95,8 +98,8 @@ when its command ends. Its output is on the Commands tab. Only a lit pill does a
 or another tab. The round **i** at the right end of the header explains the release tab. Every other tab explains
 itself behind the round **i** in its first row. Click it to read the whole explanation.
 
-The numbered list below follows the release's ten steps. Two of them have no pill of their own, **CI passes** and
-**All runs finished**. Their lines are in the tooltips of **Run CI again** and **Pull**.
+The numbered list below follows the release's ten steps. The step **CI passes** has no pill of its own. Its line is in
+the tooltip of **Run CI again**. **All runs finished** is the box **Finished**.
 
 1. **Get up to date** (**git pull**): you need this step only when this checkout lacks commits that GitHub has.
    They come from a push from the other machine.
@@ -200,7 +203,8 @@ The numbered list below follows the release's ten steps. Two of them have no pil
     new release**. Start new release builds the portal anew. A portal that was never published keeps its version, and
     the apps already out are skipped. Until the fix is committed, **Device test** and **Publish** stay at hand. They
     are there for a Not OK pressed by mistake.
-9. **All runs finished:** there is nothing to press. Publish starts more runs on GitHub, the wiki and the runs on the
+9. **All runs finished** (**Finished**): there is nothing to press. The box's caption counts the runs it waits
+   for. Publish starts more runs on GitHub, the wiki and the runs on the
    portal's tag. The step waits until they all finished and names the ones still running. **Pull** of the next
    step stays off until then.
 10. **Bring in the pin commit** (**Pull**): this is the last step. The *Pin ...* commit is on main. The tool knows

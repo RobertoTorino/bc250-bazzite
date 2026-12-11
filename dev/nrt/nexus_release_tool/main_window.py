@@ -715,7 +715,7 @@ class ReleaseWindow(QMainWindow):
         self.launch = launch
         self.units: list[rp.Unit] = []
         self.setWindowTitle(APP_NAME)
-        self.resize(1160, 640)              # the header's eight boxes wide; the pills and some of GitHub's runs high
+        self.resize(1224, 640)              # five of the steps' pills wide; the pills and some of GitHub's runs high
         self.setStyleSheet(SELECTION_STYLESHEET + CHECK_STYLESHEET)
         # Never released: the commit says which code runs. The name says which suite (owner, 17-11-2026: the two
         # suites' windows looked the same).

@@ -1,3 +1,16 @@
+Changelog: 11-12-2026 19:49:57
+
+Added. The step All runs finished is back among the pills, as the box Finished, number 11. It has nothing to press.
+It is lit with an orange edge while GitHub still runs jobs after Publish, its caption counts the runs it waits for
+and its tooltip names them. Pull is number 12. No pill is number 13, so Open run is number 14. The pills stand five
+on a row, and the window opens at 1224 by 640.
+
+Changelog: 11-12-2026 19:45:18
+
+Fixed. The pills no longer jump up when the window opens. Until GitHub's runs were in, the box under the pills was
+hidden, and the banners' place above the pills took half of its height. That place is one banner high now, whatever
+else shows.
+
 Changelog: 11-12-2026 19:27:25
 
 Added. The three time boxes in the header write minutes as m, such as 7 m 03 s. The tooltips and the banner keep
