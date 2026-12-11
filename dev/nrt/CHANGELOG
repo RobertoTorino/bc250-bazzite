@@ -1,3 +1,23 @@
+Changelog: 11-12-2026 19:27:25
+
+Added. The three time boxes in the header write minutes as m, such as 7 m 03 s. The tooltips and the banner keep
+min. The pill Start new release reads Start release, and Open the run reads Open run. The step keeps its name Start
+new release. The place of the orange banners above the pills stays empty while none shows, so the pills no longer
+move up and down with a banner.
+
+Changelog: 11-12-2026 18:41:24
+
+Added. The release tab is twelve numbered pills in rows of four, and nothing else: Git pull, Commit, Push, Run CI
+again, Start new release, Stop run, Resume run, Device test, Publish, Not OK, Pull and Open the run. The titles, the
+signs and the lines beside the steps are gone. The left edge of a pill says where its step stands, and the line that
+stood beside a step is its pill's tooltip. A pill keeps its name. Push and start and Start again on this commit are
+captions now. Commit has no message field anymore, and every commit says "see changelog". Open the run was a link
+under the steps. Previous release, Current release and Deviation are in the header's row, after its pills, and "so
+far" is in the caption of Current release. The release tab's info symbol is at the right end of the header, and the
+line above the steps is in its text. The ticker is a box under the pills, over the tab's width. It shows the commit
+and every run with its jobs, which was its tooltip. A run that passed shows without its jobs. Claude tokens today
+reads Claude today. The window opens at 1160 by 640.
+
 Changelog: 11-12-2026 14:30:24
 
 Fixed. The docstring of main_window.py no longer names Close issues among the dashboard's launchers. The dashboard
