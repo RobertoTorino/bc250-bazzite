@@ -1,3 +1,7 @@
+Changelog: 11-12-2026 18:07:40
+
+Release 36.0.0. Pins bc250-gpu-v0.14.1, bc250-compute-v2.11.1, bc250-cores-v3.5.1, bc250-acpi-v1.4.1, bc250-vram-v7.5.1, bc250-fan-v5.5.1, bc250-rpcs3-v10.5.1, bc250-consoles-v6.6.1, bc250-clb-v5.6.1, bc250-shadps4-v10.7.1, bc250-datstation-v7.5.1, bc250-ppsspp-v8.6.1, bc250-pcsx2-v10.6.1, bc250-vita3k-v8.7.1, bc250-xenia-v8.7.1.
+
 Changelog: 09-12-2026 18:00:55
 
 Release 35.8.0. Pins bc250-shadps4-v10.7.0, bc250-ppsspp-v8.6.0, bc250-pcsx2-v10.6.0, bc250-vita3k-v8.7.0, bc250-xenia-v8.7.0, bc250-kytyps5-v1.6.0.
