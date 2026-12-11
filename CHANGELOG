@@ -1,3 +1,9 @@
+Changelog: 11-12-2026 13:43:19
+
+Added. DESIGN.md describes Nexus Dashboard for BC-250 under The development apps: the portal's Big Picture layout in
+Nexus's colors, the sizes it copies from the portal's design.py and its own output box. tools/make_design.py writes
+the section.
+
 Changelog: 06-12-2026 07:12:55
 
 Fixed. The Portal Tour's voice says CEC letter by letter (owner, 06-12-2026): SPOKEN in tools/tour_frames.py has

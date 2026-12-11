@@ -13,7 +13,7 @@
 | 8 | BC-250 BIOS Reader | The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only. | | |
 | 9 | BC-250 ACE Queues | Async compute for games with a patched RADV beside the system Mesa. The driver is built on the board and tested before use. | | |
 | 10 | BC-250 Mesh Shaders | Mesh shaders for games with RADV and DirectMesh beside the system Mesa. The driver is built on the board and tested before use. | | |
-| 11 | BC-250 Memory Manager | The VRAM split in CMOS, with the GTT, TTM limit and swap layout that go with it. | | |
+| 11 | BC-250 Memory Manager | The VRAM split in CMOS, with the GTT, TTM limit and swap layout that go with it. | The logic; the UI is still not noob friendly.<br>I think I have now one profile active: PS5 Emulator profile. But I'm not sure about that. The UI does not tell me that.<br>Also the swap is not clearv, it explains what it does but what is the best setting?<br>I have a 2TB SSD with DRAM cache now, can I use it for swap, does it give me any benfit, can I use it for something else memory related?<br>Same for VRAM split, GTT limit.<br>Also we have to analyze the logs for unexpected program ends or other crashes. Same goes for the watcher we are running, results from the watcher should be analyzed. Preferred way is to automate that.<br>Also are there any other methods, fixes, changes, whatever, memory related that we can implement here to improve memory management?<br>And the goal of this app was to automate it, like a self learning service.<br>We have to improve the app more to achive our goal | |
 | 12 | BC-250 Fan Control | The fans, and a thermal guard that warns, cools and shuts down cleanly at a critical temperature. | | |
 | 13 | BC-250 CEC Manager | Turn the TV on and off with the board, switch its input and use its remote, over HDMI-CEC. | | |
 | 14 | BC-250 SFTP Manager | Move files between computers over SFTP, and manage the SSH server of a Bazzite host. | | |
@@ -46,12 +46,12 @@
 | 41 | BC-250 Password Manager | Makes a random password of 8 or 15 characters, with a capital letter, a small letter, a number and a special character. It keeps the password nowhere. | | |
 | 42 | BC-250 KytyPS5 Manager | PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam. | | |
 | 43 | BC-250 LED Manager | Sets what the Ethernet port's LEDs show. | | |
-| 44 | Nexus Dashboard for BC-250 | One door to the tools for working on the suite. Its tiles start the development apps of the checkout. | | |
+| 44 | Nexus Dashboard for BC-250 | One door to the tools for working on the suite. Its tiles start the development apps of the checkout. | The dashboard gets the same design structure as the main portal, Big Picture Mode.<br>Test local apps get a separate tab<br>The app icons get the same size as the ones on the main dashboard.<br>The header title's font size gets the same size as the font size of the main portal.<br>The header gets  a minimize and close button like the main portal. | |
 | 45 | Nexus Dashboard for BC-250: Portal video tour | Records the portal's video tour from the checkout. It runs about four minutes, with a voice and music, at 1080p or 4K. | | |
 | 46 | Nexus Dashboard for BC-250: Apps video tour | Records a short video tour of each app you check, from the checkout. Each runs about 40 seconds, with music, at 1080p or 4K. | | |
 | 47 | Nexus Dashboard for BC-250: Convert icons | Makes a category's icons from new images, and their copies in the suite's apps. | | |
 | 48 | Nexus Dashboard for BC-250: Close issues | Shows the open issues on GitHub and closes the ones you check. | This can be dropped. | Open |
-| 49 | Nexus Dependencies for BC-250 | Shows the Python packages and external tools of the suite's apps installed on this machine, which apps use them, and what is missing or must be updated. | | |
+| 49 | Nexus Dependencies for BC-250 | Shows the Python packages and external tools of the suite's apps installed on this machine, which apps use them, and what is missing or must be updated. | Check if we can speed up the results when starting the app, there is now a delay of 1 - 2 minutes before it shows if something needs an update.<br>Autorefresh after an update. | |
 | 50 | Nexus Flight Recorder | Writes down what the board does, one line per second, so the minutes before a fault are there afterward. | | |
 | 51 | Nexus Garbage Remover | Finds the garbage on this machine and deletes the places you check. | | |
 | 52 | Nexus Improvements for BC-250 | Fills in this table: choose an app, type its improvements and status, and save them into its row. | | |
