@@ -1,3 +1,8 @@
+Changelog: 11-12-2026 16:16:38
+
+Fixed. The test of a checkout that is another suite's website names RobertoTorino/ps5-suite (owner, 11-12-2026). The
+app did not change.
+
 Changelog: 06-12-2026 05:25:47
 
 Fixed. The website's copy says "An orange dot as soon as an update is out". It said a red dot, and the portal draws

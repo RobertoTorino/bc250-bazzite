@@ -85,7 +85,7 @@ a line says otherwise.
 - **"Check" and "uncheck"** replace "tick" and "untick" in the wiki. A page takes it in its own unit, such as the
   Dashboard chapter.
 - **A development app both Bazzite suites have** (Nexus TTS, Nexus Remix Studio) is rewritten in each suite's own
-  run. The rewrite in this suite does not change bazzite-console's copy.
+  run. The rewrite in this suite does not change ps5-bazzite's copy.
 - **An installer's `--help` text** in its comment header keeps its words, as the rest of that header does.
 - **A development app's README** says "How to use it:" before its wiki link. The app READMEs' "How to install and
   use it:" does not apply there.

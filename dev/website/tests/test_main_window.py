@@ -92,7 +92,7 @@ def test_only_this_suites_website_and_its_own_settings(tmp_path, monkeypatch):
     assert WEBSITE_REPO == "RobertoTorino/bc250-suite"
     window = MainWindow(stills=lambda: True)
     assert window.key("website_folder") == f"{main_window.suite_slug()}/website_folder"
-    other = checkout(tmp_path / "other", "RobertoTorino/console-suite")
+    other = checkout(tmp_path / "other", "RobertoTorino/ps5-suite")
     window.settings.setValue(window.key("website_folder"), str(other))
     window.settings.setValue("website_folder", str(other))          # the shared key of before is not read
     window.refresh()

@@ -1,3 +1,21 @@
+Changelog: 11-12-2026 16:41:43
+
+Fixed. The local CI (tools/ci_local.py) no longer fails a job on its Install step now and then (ps5-bazzite,
+pytest/apps/bluetooth, 11-12-2026: "Could not install packages due to an OSError: No such file or directory"). Jobs
+with the same requirements share a venv, and their pip installs ran at the same time, so one pip lost a file the other
+was writing. A step that installs now has the venv to itself, and the second pip finds everything installed. The tests
+no longer crash Python now and then (SIGSEGV in sip's convertPass, the portal's tests of ps5-bazzite, 11-12-2026). A
+PyQt6 module imported for the first time while widgets exist is half set up when the garbage collector runs inside the
+import. The collector destroys a leftover widget, and the widget's last event reaches a Python event filter on the
+application, which sip cannot serve yet. Every tests/conftest.py now imports the PyQt6 modules its folder uses before
+a widget exists, the conftest.py of a new app (tools/new_app.py) too, and tools/tests/test_qt_imports.py names each
+module one misses. The Development chapter and the architecture page say so.
+
+Changelog: 11-12-2026 15:57:50
+
+Fixed. The CHANGELOGs, two comments and .claude/text-decisions.md name the PS5 suite by its name, PS5 Bazzite Suite,
+and its repository ps5-bazzite (owner, 11-12-2026). No code changed.
+
 Changelog: 11-12-2026 13:43:19
 
 Added. DESIGN.md describes Nexus Dashboard for BC-250 under The development apps: the portal's Big Picture layout in
@@ -711,7 +729,7 @@ Added. The wiki's Development chapter has a part for the development machine: th
 the machine stays up to date and clean, and git's identity and signing. It was only on Nexus's page until now.
 tools/tests/test_tour_frames.py tests tools/tour_frames.py again: the video's size, the temporary home, the window's
 place, the music and a crashed ffmpeg. Its test had gone with the Windows code on 15-11-2026. tools/tour_frames.py now
-says how ffmpeg ended when it crashes during a recording, as its twin in bazzite-console does, instead of a traceback
+says how ffmpeg ended when it crashes during a recording, as its twin in ps5-bazzite does, instead of a traceback
 about a broken pipe.
 
 Changelog: 22-11-2026 15:55:10
@@ -1048,7 +1066,7 @@ Fixed. DESIGN.md: HDMI-CEC's display box is the suite's blue #1565c0, as the app
 
 Changelog: 15-11-2026 10:20:56
 
-Breaking. The portal installs in your home folder, as the Bazzite Console Suite's does: the
+Breaking. The portal installs in your home folder, as the PS5 Bazzite Suite's does: the
 program in ~/.local/share/bc250-bazzite-suite/portal, what it remembers in ~/.local/share/bc250-bazzite-suite/state,
 no /opt copy and no sudo for the portal (Board Test still asks, for /opt/bc250-board-test). Nothing of the old
 layout is carried over: a fresh install. tools/check-release.sh and the installer tests (portal.sh, release.sh,
@@ -1112,7 +1130,7 @@ ended).
 
 Changelog: 15-11-2026 06:25:12
 
-Added. tools/check-release.sh cleans up after a test, as the Bazzite Console Suite's does: on
+Added. tools/check-release.sh cleans up after a test, as the PS5 Bazzite Suite's does: on
 a board without the suite, what a test installs (local, release or draft, the Device test too) is marked as a
 test's and removed again when the portal closes; a board that had the suite keeps it, and --keep keeps what a test
 installed. check-release.sh status lists what of the suite is installed and whether a test put it there, and
@@ -1164,7 +1182,7 @@ Restrict deletions and Block force pushes.
 Changelog: 15-11-2026 02:03:59
 
 Breaking. The release tags start with bc250-: bc250-<app>-v<x.y.z> and bc250-portal-v<x.y.z>, the
-prefix in the new TAG_PREFIX file, as the Bazzite Console Suite's start with ps5-. The releases made in Nexus keep
+prefix in the new TAG_PREFIX file, as the PS5 Bazzite Suite's start with ps5-. The releases made in Nexus keep
 their plain tags. portal/apps.toml pins the bc250- tags; the portal's manifest, tools/check_manifest.py,
 tools/pin_app.py, tools/suite_release.py, tools/publish_release.sh (a bc250-portal-v release is GitHub's Latest),
 tools/check-release.sh, tools/tag-release.sh, release.yml (the portal's checks, PS Remote Play's wheel, the Windows
@@ -1173,7 +1191,7 @@ prefix from TAG_PREFIX. The wiki's tags and file names follow.
 
 Changelog: 15-11-2026 01:35:46
 
-Added. DESIGN.md and its color samples in design/colors/ are back, as the Bazzite Console Suite has them: every color of the suite, where it is defined and what it is for, written by tools/make_design.py (taken
+Added. DESIGN.md and its color samples in design/colors/ are back, as the PS5 Bazzite Suite has them: every color of the suite, where it is defined and what it is for, written by tools/make_design.py (taken
 over from Nexus, with the suite's colors alone: the BC250 rules, the color families, the apps' themes and state
 colors, the wiki, the development apps' Nexus design, the apps' own colors and the portal screenshot's palette).
 tools/make_design.py --check, run by tools/tests, says when DESIGN.md or a sample is out of date, and when the wiki's
@@ -1191,7 +1209,7 @@ SFTP Tools keeps its Windows executable.
 
 Changelog: 14-11-2026 23:58:33
 
-Breaking. The BC250 Bazzite Suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (one repository per suite, standalone with its own tooling, as the Bazzite Console Suite). Its files were
+Breaking. The BC250 Bazzite Suite is a repository of its own, github.com/RobertoTorino/bc250-bazzite (one repository per suite, standalone with its own tooling, as the PS5 Bazzite Suite). Its files were
 the folder bc250-bazzite/ of github.com/RobertoTorino/nexus and are now this repository's root: portal/, apps/,
 docs/ with mkdocs.yml, icons/, install.sh and tools/. What it took from Nexus is its own now: core/ (bc250_core,
 bundled in every app), the tools (the release and CI tools, the design panel and the disclaimer hook, the tours'

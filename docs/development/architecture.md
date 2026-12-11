@@ -534,6 +534,9 @@ from an extracted release. It needs no network except for pip.
     - It points QSettings and the XDG folders at a temp folder, so tests never touch your settings.
 - **Fakes stand in for the board.** Fake `/sys`, `/proc` and command runners take its place. Data recorded on a
   real board makes good fixtures. Tests also cover other setups.
+- **PyQt6 modules first:** `conftest.py` imports every PyQt6 module the folder uses before a widget exists.
+  The modules are in its `for module in (...)` line. A PyQt6 module imported for the first time while widgets
+  exist can crash Python. `tools/tests/test_qt_imports.py` names each module a `conftest.py` misses.
 - **Every app has `tests/`** and a `requirements-dev.txt`, which is its `requirements.txt` plus pytest. CI reads
   its pytest matrix from the folders with `tests/` (`tools/ci_matrix.py`). So the app is in it at once.
 - **The installer test** is `tools/installer-tests/<name>.sh`. It installs from the checkout and from a staged
@@ -679,6 +682,7 @@ After the generator, what is left is the app itself:
 | Version copies equal `VERSION` | `tools/check_versions.py` |
 | Every app and portal entry has an installer test, and CI runs it | `tools/tests/test_installer_tests.py` |
 | No app carries a copy of a core module | `tools/tests/test_no_core_copies.py` |
+| Every `conftest.py` imports its folder's PyQt6 modules before a widget exists | `tools/tests/test_qt_imports.py` |
 | Nexus Dependencies' catalog matches the requirements files, the portal's apps, and the tools the apps, core and the portal use | `dev/deps/tests/test_dependencies.py` |
 | `portal/apps.toml` rules and version bumps | `tools/check_manifest.py` |
 | The wiki builds with no broken link | `mkdocs build --strict` |

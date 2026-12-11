@@ -41,13 +41,13 @@ root.
 
 Changelog: 13-11-2026 21:08:01
 
-Fixed. The test of the suites in the checkout no longer names the Bazzite Console Suite: that repository is standalone
+Fixed. The test of the suites in the checkout no longer names the PS5 Bazzite Suite: that repository is standalone
 and is not cloned into the checkout. The app did not change.
 
 Changelog: 13-11-2026 20:18:54
 
-Fixed. The test of the suites in the checkout accepts the Bazzite Console Suite, a repository of its own, when it is
-cloned into the checkout as bazzite-console/. The app did not change.
+Fixed. The test of the suites in the checkout accepts the PS5 Bazzite Suite, a repository of its own, when it is
+cloned into the checkout as ps5-bazzite/. The app did not change.
 
 Changelog: 13-11-2026 19:25:50
 

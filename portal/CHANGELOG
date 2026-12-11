@@ -856,8 +856,8 @@ Release 22.0.0. Pins bc250-check-v3.0.0, bc250-upscaler-v4.0.0, bc250-overlay-v3
 
 Changelog: 15-11-2026 10:16:55
 
-Breaking. The portal installs as a copy of your own in ~/.local/share/bc250-bazzite-suite/portal, as the Bazzite
-Console Suite's portal does: no root-owned /opt/bc250-bazzite-suite-v<version>, no symlink and no
+Breaking. The portal installs as a copy of your own in ~/.local/share/bc250-bazzite-suite/portal, as the PS5
+Bazzite Suite's portal does: no root-owned /opt/bc250-bazzite-suite-v<version>, no symlink and no
 sudo for the portal (Board Test still asks for it, for its copy in /opt). What the portal remembers (the apps it
 installed and their releases, the wallpaper, the music) is in ~/.local/share/bc250-bazzite-suite/state now, which an
 install never touches. Nothing is carried over from the earlier layout: a fresh install. A portal installed from a
@@ -882,7 +882,7 @@ Release 21.1.0. Pins bc250-check-v2.2.0, bc250-upscaler-v3.2.0, bc250-overlay-v2
 
 Changelog: 15-11-2026 07:41:29
 
-Added. The portal starts with its example wallpaper behind it (as the Bazzite Console Suite's
+Added. The portal starts with its example wallpaper behind it (as the PS5 Bazzite Suite's
 portal). It had none until one was chosen. A picture of your own goes before it, and No wallpaper in the Wallpaper
 pill's menu is remembered. A portal that had no wallpaper shows the example after this update: choose No wallpaper
 once to have none again. The Portal Tour still starts without a wallpaper and chooses the example.
@@ -980,13 +980,13 @@ Portal Tour pages say so.
 
 Changelog: 14-11-2026 14:22:59
 
-Fixed. The Sustainable category has a new icon: the Bazzite Console Suite's silver circuit board,
+Fixed. The Sustainable category has a new icon: the PS5 Bazzite Suite's silver circuit board,
 instead of the green one (icons/sustainable, copied from that suite's and written with tools/sync_icons.py). The
 Sustainable tab's picture (images/categories/sustainable.webp) and the tiles of the Sustainable apps show it.
 
 Changelog: 13-11-2026 20:46:04
 
-Fixed. The Gaming category has a new icon: the Bazzite Console Suite's silver controller with the
+Fixed. The Gaming category has a new icon: the PS5 Bazzite Suite's silver controller with the
 blue light, instead of the gray metal one (icons/gaming, copied from that suite's and written with
 tools/sync_icons.py). The Gaming tab's picture (images/categories/gaming.webp) and the tiles of the Gaming apps show it.
 

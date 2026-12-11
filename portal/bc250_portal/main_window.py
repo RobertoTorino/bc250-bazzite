@@ -1364,7 +1364,7 @@ class MainWindow(QMainWindow):
 
     def _next_theme(self) -> None:
         """The theme pill: the next theme, for every app. The portal shows it at once and stays open (owner,
-        15-11-2026: as the Bazzite Console Suite's portal; it showed the theme only after a restart); an app takes it
+        15-11-2026: as the PS5 Bazzite Suite's portal; it showed the theme only after a restart); an app takes it
         the next time it starts."""
         names = list(THEMES)
         name = names[(names.index(theme_name()) + 1) % len(names)]

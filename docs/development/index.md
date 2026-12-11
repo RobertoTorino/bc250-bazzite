@@ -142,7 +142,7 @@ folder changes during the copy. On GitHub each job has its own checkout as well.
 
 One run goes at a time on a computer, because two runs would share the venvs and the logs. A second run says that
 another run is going, and waits until it ends. That holds for a run from a terminal and for Nexus Release Tool's
-Push.
+Push. Jobs with the same requirements share a venv, and they install into it one after the other.
 
 Within a run, several jobs go at a time. Their number is half the cores. It is lower when the free memory is short,
 with one job per 1.5 GB. It is never under two. You can set the number yourself with `--workers N`. A job that
