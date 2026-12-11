@@ -1,3 +1,8 @@
+Changelog: 11-12-2026 14:30:24
+
+Fixed. The docstring of main_window.py no longer names Close issues among the dashboard's launchers. The dashboard
+no longer has it.
+
 Changelog: 05-12-2026 13:08:00
 
 Fixed. A failure stays red. The red comes from core's nexus.py now, since the suite's red is orange.

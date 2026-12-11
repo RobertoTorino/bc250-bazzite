@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4027 test functions (4552 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4020 test functions (4545 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -44,7 +44,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 36 | 295 | 4.6 s |
-| [dev/dash](#devdash) | 7 | 55 | 3.3 s |
+| [dev/dash](#devdash) | 6 | 48 | 3.3 s |
 | [dev/deps](#devdeps) | 7 | 136 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 9 |  |
@@ -58,7 +58,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 19 | 248 | 29.0 s |
 | [tools](#tools) | 46 | 267 | 11.1 s |
-| **All** | | **4027** | **182 s** |
+| **All** | | **4020** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3304,7 +3304,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/dash
 
-55 tests in 7 files, 3.3 s in a local run.
+48 tests in 6 files, 3.3 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3317,13 +3317,6 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_icons.py` | `test_dialog_stops_at_the_first_failure` |  |  | Dialog stops at the first failure. |
 | `test_icons.py` | `test_dialog_on_a_suite_without_category_icons_is_greyed_out` |  |  | Dialog on a suite without category icons is greyed out. |
 | `test_icons.py` | `test_dialog_converts_real_images_in_a_copy_of_the_icons` |  | 0.4 s | The whole way, with the suite's own tool on a copy of its icons and the apps' copies. |
-| `test_issues.py` | `test_open_issues_without_pull_requests` |  |  | GitHub's issues list holds the pull requests too: Close issues shows the issues only. |
-| `test_issues.py` | `test_close_commands` |  |  | Close commands. |
-| `test_issues.py` | `test_the_dialog_lists_the_open_ones_and_ticks` |  |  | The dialog lists the open ones and ticks. |
-| `test_issues.py` | `test_the_tile_opens_the_dialog_and_closes_the_ticked` |  | 0.2 s | The tile opens the dialog and closes the ticked. |
-| `test_issues.py` | `test_close_issues_runs_gh_for_each_in_turn` |  | 0.1 s | Close issues runs gh for each in turn. |
-| `test_issues.py` | `test_close_issues_without_gh_closes_nothing` |  | 0.1 s | Close issues without gh closes nothing. |
-| `test_issues.py` | `test_a_gh_that_does_not_start_is_said` |  | 0.1 s | A gh that does not start is said. |
 | `test_local.py` | `test_launch_targets` |  |  | Launch targets. |
 | `test_local.py` | `test_changes_board_follows_the_manifest` |  |  | Changes board follows the manifest. |
 | `test_local.py` | `test_portal_target` |  |  | Portal target. |
