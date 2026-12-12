@@ -230,8 +230,8 @@ launch = [["Open", "~/.local/bin/bc250-mesh-shaders"]]
 [apps.vram]
 name = "BC-250 Memory Manager"
 summary = "The VRAM split in CMOS, with the GTT, TTM limit and swap layout that go with it."
-tag = "bc250-vram-v7.6.0"
-sha256 = "6175e00412bb41cbb141ff043414f917295404de1b761d0055e141ceb310cbc0"
+tag = "bc250-vram-v7.7.0"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
