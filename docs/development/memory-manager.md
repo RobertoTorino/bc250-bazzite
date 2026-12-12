@@ -317,8 +317,20 @@ runs. It builds a `profiles.Board` from this boot's split, the `ttm.pages_limit`
 `/proc/cmdline`, the swap layout and the guard. The first profile for which `profiles.lacks()` is empty is the
 one. The cards come from `cards()`, in order. Each is one `overview.Card` with a kind, a title, two lines and a
 target. The window draws them in `MainWindow.render_overview()` with `steps.Card`. It redraws only when the list
-changed. A card's target is the Learning tab, the Programs window or a box on the Advanced tab, and
+changed. A card's target is the Learning tab, the Programs window or a setting's card, and
 `open_target()` opens it.
+
+The window's `targets` names the tab of each setting's card. Its `pages` holds the three tabs with the settings.
+
+Every tab is built from the cards in `vram_manager/steps.py`:
+
+- `Card`: a title, one line, a muted line and its pills, with a state as its edge
+- `Rows`: a card with a line for each row of figures, used on the Learning tab
+- `Setting`: a setting's card, with a row for the choice, its pills and its info symbol
+
+The Profiles tab has a `Card` for each profile, in `profile_cards`. `refresh_profiles()` marks the one this boot
+runs and turns off a profile that would write nothing. The Learning tab shows the sessions, the measurements, the comparison and the learned settings as `Rows`. The Log
+tab draws a row for each session in `MainWindow.log_row()`. Its `log_shown` keeps the rows' texts.
 
 The header is core's `AppHeader` with the title, `SUBHEADER` on its second row, and the refresh and info symbols.
 The status boxes and the state word sit on the Overview tab.
@@ -331,8 +343,9 @@ a group's own limit does not count, and a session that ended for a lack of memor
 itself stays as written. `learn.pending()` is the change to try now. The watcher's `offer_change()` asks it after
 each review and names a new change in one notification. `State.told` keeps the change it named.
 
-The rules are in `vram_manager/learn.py`, which needs no Qt. Each step's row comes from `vram_manager/steps.py`, a
-copy of Core Unlock's `StepRow` on core's theme. The autostart entry and the restart come from
+The rules are in `vram_manager/learn.py`, which needs no Qt. `StepLines` in `vram_manager/steps.py` is the card
+with the five steps, a `StepLine` each. The card above it, `state_card`, says where the learning stands and holds
+the current step's pill. `MainWindow.state_title()` gives its title. The autostart entry and the restart come from
 `vram_manager/resume.py`, as in Core Unlock.
 
 `learn.json` holds the rounds. Each round has these fields:

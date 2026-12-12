@@ -8,7 +8,7 @@ fits: the board runs settings of the owner's own.
 
 cards() gives the cards in order: the profile, the change the learning steps have ready, recording when it is off,
 what the memory review found (review.py), what was no lack of memory, and the swap. A card's target names the place
-its button opens: the Learning tab, a box on the Advanced tab, or the Programs window. Nothing is written from a
+its button opens: the Learning tab, a setting's card on its tab, or the Programs window. Nothing is written from a
 card: a change goes through the learning steps or its own box, which ask first.
 
 No Qt here: the window draws the cards (steps.Card), and the tests read them as text."""

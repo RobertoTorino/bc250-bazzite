@@ -661,6 +661,11 @@ owner = "acpi"
 need = "required"
 usage = "Privilege for installing or removing the ACPI override."
 
+[[tool.source]]
+owner = "vram"
+need = "optional"
+usage = "The fallback to restart the board after a learning step, when systemctl may not."
+
 [[tool]]
 name = "ujust"
 description = "Bazzite's command for its ready-made maintenance tasks (ujust --choose lists them)."
@@ -746,6 +751,11 @@ owner = "compute"
 need = "required"
 usage = "Install and remove the CU unlock's boot service, and restart between CU tests."
 
+[[tool.source]]
+owner = "vram"
+need = "required"
+usage = "Turn the recording service on and off, restart systemd-oomd for the memory guard, and turn on the swap file's unit."
+
 [[tool]]
 name = "journalctl"
 rpm = "systemd"
@@ -776,6 +786,11 @@ usage = "Read system and kernel logs for diagnostics."
 owner = "quickfix"
 need = "optional"
 usage = "Persistent Journal moves the journal to the disk and back."
+
+[[tool.source]]
+owner = "vram"
+need = "optional"
+usage = "Read how a program ended, and review the journal for programs that ran out of memory."
 
 [[tool]]
 name = "cyan-skillfish-governor-smu"
@@ -836,6 +851,11 @@ owner = "controller"
 need = "optional"
 usage = "The idle service's word on the desktop when it switched an unused controller off, or could not; without it only the journal has it."
 anchor = "the-controller-box"
+
+[[tool.source]]
+owner = "vram"
+need = "optional"
+usage = "The notification when a game wants a profile or a change is ready; without it only the window says so."
 
 [[tool]]
 name = "radeontop"
@@ -1369,6 +1389,11 @@ usage = "The diagnostics report shows the deployments."
 owner = "check"
 need = "optional"
 usage = "Reports the deployments and the layered packages."
+
+[[tool.source]]
+owner = "vram"
+need = "optional"
+usage = "Read and write the GTT limit in the next boot's kernel arguments; without it the limit cannot be changed."
 
 [[tool]]
 name = "modprobe"

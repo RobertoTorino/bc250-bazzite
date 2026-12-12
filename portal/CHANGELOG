@@ -1,3 +1,11 @@
+Changelog: 12-12-2026 14:12:13
+
+Release 36.1.1.
+
+Changelog: 12-12-2026 13:01:33
+
+Fixed. BC-250 Memory Manager's Changes the board text names the Delete pill. It said Delete swap file, the button's old label.
+
 Changelog: 12-12-2026 05:07:31
 
 Release 36.1.0. Pins bc250-vram-v7.6.0.

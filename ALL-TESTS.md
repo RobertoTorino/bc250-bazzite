@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4051 test functions (4576 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4053 test functions (4578 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -40,7 +40,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/turing](#appsturing) | 9 | 79 | 1.4 s |
 | [apps/upscaler](#appsupscaler) | 12 | 120 | 1.6 s |
 | [apps/vita3k](#appsvita3k) | 9 | 89 | 5.3 s |
-| [apps/vram](#appsvram) | 14 | 131 | 0.6 s |
+| [apps/vram](#appsvram) | 14 | 133 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 36 | 295 | 4.6 s |
@@ -58,7 +58,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 19 | 248 | 29.0 s |
 | [tools](#tools) | 47 | 271 | 11.1 s |
-| **All** | | **4051** | **182 s** |
+| **All** | | **4053** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -2671,7 +2671,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/vram
 
-131 tests in 14 files, 0.6 s in a local run.
+133 tests in 14 files, 0.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -2739,6 +2739,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_the_overview_names_the_profile_and_what_the_review_found` |  |  | The overview names the profile and what the review found. |
 | `test_main_window.py` | `test_a_note_about_a_change_shows_in_its_boot_only` |  |  | Owner's board, 12-12-2026: "The 6 GB split from the last change is active" under a board with 512 MB. |
 | `test_main_window.py` | `test_the_learned_table_says_what_changed_outside_the_steps` |  |  | Owner's board, 12-12-2026: a profile changed the split and the limit after the start point; the table said "Unchanged" for both. |
+| `test_main_window.py` | `test_the_settings_tabs_have_pills_and_name_the_running_profile` |  |  | Owner, 12-12-2026: the settings on three tabs, in the Overview's cards. |
+| `test_main_window.py` | `test_the_state_card_says_what_the_current_step_asks` |  |  | The Learning tab's first card: the current step in a few words, its line and its pill. |
 | `test_memory_map.py` | `test_usage_of_the_owner_board` |  |  | Usage of the owner board. |
 | `test_memory_map.py` | `test_usage_with_zswap_and_disk_swap` |  |  | Usage with zswap and disk swap. |
 | `test_memory_map.py` | `test_usage_without_files` |  |  | Usage without files. |

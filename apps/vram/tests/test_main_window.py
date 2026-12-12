@@ -2,7 +2,7 @@
 import json
 
 import pytest
-from PyQt6.QtWidgets import QMessageBox
+from PyQt6.QtWidgets import QMessageBox, QPushButton
 
 from vram_manager import cmos, guard, kargs, learn, main_window, privileged, resume, service, swap, watch
 from vram_manager.main_window import MainWindow
@@ -595,7 +595,7 @@ def test_the_learning_steps_from_the_start_point_to_the_learned_profile(qapp, sy
     clock.now = 2500.0
     w.step_pill.click()
     assert answer["questions"][-1].startswith("Try zram the RAM?\n\nThe swap ran full in LUMINES.\nThe board "
-                                              "restarts 15 s after the write.")
+                                              "restarts 15 s after the app writes the change.")
     assert swap.read_setup(swapper.etc, swapper.var) == swap.Setup(swap.ZRAM, "ram", "zstd", swappiness=10)
     assert w.countdown and w.round_box.value.text() == "2" and resume.armed()
     w.restart_now()
@@ -613,7 +613,8 @@ def test_the_learning_steps_from_the_start_point_to_the_learned_profile(qapp, sy
     assert states(w)[4] == "now" and w.step_rows[4].line.text() == "Better. Keep the change, or undo it."
     assert (w.step_pill.text(), w.alt_pill.text()) == ("Keep", "Undo")
     w.step_pill.click()
-    assert w.finished_bar.text() == "Done. Your board already runs these settings. They stay after a restart." and not w.finished_bar.isHidden()
+    assert w.finished and w.state_card.title.text() == "The learning is done" and w.step_pill.isHidden()
+    assert w.state_card.line.text() == "Your board runs what it learned. It stays after a restart."
     assert states(w) == ["done"] * 5 and w.round_box.caption.text() == "Rounds"
     assert learn.read_state(sys_root.parent / "learn.json").rounds[1].verdict == learn.KEPT
     w.close()
@@ -650,7 +651,9 @@ def test_a_change_that_is_no_better_is_undone(qapp, sys_root, proc_root, answer)
     # After the restart: zram was tried, so round 1's kernel kill points to the suite's guard, which takes effect at
     # once. Start over deletes the rounds.
     w = learner(qapp, sys_root, proc_root, ostree, swapper, clock, restarts, "boot-3")
-    assert w.finished_bar.isHidden() and states(w)[3:] == ["now", "done"]
+    assert not w.finished and states(w)[3:] == ["now", "done"]
+    assert w.state_card.title.text() == "The app has a change to try"
+    assert w.state_card.line.text() == w.step_rows[3].line.text() and w.step_rows[3].line.isHidden()
     assert w.step_rows[3].line.text() == "The kernel ended LUMINES. Try the suite's memory guard."
     assert w.step_rows[4].line.text() == "The change was undone."
     assert (w.step_pill.text(), w.step_pill.caption.text()) == ("Write", "Takes effect at once")
@@ -668,12 +671,12 @@ def test_a_round_that_asks_for_nothing_ends_on_the_start_point(qapp, sys_root, p
     play(sys_root, "boot-1", 1100, ("LUMINES", watch.CLOSED), ("Hades", watch.CLOSED), ("Tetris", watch.CLOSED))
     w.refresh_sessions(force=True)
     assert states(w) == ["done"] * 5
-    assert w.finished_bar.text() == "Done. Your board already runs these settings. They stay after a restart."
+    assert w.finished and w.state_card.title.text() == "The learning is done"
     assert w.next_label.text() == "Nothing to save. Keep playing."
-    texts = [w.content.itemAt(i).widget().text() for i in range(w.content.count())
-             if isinstance(w.content.itemAt(i).widget(), main_window.QLabel)]
-    assert "<b>The settings your board runs now</b>" in texts
-    assert "No change stayed, so these are the start point's settings." in texts
+    card = w.content.itemAt(0).widget()
+    assert card.title.text() == "What the board runs now, against the start point"
+    assert card.detail.text() == "No change stayed, so these are the start point's settings."
+    assert card.rows[0] == ("VRAM split", "6 GB", "Unchanged")
     w.close()
 
 
@@ -700,24 +703,29 @@ def test_the_log_tab_lists_the_sessions_with_the_crash_report(qapp, sys_root, pr
     w = MainWindow(sys_root, proc_root, runner=Board(), commands=FakeOstree(), swapper=Swapper(sys_root.parent),
                    config_dir=sys_root.parent / "config", sessions_file=sessions, python="/venv/bin/python",
                    app_root=sys_root.parent / "app", journal=journal)
-    assert w.tabs.tabText(0) == "Overview" and w.tabs.tabText(3) == "Log"
-    table = w.log_table
-    rows = [[table.item(r, c).text() for c in range(table.columnCount())] for r in range(table.rowCount())]
+    assert w.tabs.tabText(0) == "Overview" and w.tabs.tabText(5) == "Log"
+    assert w.log_only_wrong.isChecked() and len(w.log_shown) == 2      # the tab opens on what went wrong
+    assert w.log_count.text() == "3 programs kept  ·  2 went wrong"
+    calls = len(asked)
+    w.log_only_wrong.setChecked(False)
+    rows = w.log_shown
     assert [r[1] for r in rows] == ["Steam", "BC250 Bazzite Suite", "Visual Studio Code"]
     assert rows[0][4] == "steam, SIGSEGV"
-    assert rows[1][2:] == ["Crashed", "RAM 4.1 GiB · swap 944 MiB · waited 0%",
-                           "steam, SIGSEGV. BC250 Bazzite Suite started it."]
-    assert rows[2][4] == ""
-    calls = len(asked)
-    w.log_only_wrong.setChecked(True)
-    assert table.rowCount() == 2 and len(asked) == calls        # the journal is read once a session
-    assert w.log_hint.text().startswith("Each program the recording kept")
+    assert rows[1][2:] == ("Crashed", "RAM 4.1 GiB · swap 944 MiB · waited 0%",
+                           "steam, SIGSEGV. BC250 Bazzite Suite started it.")
+    assert rows[2][4] == "" and len(asked) == calls             # the journal is read once a session
+    assert w.log_hint.text() == ("The newest program is first. The recording keeps the last 200 games and the "
+                                 "last 50 other programs. A crash names the process that crashed.")
+    drawn = [w.log_rows.itemAt(i).widget() for i in range(w.log_rows.count())]
+    assert [d.objectName() for d in drawn] == ["", "logrow", "logrow", "logrow"]       # the day, then its rows
+    texts = [label.text() for label in drawn[2].findChildren(main_window.QLabel)]
+    assert "The crash report names steam, SIGSEGV. BC250 Bazzite Suite started it." in texts
     w.close()
 
 
 def test_the_log_tab_says_when_nothing_is_recorded(qapp, sys_root, proc_root):
     w = make(qapp, sys_root, proc_root, Board())
-    assert w.log_table.rowCount() == 0
+    assert w.log_shown == [] and w.log_rows.count() == 0 and w.log_count.text() == ""
     assert w.log_hint.text() == "Nothing recorded yet. Recording keeps the programs while it is on."
     w.close()
 
@@ -811,7 +819,7 @@ def test_the_overview_names_the_profile_and_what_the_review_found(qapp, sys_root
                 if w.shown_cards[i].title == "The GPU's memory left the system no room")
     assert card.pill.value.text() == "Show" and card.pill.caption.text() == "The GTT limit"
     card.pill.clicked.emit()
-    assert w.tabs.currentWidget() is w.advanced_scroll
+    assert w.tabs.currentWidget() is w.pages["GPU memory"]
     w.open_target("learning")
     assert w.tabs.currentWidget() is w.learning
 
@@ -847,8 +855,49 @@ def test_the_learned_table_says_what_changed_outside_the_steps(qapp, sys_root, p
               "label": "the suite's memory guard"}
     w.state = learn.State([learn.Round(1.0, start), learn.Round(2.0, now, change=change, verdict=learn.KEPT)])
     w.render_steps()
-    table = next(w.content.itemAt(i).widget() for i in range(w.content.count())
-                 if w.content.itemAt(i).widget().__class__.__name__ == "QTableWidget")
-    why = [table.item(row, 3).text() for row in range(table.rowCount())]
-    assert why == [main_window.OUTSIDE_STEPS, main_window.OUTSIDE_STEPS, "Unchanged", "The kernel ended ASTRO BOT."]
+    card = w.content.itemAt(0).widget()
+    assert [row[2] for row in card.rows] == [main_window.OUTSIDE_STEPS, main_window.OUTSIDE_STEPS, "Unchanged",
+                                             "Learned. The kernel ended ASTRO BOT."]
+    assert card.rows[0][1] == "6 GB  →  512 MB" and card.rows[2][1] == "Bazzite's own"
     assert w.step_rows[2].line.text() == "Round 1's sessions are no longer in the records."
+
+
+def test_the_settings_tabs_have_pills_and_name_the_running_profile(qapp, sys_root, proc_root):
+    """Owner, 12-12-2026: the settings on three tabs, in the Overview's cards. An action is a pill, Apply is off
+    while the choice is what the board has, and the profile this boot runs says so on its card."""
+    from bc250_core.widgets import ActionPill
+    w = make(qapp, sys_root, proc_root, Board())
+    assert [w.tabs.tabText(i) for i in range(w.tabs.count())] == ["Overview", "Learning", "Profiles", "GPU memory",
+                                                                  "System memory", "Log"]
+    pills = (w.apply_button, w.undo_button, w.read_button, w.ttm_button, w.swap_button, w.delete_button,
+             w.guard_button, *w.profile_buttons.values())
+    assert all(isinstance(pill, ActionPill) for pill in pills)
+    assert not w.findChildren(QPushButton)                             # no small button is left
+    assert [card.title.text() for card in w.profile_cards.values()] == ["Default profile", "Games profile",
+                                                                        "Smooth profile", "PS5 emulator profile"]
+    games, default = w.profile_buttons["games"], w.profile_buttons["defaults"]
+    assert (games.text(), games.caption.text(), games.isEnabled()) == ("Runs now", "Nothing to write", False)
+    assert (default.text(), default.caption.text(), default.isEnabled()) == ("Write", "After a restart", True)
+    assert w.profile_cards["games"].line.text() == "6 GB split  ·  11.5 GiB GTT limit"
+    assert w.profile_cards["defaults"].line.text() == "512 MB split  ·  GTT limit of half the RAM"
+    assert "three GPU driver options" in w.profile_cards["ps5"].line.text()
+    assert w.profile_cards["games"].parent() is w.pages["Profiles"].widget()
+    assert w.combo.window() is w and w.combo.parent().parent() is w.pages["GPU memory"].widget()
+    assert w.record_card.parent() is w.pages["System memory"].widget()
+    assert not w.apply_button.isEnabled() and w.apply_button.caption.text() == "After a restart"
+    assert not w.undo_button.isEnabled() and w.undo_button.caption.text() == "Nothing yet"
+    w.combo.setCurrentIndex(w.combo.findData(4096))
+    assert w.apply_button.isEnabled()
+    assert w.record_card.line.text() == "Recording is off." and w.record_pill.text() == "Turn on"
+    w.close()
+
+
+def test_the_state_card_says_what_the_current_step_asks(qapp, sys_root, proc_root):
+    """The Learning tab's first card: the current step in a few words, its line and its pill. The steps' card hides
+    that step's line, so it is not there twice."""
+    w = make(qapp, sys_root, proc_root, Board())
+    assert w.state_card.title.text() in ("Write the start point", "Start round 1")
+    assert w.state_card.line.text() == w.step_rows[0].line.text() and w.step_rows[0].line.isHidden()
+    assert w.state_card.pill is w.step_pill and not w.step_pill.isHidden()
+    assert not w.step_rows[1].line.isHidden() and w.step_rows[1].caption.text() == "Later"
+    w.close()

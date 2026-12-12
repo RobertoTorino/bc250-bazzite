@@ -1,3 +1,43 @@
+Changelog: 12-12-2026 13:31:31
+
+Fixed. The questions before a change and before Undo said "The board restarts 15 s after the write." They now say after the app writes the change, and for Undo after the app writes the setting.
+
+Changelog: 12-12-2026 13:12:39
+
+Fixed. The Log tab's last line is three plain sentences. It had a sentence after a colon: "Each program the recording kept, newest first: the last 200 games and the last 50 other programs."
+
+Changelog: 12-12-2026 13:07:06
+
+Fixed. The README said the app records with the suite's guard. Recording is on its own since 26-11-2026. The README now also names the learning and the memory review.
+
+Changelog: 12-12-2026 13:01:33
+
+Fixed. The wiki's Changes the board box and the line on undoing the swap layout name the Delete pill. They said Delete swap file, the button's old label.
+
+Changelog: 12-12-2026 12:50:50
+
+Added. The Advanced tab is now three tabs: Profiles, GPU memory and System memory. The owner found one tab with
+every setting too crowded, and approved the pictures on 12-12-2026. The Profiles tab has a card for each profile,
+with what it sets, what it is for and a "Write" pill. The card of the profile this boot runs has a green edge and
+its pill says "Runs now". "A profile for each game" is under them. GPU memory has the memory map, the VRAM split and
+the GTT limit. System memory has the swap, the memory guard and recording. The Learning tab's last line names the
+three tabs in place of "The Advanced tab has each setting on its own."
+
+Changelog: 12-12-2026 12:32:32
+
+Added. The Learning, Advanced and Log tabs have the Overview tab's cards. The owner approved the pictures on
+12-12-2026. On the Learning tab, a first card says where the learning stands and holds the current step's pill. The
+five steps are one card with a line each. The tables of sessions, measurements, the comparison and the learned
+settings are cards with a line for each row. The green bar "Done. Your board already runs these settings. They stay
+after a restart." is now the card "The learning is done". On the Advanced tab, each setting is a card, and the
+Profiles card comes first. It names the profile this boot runs, and that profile's pill says "Runs now". Every
+small button is a pill. The labels changed with them: "Apply…" is "Apply", "Read CMOS…" is "Read" with "The CMOS
+block" under it, "Delete swap file…" is "Delete" with "The swap file" under it, and a profile's pill has its name
+without "profile…". Undo names the split it writes back. The field labels "New split:", "Next boot:" and "Guard:"
+are gone. The Log tab shows a row for each program under its day, with the crash report on a line of its own and an
+orange edge on what went wrong. It opens with "Only what went wrong" checked, and says how many programs are kept
+and how many went wrong.
+
 Changelog: 12-12-2026 05:07:31
 
 Release 7.6.0.
