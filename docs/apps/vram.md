@@ -57,10 +57,36 @@ must fit in the split itself. When a game fills a 512 MB split, the GPU cannot s
 ends. Board Test reports this as a framebuffer pin failure (test 37). A 6 GB split fixes it. That is why the app
 marks 6 GB as recommended for games.
 
+## The overview
+
+The window's header has the app's name and one line under it. The refresh and info symbols are at its right end.
+The info symbol shows the version and explains the learning steps.
+
+The window opens on the **Overview** tab. Its top row shows the split, the GTT limit and the swap of this boot,
+whether recording is on, and the round. A word at the right end says **Reboot to apply** while a change waits for
+a restart.
+
+Under that row, each card says one thing:
+
+- **This board runs the … profile:** the profile whose values this boot has, with those values in words. It says
+  **your own settings** when no profile fits. The line under it says whether a restart waits and whether
+  recording is on.
+- **The app has a change to try:** the learning steps have a change ready. **Show** opens the Learning tab.
+- **Recording is off:** the app learns and reviews only while it records.
+- **What the memory review found:** a card for each finding of [the memory review](#the-memory-review) in the
+  last 30 days. Their titles are The GPU's memory left the system no room, The swap ran full, The programs filled
+  the RAM and The screen got no VRAM.
+- **Not a lack of memory:** programs that crashed 20 times or more on one day, and a GPU that hung.
+- **The swap has room:** the most the swap held in the last 24 hours. It also says how much the disk has free for
+  a swap file.
+
+A card's button opens the place where you change that setting. A card never writes anything itself.
+
 ## Learning the settings
 
-The window has three tabs under its header. **Learning** has five steps. **Advanced** has each setting on its own,
-as described below. **Log** lists what the recording kept, as described under [Log](#log). The window is as high as the Learning tab. The current step has a frame and its pill on its row. The line under the title
+The window has four tabs under its header. **Overview** is described above. **Learning** has five steps.
+**Advanced** has each setting on its own, as described below. **Log** lists what the recording kept, as described
+under [Log](#log). The window is as high as the Learning tab. The current step has a frame and its pill on its row. The line under the title
 says what to do. Done steps have a green check mark.
 
 1. **Start point:** **Write** writes the Games profile, with the 6 GB split and the 11.5 GiB GTT limit. It also brings
@@ -103,7 +129,12 @@ How the app compares two rounds:
 
 The CPU load is in the tables for context only. It never decides anything.
 
-The header shows the split, the GTT limit and the swap of this boot, whether recording is on, and the round.
+The memory review counts too. The kernel sometimes ends other programs while the game goes on. When that happens
+during a game, the app counts it as that game's ending. The RAM held outside the programs counts as GPU memory.
+
+While recording is on, the service prepares the change. When a game ended and the records point to a change, a
+notification says so once, with a button that opens the window. Step 4 then asks once and writes it.
+
 **Start over** deletes the rounds and their verdicts, and goes back to step 1. The recorded sessions stay, and so
 do the board's settings. **Programs** opens the memory over time.
 
@@ -298,7 +329,7 @@ The guard does not turn recording on or off.
 ## Recording
 
 Under **Recording**, **Turn on** starts a user service that records the sessions. **Turn off** stops it. It needs no
-password. Step 1 of the learning steps turns it on. The **Recording** box in the header says whether it is on.
+password. Step 1 of the learning steps turns it on. The **Recording** box on the Overview tab says whether it is on.
 
 The service looks every two seconds. It records these figures of the board:
 
@@ -323,6 +354,10 @@ crashed and its signal, such as SIGSEGV. A program another one started runs unde
 from the suite runs under BC250 Bazzite Suite, for example. The notification then names both.
 
 The 40% and the 10 seconds are starting values. We test them on the suite's boards.
+
+A game counts as a game when Steam started it. A game that an emulator manager's **Start game** started counts
+too. The service finds it by the manager's run script or emulator among the program's processes. Its name is the
+name of the Steam shortcut for the same game file, or else the file's name.
 
 ## Sessions
 
@@ -356,9 +391,40 @@ The **How it ended** column says one of these:
 - **Running when the session ended:** you logged out or shut down while it ran.
 - **Board restarted while it ran:** the board froze or lost power while it ran.
 
+## The memory review
+
+The sessions keep the last 200 games and the last 50 other programs. The board's journal keeps more, over every restart. While recording is on,
+the app reads the journal of the last 30 days on its own. It does so when recording starts and every six hours.
+You can read the review in a terminal:
+
+```
+cd ~/.local/share/bc250-memory-manager/app
+~/.local/share/bc250-bazzite-suite/venv/bin/python -m vram_manager.review
+```
+
+The review counts four things:
+
+- each time the kernel ended programs for a lack of memory
+- each time the memory guard ended a program
+- the crashes of each program
+- the GPU's errors, which are a screen that got no VRAM and a GPU that hung
+
+The kernel prints where the memory was before it ends a program. The review reads those figures and names what was
+short:
+
+- **The swap was full:** less than 5% of the swap was free. A larger swap helps.
+- **The RAM was held outside the programs:** half the RAM or more belonged to no program, and swap was left. The
+  memory the GPU borrows is there. Ending a program frees none of it, and more swap does not help. A lower GTT
+  limit leaves the system room.
+- **The programs filled the RAM:** the other cases.
+- **Its own limit:** the program ran in a group with a memory limit of its own, such as a container.
+
+Kills within two minutes count as one time. A program that crashed 20 times or more on one day is named apart. A
+crash is not a lack of memory.
+
 ## Log
 
-The **Log** tab lists each session the recording kept, the newest first. It keeps the last 50. Each row has these
+The **Log** tab lists each session the recording kept, the newest first. It keeps the last 200 games and the last 50 other programs. Each row has these
 columns:
 
 - **When:** the day and time the program ended
@@ -484,10 +550,11 @@ The learning steps:
 - `/etc/systemd/system/user@.service.d/90-bc250-memory-manager.conf`: memory pressure, watched for your session.
 - `/etc/systemd/user/slice.d/90-bc250-memory-manager.conf`: the limit for the apps and games in your session.
 - `~/.config/systemd/user/bc250-memory-watch.service`: the service that records the sessions.
-- `~/.local/share/bc250-memory-manager/sessions.jsonl`: the last 50 sessions, with the oldest first.
+- `~/.local/share/bc250-memory-manager/sessions.jsonl`: the last 200 games' sessions and the last 50 others, with the oldest first.
 - `~/.local/share/bc250-memory-manager/sessions-open.json`: the sessions of the programs that run now.
 - `~/.local/share/bc250-memory-manager/history.jsonl`: one point a minute for the last 24 hours.
 - `~/.local/share/bc250-memory-manager/programs.json`: each program's runs, peak, average and kills.
+- `~/.local/share/bc250-memory-manager/review.json`: the memory review of the last 30 days.
 - `~/.local/share/bc250-memory-manager/close-for-games.json`: the programs checked to close for games.
 - `~/.local/share/bc250-memory-manager/close-for-games.log`: each program closed for a game.
 - `~/.local/share/bc250-memory-manager/profiles.json`: the profile picked for each emulator manager, for Steam games

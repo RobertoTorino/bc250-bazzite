@@ -203,6 +203,12 @@ guard back without root. Only the four files exactly as the app writes them coun
 
 ## The sessions
 
+A game that an emulator manager started outside Steam runs in a unit named `run-p<pid>-i<n>.scope`. The name
+comes from core's `processes.start`. For a new unit's first `LOOKS`, 3, looks, `watch.game_of()` reads the
+command lines of its processes. A run script, `bc250-<key>-run`, or a path in a manager's `emulator` folder makes it a game. The session's
+`game` field says so, and `watch.game_session()` reads it. `write_session()` keeps the last `KEEP_GAMES`, 200,
+games beside the last `KEEP`, 50, other programs. When a game's session ends, the watcher starts the review again.
+
 `vram_manager/watch.py` is the watcher, and `vram_manager/service.py` writes its user unit,
 `bc250-memory-watch.service`. The window writes, enables and starts it when recording is turned on, and removes it
 when it is turned off. The guard does not touch it. The watcher needs no Qt. It runs from the app folder with the
@@ -269,7 +275,61 @@ a stall has a button. A shell waits for it and then starts the app.
 A session and a minute's point keep the peaks of the VRAM in use and the CPU load as well. Records from before keep
 reading, with 0 for both.
 
+## The memory review
+
+`vram_manager/review.py` reads the journal of the last `DAYS`, 30 days, over every boot. It needs no Qt and no root.
+The watcher's `main()` starts `python -m vram_manager.review --write` as a program of its own. It does so at its
+start and every `REVIEW_S`, six hours, so a look never waits for the journal. The result goes to `review.json`
+beside the sessions.
+
+`read_kernel()` reads the kernel's entries with `_TRANSPORT=kernel`, since `journalctl -k` reads one boot only.
+The kernel prints a report before each kill. Each `oom-kill:` line becomes a `Kill` with that report's figures:
+
+- `active_anon` and `inactive_anon`, the programs' memory
+- the file cache
+- the slabs and page tables
+- the free pages
+- the swap
+- the RAM less the reserved pages
+
+`Kill.outside_kib` is the RAM left after those. The GTT pages and zram's store are there. `Kill.cause` names what
+was short, and the first row that fits counts:
+
+| What the report shows | The cause |
+|---|---|
+| `CONSTRAINT_MEMCG` in the line | The group's own limit |
+| Under `SWAP_LEFT`, 5%, of the swap free | The swap was full |
+| `OUTSIDE_SHARE`, half the RAM, or more outside the programs | Outside |
+| Anything else | The programs |
+
+`events()` puts the kills of one boot within `EVENT_S`, 120 seconds, together. `read_crashes()` counts
+systemd-coredump's entries by `COREDUMP_COMM` and `COREDUMP_SIGNAL_NAME`. A program with `LOOP`, 20, or more on
+one day is a loop. `findings()` gives the review in sentences. Without the journal's groups a user reads no kernel
+entry, and the review says so.
+
+The learning steps read the written review through `review.written_events()`. The window's Overview tab reads
+it through `overview.review_cards()`.
+
+## The overview
+
+`vram_manager/overview.py` holds the Overview tab's text and needs no Qt. `running()` names the profile this boot
+runs. It builds a `profiles.Board` from this boot's split, the `ttm.pages_limit` and GPU driver words in
+`/proc/cmdline`, the swap layout and the guard. The first profile for which `profiles.lacks()` is empty is the
+one. The cards come from `cards()`, in order. Each is one `overview.Card` with a kind, a title, two lines and a
+target. The window draws them in `MainWindow.render_overview()` with `steps.Card`. It redraws only when the list
+changed. A card's target is the Learning tab, the Programs window or a box on the Advanced tab, and
+`open_target()` opens it.
+
+The header is core's `AppHeader` with the title, `SUBHEADER` on its second row, and the refresh and info symbols.
+The status boxes and the state word sit on the Overview tab.
+
 ## The learning steps
+
+`learn.with_events()` gives a game's session the kernel's kill that fell in it, up to `AFTER_S`, 60 seconds, after
+its last look. The causes map to `Killed: swap full`, `Killed: GPU memory` and `Killed: RAM full`. A kill inside
+a group's own limit does not count, and a session that ended for a lack of memory keeps its ending. The record
+itself stays as written. `learn.pending()` is the change to try now. The watcher's `offer_change()` asks it after
+each review and names a new change in one notification. `State.told` keeps the change it named.
 
 The rules are in `vram_manager/learn.py`, which needs no Qt. Each step's row comes from `vram_manager/steps.py`, a
 copy of Core Unlock's `StepRow` on core's theme. The autostart entry and the restart come from

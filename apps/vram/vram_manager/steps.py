@@ -73,3 +73,33 @@ class StepRow(QFrame):
         if pill is not None:
             self.slot.addWidget(pill)
             pill.show()                         # a reparented widget stays hidden until shown
+
+
+class Card(QFrame):
+    """One card of the Overview tab (overview.py): a title, one line, a muted line under it and one pill at most."""
+
+    def __init__(self, colour: str, title: str, line: str, detail: str = "", pill: QWidget | None = None):
+        super().__init__()
+        self.setObjectName("card")
+        self.setStyleSheet(surface_style(colour, "#card") + "QLabel { background:transparent; border:none; }")
+        row = QHBoxLayout(self)
+        row.setContentsMargins(14, 10, 14, 10)
+        row.setSpacing(14)
+        text = QVBoxLayout()
+        text.setSpacing(3)
+        self.title = QLabel(title)
+        self.title.setStyleSheet(header_font() + "font-size:17px; font-weight:800;")
+        text.addWidget(self.title)
+        self.line = QLabel(line)
+        self.line.setWordWrap(True)
+        self.line.setStyleSheet("font-size:14px; font-weight:600;")
+        text.addWidget(self.line)
+        self.detail = QLabel(detail)
+        self.detail.setWordWrap(True)
+        self.detail.setStyleSheet(f"font-size:13px; color:{muted()};")
+        self.detail.setVisible(bool(detail))
+        text.addWidget(self.detail)
+        row.addLayout(text, 1)
+        self.pill = pill
+        if pill is not None:
+            row.addWidget(pill)

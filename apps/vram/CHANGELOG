@@ -1,3 +1,51 @@
+Changelog: 12-12-2026 05:01:41
+
+Fixed. Four texts that were wrong on the owner's board (owner, 12-12-2026). The learned settings' table said
+"Unchanged" for a split and a GTT limit that a profile had changed after the start point. It now says "Changed
+outside the learning steps". Step 3 said "0 sessions recorded in round 1" when round 1's sessions had left the
+records. It now says they are no longer in the records. The notes under the split, the GTT limit and the swap
+layout said a change "is active" in every later boot, also after another change. A note now shows only in the boot
+it is about. A program started by its path showed that path with systemd's escapes and the user name, in the Log
+tab and the Programs window. The escapes are read back and the home folder shows as ~, for old records too.
+
+Changelog: 12-12-2026 04:53:26
+
+Fixed. The Overview tab named the split twice in its top row: in the VRAM split box and in the state word at the
+right end. The state word now shows only while something waits for a restart or is being written. The owner
+reported this on 12-12-2026.
+The Log tab's line says it keeps the last 200 games and the last 50 other programs, as the watcher now does.
+
+Changelog: 12-12-2026 04:48:50
+
+Added. The window opens on a new Overview tab. Its first card names the profile this boot runs, or says the board
+runs your own settings. More cards say what the memory review found, whether the learning steps have a change
+ready, whether recording is off, and how full the swap got, each with one button that opens the place to change
+it. The header holds only the title and one line under it, with the refresh and info symbols at the right end. The
+status boxes and the state word moved from the header to the Overview tab. The owner asked for this on 12-12-2026.
+
+Added. The learning steps count the kernel's kills from the memory review. A kill of any program during a game
+counts as that game's ending, as swap full, GPU memory or RAM full. Before, a game that closed by itself after the
+kernel ended other programs looked fine. The owner decided this on 12-12-2026.
+
+Added. The service prepares the change. When a game ended, the watcher reviews the journal again and asks the
+learning steps for the change the records point to. A notification names it once, with a button that opens the
+window. The window still asks before it writes. The owner decided this on 12-12-2026.
+
+Added. A game that an emulator manager started outside Steam counts as a game. The watcher finds it by the
+manager's run script or emulator among the unit's processes. The sessions keep the last 200 games beside the last
+50 other programs, so desktop programs no longer push the games out. The owner decided this on 12-12-2026.
+
+Changelog: 12-12-2026 04:36:10
+
+Added. The memory review (`review.py`): the app reads the journal of the last 30 days, over every restart, on its
+own. It counts the kernel's memory kills, the guard's kills, each program's crashes, and the GPU's errors
+(Failed to pin framebuffer, ring timeouts). For each kernel kill it reads the kernel's own figures and names what
+was short: the swap, the RAM held outside the programs (where the GPU's borrowed memory is), the programs, or a
+group's own limit. The watcher starts it at its start and every six hours and writes `review.json` beside the
+sessions. `python -m vram_manager.review` prints it. The window does not show it yet. `--uninstall --purge` removes
+the file. The owner asked for this on 12-12-2026, to analyze the logs automatically. On the owner's board the
+first review found 15 times, 12 of them with 2 to 6 GiB of swap free and 8.5 to 14 GiB outside the programs.
+
 Changelog: 11-12-2026 18:07:40
 
 Release 7.5.1.

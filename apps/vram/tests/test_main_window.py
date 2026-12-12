@@ -700,7 +700,7 @@ def test_the_log_tab_lists_the_sessions_with_the_crash_report(qapp, sys_root, pr
     w = MainWindow(sys_root, proc_root, runner=Board(), commands=FakeOstree(), swapper=Swapper(sys_root.parent),
                    config_dir=sys_root.parent / "config", sessions_file=sessions, python="/venv/bin/python",
                    app_root=sys_root.parent / "app", journal=journal)
-    assert w.tabs.tabText(2) == "Log"
+    assert w.tabs.tabText(0) == "Overview" and w.tabs.tabText(3) == "Log"
     table = w.log_table
     rows = [[table.item(r, c).text() for c in range(table.columnCount())] for r in range(table.rowCount())]
     assert [r[1] for r in rows] == ["Steam", "BC250 Bazzite Suite", "Visual Studio Code"]
@@ -767,3 +767,88 @@ def test_the_ps5_emulator_profile_and_back_to_games(qapp, sys_root, proc_root, a
                                               "emulator's GPU driver options?")
     assert board.uma == 6144 and not any(word in ostree.arguments.split() for word in kargs.DRIVER)
     w.close()
+
+
+def test_the_header_holds_the_title_and_the_sub_header_only(qapp, sys_root, proc_root):
+    """Owner, 12-12-2026: no text in the header besides the header and the sub header; the symbols at the right."""
+    from PyQt6.QtWidgets import QLabel
+
+    from bc250_core.widgets import InfoButton, MetricBox, RefreshButton, RoundSymbol
+    w = make(qapp, sys_root, proc_root, Board())
+    header = w.body.layout().itemAt(0).layout()
+    widgets = []
+
+    def walk(layout):
+        for i in range(layout.count()):
+            item = layout.itemAt(i)
+            if item.widget() is not None:
+                widgets.append(item.widget())
+            elif item.layout() is not None:
+                walk(item.layout())
+    walk(header)
+    assert [x.text() for x in widgets if isinstance(x, QLabel)] == ["BC-250 Memory Manager", main_window.SUBHEADER]
+    assert [type(x) for x in widgets if isinstance(x, RoundSymbol)] == [RefreshButton, InfoButton]
+    assert widgets[1:3] == [x for x in widgets if isinstance(x, RoundSymbol)]       # together, after the title's stretch
+    assert not [x for x in widgets if isinstance(x, MetricBox)]
+    assert w.vram_box.parent() is w.overview and w.badge.parent() is w.overview
+    assert w.badge.isHidden()                               # nothing waits: the split is in its box only
+
+
+def test_the_overview_names_the_profile_and_what_the_review_found(qapp, sys_root, proc_root, tmp_path):
+    from test_review import NOW, Journal, report
+
+    from vram_manager import review
+    w = make(qapp, sys_root, proc_root, Board())
+    assert w.tabs.currentIndex() == 0 and w.tabs.tabText(0) == "Overview"
+    titles = [c.title for c in w.shown_cards]
+    assert titles[0] == "This board runs the Games profile" and "Recording is off" in titles
+    assert "No memory review yet" not in titles             # recording is off: its card says why there is none
+    w.review_file = tmp_path / "review.json"
+    review.write(review.read(NOW + 3600, journal=Journal(report(NOW, "code", "app-code@8e90.service"))),
+                 w.review_file)
+    w.render_overview()
+    card = next(w.cards.itemAt(i).widget() for i in range(w.cards.count())
+                if w.shown_cards[i].title == "The GPU's memory left the system no room")
+    assert card.pill.value.text() == "Show" and card.pill.caption.text() == "The GTT limit"
+    card.pill.clicked.emit()
+    assert w.tabs.currentWidget() is w.advanced_scroll
+    w.open_target("learning")
+    assert w.tabs.currentWidget() is w.learning
+
+
+def test_a_note_about_a_change_shows_in_its_boot_only(qapp, sys_root, proc_root, answer):
+    """Owner's board, 12-12-2026: "The 6 GB split from the last change is active" under a board with 512 MB."""
+    board = Board()
+    w = make(qapp, sys_root, proc_root, board)
+    w.combo.setCurrentIndex(main_window.SPLITS.index(4096))
+    w.apply_split()
+    w.close()
+    (proc_root / "sys/kernel/random/boot_id").write_text("boot-2\n")
+    (sys_root / "class/drm/card1/device/mem_info_vram_total").write_text(str(4096 * 1024 * 1024))
+    w = make(qapp, sys_root, proc_root, board)
+    assert "4 GB split from the last change is active" in w.split_note.text()
+    w.close()
+    (proc_root / "sys/kernel/random/boot_id").write_text("boot-3\n")        # a later boot: the note is history
+    w = make(qapp, sys_root, proc_root, board)
+    assert w.split_note.text() == "" and w.split_note.isHidden()
+    w.settings.set("ttm_outcome", "The 11.5 GiB GTT limit from the last change is active.")   # a text from before
+    assert w.outcome("ttm_outcome") == ""
+    w.set_outcome("ttm_outcome", "x")
+    assert w.outcome("ttm_outcome") == "x"
+
+
+def test_the_learned_table_says_what_changed_outside_the_steps(qapp, sys_root, proc_root):
+    """Owner's board, 12-12-2026: a profile changed the split and the limit after the start point; the table said
+    "Unchanged" for both. Round 1's sessions were gone from the records, and step 3 said 0 sessions."""
+    w = make(qapp, sys_root, proc_root, Board())
+    start = learn.settings(6144, 3014656, swap.Setup(), guard.BAZZITE)
+    now = learn.settings(512, 3670016, swap.Setup(), guard.SUITE)
+    change = {"kind": "guard", "value": "suite", "before": "bazzite", "reason": "The kernel ended ASTRO BOT.",
+              "label": "the suite's memory guard"}
+    w.state = learn.State([learn.Round(1.0, start), learn.Round(2.0, now, change=change, verdict=learn.KEPT)])
+    w.render_steps()
+    table = next(w.content.itemAt(i).widget() for i in range(w.content.count())
+                 if w.content.itemAt(i).widget().__class__.__name__ == "QTableWidget")
+    why = [table.item(row, 3).text() for row in range(table.rowCount())]
+    assert why == [main_window.OUTSIDE_STEPS, main_window.OUTSIDE_STEPS, "Unchanged", "The kernel ended ASTRO BOT."]
+    assert w.step_rows[2].line.text() == "Round 1's sessions are no longer in the records."

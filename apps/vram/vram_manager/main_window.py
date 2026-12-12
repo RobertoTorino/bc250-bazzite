@@ -42,11 +42,12 @@ from bc250_core.widgets import (ActionPill, AppHeader, InfoButton, MetricBox, Re
                                 accent_button, hint_label, same_width)
 
 from . import APP_ID, APP_NAME, INFO, ROOT, __version__
-from . import cmos, guard, kargs, learn, privileged, profiles, resume, service, swap, system, watch
+from . import (cmos, guard, kargs, learn, overview, privileged, profiles, resume, review, service, swap, system,
+               watch)
 from .memory_map import MemoryMap, gtt_ceiling
 from .profiles import (FIRMWARE_MB, PROFILES, RECOMMENDED_MB, SMOOTH, SMOOTH_PAGES, SMOOTH_SWAP,  # noqa: F401
                        SUITE_PAGES, split_label, ttm_label)
-from .steps import STEPS, StepRow
+from .steps import STEPS, Card, StepRow
 
 MANUAL_URL = f"{SUITE_MANUAL_URL}apps/vram/"
 REFRESH_MS = 2000                       # the memory map's live figures
@@ -57,6 +58,9 @@ TASKBAR = 80                            # the room kept free under the window, f
 RESTART_SECS = 15                       # the countdown before the window restarts the board, as Core Unlock's
 LOG_COLUMNS = ["When", "Program", "How it ended", "Memory then", "What the crash report says"]
 FINE = (watch.CLOSED, watch.CLOSED_FOR_GAME, watch.SESSION_ENDED)   # endings that are not a problem
+
+OUTSIDE_STEPS = "Changed outside the learning steps"     # a profile or the Advanced tab wrote it, not a round
+SUBHEADER = "What the board's memory runs now, what went wrong, and what to change."
 
 ABOUT = ("The learning steps find the memory settings that suit the games you play.<br><br>1. The start point is the "
          "Games profile, with Bazzite's swap and guard, and recording on.<br>2. The board restarts.<br>3. You play "
@@ -76,7 +80,10 @@ class ManagerSettings(SettingsStore):
                 # the GTT limit written for the next boot: "" none, "default" (the argument removed) or the pages
                 "pending_ttm": "", "pending_ttm_boot_id": "", "ttm_outcome": "",
                 # the swap layout written for the next boot: "" none, or its key in swap.LAYOUTS
-                "pending_swap": "", "pending_swap_boot_id": "", "swap_outcome": ""}
+                "pending_swap": "", "pending_swap_boot_id": "", "swap_outcome": "",
+                # the boot each outcome is about: the note shows in that boot only (owner's board, 12-12-2026: a
+                # note said the 6 GB split was active while the board ran 512 MB)
+                "outcome_boot_id": "", "ttm_outcome_boot_id": "", "swap_outcome_boot_id": ""}
 
 
 def backups_dir() -> Path:
@@ -102,7 +109,8 @@ class MainWindow(QMainWindow):
                  python: str = sys.executable, app_root: Path = ROOT,
                  user_commands: kargs.Run = privileged.run_command, learn_file: Path | None = None,
                  restarter: Callable[[], bool] = resume.restart, clock: Callable[[], float] = time.time,
-                 journal: Callable[[list[str]], str] = watch._journal):
+                 journal: Callable[[list[str]], str] = watch._journal, review_file: Path | None = None,
+                 history_file: Path | None = None):
         super().__init__()
         self.resize(900, 900)
         self.sys_root = sys_root
@@ -119,6 +127,9 @@ class MainWindow(QMainWindow):
         self.user_commands = user_commands      # runs systemctl --user for the guard and the sessions service
         self.sessions_seen: float | None = None  # the sessions file's time when last shown
         self.learn_file = learn_file or learn.learn_path()
+        self.review_file = review_file or review.review_path()      # the memory review the watcher writes
+        self.history_file = history_file or watch.history_path()
+        self.waits = ""                         # what waits for a restart, for the Overview's first card
         self.restarter, self.clock = restarter, clock
         self.journal = journal                  # the crash reports of sessions recorded without one
         self.crash_reports: dict[str, str] = {}
@@ -129,24 +140,32 @@ class MainWindow(QMainWindow):
         self.next_boot = kargs.read_next_boot(commands)
         self.block_problem = ""                 # why CMOS must not be touched on this machine (cmos.board_problem)
 
+        # The header holds the title and the sub header only, with the symbols together at the right end (owner,
+        # 12-12-2026: no other text in the header; what does not fit there goes into a symbol).
         header = AppHeader(APP_NAME, __version__)
-        self.badge = StatusText()
-        header.add_state(self.badge)
+        self.subheader = QLabel(SUBHEADER)
+        self.subheader.setStyleSheet(f"font-size:14px; color:{muted()};")
+        header.add_second(self.subheader, 1)
         header.set_info(ABOUT, "The version and about the learning steps")
         refresh = RefreshButton()
         refresh.clicked.connect(self.refresh)
         header.add_action(refresh)
 
-        # The header (owner, 26-11-2026): the settings the learning changes, recording and the round.
+        # On the Overview tab: the board's state in a word, and the settings the learning changes, recording and
+        # the round (owner, 26-11-2026; out of the header on 12-12-2026).
+        self.badge = StatusText()
         self.vram_box = MetricBox("VRAM split", PURPLE)
         self.ttm_box = MetricBox("GTT limit", BLUE)
         self.swap_box = MetricBox("Swap", GREY)
         self.record_box = MetricBox("Recording", GREY)
         self.round_box = MetricBox("Round", GREY)
         boxes = [self.vram_box, self.ttm_box, self.swap_box, self.record_box, self.round_box]
+        self.box_row = QHBoxLayout()
+        self.box_row.setSpacing(8)
         for box in boxes:
-            header.add_second(box)
-        header.second_row.addStretch(1)                 # the boxes side by side, not spread
+            self.box_row.addWidget(box)
+        self.box_row.addStretch(1)                      # the boxes side by side, not spread
+        self.box_row.addWidget(self.badge)
         same_width(boxes)
         # Under Advanced: the GTT and the RAM, beside vm.swappiness.
         self.gtt_box = MetricBox("GTT (RAM the GPU borrows)", BLUE)
@@ -422,7 +441,26 @@ class MainWindow(QMainWindow):
         lay_log.addWidget(self.log_only_wrong)
         lay_log.addWidget(self.log_table, 1)
         lay_log.addWidget(self.log_hint)
+        # The Overview tab first (owner, 12-12-2026): what the board runs now and what the records point to, a
+        # card each (overview.py). It scrolls inside its tab, as Advanced does.
+        self.overview = QWidget()
+        lay_overview = QVBoxLayout(self.overview)
+        lay_overview.setSpacing(10)
+        lay_overview.addLayout(self.box_row)
+        self.cards = QVBoxLayout()
+        self.cards.setSpacing(10)
+        lay_overview.addLayout(self.cards)
+        lay_overview.addStretch(1)
+        self.shown_cards: list[overview.Card] = []
+        over_scroll = QScrollArea()
+        over_scroll.setWidgetResizable(True)
+        over_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        over_scroll.setWidget(self.overview)
+        self.advanced_scroll = scroll
+        self.targets = {overview.LIMIT: limit, overview.SPLIT: split, overview.SWAP: layout_box,
+                        overview.RECORD: record_group}
         self.tabs = QTabWidget()
+        self.tabs.addTab(over_scroll, "Overview")
         self.tabs.addTab(self.learning, "Learning")
         self.tabs.addTab(scroll, "Advanced")
         self.tabs.addTab(self.log, "Log")
@@ -449,6 +487,15 @@ class MainWindow(QMainWindow):
 
     # --- State ------------------------------------------------------------------------------------------------
 
+    def set_outcome(self, key: str, text: str) -> None:
+        """What came of a change, with the boot it is about."""
+        self.settings.set(key, text)
+        self.settings.set(f"{key}_boot_id", self.memory.boot_id if text else "")
+
+    def outcome(self, key: str) -> str:
+        """What came of the last change, while the boot it is about runs; "" in a later boot."""
+        return self.settings.get(key) if self.settings.get(f"{key}_boot_id") == self.memory.boot_id else ""
+
     def check_reboot(self) -> None:
         """After a reboot, a pending split either reached the kernel or did not; remember which and clear it."""
         pending = self.settings.get("pending_mb")
@@ -456,9 +503,9 @@ class MainWindow(QMainWindow):
             return
         got = self.memory.vram_mib
         if got == pending:
-            self.settings.set("outcome", f"The {split_label(pending)} split from the last change is active.")
+            self.set_outcome("outcome", f"The {split_label(pending)} split from the last change is active.")
         else:
-            self.settings.set("outcome", f"The {pending} MB split was written, but the kernel got "
+            self.set_outcome("outcome", f"The {pending} MB split was written, but the kernel got "
                                          f"{system.mib_text(got)}. Read CMOS to see what the firmware kept.")
         self.settings.set("pending_mb", 0)
         self.settings.set("pending_boot_id", "")
@@ -472,9 +519,9 @@ class MainWindow(QMainWindow):
         if got == wanted:
             borrow = (f" The GPU may borrow up to {system.mib_text(self.memory.gtt_mib)} of the RAM"
                       + (", all of it." if self.memory.gtt_capped else ".")) if self.memory.gtt_mib else ""
-            self.settings.set("ttm_outcome", f"The {ttm_label(wanted)} from the last change is active.{borrow}")
+            self.set_outcome("ttm_outcome", f"The {ttm_label(wanted)} from the last change is active.{borrow}")
         else:
-            self.settings.set("ttm_outcome", f"The {ttm_label(wanted)} was written for the next boot, but this boot "
+            self.set_outcome("ttm_outcome", f"The {ttm_label(wanted)} was written for the next boot, but this boot "
                                              f"has the {ttm_label(got)}. The board may have started another "
                                              "deployment.")
         self.settings.set("pending_ttm", "")
@@ -488,9 +535,9 @@ class MainWindow(QMainWindow):
         m = self.memory
         got = {swap.ZRAM: m.zram and not m.zswap, swap.ZSWAP_FILE: m.zswap and m.disk_swap and not m.zram}
         if got.get(pending, True):
-            self.settings.set("swap_outcome", "The swap layout from the last change is active.")
+            self.set_outcome("swap_outcome", "The swap layout from the last change is active.")
         else:
-            self.settings.set("swap_outcome", f"The swap layout was written, but this boot's swap is {m.swap_text}. "
+            self.set_outcome("swap_outcome", f"The swap layout was written, but this boot's swap is {m.swap_text}. "
                                               "Apply it again, or see the wiki for the files to check.")
         self.settings.set("pending_swap", "")
         self.settings.set("pending_swap_boot_id", "")
@@ -593,15 +640,16 @@ class MainWindow(QMainWindow):
         self.details.setVisible(bool(self.details.text()))
 
         pending = self.settings.get("pending_mb")
-        outcome = self.settings.get("outcome")
+        outcome = self.outcome("outcome")
         swap_pending = self.refresh_swap()
         ttm_pending = self.refresh_ttm() or swap_pending
         if pending:
-            self.badge.set_status("Reboot to apply", "warn", f"{split_label(pending)} is in CMOS. The firmware "
-                                                               "reads it at the next boot.")
+            self.waits = f"{split_label(pending)} is in CMOS. The firmware reads it at the next boot."
+            self.badge.set_status("Reboot to apply", "warn", self.waits)
             self.split_note.setText(f"<b>{escape(split_label(pending))}</b> is written to CMOS and takes effect after "
                                     "a reboot.")
         else:
+            self.waits = ttm_pending
             if ttm_pending:
                 self.badge.set_status("Reboot to apply", "warn", ttm_pending)
             else:
@@ -610,6 +658,7 @@ class MainWindow(QMainWindow):
                 self.badge.set_status(current, kind)
             self.split_note.setText(escape(outcome, quote=False))
         self.split_note.setVisible(bool(self.split_note.text()))
+        self.badge.setVisible(bool(self.waits))     # the split alone is in its box already: only what waits shows
         target = pending or m.vram_mib
         if target in SPLITS:
             self.combo.setCurrentIndex(SPLITS.index(target))
@@ -646,7 +695,7 @@ class MainWindow(QMainWindow):
         m, nxt = self.memory, self.next_boot
         waiting = ""
         if nxt.error:
-            self.ttm_note.setText(escape(self.settings.get("ttm_outcome"), quote=False))
+            self.ttm_note.setText(escape(self.outcome("ttm_outcome"), quote=False))
             self.ttm_reason.setText(escape(nxt.error, quote=False))
         else:
             if self.ttm_combo.findData(nxt.pages) < 0:
@@ -659,7 +708,7 @@ class MainWindow(QMainWindow):
                 self.ttm_box.caption.setText(f"next boot {system.mib_text(kargs.mib(nxt.pages))}" if nxt.pages
                                              else "next boot: default")
             else:
-                self.ttm_note.setText(escape(self.settings.get("ttm_outcome"), quote=False))
+                self.ttm_note.setText(escape(self.outcome("ttm_outcome"), quote=False))
             self.ttm_reason.setText("")
         self.ttm_note.setVisible(bool(self.ttm_note.text()))
         self.ttm_reason.setVisible(bool(self.ttm_reason.text()))
@@ -744,7 +793,7 @@ class MainWindow(QMainWindow):
             waiting = "The swap layout is written. Restart the board to use it."
             self.swap_note.setText(f"<b>{escape(waiting, quote=False)}</b>")
         else:
-            self.swap_note.setText(escape(self.settings.get("swap_outcome"), quote=False))
+            self.swap_note.setText(escape(self.outcome("swap_outcome"), quote=False))
         self.swap_note.setVisible(bool(self.swap_note.text()))
         left = swap.file_mib(self.var_root) if written.layout != swap.ZSWAP_FILE else 0
         in_use = swap.file_in_use(self.var_root, self.proc_root)
@@ -786,7 +835,7 @@ class MainWindow(QMainWindow):
             return False
         self.settings.set("pending_swap", setup.layout)
         self.settings.set("pending_swap_boot_id", self.memory.boot_id)
-        self.settings.set("swap_outcome", "")
+        self.set_outcome("swap_outcome", "")
         self.refresh()
         return True
 
@@ -891,9 +940,10 @@ class MainWindow(QMainWindow):
         for row, s in enumerate(sessions):
             crash = self.crash_text(s)
             process = watch.crash_process(crash)
-            if process and process.casefold() != s.program.casefold() and not watch.is_game(s.unit):
-                crash += f". {s.program} started it."
-            cells = (time.strftime("%d-%m %H:%M", time.localtime(s.end or s.start)), s.program, s.ended,
+            if process and process.casefold() != s.program.casefold() and not watch.game_session(s):
+                crash += f". {watch.shown_name(s.program)} started it."
+            cells = (time.strftime("%d-%m %H:%M", time.localtime(s.end or s.start)), watch.shown_name(s.program),
+                     s.ended,
                      f"RAM {system.mib_text(s.ram_mib)} · swap {system.mib_text(s.swap_mib)} · waited "
                      f"{s.pressure:.0f}%", crash)
             for column, value in enumerate(cells):
@@ -908,7 +958,8 @@ class MainWindow(QMainWindow):
         elif not sessions:
             hint = "Nothing went wrong in the sessions kept."
         else:
-            hint = (f"Each program the recording kept, newest first, the last {watch.KEEP}. A crash names the "
+            hint = (f"Each program the recording kept, newest first: the last {watch.KEEP_GAMES} games and the last "
+                    f"{watch.KEEP} other programs. A crash names the "
                     "process that crashed.")
         self.log_hint.setText(hint)
 
@@ -967,9 +1018,58 @@ class MainWindow(QMainWindow):
     def proposal(self) -> learn.Change | None:
         st = self.state
         base = learn.baseline(st)
-        return learn.propose(learn.baseline_sessions(st, watch.read_sessions(self.sessions_file)),
+        sessions = learn.with_events(watch.read_sessions(self.sessions_file), self.review_events())
+        return learn.propose(learn.baseline_sessions(st, sessions),
                              st.rounds[base].settings, self.memory.ram_mib or 0, learn.tried(st),
                              self.running_compressor(), self.memory.swappiness)
+
+    def render_overview(self) -> None:
+        """The Overview's cards again, when what they say changed."""
+        if not hasattr(self, "cards"):
+            return
+        m, usage = self.memory, system.read_usage(self.sys_root, self.proc_root)
+        guard_key = guard.read_guard(self.etc_root)
+        key = overview.running(m, system._read(self.proc_root / "cmdline") or "", self.swap_setup, guard_key,
+                               self.zram_compressors())
+        recording = self.recording()
+        since = self.clock() - watch.HISTORY_S
+        peak = max((p.swap_mib for p in watch.read_history(self.history_file, since)), default=0)
+        st = self.state
+        ready = st is not None and st.rounds and learn.trial(st) is None and not learn.restart_waits(st, m.boot_id)
+        total = sum(z.size_mib for z in usage.zram) + usage.disk_swap_size_mib
+        cards = overview.cards(
+            overview.profile_card(m, usage, key, guard_key, self.waits, recording),
+            self.proposal() if ready else None, recording, review.read_written(self.review_file),
+            overview.swap_card(m, usage, peak, self.swap_setup, swap.free_mib(self.var_root)), total)
+        if cards == self.shown_cards:
+            return
+        self.shown_cards = cards
+        while self.cards.count():
+            item = self.cards.takeAt(0)
+            if item.widget() is not None:
+                item.widget().deleteLater()
+        colours = {overview.GOOD: GREEN, overview.ADVICE: ORANGE, overview.NOTE: GREY}
+        for card in cards:
+            pill = None
+            if card.target:
+                word, under = overview.BUTTONS[card.target]
+                pill = ActionPill(word, under, colour=ACCENT if card.kind == overview.ADVICE else GREY)
+                pill.clicked.connect(lambda _c=False, t=card.target: self.open_target(t))
+            self.cards.addWidget(Card(colours[card.kind], card.title, card.line, card.detail, pill))
+
+    def open_target(self, target: str) -> None:
+        """A card's button: the Learning tab, the Programs window, or a box on the Advanced tab."""
+        if target == overview.LEARNING:
+            self.tabs.setCurrentWidget(self.learning)
+        elif target == overview.PROGRAMS:
+            self.show_programs()
+        else:
+            self.tabs.setCurrentWidget(self.advanced_scroll)
+            QTimer.singleShot(0, lambda: self.advanced_scroll.ensureWidgetVisible(self.targets[target], 0, 20))
+
+    def review_events(self) -> list[review.Event]:
+        """The kernel's kills of the written memory review, for the learning steps."""
+        return review.written_events(review.read_written(self.review_file))
 
     def save_state(self) -> None:
         learn.write_state(self.state, self.learn_file)
@@ -1143,7 +1243,7 @@ class MainWindow(QMainWindow):
         st, boot = self.state, self.memory.boot_id
         if st is not None and not st.rounds:
             st = self.state = None
-        sessions = watch.read_sessions(self.sessions_file)
+        sessions = learn.with_events(watch.read_sessions(self.sessions_file), self.review_events())
         if st is not None and not learn.restart_waits(st, boot) and st.restart_boot:
             st.restart_boot = ""                # the restart is done
             self.save_state()
@@ -1199,7 +1299,8 @@ class MainWindow(QMainWindow):
                 else:
                     short = sum(s.ended in learn.ENDED_SHORT for s in first)
                     states[2] = "done"
-                    lines[2] = (f"{len(first)} sessions recorded in round 1. {short} ended for lack of memory."
+                    lines[2] = ("Round 1's sessions are no longer in the records." if not first else
+                                f"{len(first)} sessions recorded in round 1. {short} ended for lack of memory."
                                 if len(first) >= learn.SESSIONS_A_ROUND or not short else
                                 f"A game ran out of memory in round 1, so the app does not wait for "
                                 f"{learn.SESSIONS_A_ROUND} sessions.")
@@ -1236,6 +1337,7 @@ class MainWindow(QMainWindow):
         self.record_box.set_value("On" if self.recording() else "Off")
         self.record_box.set_colour(GREEN if self.recording() else GREY)
         self.record_pill.setText("Turn off" if self.recording() else "Turn on")
+        self.render_overview()
 
     def render_rounds(self, st: learn.State, sessions: list[watch.Session], base: list[watch.Session],
                       trial: int | None, waits: bool, states: list[str], lines: list[str]) -> int:
@@ -1364,7 +1466,8 @@ class MainWindow(QMainWindow):
             return
         self.add_text(f"<b>{escape(title)}</b>")
         self.add_table(["Game", "How it ended", "RAM", "VRAM", "GPU borrows", "Swap", "Waited", "CPU"],
-                       [(s.program, s.ended, system.mib_text(s.ram_mib), system.mib_text(s.vram_mib),
+                       [(watch.shown_name(s.program), s.ended, system.mib_text(s.ram_mib),
+                         system.mib_text(s.vram_mib),
                          system.mib_text(s.gtt_mib), system.mib_text(s.swap_mib), f"{s.pressure:.0f}%",
                          f"{s.cpu:.0f}%") for s in sessions[::-1]])
         self.add_text("Only games count. Waited: the share of time the board waited for memory, at its peak. CPU is "
@@ -1390,7 +1493,8 @@ class MainWindow(QMainWindow):
         self.add_text("<b>The settings your board runs now</b>")
         self.add_table(["Setting", "Start point", "Learned", "Why"],
                        [(name, self.settings_text(start, key), self.settings_text(now, key),
-                         reasons.get(key, "Unchanged")) for name, key in names])
+                         reasons.get(key) or ("Unchanged" if start.get(key) == now.get(key) else OUTSIDE_STEPS))
+                        for name, key in names])
         if start == now:
             self.add_text("No change stayed, so these are the start point's settings.", True, 13)
         self.add_text("Recording stays on. When a game runs out of memory again, the app proposes a new change.",
@@ -1431,7 +1535,7 @@ class MainWindow(QMainWindow):
             self.settings.set("previous_mb", before)
         self.settings.set("pending_mb", mb if mb != m.vram_mib else 0)
         self.settings.set("pending_boot_id", m.boot_id if mb != m.vram_mib else "")
-        self.settings.set("outcome", "" if mb != m.vram_mib else f"CMOS holds the {split_label(mb)} split again.")
+        self.set_outcome("outcome", "" if mb != m.vram_mib else f"CMOS holds the {split_label(mb)} split again.")
         self.refresh()
         return True
 
@@ -1475,6 +1579,7 @@ class MainWindow(QMainWindow):
         # rpm-ostree works for a minute or two after the password dialog closes: say so where it is seen, with the
         # seconds counting, so the wait does not look like a hang (owner, 01-11-2026).
         self.badge.set_status("Writing…", "info", "rpm-ostree is writing the next boot's kernel arguments")
+        self.badge.setVisible(True)
         self.ttm_note.setVisible(True)
         for widget in (self.ttm_combo, self.ttm_button, self.apply_button, self.undo_button, self.read_button):
             widget.setEnabled(False)
@@ -1500,7 +1605,7 @@ class MainWindow(QMainWindow):
         changed = pages != self.memory.ttm_cmdline_pages
         self.settings.set("pending_ttm", ttm_setting(pages) if changed else "")
         self.settings.set("pending_ttm_boot_id", self.memory.boot_id if changed else "")
-        self.settings.set("ttm_outcome", "" if changed else f"The next boot has the {ttm_label(pages)} again.")
+        self.set_outcome("ttm_outcome", "" if changed else f"The next boot has the {ttm_label(pages)} again.")
         if changed and ask:
             QMessageBox.information(
                 self, window_title("GTT limit"),
