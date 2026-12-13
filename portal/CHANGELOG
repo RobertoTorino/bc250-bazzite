@@ -1,3 +1,7 @@
+Changelog: 13-12-2026 01:35:55
+
+Release 36.3.0. Pins bc250-mesh-v5.6.0.
+
 Changelog: 12-12-2026 23:37:29
 
 Fixed. The portal's link to the suite's website opens https://robertotorino.github.io/bc250-bazzite-suite/. The

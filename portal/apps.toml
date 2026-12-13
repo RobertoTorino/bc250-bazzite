@@ -208,8 +208,8 @@ launch = [["Open", "~/.local/bin/bc250-ace-queues"]]
 [apps.mesh]
 name = "BC-250 Mesh Shaders"
 summary = "Mesh shaders for games with RADV and DirectMesh beside the system Mesa. The driver is built on the board and tested before use."
-tag = "bc250-mesh-v5.5.0"
-sha256 = "47b09d8947696d6359b74880e7362db031c965b5fdecc29a3dcce51c3eb83761"
+tag = "bc250-mesh-v5.6.0"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """

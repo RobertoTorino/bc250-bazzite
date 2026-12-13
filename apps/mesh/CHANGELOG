@@ -1,3 +1,7 @@
+Changelog: 13-12-2026 01:35:55
+
+Release 5.6.0.
+
 Changelog: 12-12-2026 23:37:29
 
 Fixed. The suite's patch for the driver is named mesa/bc250-bazzite-suite-mesa-26.2.1.patch (owner, 12-12-2026). The
