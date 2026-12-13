@@ -14,7 +14,7 @@ import pytest
 from nexus_deps import CATALOG, LOGO_PATH
 from nexus_deps.dependencies import (
     App, Dependency, DependencyCatalogError, DependencyCheckError, DependencySource, DependencyStatus,
-    EnvironmentVersion, ToolStatus, Vulnerability, above_cap, check_dependencies, check_tools, environment_versions,
+    EnvironmentVersion, ExternalTool, ToolSource, ToolStatus, Vulnerability, above_cap, check_dependencies, check_tools, environment_versions,
     find_executable, installed_environments, installed_owners, known_vulnerabilities, latest_pypi_version,
     launcher_python, load_apps, load_catalog, load_tools, satisfies, too_old, tool_need,
 )
@@ -117,9 +117,31 @@ def test_catalog_apps_match_the_portal_manifest():
     for key, entry in manifest.items():
         assert apps[key].name == entry["name"], key
         assert apps[key].launchers == tuple(entry["detect"]), key
-    assert set(apps) == set(manifest) | {"portal", "core"}
+    development = {key for key, app in apps.items() if app.checkout}
+    assert set(apps) == set(manifest) | {"portal", "core"} | development
     assert apps["core"].launchers == ()
     assert "bc250-bazzite-suite" in apps["portal"].launchers[0]
+
+
+def test_development_apps_are_checkout_folders():
+    """A development app in the catalog runs from the checkout: its folder there is a dev app, it has no launcher,
+    and its manual page is in the wiki."""
+    for key, app in load_apps(CATALOG).items():
+        if app.checkout:
+            assert (SUITE / app.checkout / ".checkout-only").is_file(), key
+            assert not app.launchers, key
+            assert (SUITE / "docs" / (app.manual.rstrip("/") + ".md")).is_file(), key
+
+
+def test_speech_engine_is_where_nexus_tts_sets_it_up():
+    """The catalog looks for the engine's Python and the model files where Nexus TTS puts them."""
+    engine = (SUITE / "dev" / "text" / "textspeech" / "engine.py").read_text(encoding="utf-8")
+    tool = next(tool for tool in load_tools(CATALOG) if tool.name == "Nexus TTS's speech engine")
+    root = "~/.local/share/nexus-text-to-speech/"
+    assert tool.probe == "all-paths" and tool.locations[0] == root + "venv/bin/python"
+    for name in re.findall(r'^(?:MODEL|VOICES) = "([^"]+)"', engine, re.M):
+        assert root + "models/" + name in tool.locations
+    assert len(tool.locations) == 3
 
 
 def test_every_tool_names_its_need_and_root():
@@ -149,14 +171,23 @@ def test_external_tool_catalog_covers_app_specific_tools():
 
 
 def test_catalog_tools_are_used_by_the_apps_that_list_them():
-    """Each tool is named in the code of each owner: an app's folder, or core's or the portal's at the root."""
+    """Each tool is named in the code of each owner: an app's folder, or core's or the portal's at the root, or a
+    development app's in dev/ with the scripts in tools/ it runs."""
+    apps = load_apps(CATALOG)
     for tool in load_tools(CATALOG):
         for source in tool.sources:
             words = tool.executables or (tool.name,)
-            folder = SUITE / source.owner if source.owner in ("core", "portal") else SUITE / "apps" / source.owner
+            checkout = apps[source.owner].checkout
+            folder = (SUITE / checkout if checkout else SUITE / source.owner if source.owner in ("core", "portal")
+                      else SUITE / "apps" / source.owner)
             assert folder.is_dir(), f"{tool.name} names {source.owner}, which has no folder"
-            texts = (p.read_text(encoding="utf-8", errors="replace") for p in folder.rglob("*")
-                     if p.is_file() and p.suffix in ("", ".py", ".sh") and "tests" not in p.parts)
+            files = [p for p in folder.rglob("*")
+                     if p.is_file() and p.suffix in ("", ".py", ".sh") and "tests" not in p.parts]
+            if checkout:                                    # and the scripts in tools/ that a development app runs
+                named = {name for p in files for name in re.findall(r"tools/[\w.-]+\.(?:sh|py)\b", p.read_text(
+                    encoding="utf-8", errors="replace"))}
+                files += [SUITE / name for name in sorted(named) if (SUITE / name).is_file()]
+            texts = [p.read_text(encoding="utf-8", errors="replace") for p in files]
             assert any(re.search(rf"\b{re.escape(word)}\b", text) for text in texts for word in words), \
                 f"{tool.name} is not used by {source.owner}"
 
@@ -217,6 +248,25 @@ def test_core_is_installed_with_any_app():
     assert installed_owners(apps, {}) == frozenset()
     assert installed_owners(apps, {"fan": ()}) == {"fan", "core"}
     assert installed_owners({"fan": apps["fan"]}, {"fan": ()}) == {"fan"}
+
+
+def test_development_app_is_installed_while_its_folder_is_in_the_checkout(tmp_path):
+    apps = {"nrt": App("nrt", "Nexus Release Tool", checkout="dev/nrt")}
+    assert installed_owners(apps, {}, tmp_path) == frozenset()
+    (tmp_path / "dev" / "nrt").mkdir(parents=True)
+    assert installed_owners(apps, {}, tmp_path) == {"nrt"}
+    assert installed_owners(apps, {}) == frozenset()                     # no checkout given
+
+
+def test_all_paths_probe_finds_a_tool_only_when_every_location_is_there(tmp_path):
+    files = [tmp_path / "venv" / "python", tmp_path / "models" / "model.onnx"]
+    tool = ExternalTool("engine", (), (ToolSource("nrt", "Speaks."),), tuple(map(str, files)), "all-paths")
+    files[0].parent.mkdir()
+    files[0].write_text("")
+    assert check_tools([tool]) == [ToolStatus(tool)]
+    files[1].parent.mkdir()
+    files[1].write_text("")
+    assert check_tools([tool]) == [ToolStatus(tool, str(files[0]))]
 
 def test_environment_versions_read_site_packages(tmp_path):
     venv = _venv(tmp_path / "venv", {"PyQt6": "6.11.0", "paramiko": "5.1.0"})

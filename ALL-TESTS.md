@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4063 test functions (4588 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4067 test functions (4592 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -45,7 +45,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 36 | 295 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 48 | 3.3 s |
-| [dev/deps](#devdeps) | 7 | 139 | 7.4 s |
+| [dev/deps](#devdeps) | 7 | 143 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 11 |  |
 | [dev/improvements](#devimprovements) | 2 | 12 |  |
@@ -58,7 +58,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 19 | 248 | 29.0 s |
 | [tools](#tools) | 47 | 275 | 11.1 s |
-| **All** | | **4063** | **182 s** |
+| **All** | | **4067** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3386,7 +3386,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/deps
 
-139 tests in 7 files, 7.4 s in a local run.
+143 tests in 7 files, 7.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3402,13 +3402,17 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_dependencies.py` | `test_app_has_the_standard_layout` |  |  | A Nexus app in dev/deps, its catalog per suite (owner, 07-11-2026: the suite's Dependency Checker moved here). |
 | `test_dependencies.py` | `test_catalog_matches_all_runtime_requirement_manifests` |  |  | Catalog matches all runtime requirement manifests. |
 | `test_dependencies.py` | `test_catalog_apps_match_the_portal_manifest` |  |  | Names and launchers come from portal/apps.toml (name, detect), so an installed app is found. |
+| `test_dependencies.py` | `test_development_apps_are_checkout_folders` |  |  | A development app in the catalog runs from the checkout: its folder there is a dev app, it has no launcher, and its manual page is in the wiki. |
+| `test_dependencies.py` | `test_speech_engine_is_where_nexus_tts_sets_it_up` |  |  | The catalog looks for the engine's Python and the model files where Nexus TTS puts them. |
 | `test_dependencies.py` | `test_every_tool_names_its_need_and_root` |  |  | Every tool names its need and root. |
 | `test_dependencies.py` | `test_external_tool_catalog_covers_app_specific_tools` |  |  | External tool catalog covers app specific tools. |
-| `test_dependencies.py` | `test_catalog_tools_are_used_by_the_apps_that_list_them` |  | 0.2 s | Each tool is named in the code of each owner: an app's folder, or core's or the portal's at the root. |
+| `test_dependencies.py` | `test_catalog_tools_are_used_by_the_apps_that_list_them` |  | 0.2 s | Each tool is named in the code of each owner: an app's folder, or core's or the portal's at the root, or a development app's in dev/ with the scripts in tools/ it runs. |
 | `test_dependencies.py` | `test_unknown_owner_and_need_are_catalog_errors` |  |  | Unknown owner and need are catalog errors. |
 | `test_dependencies.py` | `test_launcher_python_reads_the_exec_line` |  |  | Launcher python reads the exec line. |
 | `test_dependencies.py` | `test_installed_environments_follow_each_launcher` |  |  | Installed environments follow each launcher. |
 | `test_dependencies.py` | `test_core_is_installed_with_any_app` |  |  | core has no launcher: the tools it runs are needed while any app is installed, and not without one. |
+| `test_dependencies.py` | `test_development_app_is_installed_while_its_folder_is_in_the_checkout` |  |  | Development app is installed while its folder is in the checkout. |
+| `test_dependencies.py` | `test_all_paths_probe_finds_a_tool_only_when_every_location_is_there` |  |  | All paths probe finds a tool only when every location is there. |
 | `test_dependencies.py` | `test_environment_versions_read_site_packages` |  |  | Environment versions read site packages. |
 | `test_dependencies.py` | `test_environment_versions_read_lib64_too` |  |  | Fedora's Python 3.15 keeps lib64/ apart from lib/: a compiled package (PyQt6) is in lib64/, pip in lib/. |
 | `test_dependencies.py` | `test_packages_are_checked_in_each_app_environment` |  |  | A package of an app with its own venv is found there, not reported missing from the shared one. |

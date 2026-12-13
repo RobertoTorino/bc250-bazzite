@@ -23,6 +23,19 @@ launchers = ["~/.local/bin/bc250-bazzite-suite"]
 name = "Shared core"
 launchers = []
 
+# A development app: it runs from the checkout, so it counts while its folder is there.
+[app.nrt]
+name = "Nexus Release Tool"
+launchers = []
+checkout = "dev/nrt"
+manual = "development/releases/"
+
+[app.text]
+name = "Nexus TTS"
+launchers = []
+checkout = "dev/text"
+manual = "development/dashboard/"
+
 [app.check]
 name = "BC-250 Board Test"
 launchers = ["~/.local/bin/bc250-board-test"]
@@ -932,6 +945,11 @@ anchor = "before-you-start"
 owner = "check"
 need = "optional"
 usage = "Counts the distrobox containers."
+
+[[tool.source]]
+owner = "nrt"
+need = "optional"
+usage = "The CI test from the checkout (tools/ci-local.sh) runs CI's jobs in a container; docker works too."
 
 [[tool]]
 name = "cec-ctl"
@@ -1941,3 +1959,111 @@ description = "WebRTC for Python, on asyncio. BC-250 XB Remote Play's streams fr
 [[dependency.source]]
 owner = "clb"
 specifier = ">=1.14,<2"
+
+[[tool]]
+name = "Nexus TTS's speech engine"
+description = "The speech engine of Nexus TTS (dev/text): a venv of its own with the Kokoro model files, in ~/.local/share/nexus-text-to-speech/. It reads the captions of the Portal Tour out. Found when its Python and both model files are there."
+executables = []
+locations = ["~/.local/share/nexus-text-to-speech/venv/bin/python", "~/.local/share/nexus-text-to-speech/models/kokoro-v1.0.fp16.onnx", "~/.local/share/nexus-text-to-speech/models/voices-v1.0.bin"]
+probe = "all-paths"
+
+[[tool.source]]
+owner = "nrt"
+need = "required"
+usage = "Record new video now: the voice of the Portal Tour. Set it up once in Nexus TTS with Set up the speech engine."
+
+[[tool]]
+name = "FFmpeg (system)"
+rpm = "ffmpeg"
+description = "Bazzite's own ffmpeg command, with libx264. It records a game's window and sound, and it makes the Portal Tour's video."
+executables = ["ffmpeg"]
+
+[[tool.source]]
+owner = "core"
+need = "optional"
+usage = "Start and Stop recording a game in the emulator managers."
+
+[[tool.source]]
+owner = "nrt"
+need = "required"
+usage = "Record new video now: the Portal Tour's video (tools/record-tour.sh)."
+
+[[tool]]
+name = "xwininfo"
+rpm = "xwininfo"
+description = "Lists the X11 windows."
+executables = ["xwininfo"]
+
+[[tool.source]]
+owner = "core"
+need = "optional"
+usage = "Finds the game's window to record it, in the emulator managers."
+
+[[tool]]
+name = "xrandr"
+rpm = "xrandr"
+description = "Reads and sets the X11 display modes."
+executables = ["xrandr"]
+
+[[tool.source]]
+owner = "core"
+need = "optional"
+usage = "The game log names the display's mode."
+
+[[tool]]
+name = "systemd-run"
+rpm = "systemd"
+description = "Starts a program in a systemd unit or scope of its own."
+executables = ["systemd-run"]
+
+[[tool.source]]
+owner = "core"
+need = "optional"
+usage = "Starts a game or Steam in a scope of its own; without it, in a session of its own."
+
+[[tool]]
+name = "xdg-user-dir"
+rpm = "xdg-user-dirs"
+description = "Names the user's folders, such as the Desktop, which may be translated or moved."
+executables = ["xdg-user-dir"]
+
+[[tool.source]]
+owner = "portal"
+need = "optional"
+usage = "Finds the Desktop folder for the Desktop icons; else ~/Desktop."
+
+[[tool]]
+name = "GitHub CLI"
+brew = "gh"
+rpm = "gh"
+description = "GitHub's command line. Nexus Release Tool signs in with it and follows and publishes the release's runs."
+executables = ["gh"]
+
+[[tool.source]]
+owner = "nrt"
+need = "required"
+usage = "Signs in to GitHub, follows the release's runs, and stops, reruns or withdraws them."
+
+[[tool]]
+name = "git"
+rpm = "git-core"
+description = "Version control."
+executables = ["git"]
+
+[[tool.source]]
+owner = "nrt"
+need = "required"
+usage = "Reads the tags and commits, to find what needs a release."
+
+[[tool]]
+name = "uv"
+brew = "uv"
+rpm = "uv"
+description = "A Python package and project manager. It brings its own Python, so Nexus TTS can make the speech engine's venv on a Python that onnxruntime has wheels for."
+executables = ["uv"]
+
+[[tool.source]]
+owner = "text"
+need = "required"
+usage = "Set up the speech engine: the engine's venv and its packages. A Python from 3.10 to 3.13 on the PATH works too."
+anchor = "the-speech-engine"
