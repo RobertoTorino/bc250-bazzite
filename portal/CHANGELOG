@@ -1,3 +1,7 @@
+Changelog: 13-12-2026 06:56:27
+
+Release 36.4.1.
+
 Changelog: 13-12-2026 06:41:43
 
 Fixed. The uninstall left files behind (owner, 13-12-2026). The download of the portal's last update
