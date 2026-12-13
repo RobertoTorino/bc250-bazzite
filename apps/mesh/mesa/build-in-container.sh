@@ -14,7 +14,7 @@ set -euo pipefail
 : "${MESA_VER:?}" "${PREFIX:?}" "${DIRECTMESH:?}" "${PATCH_SHA256:?}"
 TARBALL=/src/mesa-$MESA_VER.tar.xz
 PATCH=/app/mesa/bc250-directmesh-mesa-$MESA_VER.patch
-SUITE_PATCH=/app/mesa/bc250-suite-mesa-$MESA_VER.patch
+SUITE_PATCH=/app/mesa/bc250-bazzite-suite-mesa-$MESA_VER.patch
 STAGE=/work/stage
 LOGS=/work/logs
 

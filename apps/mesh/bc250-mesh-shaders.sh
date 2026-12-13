@@ -25,7 +25,7 @@ PATCH_SHA256=a51b430e7465b9de37d2cc88778c8970676c301c1f77d4b330edca28caff7418
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 # The suite's own patch, applied on top of DirectMesh's; a build names it by the start of its SHA-256.
-SUITE_PATCH="$HERE/mesa/bc250-suite-mesa-$MESA_VER.patch"
+SUITE_PATCH="$HERE/mesa/bc250-bazzite-suite-mesa-$MESA_VER.patch"
 PREFIX=/usr/local/lib/bc250-mesh-shaders        # built into the driver: its ICD file and drirc paths
 # BC250_MESH_ROOT is for testing only: a folder that stands in for / (usr/local and sys).
 ROOT_DIR="${BC250_MESH_ROOT:-}"

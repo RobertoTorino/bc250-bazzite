@@ -202,7 +202,7 @@ So remove the driver first, with **Remove**. `--purge` also removes the settings
   The app brings them along.
 - **The patch** (`mesa/bc250-directmesh-mesa-<version>.patch`): the patch for stock Mesa that DirectMesh publishes
   with its release. The app brings it along. The build checks it against the SHA-256 the release publishes.
-- **The suite's patch** (`mesa/bc250-suite-mesa-<version>.patch`): applied on top of DirectMesh's patch. It adds
+- **The suite's patch** (`mesa/bc250-bazzite-suite-mesa-<version>.patch`): applied on top of DirectMesh's patch. It adds
   the suite's own change. With it, the driver can split mesh shaders that write memory, through the switch above.
   The Build step names this patch by the start of its SHA-256 (`suite patch 1a2b3c4d`). When an app update changes
   it, build again.

@@ -1,10 +1,20 @@
+Changelog: 13-12-2026 00:06:48
+
+Fixed. The test of a checkout that is another suite's website names RobertoTorino/ps5-bazzite-suite (owner,
+13-12-2026). The app did not change.
+
+Changelog: 12-12-2026 23:37:29
+
+Fixed. The website's repository is RobertoTorino/bc250-bazzite-suite (owner, 12-12-2026). Publish takes a checkout of
+it, and the globe's tooltip names robertotorino.github.io/bc250-bazzite-suite. The wiki names it too.
+
 Changelog: 12-12-2026 12:54:51
 
 Added. Memory Manager's line in the website's copy says that it shows what the board runs. Its window got the Overview tab and the tabs in cards on 12-12-2026.
 
 Changelog: 11-12-2026 16:16:38
 
-Fixed. The test of a checkout that is another suite's website names RobertoTorino/ps5-suite (owner, 11-12-2026). The
+Fixed. The test of a checkout that is another suite's website names RobertoTorino/ps5-bazzite-suite (owner, 11-12-2026). The
 app did not change.
 
 Changelog: 06-12-2026 05:25:47

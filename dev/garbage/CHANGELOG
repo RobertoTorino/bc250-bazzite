@@ -1,3 +1,9 @@
+Changelog: 13-12-2026 00:03:23
+
+Added. Five more places are in the list (owner, 13-12-2026): uv's download cache, dnf's cache, VS Code's extension
+downloads, the local CI's cache of each suite and Claude Code's conversations. Claude's memory folders stay and are
+not counted. The wiki names them.
+
 Changelog: 05-12-2026 13:08:00
 
 Fixed. A failure stays red. The red comes from core's nexus.py now, since the suite's red is orange.

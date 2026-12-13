@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4053 test functions (4578 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4055 test functions (4580 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -47,7 +47,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/dash](#devdash) | 6 | 48 | 3.3 s |
 | [dev/deps](#devdeps) | 7 | 136 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
-| [dev/garbage](#devgarbage) | 1 | 9 |  |
+| [dev/garbage](#devgarbage) | 1 | 11 |  |
 | [dev/improvements](#devimprovements) | 2 | 12 |  |
 | [dev/itests](#devitests) | 1 | 15 | 0.4 s |
 | [dev/nrt](#devnrt) | 4 | 138 | 24.8 s |
@@ -58,7 +58,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 19 | 248 | 29.0 s |
 | [tools](#tools) | 47 | 271 | 11.1 s |
-| **All** | | **4053** | **182 s** |
+| **All** | | **4055** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3558,7 +3558,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/garbage
 
-9 tests in 1 files.
+11 tests in 1 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3568,6 +3568,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_garbage.py` | `test_the_crash_dumps_take_root` |  |  | The crash dumps take root. |
 | `test_garbage.py` | `test_homebrew_only_where_it_is_installed` |  |  | Homebrew only where it is installed. |
 | `test_garbage.py` | `test_homebrews_own_cache_is_not_garbage` |  |  | Homebrews own cache is not garbage. |
+| `test_garbage.py` | `test_the_development_caches_are_places` |  |  | uv's and dnf's caches, VS Code's extension installers and each local CI's cache (owner, 13-12-2026). |
+| `test_garbage.py` | `test_claudes_conversations_go_and_its_memory_stays` |  |  | A project's memory folder is not garbage: it is not measured, and Delete leaves it with its files. |
 | `test_garbage.py` | `test_it_tells_from_a_gigabyte_once_a_day` |  |  | It tells from a gigabyte once a day. |
 | `test_garbage.py` | `test_the_users_places_go_alone_and_the_systems_with_one_password` |  |  | The users places go alone and the systems with one password. |
 | `test_garbage.py` | `test_the_window_lists_the_places_checked` |  |  | The window lists the places checked. |

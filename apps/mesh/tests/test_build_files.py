@@ -23,12 +23,12 @@ def test_the_patch_is_the_published_one_for_the_pinned_mesa():
     patch = APP / "mesa" / f"bc250-directmesh-mesa-{_pin('MESA_VER')}.patch"
     assert patch.is_file()
     assert hashlib.sha256(patch.read_bytes()).hexdigest() == _pin("PATCH_SHA256")
-    suite = APP / "mesa" / f"bc250-suite-mesa-{_pin('MESA_VER')}.patch"
-    assert sorted(p.name for p in (APP / "mesa").glob("*.patch")) == [patch.name, suite.name]
+    suite = APP / "mesa" / f"bc250-bazzite-suite-mesa-{_pin('MESA_VER')}.patch"
+    assert sorted(p.name for p in (APP / "mesa").glob("*.patch")) == sorted([patch.name, suite.name])
 
 
 def test_the_suite_patch_changes_only_radv():
-    text = (APP / "mesa" / f"bc250-suite-mesa-{_pin('MESA_VER')}.patch").read_text(encoding="utf-8")
+    text = (APP / "mesa" / f"bc250-bazzite-suite-mesa-{_pin('MESA_VER')}.patch").read_text(encoding="utf-8")
     files = re.findall(r"^\+\+\+ b/(\S+)", text, re.MULTILINE)
     assert files and all(f.startswith("src/amd/vulkan/") for f in files)
     assert "RADV_BC250_MESH_SPLIT_WRITES" in text
