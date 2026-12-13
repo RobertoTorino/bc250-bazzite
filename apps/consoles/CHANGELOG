@@ -1,3 +1,7 @@
+Changelog: 13-12-2026 17:30:44
+
+Release 6.6.2.
+
 Changelog: 13-12-2026 04:14:25
 
 Fixed. The video decoder is built from FFmpeg 7.1.6, where it was built from 7.1.5. The tarball's signature was checked against FFmpeg's release key. Not tried on a board yet.
