@@ -234,6 +234,7 @@ Each one serves one tool or one kind of work. Without it, that tool does not run
 | GitHub CLI (`gh`) | runs and releases from a terminal, and Nexus Release Tool's sign-in | `brew install gh` |
 | actionlint | a changed workflow in `.github/workflows/`, checked before the push with `actionlint` at the root | `brew install actionlint` |
 | GNU patch (`patch`) | Nexus Dependencies tries the ACE Queues patch on Mesa's newest release, and its test skips without it | `brew install gpatch` |
+| GnuPG (`gpg`) | `tools/move_pin.py ffmpeg`, which checks the signature of FFmpeg's release | comes with Bazzite |
 | mawk | Board Test's `tests/test_awk.py`, which runs each awk program under gawk and mawk, the awk of Debian and Ubuntu | `brew install mawk` |
 | ffmpeg | the video tours, `tools/record-tour.sh` and `tools/record-app-tour.sh` | comes with Bazzite |
 | Nexus TTS's speech engine | the voice of the Portal Tour, `tools/record-tour.sh` | **Set up the speech engine** in [Nexus TTS](dashboard.md#nexus-tts). It needs uv (`brew install uv`) or a Python from 3.10 to 3.13 |
@@ -507,12 +508,13 @@ upstreams, and it changes nothing in the checkout by itself.
 A moved pin means a new version of the app is due, with the new pin tried on the board first. Until then, users can
 choose a newer emulator build themselves in the manager's version manager.
 
-`tools/move_pin.py` moves an emulator manager's pin to the upstream's newest build:
+`tools/move_pin.py` moves an emulator manager's pin to the upstream's newest build. It also moves PS Remote Play's
+FFmpeg, described below.
 
 ```bash
 python3 tools/move_pin.py --dry-run rpcs3 xenia    # say what would change, write nothing
 python3 tools/move_pin.py kytyps5                  # one or more of: kytyps5, rpcs3, vita3k, xenia, pcsx2, ppsspp,
-                                                   # shadps4
+                                                   # shadps4, ffmpeg
 ```
 
 It asks GitHub for the newest build and writes its version, SHA-256, size and day into the app's `emulator.py`.
@@ -637,6 +639,19 @@ It also reads libva's latest release. It reports these:
 - a newer FFmpeg on the pinned branch, which brings its fixes
 - a newer FFmpeg branch, a bigger move that touches the decoder calls of the native core
 - a newer libva, which only matters for its headers, as the libraries stay the system's
+
+`python3 tools/move_pin.py ffmpeg` moves the pin to the newest release on the pinned branch. It never moves to a newer
+branch. FFmpeg publishes no SHA-256, only a signature. So the tool downloads the release's tarball and its signature
+from ffmpeg.org. It checks the signature with `gpg` against FFmpeg's release key, with the fingerprint
+`FCF986EA15E6E293A5644F10B4322F04D67658D8`. It uses a keyring of its own and leaves yours alone. It refuses a tarball
+without a good signature. Then it writes these:
+
+- `FFMPEG_VERSION` and `FFMPEG_SHA256` in `build.sh`, with the day of the check
+- `FFMPEG_VERSION` in `apps/consoles/native/build.rs`
+- the entry in the app's CHANGELOG
+
+In Nexus Dependencies, **Move pin** on the FFmpeg and libva card runs it. The button shows when the pinned branch has
+a newer release. Then run the app's tests and try the stream on a board before the release.
 
 BC-250 Webcam Manager downloads each camera's firmware from one commit of a GitHub repository (`PINNED` in
 `apps/webcam/webcam/firmware.py`). Nexus Dependencies downloads the file at that commit, which must still have the

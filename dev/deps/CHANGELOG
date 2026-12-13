@@ -4,6 +4,14 @@ Fixed. install.sh makes the checkout's dev venv when there is none (tools/dev-ve
 starts (owner, 13-12-2026). It only printed a note, and the launcher then failed with No venv. When the venv
 cannot be made, the install stops and writes no launcher.
 
+Changelog: 13-12-2026 03:39:24
+
+Added. The FFmpeg and libva card has a Move pin button when FFmpeg's pinned branch has a newer release (owner,
+13-12-2026). It runs tools/move_pin.py ffmpeg after the same question as Fix. A newer branch alone has no Move pin, and
+Fix and the hourly reminder never move a pin. The card's i says what the button does. A By hand card's tooltip says
+"Move pin writes the new pin into this checkout." where it said the newest build, which a branch's release is not.
+The wiki's Dashboard chapter says so.
+
 Changelog: 13-12-2026 03:03:42
 
 Fixed. The window checks again as soon as Fix's or Update's commands are over, while their window is still open. It

@@ -50,7 +50,7 @@ USER_AGENT = "nexus-deps"
 Get = Callable[[str], bytes]             # a URL -> its body
 Fetch = Callable[[str], object]          # a GitHub API URL -> its decoded JSON
 SYNCED = ("repo", "pin", "version", "name", "launcher")
-MOVE_PIN = Path("tools") / "move_pin.py"     # in the checkout: puts an emulator manager's pin on the newest build
+MOVE_PIN = Path("tools") / "move_pin.py"     # in the checkout: moves an emulator manager's pin, and FFmpeg's
 MOVABLE = ("kytyps5", "rpcs3", "vita3k", "xenia", "pcsx2", "ppsspp", "shadps4")     # the ids it knows (its PINS)
 
 

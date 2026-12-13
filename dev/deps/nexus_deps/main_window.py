@@ -504,7 +504,7 @@ class SystemCard(QFrame):
         elif source.manual:
             self.status.set_status("By hand", "warn", "Nexus Dependencies does not install this. "
                                    "The i beside the name says how."
-                                   + (" Move pin puts the newest build in this checkout." if move else ""))
+                                   + (" Move pin writes the new pin into this checkout." if move else ""))
             rows = "".join(f"<li>{escape(update_row(item))}</li>" for item in source.updates)
             self.text.setText(f"<ul style='margin:0;'>{rows}</ul>" + (escape(source.detail) if source.detail else ""))
         elif source.updates:
