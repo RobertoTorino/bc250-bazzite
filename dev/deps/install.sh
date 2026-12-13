@@ -73,8 +73,8 @@ if $uninstall; then
 fi
 
 [ "$(uname -s)" = Linux ] || die "install.sh makes a Linux app menu entry and a systemd timer. The app runs on Linux."
-[ -x "$REPO/.venv-linux/bin/python" ] || [ -x "$REPO/.venv/bin/python" ] || [ -n "${PYTHON:-}" ] ||
-    info "Note: there is no .venv-linux yet. Create it (see CLAUDE.md) before you start the app."
+# The dev venv the app runs with: made here when the checkout has none, so the installed app starts.
+bash "$REPO/tools/dev-venv.sh"
 
 # The app was the BC250 Bazzite Suite's Dependency Checker until 07-11-2026: installed by the portal with a copy of
 # its own under ~/.local/share/bc250-portal-dependency-checker, a launcher, a menu entry, a Desktop icon and a weekly

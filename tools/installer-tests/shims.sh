@@ -46,4 +46,5 @@ case "\$*" in *" action i "*) echo "as 0" ;; esac
 X
 chmod +x "$ROOT/shims/"*
 export PATH="$ROOT/shims:$PATH" HOME="$ROOT/home" XDG_DATA_HOME="$ROOT/home/.local/share" \
-       XDG_CONFIG_HOME="$ROOT/home/.config" BC250_OPT_DIR="$ROOT/opt" BC250_LOG_DIR="$ROOT/log"
+       XDG_CONFIG_HOME="$ROOT/home/.config" BC250_OPT_DIR="$ROOT/opt" BC250_LOG_DIR="$ROOT/log" \
+       BC250_DEV_VENV_DIR="$ROOT/dev-venv"     # the dev venv an install.sh in dev/ makes: never the checkout's own

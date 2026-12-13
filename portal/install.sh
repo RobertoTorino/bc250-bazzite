@@ -293,6 +293,7 @@ PY
 
 # After the uninstall without --purge: keep only what an app that is still installed needs (its record and the
 # release folder its uninstaller runs from); records and folders of apps that are gone, and the required apps', go.
+# The portal's own update download (portal-update, kept until the next one) goes: it is of a portal that is gone.
 # The rest of the state (the wallpaper, the music) stays; an empty state folder goes.
 prune_state() {
     local manifest="$SRC/apps.toml"
@@ -332,13 +333,22 @@ if records:
 else:
     (state / "installed.json").unlink(missing_ok=True)
 PY
+    rm -rf "${STATE_DIR:?}/portal-update"
     rmdir "$STATE_DIR" 2>/dev/null || true      # nothing remembered: nothing to keep
+}
+
+# The cache of upstream versions, which the suite's apps share through bc250_core, goes with the last of them.
+# $1: the names of the suite apps that are still installed, empty when there are none.
+remove_shared() {
+    [ -z "$1" ] && [ -e "$SUITE_DIR/upstream" ] || return 0
+    info "Removing the suite's cache of upstream versions"
+    rm -rf "${SUITE_DIR:?}/upstream"
 }
 
 if $UNINSTALL; then
     STAGING=$(mktemp -d)                              # where apps are staged for their uninstallers
     trap 'rm -rf "${STAGING:?}"' EXIT
-    mkdir "$STAGING/check" "$STAGING/apps"
+    mkdir "$STAGING/check" "$STAGING/apps" "$STAGING/left"
     # Nothing of the portal, of Board Test, of Quickfix or of another suite app: nothing to uninstall.
     found=false
     installed_here "$LAUNCHER" "$MENU_ENTRY" "$DESKTOP_ICON" "$PORTAL_DIR" "$VENV_USERS/$APP_ID" \
@@ -361,6 +371,9 @@ if $UNINSTALL; then
         $PURGE && quickfix_args+=(--purge)
         bash "$DATA_DIR/$QUICKFIX_ID/app/install.sh" "${quickfix_args[@]}"
     fi
+    # The other suite apps that stay (skipped, failed, or not asked about without a terminal), read while the
+    # portal's list is still there; a list that cannot be read counts as some, so nothing shared is removed.
+    left=$(installed_apps "$STAGING/left" 2>/dev/null | cut -f2 | paste -sd, -) || left="?"
     $PURGE || prune_state
     info "Removing the portal's launcher and menu entry"
     remove_menu_entries
@@ -371,6 +384,7 @@ if $UNINSTALL; then
         info "Removing the portal's settings and state"
         rm -rf "${STATE_DIR:?}" "${CONFIG_DIR:?}/${APP_ID:?}"
     fi
+    remove_shared "$left"
     rmdir "$SUITE_DIR" 2>/dev/null || true             # nothing of the suite left in it
     others=""
     if [ -d "$VENV_USERS" ]; then others=$(ls "$VENV_USERS" | tr '\n' ' '); fi

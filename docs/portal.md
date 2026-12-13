@@ -133,7 +133,8 @@ or Page Up and Page Down on the keyboard. The portal always opens on the first o
 only.** It holds one tile, **Development Board**, with the Nexus icon. The tile is not an app. It has no menu, no
 Update and no state. Press it to open [Nexus Dashboard for BC-250](development/dashboard.md). The portal starts the
 dashboard's launcher, `~/.local/bin/nexus-dashboard-bc250`. The dashboard's `install.sh` writes that launcher. Without
-it, the icon is gray. Then a press says to run `dev/dash/install.sh` in a checkout of the suite.
+it, the icon is gray. Then a press says to run `dev/dash/install.sh` in a checkout of the suite. That installer
+also makes the checkout's development venv when there is none, so the dashboard starts.
 
 | Keyboard | Controller | Mouse | Does |
 |---|---|---|---|
@@ -493,7 +494,8 @@ about each other suite app that is installed:
 The list has every app this portal lists. It also has the apps an earlier portal installed that this one no longer
 lists, such as an app dropped from the suite. Each one is removed with its own uninstaller. Those apps keep their own
 settings, also with `--purge`. Of what the portal remembers, only the records of the apps you kept stay, with the
-release each one's uninstaller needs. The wallpaper and the music track stay beside them. To remove the whole suite
+release each one's uninstaller needs. The wallpaper and the music track stay beside them. The download of the
+portal's last update goes. With no other suite app left, the apps' shared cache of upstream versions goes too. To remove the whole suite
 at once, use `--uninstall --all`. It first shows a warning that names every app it will remove. Then it asks one
 question instead of one per app. With `--purge`, the apps' own settings, history and results go as well.
 
@@ -661,10 +663,11 @@ Installing by hand afterward (`./install.sh`) makes it the board's own.
 tools/check-release.sh status            # what of the suite is installed, and whether a test put it there
 tools/check-release.sh restore           # put back the install a test went over, when the test did not
 tools/check-release.sh remove            # remove every app, the portal, Board Test and Quickfix; settings stay
-tools/check-release.sh remove --purge    # their settings, history and results too
+tools/check-release.sh remove --purge    # their settings, history and results too: nothing of the suite is left
 ```
 
-`remove` runs each part's own uninstaller. Nexus Release Tool's **Remove suite** tab runs it in a terminal.
+`remove` runs each part's own uninstaller. Nexus Release Tool's **Remove suite** tab runs it in a terminal. With its
+box **Also remove settings, history and results** ticked, it runs `remove --purge`.
 
 ### Withdrawing a release
 

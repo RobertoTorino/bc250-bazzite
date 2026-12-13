@@ -52,7 +52,7 @@ TAG_PREFIX                    the prefix of every release tag: bc250-
 The tools the machine needs are in [The development machine](#the-development-machine).
 
 ```bash
-python3 -m venv .venv-linux && .venv-linux/bin/python -m pip install -r requirements-dev.txt
+tools/dev-venv.sh                           # .venv-linux with everything in requirements-dev.txt, when there is none
 
 ./test.sh                                   # every test folder, offscreen
 python3 tools/check_versions.py             # hard-coded versions = VERSION

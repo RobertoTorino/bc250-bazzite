@@ -1,3 +1,16 @@
+Changelog: 13-12-2026 06:41:43
+
+Added. tools/dev-venv.sh makes the checkout's dev venv, .venv-linux with everything in requirements-dev.txt (owner,
+13-12-2026, from the PS5 suite). It does nothing when the checkout has a working venv or PYTHON is set. A .venv-linux
+made by an older Python is made again, and a venv that could not be filled is removed. Every install.sh in dev/ runs
+it, and test.sh, the tour recorders and the wiki name it where they gave the two commands. The installer tests make
+that venv in their own folder (BC250_DEV_VENV_DIR in shims.sh), never in the checkout.
+
+Fixed. tools/check-release.sh remove left files behind (owner, 13-12-2026). It removes the cache of upstream versions
+the apps share (~/.local/share/bc250-bazzite-suite/upstream), which kept the suite's folder. With --purge it removes
+the settings folder ~/.config/bc250-bazzite-suite too, also where no portal was installed to do it. The wiki's Portal
+and Release chapters say what goes.
+
 Changelog: 12-12-2026 23:37:29
 
 Fixed. The README's link to the suite's website is https://robertotorino.github.io/bc250-bazzite-suite/. The website's

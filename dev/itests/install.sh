@@ -55,8 +55,8 @@ if $uninstall; then
 fi
 
 [ "$(uname -s)" = Linux ] || die "install.sh makes a Linux app menu entry."
-[ -x "$REPO/.venv-linux/bin/python" ] || [ -x "$REPO/.venv/bin/python" ] || [ -n "${PYTHON:-}" ] ||
-    info "Note: there is no .venv-linux yet. Create it (see CLAUDE.md) before you start the app."
+# The dev venv the app runs with: made here when the checkout has none, so the installed app starts.
+bash "$REPO/tools/dev-venv.sh"
 
 # The app was BC-250 Installer Tests of the BC250 Bazzite Suite (bc250-installer-test-gui, in its
 # tools/installer-tests/gui) until 02-11-2026: its launcher, menu entry and Desktop icon pointed at a folder that is

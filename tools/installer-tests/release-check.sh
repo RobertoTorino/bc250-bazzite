@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # tools/check-release.sh: a test's install is marked and removed again, a test over an install of your own puts that
-# back; status, restore and remove, with and without --purge.
+# back; status, restore and remove, with and without --purge. Remove leaves nothing of what the apps share: the
+# cache of upstream versions goes, the shared settings with --purge, also where no portal is installed.
 # Runs with the shims from shims.sh (CI).
 set -u
 SUITE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -30,6 +31,8 @@ echo "== 2. remove"
 bash "$SUITE/apps/ssd/install.sh" --no-desktop-shortcut > "$T/ssd.log" 2>&1
 check "an app is installed beside it" "[ -x $BIN/bc250-ssd-check ]"
 mkdir -p "$STATE" && echo '{}' > "$STATE/installed.json"     # what a portal that was opened remembers
+SHARED_CACHE=$XDG_DATA_HOME/bc250-bazzite-suite/upstream; SHARED_CONFIG=$HOME/.config/bc250-bazzite-suite
+mkdir -p "$SHARED_CACHE" && touch "$SHARED_CACHE/pcsx2.json"       # what the apps share through bc250_core
 run remove; rc=$?
 check "remove succeeds" "[ $rc -eq 0 ]"
 check "the portal, Board Test and the app are gone" \
@@ -93,10 +96,22 @@ check "remove keeps the portal's settings" \
 run local --no-start --keep
 bash "$SUITE/apps/ssd/install.sh" --no-desktop-shortcut > "$T/ssd.log" 2>&1
 mkdir -p "$HOME/.config/bc250-ssd-check" && echo x > "$HOME/.config/bc250-ssd-check/settings.ini"
+mkdir -p "$STATE/portal-update/bc250-portal-v0.0.1" "$SHARED_CACHE"      # an update's download, the cache again
 run remove --purge; rc=$?
 check "remove --purge succeeds" "[ $rc -eq 0 ] && [ ! -e $BIN/bc250-bazzite-suite ] && [ ! -e $BIN/bc250-ssd-check ]"
 check "and removes the settings and the suite's folder" "[ ! -e $HOME/.config/bc250-ssd-check ] &&
     [ ! -e $HOME/.config/bc250-bazzite-suite ] && [ ! -e $XDG_DATA_HOME/bc250-bazzite-suite ]"
+
+
+echo "== 6. no portal, only an app: remove --purge still takes what the apps share"
+bash "$SUITE/apps/ssd/install.sh" --no-desktop-shortcut > "$T/ssd.log" 2>&1
+mkdir -p "$SHARED_CACHE" "$SHARED_CONFIG" && touch "$SHARED_CACHE/pcsx2.json" "$SHARED_CONFIG/steamgriddb-key"
+run remove; rc=$?
+check "remove: the app and the cache gone, the shared settings kept" \
+    "[ $rc -eq 0 ] && [ ! -e $BIN/bc250-ssd-check ] && [ ! -e $XDG_DATA_HOME/bc250-bazzite-suite ] && [ -f $SHARED_CONFIG/steamgriddb-key ]"
+bash "$SUITE/apps/ssd/install.sh" --no-desktop-shortcut > "$T/ssd.log" 2>&1
+run remove --purge; rc=$?
+check "remove --purge: the shared settings gone too" "[ $rc -eq 0 ] && [ ! -e $BIN/bc250-ssd-check ] && [ ! -e $SHARED_CONFIG ]"
 
 [ $fail -eq 0 ] && echo "ALL OK" || { cat "$T/out.log"; exit 1; }
 exit "$fail"

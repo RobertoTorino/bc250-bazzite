@@ -55,8 +55,8 @@ if $uninstall; then
 fi
 
 [ "$(uname -s)" = Linux ] || die "install.sh makes a Linux app menu entry."
-[ -x "$REPO/.venv-linux/bin/python" ] || [ -x "$REPO/.venv/bin/python" ] || [ -n "${PYTHON:-}" ] ||
-    info "Note: there is no .venv-linux yet. Create it before you start the app, as CLAUDE.md describes."
+# The dev venv the app runs with: made here when the checkout has none, so the installed app starts.
+bash "$REPO/tools/dev-venv.sh"
 
 # The launcher, menu entry and Desktop icon of the app's earlier names pointed at a folder that is gone: BC250 Suite
 # Releases (bc250-release, until 26-10-2026) and Nexus Releases (nexus-releases in dev/releases, until 30-10-2026).

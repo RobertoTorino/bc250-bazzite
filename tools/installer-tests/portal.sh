@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Exercise portal/install.sh: from the checkout (through the root install.sh), from a release-shaped tree, the
-# portal's own update from its state folder, uninstall and purge.
+# portal's own update from its state folder, uninstall and purge. The cache of upstream versions the apps share
+# (in the suite's folder) goes with the last suite app, and stays while one is installed.
 set -u
 SUITE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 NEXUS=$SUITE                        # the repository: the Nexus tools (stage_app.py) and core/
@@ -11,6 +12,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/shims.sh" "$T"; set +e
 fail=0
 check() { if eval "$2"; then echo "  ok   $1"; else echo "  FAIL $1"; fail=1; fi; }
 D=$XDG_DATA_HOME
+SHARED_CACHE=$XDG_DATA_HOME/bc250-bazzite-suite/upstream     # what the apps share through bc250_core
+shared() { mkdir -p "$SHARED_CACHE"; touch "$SHARED_CACHE/pcsx2.json"; }
 P=$D/bc250-bazzite-suite/portal        # the installed portal
 S=$D/bc250-bazzite-suite/state         # what it remembers
 logs=()
@@ -83,6 +86,8 @@ check "from inside the portal's folder: exit 0, the portal installed" "[ $rc -eq
 echo "== 4. uninstall keeps the venv for another suite app and the wallpaper, drops the state of apps that are gone"
 touch "$D/bc250-bazzite-suite/venv-users/bc250-governor-manager"
 mkdir -p "$S/releases/governor-v0.0.1" "$S/releases/local-bios"
+shared
+check "the portal's update download is there" "[ -d $S/portal-update ]"
 bash "$P/install.sh" --uninstall > "$T/log3" 2>&1; rc=$?; logs+=("$T/log3")
 check "exit 0" "[ $rc -eq 0 ]"
 check "portal gone, check gone from /opt" "[ ! -e $P ] && [ -z \"\$(ls $T/opt)\" ]"
@@ -90,7 +95,9 @@ check "launchers gone" "[ ! -e $HOME/.local/bin/bc250-bazzite-suite ] && [ ! -e 
 check "venv kept, only governor left" "[ -x $D/bc250-bazzite-suite/venv/bin/python ] && [ \"\$(ls $D/bc250-bazzite-suite/venv-users)\" = bc250-governor-manager ]"
 check "mentions what is left" "grep -q 'Still installed: bc250-governor-manager' $T/log3"
 check "the wallpaper kept, the records and releases of the apps that are gone dropped" "[ -f $S/wallpaper.png ] && [ ! -e $S/installed.json ] && [ ! -e $S/releases ]"
-rm "$S/wallpaper.png" "$S/portal-update" -r
+check "the portal's update download gone" "[ ! -e $S/portal-update ]"
+check "no suite app left: the shared cache gone" "[ ! -e $SHARED_CACHE ]"
+rm "$S/wallpaper.png"
 
 echo "== 5. reinstall and purge as the last user"
 rm "$D/bc250-bazzite-suite/venv-users/bc250-governor-manager"
@@ -130,6 +137,7 @@ installed() { [ -x "$HOME/.local/bin/$1" ]; }
 check "the apps are installed" "installed bc250-system-overlay && installed bc250-bios-reader && installed bazzite-datstation && installed nexus-installer-tests"
 check "two of them dropped from the installed manifest" "! grep -q 'apps.bios' $P/apps.toml && ! grep -q 'apps.datstation' $P/apps.toml && grep -q 'apps.overlay' $P/apps.toml"
 mkdir -p "$S/releases/overlay-v0.0.1"   # an older release it was updated from
+shared
 printf 'y\nc\n' | BC250_INTERACTIVE=1 bash "$SUITE/install.sh" --uninstall >> "$T/log5" 2>&1; rc=$?
 check "cancel: exit 1" "[ $rc -eq 1 ]"
 check "cancel: nothing removed" "installed bc250-system-overlay && installed bc250-bios-reader && installed bazzite-datstation && installed nexus-installer-tests && installed bc250-bazzite-suite && installed bc250-board-test"
@@ -146,6 +154,8 @@ check "record and folder of check gone" "! grep -q check $S/installed.json && [ 
 check "older release of the skipped app gone" "[ ! -e $S/releases/overlay-v0.0.1 ]"
 check "portal, check and quickfix gone" "! installed bc250-bazzite-suite && ! installed bc250-board-test && ! installed bc250-quickfix"
 check "mentions what is left" "grep -q 'Still installed: bc250-system-overlay' $T/log5"
+check "a suite app stays: the shared cache stays" "[ -f $SHARED_CACHE/pcsx2.json ]"
+rm -rf "$SHARED_CACHE"
 (cd "$S/releases/local-overlay" && bash install.sh --uninstall) >> "$T/log5" 2>&1
 bash "$NEXUS/dev/itests/install.sh" --uninstall >> "$T/log5" 2>&1
 

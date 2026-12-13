@@ -264,8 +264,10 @@ The window has these tabs:
 - the portal
 - Board Test
 
-Each one is removed with its own uninstaller. Board Test asks for the sudo password. Settings, history and results
-stay. `tools/check-release.sh remove --purge` removes them too.
+Each one is removed with its own uninstaller. Board Test asks for the sudo password. The cache of upstream versions
+the apps share goes too. Settings, history and results stay. Tick **Also remove settings, history and results**
+beside the button to leave nothing of the suite (`tools/check-release.sh remove --purge`). Then those go too, with
+the SteamGridDB key and the theme, which the apps share.
 
 **Device test** and the other tests of `tools/check-release.sh` clean up after themselves. What they do depends on
 the board:

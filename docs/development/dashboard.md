@@ -23,7 +23,7 @@ always starts the app of the checkout you installed it from. After you move the 
 
 ```bash
 dev/dash/run.sh                             # open it
-dev/dash/install.sh                         # app menu entry and Desktop icon
+dev/dash/install.sh                         # app menu entry and Desktop icon; makes .venv-linux when there is none
 dev/dash/install.sh --no-desktop-shortcut   # app menu entry only
 dev/dash/install.sh --uninstall             # remove them; the checkout stays
 dev/dash/install.sh --uninstall --purge     # also remove the settings
