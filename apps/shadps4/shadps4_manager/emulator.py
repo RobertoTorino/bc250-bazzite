@@ -29,13 +29,13 @@ from bc250_core.updates import Fetch, ReleaseInfo, github_fetch
 
 from . import APP_ID, __version__
 
-VERSION = "2026-12-08-6e1902d"          # the nightly this version of the app was made with (its folder name)
-TAG = "Pre-release-shadPS4-2026-12-08-6e1902d9fd6176739b22c131e49d5584014f6fac"
-ASSET = "shadps4-linux-sdl-2026-12-08-6e1902d.zip"
-SHA256 = "1fdff3bb140466937b931e1bee07d4291a7ccff4d44e8de78937253d8d0390c8"
+VERSION = "2026-12-09-547a7f5"          # the nightly this version of the app was made with (its folder name)
+TAG = "Pre-release-shadPS4-2026-12-09-547a7f5494832680ed740ac4f77ca16f0c7d0ba7"
+ASSET = "shadps4-linux-sdl-2026-12-09-547a7f5.zip"
+SHA256 = "7f49084b8618e0dfdacd9a6f3dad7535782149a28158e35f4b6671eb3a7f6530"
 SIZE_MB = 34                            # the zip, for the question before downloading
-NAME = "Pre-release-shadPS4-2026-12-08-6e1902d"                 # the release's name on GitHub
-PUBLISHED = "2026-12-08"
+NAME = "Pre-release-shadPS4-2026-12-09-547a7f5"                 # the release's name on GitHub
+PUBLISHED = "2026-12-09"
 MEMBER = "Shadps4-sdl.AppImage"         # the only file in the zip
 REPO = "shadps4-emu/shadPS4"
 URL = f"https://github.com/{REPO}/releases/download/{TAG}/{ASSET}"
