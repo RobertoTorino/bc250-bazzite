@@ -42,6 +42,7 @@ import tempfile
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from html import escape
 from pathlib import Path
@@ -613,8 +614,9 @@ def card(pin: Pin, checkout: Path = CHECKOUT, check: Callable[[Path, Path], Repo
 def read(section: str = "seen", checkout: Path = CHECKOUT, state: Path | None = None,
          pins: tuple[Pin, ...] = PINS) -> tuple[Source, ...]:
     """Every pin's card. For the reminder (*section* "notified"), a card names what moved once, as an emulator's
-    card does (upstreams.py)."""
-    sources = [source for source in (card(pin, checkout) for pin in pins) if source is not None]
+    card does (upstreams.py). The pins are asked at the same time."""
+    with ThreadPoolExecutor(max_workers=max(1, len(pins))) as pool:
+        sources = [source for source in pool.map(lambda pin: card(pin, checkout), pins) if source is not None]
     if section == "notified":
         remembered = upstreams.read_state(state)
         named = remembered.setdefault("named", {})

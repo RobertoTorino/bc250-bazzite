@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4055 test functions (4580 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4057 test functions (4582 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -45,7 +45,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 36 | 295 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 48 | 3.3 s |
-| [dev/deps](#devdeps) | 7 | 136 | 7.4 s |
+| [dev/deps](#devdeps) | 7 | 138 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 11 |  |
 | [dev/improvements](#devimprovements) | 2 | 12 |  |
@@ -58,7 +58,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 31 |  |
 | [portal](#portal) | 19 | 248 | 29.0 s |
 | [tools](#tools) | 47 | 271 | 11.1 s |
-| **All** | | **4055** | **182 s** |
+| **All** | | **4057** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3386,7 +3386,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/deps
 
-136 tests in 7 files, 7.4 s in a local run.
+138 tests in 7 files, 7.4 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3515,6 +3515,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_the_question_names_a_restart_and_what_fix_leaves` |  |  | The question names a restart and what fix leaves. |
 | `test_window.py` | `test_the_fix_dialog_runs_the_steps_and_stops_at_a_failure` |  |  | The fix dialog runs the steps and stops at a failure. |
 | `test_window.py` | `test_the_machines_updates_have_a_card_each` |  | 0.3 s | Every update system wide is shown (09-11-2026: the hourly notice named updates the window did not). |
+| `test_window.py` | `test_each_card_shows_as_soon_as_its_own_job_is_done` |  |  | A slow source (a cold brew update) holds back only its own card; the cards keep the jobs' order. |
+| `test_window.py` | `test_fix_checks_again_as_soon_as_its_steps_are_over` |  |  | The cards show what an Update did while its dialog is still open; Fix is back once it closes. |
 | `test_window.py` | `test_a_cards_update_asks_for_its_own_step_alone` |  | 0.3 s | A cards update asks for its own step alone. |
 | `test_window.py` | `test_an_emulator_cards_move_pin_asks_for_its_own_step_alone` |  |  | An emulator cards move pin asks for its own step alone. |
 | `test_window.py` | `test_fix_offered_for_the_machines_updates_alone` |  | 0.3 s | --fix from a notification about Homebrew alone: the question comes once both checks are done. |

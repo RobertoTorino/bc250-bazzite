@@ -369,6 +369,10 @@ The updater line stays, since `uupd` still updates the Flatpaks, Homebrew and di
 **The machine's updates** follow, with a card per source the machine has. Each card shows what is newer, as
 installed → new.
 
+Nexus Dependencies asks every source at the same time, with the firmware, the emulators and each pinned release. A
+card shows as soon as its own answer is in. A slow source, such as `brew update`, holds back only its own card.
+**Updates** in the header shows … until it finds an update. With none, it waits for every answer.
+
 | Card | Asked with | Update runs |
 |---|---|---|
 | Bazzite image | `rpm-ostree upgrade --check` | `rpm-ostree upgrade`. The new image is used after a restart. |
@@ -523,7 +527,8 @@ app's own Python.
 
 **Fix** sits beside the check button. It is on when something can be fixed, and its tooltip says what. A click
 lists every command it will run and asks first. **No** changes nothing. **Yes** runs the commands one after the
-other, in a window that shows their output. It stops at the first that fails. Then the check runs again.
+other, in a window that shows their output. It stops at the first that fails. When the commands are over, the
+check runs again at once, while that window is still open.
 
 - A Python package that is **Missing**, at a **Wrong version** or that **Needs update** is installed with pip. It
   goes into the environment of the app that needs it, at the version the apps in that environment allow. For a

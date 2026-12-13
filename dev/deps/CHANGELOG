@@ -1,3 +1,17 @@
+Changelog: 13-12-2026 03:03:42
+
+Fixed. The window checks again as soon as Fix's or Update's commands are over, while their window is still open. It
+waited for that window to close. Fix is back once it closes.
+
+Changelog: 13-12-2026 03:03:41
+
+Fixed. The window shows each card of the machine's updates as soon as its own answer is in. It waited for every
+source, then the firmware and emulators, then each pinned release, one after the other. On the board that took 15
+seconds, and a slow source such as brew update held back every card. Now every source, the firmware and emulators,
+and each pin are asked at the same time, and all cards were in after 6 seconds. Updates in the header shows … until
+it finds an update or every answer is in. The hourly reminder asks the pins, the firmware and the emulators at the
+same time too. The wiki's Dashboard chapter says so.
+
 Changelog: 12-12-2026 13:10:46
 
 Fixed. The catalog lists Memory Manager under every program it runs. New are systemctl, notify-send, sudo and rpm-ostree.
