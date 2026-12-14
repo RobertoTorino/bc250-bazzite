@@ -387,29 +387,45 @@ since that tab holds no apps.
   and the emulator managers keep their own black design. Click the switcher for the next one:
 
     - **Gunmetal**, dark and cool blue-gray on a black window, the default
+    - **Gunmetal Waves**, Gunmetal with slow purple and orange lines that glow behind the portal
     - **Silver**, light
     - **Warm**, dark warm gray with a bronze accent, on a black window
 
     The theme is one choice for all the apps, kept in `~/.config/bc250-bazzite-suite/theme`. The portal shows it at
     once and stays open. Each app takes it the next time it starts.
 
+    The lines of Gunmetal Waves show only on the portal's main view, and only when it has no wallpaper. The apps
+    look as in Gunmetal. The lines move only while the portal has the focus. A game takes the focus, so they stand
+    still while you play.
+
 - **Wallpaper**, on the Settings page, sets a picture behind the portal. You see it through the pills that are not
   active. The portal starts without a wallpaper, on the theme's window color. Click the pill for these choices:
 
-    - **Choose a picture…** for your own picture, shown as **Custom**
+    - **Choose a wallpaper…** for a picture from your wallpaper folder, shown as **Custom**
     - **Example wallpaper** for the picture that comes with the portal
     - **No wallpaper** for none
 
-    The portal remembers that choice. Your picture must be a PNG, JPEG or WebP of at least 1920 x 1080 pixels, in
-    16:9. Examples are 1920 x 1080, 2560 x 1440 and 3840 x 2160. The portal refuses another picture and says why.
-    The picture fills the window, under a veil of the theme's color, so the text stays readable. **Transparency**, a
-    slider in the same menu, sets that veil from 0 to 90 %. It starts at 60 %. Move it up for a dark or busy
-    picture, so the icons stand out. Move it down to see more of the picture. The window changes while you move the
-    slider, and the portal remembers it. The portal keeps a copy of your picture in
-    `~/.local/share/bc250-bazzite-suite/state/`, so you may move or delete the original. The portal's `--purge`
-    removes the copy. The menu also lists the last 10 wallpapers you chose, newest first, under **Used before**.
-    Click one to use it again. The portal remembers only where each picture was, in `wallpapers.json` in the same
-    folder. So a picture that was moved or deleted since shows as not found until it is back.
+    The portal remembers that choice. Your wallpaper folder is `~/Pictures/Wallpapers`. The portal makes it when
+    it starts, with two pictures in it. They are the example and a photo of Christmas lights in Brăila. Put your
+    own pictures there too. The portal never deletes or changes anything in that folder. If you delete a picture
+    from it, that picture stays gone.
+
+    **Choose a wallpaper…** opens the picker. It shows one picture of the folder at a time, with its name. Use
+    **◀** and **▶** to go to the picture before or after. Left and right on the keyboard or the controller do the
+    same. Click the picture, or press A, to apply it. The portal asks **Apply this wallpaper?** first. **Open
+    folder** opens the wallpaper folder in the file manager.
+
+    A wallpaper must be a PNG, JPEG or WebP of at least 1920 x 1080 pixels, in 16:9. Examples are 1920 x 1080,
+    2560 x 1440 and 3840 x 2160. The picker says why it can't use a picture that breaks these rules. The picture
+    fills the window, under a veil of the theme's color, so the text stays readable. **Transparency**, a slider in
+    the same menu, sets that veil from 0 to 90 %. It starts at 60 %. Move it up for a dark or busy picture, so the
+    icons stand out. Move it down to see more of the picture. The window changes while you move the slider, and the
+    portal remembers it.
+
+    The portal keeps a copy of your picture in `~/.local/share/bc250-bazzite-suite/state/`, so you may move or
+    delete the original. It saves that copy as WebP at quality 85 when it can, and as the file itself when it
+    can't. A WebP picture is copied as it is. The portal's `--purge` removes the copy. It leaves your wallpaper
+    folder alone.
 
 - **Clock**, on the Settings page, shows **12 h** or **24 h**. It sets how the time in the status reads. Click it
   for its menu:

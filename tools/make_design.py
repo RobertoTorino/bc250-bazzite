@@ -112,6 +112,14 @@ THEMES = [
       ("#7e97ad", "Accent: selection, progress."),
       ("#c0c4c9", "Silver outline: the border under the mouse, with the focus and of the chosen tab or item "
                   "(owner, 05-11-2026).")]),
+    ("Gunmetal Waves (dark)", [],
+     [("#6a1b9a", "Three of the six wave lines and their glow, the logo's purple, drawn 90 % transparent."),
+      ("#aa2bf6", "The bright line in the middle of a purple wave line, the purple 60 % lighter."),
+      ("#ef6c00", "The other three wave lines and their glow, the suite's orange, drawn 90 % transparent."),
+      ("#ffb97f", "The bright line in the middle of an orange wave line, the orange 60 % lighter.")],
+     "Gunmetal's colors, with six slow wave lines behind the portal's main view (owner, 14-12-2026). The portal "
+     "shows them only without a wallpaper. The apps look as in Gunmetal. The lines and their glow are `WAVES` in "
+     "`core/bc250_core/theme.py`."),
     ("Silver (light)",
      [("#1e2226", "Text on every surface."),
       ("#7a7d81", "Muted text: versions, hints, placeholders and disabled buttons."),
@@ -222,9 +230,9 @@ other.
 - **The identity** is the purple of the board icon and the wiki, `#5835ce` with `#8a2be2`. The logo's purple is
   `#6a1b9a`. The apps' Gunmetal theme is part of it too, steel gray with the steel-blue accent `#7e97ad`. The font
   is Inter, with heavy titles. Every app has the icon of its category.
-- **One theme for every app** comes from `core/bc250_core/theme.py`. The user chooses Gunmetal, Silver or Warm. The
-  theme gives the surfaces, text and accent below. A border that shows under the mouse, with the focus or on what is
-  chosen is silver, never the accent (owner, 05-11-2026). The thin border of every tooltip is silver too (owner,
+- **One theme for every app** comes from `core/bc250_core/theme.py`. The user chooses Gunmetal, Gunmetal Waves,
+  Silver or Warm. The theme gives the surfaces, text and accent below. A border that shows under the mouse, with
+  the focus or on what is chosen is silver, never the accent (owner, 05-11-2026). The thin border of every tooltip is silver too (owner,
   07-11-2026). An app adds no surface or text color of its own.
 - **One state family** is the same in every theme. A state is an edge or a dot on the theme's surface. The family
   has these colors:
@@ -296,6 +304,7 @@ FAMILIES = [
         ("#ffb74d", "tint", "Orange text on a dark surface. The check app uses it for warnings and errors, the log, "
                             "in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error "
                             "labels. SFTP Tools uses it for password advice not followed."),
+        ("#ffb97f", "line", "The bright line in the middle of Gunmetal Waves' orange lines, the orange 60 % lighter."),
         ("#ffd166", "brand", "DatStation's PS News symbol."),
         ("#ffd700", "brand", "BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze "
                              "`#cd7f32`."),
@@ -332,6 +341,7 @@ FAMILIES = [
         ("#ce93d8", "tint", "Purple text on a dark surface. The check app uses it for log hints, the **Show in log** "
                             "link and the in-game accent. The overlay uses it for its frame rate and border."),
         ("#8b4fd8", "family", "The stage pill under the claim on the wiki's home page."),
+        ("#aa2bf6", "line", "The bright line in the middle of Gunmetal Waves' purple lines, the purple 60 % lighter."),
         ("#a020f0", "hardware", "The light bar's purple. The color wheel's magenta is `#ff00ff`."),
     ]),
     ("Palettes of their own", [
@@ -343,8 +353,8 @@ FAMILIES = [
                              "from the others."),
     ]),
 ]
-KINDS = {"family": "the family", "tint": "text tint", "brand": "brand or icon", "hardware": "hardware",
-         "deviation": "deviation"}
+KINDS = {"family": "the family", "tint": "text tint", "line": "line tint", "brand": "brand or icon",
+         "hardware": "hardware", "deviation": "deviation"}
 
 
 def families() -> str:
@@ -353,6 +363,7 @@ def families() -> str:
            "column says what a tint is:", "",
            "- *the family* is the suite's state color",
            "- *text tint* is its lighter tint for text on a dark surface",
+           "- *line tint* is its lighter tint for the bright middle of a glowing line",
            "- *brand or icon* is a color that belongs to something else, such as PlayStation, a ported tool or an icon",
            "- *hardware* is a color the device shows",
            "- *deviation* is a second color for a job the family already has a color for", "",
@@ -630,10 +641,10 @@ The page has three parts:
 
 The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app, and
 every app takes them from there. The user picks one theme, and it holds for every app. The themes are
-Gunmetal, Silver and Warm.
+Gunmetal, Gunmetal Waves, Silver and Warm.
 """]
-    for title, t, b in THEMES:
-        out.append(section(title, "", t, b))
+    for title, t, b, *intro in THEMES:
+        out.append(section(title, intro[0] if intro else "", t, b))
     out.append(section("State colors", "A state shows as a colored edge or dot on the theme's surfaces. It looks "
                        "the same in every theme.", STATE_TEXT, STATE_BLOCKS))
     out.append("## The wiki\n\n`docs/stylesheets/suite.css`, Material's slate scheme with the suite's purple.\n")

@@ -26,9 +26,9 @@ other.
 - **The identity** is the purple of the board icon and the wiki, `#5835ce` with `#8a2be2`. The logo's purple is
   `#6a1b9a`. The apps' Gunmetal theme is part of it too, steel gray with the steel-blue accent `#7e97ad`. The font
   is Inter, with heavy titles. Every app has the icon of its category.
-- **One theme for every app** comes from `core/bc250_core/theme.py`. The user chooses Gunmetal, Silver or Warm. The
-  theme gives the surfaces, text and accent below. A border that shows under the mouse, with the focus or on what is
-  chosen is silver, never the accent (owner, 05-11-2026). The thin border of every tooltip is silver too (owner,
+- **One theme for every app** comes from `core/bc250_core/theme.py`. The user chooses Gunmetal, Gunmetal Waves,
+  Silver or Warm. The theme gives the surfaces, text and accent below. A border that shows under the mouse, with
+  the focus or on what is chosen is silver, never the accent (owner, 05-11-2026). The thin border of every tooltip is silver too (owner,
   07-11-2026). An app adds no surface or text color of its own.
 - **One state family** is the same in every theme. A state is an edge or a dot on the theme's surface. The family
   has these colors:
@@ -85,6 +85,7 @@ This part lists every tint of each hue in the BC250 Bazzite Suite, and why it is
 
 - *the family* is the suite's state color
 - *text tint* is its lighter tint for text on a dark surface
+- *line tint* is its lighter tint for the bright middle of a glowing line
 - *brand or icon* is a color that belongs to something else, such as PlayStation, a ported tool or an icon
 - *hardware* is a color the device shows
 - *deviation* is a second color for a job the family already has a color for
@@ -107,6 +108,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | ![#f57c00](design/colors/block-f57c00.svg) | `#f57c00` | the family | Those buttons pressed or under the pointer. |
 | ![#fdd835](design/colors/block-fdd835.svg) | `#fdd835` | the family | Running. |
 | ![#ffb74d](design/colors/block-ffb74d.svg) | `#ffb74d` | text tint | Orange text on a dark surface. The check app uses it for warnings and errors, the log, in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error labels. SFTP Tools uses it for password advice not followed. |
+| ![#ffb97f](design/colors/block-ffb97f.svg) | `#ffb97f` | line tint | The bright line in the middle of Gunmetal Waves' orange lines, the orange 60 % lighter. |
 | ![#ffd166](design/colors/block-ffd166.svg) | `#ffd166` | brand or icon | DatStation's PS News symbol. |
 | ![#ffd700](design/colors/block-ffd700.svg) | `#ffd700` | brand or icon | BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze `#cd7f32`. |
 | ![#ffff00](design/colors/block-ffff00.svg) | `#ffff00` | hardware | The color wheel's yellow. |
@@ -140,6 +142,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | ![#5835ce](design/colors/block-5835ce.svg) | `#5835ce` | the family | The wiki's purple, with `#8a2be2`. It is the suite's identity on the web. |
 | ![#ce93d8](design/colors/block-ce93d8.svg) | `#ce93d8` | text tint | Purple text on a dark surface. The check app uses it for log hints, the **Show in log** link and the in-game accent. The overlay uses it for its frame rate and border. |
 | ![#8b4fd8](design/colors/block-8b4fd8.svg) | `#8b4fd8` | the family | The stage pill under the claim on the wiki's home page. |
+| ![#aa2bf6](design/colors/block-aa2bf6.svg) | `#aa2bf6` | line tint | The bright line in the middle of Gunmetal Waves' purple lines, the purple 60 % lighter. |
 | ![#a020f0](design/colors/block-a020f0.svg) | `#a020f0` | hardware | The light bar's purple. The color wheel's magenta is `#ff00ff`. |
 
 ### Palettes of their own
@@ -153,7 +156,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 
 The theme, the state colors and the style sheets are in `core/bc250_core/theme.py`. Core is bundled per app, and
 every app takes them from there. The user picks one theme, and it holds for every app. The themes are
-Gunmetal, Silver and Warm.
+Gunmetal, Gunmetal Waves, Silver and Warm.
 
 ### Gunmetal (dark, the default)
 
@@ -192,6 +195,19 @@ Background colors:
 | ![#14171a](design/colors/block-14171a.svg) | `#14171a` | Borders and shadows. |
 | ![#7e97ad](design/colors/block-7e97ad.svg) | `#7e97ad` | Accent: selection, progress. |
 | ![#c0c4c9](design/colors/block-c0c4c9.svg) | `#c0c4c9` | Silver outline: the border under the mouse, with the focus and of the chosen tab or item (owner, 05-11-2026). |
+
+### Gunmetal Waves (dark)
+
+Gunmetal's colors, with six slow wave lines behind the portal's main view (owner, 14-12-2026). The portal shows them only without a wallpaper. The apps look as in Gunmetal. The lines and their glow are `WAVES` in `core/bc250_core/theme.py`.
+
+Background colors:
+
+| Color | Hex | Used for |
+| --- | --- | --- |
+| ![#6a1b9a](design/colors/block-6a1b9a.svg) | `#6a1b9a` | Three of the six wave lines and their glow, the logo's purple, drawn 90 % transparent. |
+| ![#aa2bf6](design/colors/block-aa2bf6.svg) | `#aa2bf6` | The bright line in the middle of a purple wave line, the purple 60 % lighter. |
+| ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | The other three wave lines and their glow, the suite's orange, drawn 90 % transparent. |
+| ![#ffb97f](design/colors/block-ffb97f.svg) | `#ffb97f` | The bright line in the middle of an orange wave line, the orange 60 % lighter. |
 
 ### Silver (light)
 
@@ -889,6 +905,13 @@ Every color of the portal is in `PORTAL_THEMES`. Its own colors are `PORTAL_COLO
 | `SECTION_GAP` | `8` | over a Sys info section's heading, but the first |
 | `TOUR_HINT_FONT, TOUR_HINT_PAD` | `16, 8` | the keys' line under the Portal Tour |
 
+### The Wallpaper picker
+
+| Name | Value | What it is |
+|---|---|---|
+| `PREVIEW_SIZE` | `(640, 360)` | the preview of a picture: 16:9 |
+| `STEP_BUTTON` | `56` | the width of ◀ and ▶ |
+
 ## Icons
 
 Every icon of the suite and where it is used. `tools/design_icons.py` reads most of this from the repository, so it stays current.
@@ -999,7 +1022,7 @@ Characters of the font that the apps use as icons in labels and buttons.
 
 | App | Characters |
 | --- | --- |
-| Portal | ● ☰ |
+| Portal | ▶ ◀ ● ☰ |
 | BC-250 BIOS Reader | ▶ ↓ ↑ ← › |
 | BC-250 Board Test | ✔ ✖ ✕ ⚠ ▶ ■ ↓ ↑ › 💡 🎮 |
 | BC-250 CU Unlock | ■ |

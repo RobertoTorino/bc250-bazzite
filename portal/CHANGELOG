@@ -1,3 +1,29 @@
+Changelog: 14-12-2026 18:03:42
+
+Added. The theme switcher has Gunmetal Waves after Gunmetal (owner, 14-12-2026). Its slow purple and orange wave
+lines show behind the portal's main view, only when the portal has no wallpaper. looks.Backdrop draws them with
+core's WaveSurface. They move only while the portal has the focus. The apps and the portal's other windows look as
+in Gunmetal. New test in tests/test_bigpicture.py. tests/test_window.py goes through the four themes.
+
+Changelog: 14-12-2026 16:22:02
+
+Added. A second picture ships with the portal (owner, 14-12-2026): images/wallpaper-braila-christmas.webp, the
+owner's own photo of Christmas lights in Brăila. It is cropped in the middle from 4096 x 2160 to 3840 x 2160, so it
+is 16:9, and saved as WebP at quality 85 without its metadata. The portal copies it into a new ~/Pictures/Wallpapers
+with the example (wallpaper.SHIPPED). The wiki's Portal chapter names both pictures.
+
+Changelog: 14-12-2026 15:56:06
+
+Added. The Wallpaper picker (owner, 14-12-2026). Choose a wallpaper… in the Wallpaper pill's menu opens a window
+that shows the pictures of ~/Pictures/Wallpapers one at a time, with a 640 x 360 preview, the name and ◀ ▶. Left
+and right on the keyboard and the controller go to the picture before or after. A click on the preview, or A, asks
+Apply this wallpaper? A picture that breaks the rules shows why and cannot be applied. Open folder opens the folder
+in the file manager. The portal makes the folder at start with the example in it, once, and never deletes or
+changes anything there. The copy the portal keeps is now WebP at quality 85 (wallpaper.to_webp, Qt's own writer),
+else the file as it is. A WebP picture is copied as it is. The menu's Choose a picture… (a file dialog) and Used
+before (the last 10 wallpapers, wallpapers.json) are gone. The source of the copy is in wallpaper-source in the
+state folder. The sizes are PREVIEW_SIZE and STEP_BUTTON in design.py. The Portal Tour's caption names the folder.
+
 Changelog: 14-12-2026 12:42:38
 
 Release 36.6.0.

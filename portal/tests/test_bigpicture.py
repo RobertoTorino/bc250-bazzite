@@ -860,6 +860,16 @@ def test_wallpaper_and_veil_reach_the_view(made):
     assert not window.big.picture.isNull()
 
 
+def test_the_waves_only_without_a_wallpaper(made):
+    """A theme with waves draws them behind the portal's main view, only without a wallpaper (owner, 14-12-2026)."""
+    window, _ = made()
+    assert window.big.picture.isNull() and window.big.waves.shown
+    window.apply_wallpaper(Path(mw.wallpaper.EXAMPLE))
+    assert not window.big.waves.shown
+    window.remove_wallpaper()
+    assert window.big.waves.shown
+
+
 # ------------------------------------------------------------------------------------- a handheld's 1280 px screen
 @pytest.mark.parametrize("height, small", [(720, True), (800, True), (1080, False)])
 def test_the_view_scales_down_for_a_handheld_screen(made, height, small):
