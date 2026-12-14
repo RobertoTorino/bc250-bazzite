@@ -1,3 +1,7 @@
+Changelog: 14-12-2026 18:49:51
+
+Release 36.7.0. Pins bc250-check-v6.6.0, bc250-quickfix-v2.6.0, bc250-gpu-v0.15.0, bc250-upscaler-v7.6.0, bc250-compute-v2.12.0, bc250-cores-v3.6.0, bc250-acpi-v1.5.0, bc250-overlay-v6.6.0, bc250-bios-v5.6.0, bc250-ace-v5.6.0, bc250-mesh-v5.7.0, bc250-vram-v7.8.0, bc250-fan-v5.6.0, bc250-cec-v5.6.0, bc250-sftp-v6.6.0, bc250-turing-v3.6.0, bc250-webcam-v3.6.0, bc250-controller-v3.6.0, bc250-rpcs3-v10.6.0, bc250-consoles-v6.7.0, bc250-clb-v5.7.0, bc250-shadps4-v10.9.0, bc250-datstation-v7.6.0, bc250-quiz-v1.6.0, bc250-ppsspp-v8.7.0, bc250-pcsx2-v10.9.0, bc250-vita3k-v8.10.0, bc250-xenia-v8.9.0, bc250-ssd-v5.6.0, bc250-btpair-v3.6.0, bc250-password-v2.6.0, bc250-kytyps5-v1.7.0, bc250-led-v0.5.0.
+
 Changelog: 14-12-2026 18:03:42
 
 Added. The theme switcher has Gunmetal Waves after Gunmetal (owner, 14-12-2026). Its slow purple and orange wave

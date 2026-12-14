@@ -3,7 +3,7 @@
 
 APP_NAME = "BC-250 GPU Manager"
 APP_ID = "bc250-governor-manager"
-__version__ = "0.14.1"
+__version__ = "0.15.0"
 
 from pathlib import Path
 
