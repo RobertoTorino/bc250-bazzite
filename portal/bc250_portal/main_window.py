@@ -165,9 +165,13 @@ DESKTOP_ICONS_KEY = "portal/desktop_icons"
 DESKTOP_SHORTCUTS_KEY = "portal/desktop_shortcuts"
 SOUND_KEY = "portal/sound"
 MUSIC_KEY = "portal/music"
+PARTICLES_KEY = "portal/particles"         # the Particles pill (owner, 14-12-2026)
 CLOCK_KEYS = ("portal/clock_hours", "portal/clock_seconds", "portal/clock_zone")
 PLACE_KEY = "portal/weather_place"
 TOUCH_KEY = "portal/touchpad_speed"
+PARTICLES_TIP = ("Small orange particles that fall behind the main view. They move only while the portal is in "
+                 "front. Click to switch.")
+PARTICLES_OFF = "Only in the Gunmetal theme, without a wallpaper."
 WEBSITE_URL = "https://robertotorino.github.io/bc250-bazzite-suite/"    # the suite's website (owner, 29-11-2026)
 TOUCH_SPEEDS = (50, 75, 100, 125, 150)    # % of gamepad.TOUCH_SPEED: the Touchpad pill's steps, a click the next
 SYSINFO_OPACITY = 85            # % of the window color behind the Sys info text: what lies behind shows through
@@ -824,6 +828,10 @@ class MainWindow(QMainWindow):
         self.theme_pill.clicked.connect(self._next_theme)
         self.wallpaper_pill = HeaderPill("None", "Wallpaper")
         self.wallpaper_pill.clicked.connect(self._wallpaper_menu)
+        # Particles (owner, 14-12-2026): falling orange particles behind the view, in Gunmetal without a wallpaper
+        self.particles_on = self.settings.value(PARTICLES_KEY, False, type=bool)
+        self.particles_box = TogglePill("Particles", PARTICLES_TIP, self.particles_on)
+        self.particles_box.toggled.connect(self._set_particles)
         self.clock_pill = HeaderPill("12 h", "Clock")
         self.clock_pill.clicked.connect(self._clock_menu)
         self.weather_pill = HeaderPill("None", "Weather")
@@ -863,8 +871,8 @@ class MainWindow(QMainWindow):
         self.weather_job.finished.connect(self._weather_came)
         self.weather_job.failed.connect(self._weather_failed)
         self.setting_pills = [self.icons_box, self.sound_box, self.music_box, self.track_pill, self.theme_pill,
-                              self.wallpaper_pill, self.clock_pill, self.weather_pill, self.touch_pill,
-                              self.login_box]
+                              self.wallpaper_pill, self.particles_box, self.clock_pill, self.weather_pill,
+                              self.touch_pill, self.login_box]
         self.big.place_settings(self.setting_pills)
 
         self._show_sound()
@@ -1486,10 +1494,12 @@ class MainWindow(QMainWindow):
         self.big.restyle()
         self.big.sync(self.states)
         self.theme_pill.set_value(THEMES[name].label, self.theme_pill.toolTip())
+        self._show_particles()
 
     def _show_wallpaper(self) -> None:
         shown = wallpaper.shown()
         self.big.set_picture(shown)
+        self._show_particles()
         value, what = ("None", "No picture behind the portal. ") if shown is None else \
             ("Example", "The portal's example picture behind it. ") if wallpaper.current() is None else \
             ("Custom", "Your own picture behind the portal. ")
@@ -1871,6 +1881,23 @@ class MainWindow(QMainWindow):
         self.settings.setValue(MUSIC_KEY, on)
         self._show_music()
         self._sync_music()
+
+    def _show_particles(self) -> None:
+        """The Particles pill: the user's choice, or No and grayed out in a theme without particles or with a
+        wallpaper, its tooltip saying why. The view's particles follow it."""
+        available = current_theme().particles is not None and wallpaper.shown() is None
+        on = self.particles_on and available
+        self.particles_box.blockSignals(True)
+        self.particles_box.setChecked(on)
+        self.particles_box.blockSignals(False)
+        self.particles_box.set_value("Yes" if on else "No", PARTICLES_TIP if available else PARTICLES_OFF)
+        self.particles_box.setEnabled(available)
+        self.big.set_particles(on)
+
+    def _set_particles(self, on: bool) -> None:
+        self.particles_on = on
+        self.settings.setValue(PARTICLES_KEY, on)
+        self._show_particles()
 
     def _track_menu(self) -> None:
         self.track_menu().exec(self.track_pill.mapToGlobal(self.track_pill.rect().bottomLeft()))

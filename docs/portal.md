@@ -348,7 +348,7 @@ since that tab holds no apps.
   comes back. On a desktop without a system tray, the portal goes to the taskbar instead.
 - **☰ Settings** is the symbol at the top right. The ☰ button on the controller opens the page too. That button is
   Start, or Options on a PlayStation controller. The Settings page takes the place of the category strip and the
-  tiles, under the same header. It holds the ten settings below, as pills in rows of five. Hold the pointer over a
+  tiles, under the same header. It holds the eleven settings below, as pills in rows of five. Hold the pointer over a
   pill to read what it does. On a small screen, the page scrolls and follows the focus. Move between the settings with the arrow keys, the d-pad or
   the joystick. Press A or Enter to change one. B, Escape or ☰ again goes back to the apps.
 - **Icons on Desktop**, on the Settings page, says Yes or No. Click it to switch. When it is on, every installed app
@@ -426,6 +426,12 @@ since that tab holds no apps.
     delete the original. It saves that copy as WebP at quality 85 when it can, and as the file itself when it
     can't. A WebP picture is copied as it is. The portal's `--purge` removes the copy. It leaves your wallpaper
     folder alone.
+
+- **Particles**, on the Settings page, says Yes or No. Click it to switch. With Particles on, small orange
+  particles fall behind the portal's main view. Each one glows and pulls a tail of smoke. They move 20 times a
+  second, only while the portal has the focus. A game takes the focus, so they stand still while you play. The
+  portal remembers the choice. The pill is No and grayed out in another theme than Gunmetal. It is also grayed out
+  while a wallpaper shows. Your choice comes back with Gunmetal and without a wallpaper.
 
 - **Clock**, on the Settings page, shows **12 h** or **24 h**. It sets how the time in the status reads. Click it
   for its menu:

@@ -263,6 +263,13 @@ along the wave. That keeps a frame at about 5 ms on a 1920 x 1080 window. Frames
 while the portal has the focus. Otherwise the view keeps its last frame. An app without a `WaveSurface` filters and
 draws nothing.
 
+Gunmetal also has falling particles, which the portal's **Particles** pill turns on. They are `PARTICLES`, a
+`ParticleLook` in `theme.py`. They hold the colors, the glow, the tail, the size, the speed and the frame rate.
+Gunmetal Waves, Silver and Warm have none. Core's `ParticleSurface` in `particles.py` draws them on one widget.
+The portal's view has one. It shows the particles only while the pill is on and no wallpaper shows. Each particle
+is a picture drawn once, its head under a tail of soft puffs. A frame only moves the pictures and draws them.
+Frames come 20 times a second, and only while the portal has the focus. Otherwise the view keeps its last frame.
+
 Every color of the portal is in `PORTAL_THEMES`. Its own colors are `PORTAL_COLORS`, the same in each of its
 themes. They hold the white boxes, the tab strip's frame, the marks on a tile and the intro's and the tour's colors.
 The portal reads them with `colors()` in its `looks.py`. No color is written into the portal's code.

@@ -11,6 +11,7 @@ from PyQt6.QtCore import QRect, Qt
 from PyQt6.QtGui import QColor, QImage, QPainter, QPalette, QPixmap
 from PyQt6.QtWidgets import QWidget
 
+from bc250_core.particles import ParticleSurface
 from bc250_core.waves import WaveSurface
 from bc250_core.theme import PORTAL_COLORS, PortalColors
 from bc250_core.widgets import current_theme
@@ -39,18 +40,27 @@ def greyed(pixmap: QPixmap) -> QPixmap:
 
 class Backdrop(QWidget):
     """The window's background: the wallpaper, scaled to fill and cropped in the middle, under a veil of the theme's
-    window color (*veil*, 0 to 100 %); without one, the window color, with the theme's waves on it when it has them."""
+    window color (*veil*, 0 to 100 %); without one, the window color, with the theme's waves on it when it has them
+    and its falling particles when the Particles pill is on."""
 
     def __init__(self):
         super().__init__()
         self.picture = QPixmap()
         self.veil = VEIL
         self.waves = WaveSurface(self)                  # the theme's waves, if it has them
+        self.particles = ParticleSurface(self)          # the theme's particles, if it has them and the pill is on
+        self.particles_on = False
 
     def set_picture(self, path: Path | None) -> None:
         self.picture = QPixmap(str(path)) if path else QPixmap()
         self.waves.set_shown(self.picture.isNull())     # the waves only without a wallpaper
+        self.particles.set_shown(self.particles_on and self.picture.isNull())     # the particles too
         self.update()
+
+    def set_particles(self, on: bool) -> None:
+        """The Particles pill's choice: the particles fall without a wallpaper, in a theme that has them."""
+        self.particles_on = on
+        self.particles.set_shown(on and self.picture.isNull())
 
     def set_veil(self, percent: int) -> None:
         self.veil = percent

@@ -37,11 +37,13 @@ def test_four_themes():
 
 def test_gunmetal_waves_is_gunmetal_with_waves():
     """Gunmetal Waves (owner, 14-12-2026): Gunmetal's colors, with six slow lines in the logo's purple and the
-    suite's orange, glowing and 90 % transparent; no other theme has them."""
+    suite's orange, glowing and 90 % transparent; no other theme has them. The particles are plain Gunmetal's
+    alone."""
     for themes in (theme.THEMES, theme.PORTAL_THEMES):
         waves = themes["gunmetal-waves"]
-        assert waves.label == "Gunmetal Waves"
-        assert replace(waves, label="Gunmetal", waves=None) == themes["gunmetal"]
+        assert waves.label == "Gunmetal Waves" and waves.particles is None
+        assert replace(waves, label="Gunmetal", waves=None, particles=theme.PARTICLES) == themes["gunmetal"]
+        assert [name for name, t in themes.items() if t.particles is not None] == ["gunmetal"]
         assert waves.waves is theme.WAVES
         assert [t.waves for name, t in themes.items() if name != "gunmetal-waves"] == [None] * 3
     look = theme.WAVES

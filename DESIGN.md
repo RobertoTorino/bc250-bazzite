@@ -85,7 +85,7 @@ This part lists every tint of each hue in the BC250 Bazzite Suite, and why it is
 
 - *the family* is the suite's state color
 - *text tint* is its lighter tint for text on a dark surface
-- *line tint* is its lighter tint for the bright middle of a glowing line
+- *line tint* is its lighter tint for the bright middle of a glowing line or particle
 - *brand or icon* is a color that belongs to something else, such as PlayStation, a ported tool or an icon
 - *hardware* is a color the device shows
 - *deviation* is a second color for a job the family already has a color for
@@ -109,6 +109,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | ![#fdd835](design/colors/block-fdd835.svg) | `#fdd835` | the family | Running. |
 | ![#ffb74d](design/colors/block-ffb74d.svg) | `#ffb74d` | text tint | Orange text on a dark surface. The check app uses it for warnings and errors, the log, in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error labels. SFTP Tools uses it for password advice not followed. |
 | ![#ffb97f](design/colors/block-ffb97f.svg) | `#ffb97f` | line tint | The bright line in the middle of Gunmetal Waves' orange lines, the orange 60 % lighter. |
+| ![#ffd9b0](design/colors/block-ffd9b0.svg) | `#ffd9b0` | line tint | The hot center of the falling particles in Gunmetal. |
 | ![#ffd166](design/colors/block-ffd166.svg) | `#ffd166` | brand or icon | DatStation's PS News symbol. |
 | ![#ffd700](design/colors/block-ffd700.svg) | `#ffd700` | brand or icon | BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze `#cd7f32`. |
 | ![#ffff00](design/colors/block-ffff00.svg) | `#ffff00` | hardware | The color wheel's yellow. |
@@ -208,6 +209,19 @@ Background colors:
 | ![#aa2bf6](design/colors/block-aa2bf6.svg) | `#aa2bf6` | The bright line in the middle of a purple wave line, the purple 60 % lighter. |
 | ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | The other three wave lines and their glow, the suite's orange, drawn 90 % transparent. |
 | ![#ffb97f](design/colors/block-ffb97f.svg) | `#ffb97f` | The bright line in the middle of an orange wave line, the orange 60 % lighter. |
+
+### Gunmetal's particles
+
+The small orange particles that fall behind the portal's main view, with a tail of smoke (owner, 14-12-2026). The **Particles** pill turns them on, in Gunmetal alone and only without a wallpaper. They are `PARTICLES` in `core/bc250_core/theme.py`.
+
+Background colors:
+
+| Color | Hex | Used for |
+| --- | --- | --- |
+| ![#ffd9b0](design/colors/block-ffd9b0.svg) | `#ffd9b0` | The hot center of a falling particle's head. |
+| ![#ffb97f](design/colors/block-ffb97f.svg) | `#ffb97f` | The head's glow around that center. |
+| ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | The head's outer glow and the start of its tail, the suite's orange. |
+| ![#5a3a2a](design/colors/block-5a3a2a.svg) | `#5a3a2a` | The end of the tail, where the smoke turns gray-brown and fades. |
 
 ### Silver (light)
 

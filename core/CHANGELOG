@@ -1,3 +1,12 @@
+Changelog: 14-12-2026 19:15:56
+
+Added. Falling particles for the Gunmetal theme (owner, 14-12-2026). theme.py has ParticleLook and PARTICLES,
+and Gunmetal carries them. Gunmetal Waves, Silver and Warm have none. The new particles.py has ParticleSurface. It
+draws small glowing orange particles with a long smoky tail on one widget, 20 frames a second. Each particle is a
+picture drawn once, so a frame costs about 0.1 ms more at 1280 x 800. Frames come only while the window has the
+focus, and the widget keeps a still picture otherwise. set_shown() turns them on and off. New tests in
+test_particles.py, and test_theme.py checks that plain Gunmetal alone has them.
+
 Changelog: 14-12-2026 18:49:51
 
 Version 7.6.0.

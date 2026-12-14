@@ -120,6 +120,14 @@ THEMES = [
      "Gunmetal's colors, with six slow wave lines behind the portal's main view (owner, 14-12-2026). The portal "
      "shows them only without a wallpaper. The apps look as in Gunmetal. The lines and their glow are `WAVES` in "
      "`core/bc250_core/theme.py`."),
+    ("Gunmetal's particles", [],
+     [("#ffd9b0", "The hot center of a falling particle's head."),
+      ("#ffb97f", "The head's glow around that center."),
+      ("#ef6c00", "The head's outer glow and the start of its tail, the suite's orange."),
+      ("#5a3a2a", "The end of the tail, where the smoke turns gray-brown and fades.")],
+     "The small orange particles that fall behind the portal's main view, with a tail of smoke (owner, "
+     "14-12-2026). The **Particles** pill turns them on, in Gunmetal alone and only without a wallpaper. They are "
+     "`PARTICLES` in `core/bc250_core/theme.py`."),
     ("Silver (light)",
      [("#1e2226", "Text on every surface."),
       ("#7a7d81", "Muted text: versions, hints, placeholders and disabled buttons."),
@@ -305,6 +313,7 @@ FAMILIES = [
                             "in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error "
                             "labels. SFTP Tools uses it for password advice not followed."),
         ("#ffb97f", "line", "The bright line in the middle of Gunmetal Waves' orange lines, the orange 60 % lighter."),
+        ("#ffd9b0", "line", "The hot center of the falling particles in Gunmetal."),
         ("#ffd166", "brand", "DatStation's PS News symbol."),
         ("#ffd700", "brand", "BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze "
                              "`#cd7f32`."),
@@ -363,7 +372,7 @@ def families() -> str:
            "column says what a tint is:", "",
            "- *the family* is the suite's state color",
            "- *text tint* is its lighter tint for text on a dark surface",
-           "- *line tint* is its lighter tint for the bright middle of a glowing line",
+           "- *line tint* is its lighter tint for the bright middle of a glowing line or particle",
            "- *brand or icon* is a color that belongs to something else, such as PlayStation, a ported tool or an icon",
            "- *hardware* is a color the device shows",
            "- *deviation* is a second color for a job the family already has a color for", "",

@@ -3,7 +3,7 @@
 
 | Number | App name | Description | Improvements needed | Status |
 |---|---|---|---|---|
-| 0 | BC250 Bazzite Suite | The suite itself: the tools for the AMD BC-250 running Bazzite, and the portal that installs, opens, updates and removes them. | Add the GPU info to the system overview. | |
+| 0 | BC250 Bazzite Suite | The suite itself: the tools for the AMD BC-250 running Bazzite, and the portal that installs, opens, updates and removes them. | Add the GPU info to the system overview.<br>Add a new theme with glowing waves.<br>Add an option to store wallpapers in a wallpapers folder.<br>Add a second default wallpaper included in the app.<br>Add an option to turn on glowing particles on the background.<br>Add an option to fill the background with small orange particles that react on moving the controller. | |
 | 1 | BC-250 Board Test | Read-only diagnostics, stress test and benchmarks. Always installed. | Backgrounds black.<br>Output windows same color as the pills.<br>In Overview the buttons Show graph and Open CSV become a pill design identical to "Stop" and move to that row. So the row will look like this: Run all tests, Stop, Show graph, Open CSV.<br>The text "Hints" becomes a placeholder text in that output window like "Text output appears here."<br>Text size and weight  in the test boxes become the same as the ones in the CU unlock boxes.<br>The colors, green. blue, orange, become the same as used in CU unlock.<br>In the Help section the first page we remove the icon there.<br>In about and print results we remove the icon there. | Open |
 | 2 | BC-250 GPU Manager | Manage the cyan-skillfish GPU governor, with tuning, safe points, profiles and backups. | | |
 | 3 | BC-250 Upscaler Manager | Deploy HelixSR into games. HelixSR is a drop-in upscaler for FSR 3.1 with DLSS-style networks. | | |
@@ -59,7 +59,7 @@
 | 53 | Nexus Installer Tests | Runs the suite's installer tests one at a time, with their live output and each one's result. | | |
 | 54 | Nexus Release Tool | The suite's release front end. It writes the versions, CHANGELOG entries, pins and portal bump of a release. | NRT simplified, Just pills for the steps:<br>1 Git pull<br>2 Commit (no changelog text anymore)<br>3 Push<br>4 Run CI again<br>5 Start new release<br>6 Stop run<br>7 Resume run<br>8 Device test<br>9 Publish<br>10 Not ok<br>11 Pull<br>12 Open the run<br>Rows with 4 or 5 pills each, depends on how it looks in the UI.<br>If text is missing now it goes into the popup on hover.<br>Github build info moves to the bottom in a bigger window.<br>Commands stay.<br>We should end up with a much more compact design. | Done |
 | 55 | Nexus Sound Lab | Makes and tries short sound effects for the suite's windows. | | |
-| 56 | Nexus Remix Studio | Mixes a voice with a synthesized background and saves the result as a sound file. | | |
+| 56 | Nexus Remix Studio | Mixes a voice with a synthesized background and saves the result as a sound file. | Save preset.<br>Make sound wave, so it goes from volume up to volume down, to volume up like a wave. | |
 | 57 | Nexus TTS | Speaks an English text in a natural voice and saves the speech as a sound file. | | |
 | 58 | Nexus Text Check for BC-250 | Shows what the suite's text check finds, with the files worst first and their problems per check. | | |
 | 59 | Nexus Website for BC-250 | Writes an article that presents the portal and every app in it. | | |
