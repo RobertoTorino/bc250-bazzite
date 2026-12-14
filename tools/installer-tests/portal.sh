@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Exercise portal/install.sh: from the checkout (through the root install.sh), from a release-shaped tree, the
-# portal's own update from its state folder, uninstall and purge. The cache of upstream versions the apps share
-# (in the suite's folder) goes with the last suite app, and stays while one is installed.
+# portal's own update from its state folder, uninstall (the autostart entry Start at login made goes too) and purge.
+# The cache of upstream versions the apps share (in the suite's folder) goes with the last suite app, and stays while
+# one is installed.
 set -u
 SUITE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 NEXUS=$SUITE                        # the repository: the Nexus tools (stage_app.py) and core/
@@ -87,6 +88,8 @@ echo "== 4. uninstall keeps the venv for another suite app and the wallpaper, dr
 touch "$D/bc250-bazzite-suite/venv-users/bc250-governor-manager"
 mkdir -p "$S/releases/governor-v0.0.1" "$S/releases/local-bios"
 shared
+AUTOSTART=$XDG_CONFIG_HOME/autostart/bc250-bazzite-suite.desktop     # what Start at login writes
+mkdir -p "$(dirname "$AUTOSTART")" && echo "[Desktop Entry]" > "$AUTOSTART"
 check "the portal's update download is there" "[ -d $S/portal-update ]"
 bash "$P/install.sh" --uninstall > "$T/log3" 2>&1; rc=$?; logs+=("$T/log3")
 check "exit 0" "[ $rc -eq 0 ]"
@@ -96,6 +99,7 @@ check "venv kept, only governor left" "[ -x $D/bc250-bazzite-suite/venv/bin/pyth
 check "mentions what is left" "grep -q 'Still installed: bc250-governor-manager' $T/log3"
 check "the wallpaper kept, the records and releases of the apps that are gone dropped" "[ -f $S/wallpaper.png ] && [ ! -e $S/installed.json ] && [ ! -e $S/releases ]"
 check "the portal's update download gone" "[ ! -e $S/portal-update ]"
+check "the autostart entry gone" "[ ! -e $AUTOSTART ]"
 check "no suite app left: the shared cache gone" "[ ! -e $SHARED_CACHE ]"
 rm "$S/wallpaper.png"
 

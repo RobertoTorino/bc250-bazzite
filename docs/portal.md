@@ -348,7 +348,7 @@ since that tab holds no apps.
   comes back. On a desktop without a system tray, the portal goes to the taskbar instead.
 - **☰ Settings** is the symbol at the top right. The ☰ button on the controller opens the page too. That button is
   Start, or Options on a PlayStation controller. The Settings page takes the place of the category strip and the
-  tiles, under the same header. It holds the nine settings below, as pills in rows of five. Hold the pointer over a
+  tiles, under the same header. It holds the ten settings below, as pills in rows of five. Hold the pointer over a
   pill to read what it does. On a small screen, the page scrolls and follows the focus. Move between the settings with the arrow keys, the d-pad or
   the joystick. Press A or Enter to change one. B, Escape or ☰ again goes back to the apps.
 - **Icons on Desktop**, on the Settings page, says Yes or No. Click it to switch. When it is on, every installed app
@@ -442,6 +442,10 @@ since that tab holds no apps.
 - **Touchpad**, on the Settings page, shows the speed. It sets how fast the touchpad of a DualShock 4 or a DualSense
   moves the mouse pointer. Click it for the next speed. The steps are 50, 75, 100, 125 and 150 %, then 50 again. At
   first, it is 100 %, the normal speed. The new speed applies at once, and the portal remembers it.
+- **Start at login**, on the Settings page, says Yes or No. Click it to switch. When it is on, the portal opens
+  fullscreen with its intro each time you log in to the desktop. The setting is an autostart entry,
+  `~/.config/autostart/bc250-bazzite-suite.desktop`. Turning it off removes that entry. When the portal already
+  runs, a second start brings it to the front.
 - **Sys info**, a symbol at the top, opens a small window with what the system reports about the board. It lists
   these parts:
 
@@ -484,8 +488,8 @@ What it installs:
 | Launcher, menu entry, Desktop icon | `~/.local/bin/bc250-bazzite-suite`, `~/.local/share/applications/`, the Desktop | The portal's icon is the one way in. The apps' own icons are optional, with **Icons on Desktop** |
 
 To uninstall, run `~/.local/share/bc250-bazzite-suite/portal/install.sh --uninstall`. This removes the portal,
-Board Test and Quickfix. It keeps the settings and the wallpaper. Add `--purge` to remove those too. First it asks
-about each other suite app that is installed:
+Board Test and Quickfix. It also removes the autostart entry of **Start at login**. It keeps the settings and the
+wallpaper. Add `--purge` to remove those too. First it asks about each other suite app that is installed:
 
 - `y` uninstalls it
 - `s` skips it, so it stays installed

@@ -1,3 +1,12 @@
+Changelog: 14-12-2026 12:11:05
+
+Added. Start at login on the Settings page (owner, 14-12-2026, as Steam's Big Picture Mode). When it is on, the portal
+opens fullscreen with its intro at each login to the desktop. The setting is the XDG autostart entry
+~/.config/autostart/bc250-bazzite-suite.desktop, which runs the portal's launcher (autostart.py). Turning it off
+removes the entry. An entry the desktop marked Hidden=true counts as off. The pill is the tenth, last on the second
+row, so the other pills keep their places. install.sh --uninstall removes the entry too, and
+tools/installer-tests/portal.sh checks that. New tests in tests/test_autostart.py.
+
 Changelog: 14-12-2026 01:48:35
 
 Release 36.5.0. Pins bc250-pcsx2-v10.8.0, bc250-vita3k-v8.9.0, bc250-xenia-v8.8.0.
