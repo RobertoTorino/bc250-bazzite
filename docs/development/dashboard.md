@@ -487,7 +487,7 @@ checkout and asked at its upstream. The code is `dev/deps/nexus_deps/pins.py`.
 | HelixSR | the latest stable release on GitHub, its notes and the fallback release | A newer release or major version, another fallback in the notes, or a fallback without its zip |
 | DirectMesh | the newest `directmesh-v<version>` tag on GitHub | A newer release than Mesh Shaders pins |
 | Mesa | Mesa's tags on GitLab, and the files the ACE Queues patch touches at the newest release | A newer release than Mesh Shaders builds, or an ACE Queues patch that no longer applies |
-| FFmpeg and libva | FFmpeg's release tags and libva's latest release on GitHub | A newer FFmpeg on the pinned branch, a newer branch, or a newer libva |
+| FFmpeg and libva | FFmpeg's release tags and libva's latest release on GitHub | A newer FFmpeg on the pinned branch, or a newer libva |
 | speedtest CLI | Ookla's Homebrew formula | A newer release than Board Test's development tool installs |
 | bc250_vrm module | the tags of `Hexxeh/bc250-vrm-dkms` | A tag with a higher version, or a pinned tag that is gone or points at another commit |
 
@@ -495,7 +495,7 @@ A card that moved shows **By hand**, with a row per thing that moved, as pinned 
 each and where the pin is written. Nothing is installed from here. A new pin comes with a release of the app, after a
 try on a board. The FFmpeg and libva card has a **Move pin** button when FFmpeg's pinned branch has a newer release.
 It runs `tools/move_pin.py ffmpeg` after the same question as **Fix**. The tool checks the release's signature, then
-writes the new pin into this checkout. A newer branch has no Move pin. The hourly reminder names what moved once. An app that is not in the checkout has no
+writes the new pin into this checkout. A newer FFmpeg branch is no row and has no Move pin. The card's i names it. The hourly reminder names what moved once. An app that is not in the checkout has no
 card. The Mesa card needs `patch` for the ACE Queues patch.
 [Upstream releases an app pins or follows](index.md#upstream-releases-an-app-pins-or-follows) describes each pin.
 

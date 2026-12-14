@@ -3,6 +3,7 @@
 
 | Number | App name | Description | Improvements needed | Status |
 |---|---|---|---|---|
+| 0 | BC250 Bazzite Suite | The suite itself: the tools for the AMD BC-250 running Bazzite, and the portal that installs, opens, updates and removes them. | Add the GPU info to the system overview. | |
 | 1 | BC-250 Board Test | Read-only diagnostics, stress test and benchmarks. Always installed. | Backgrounds black.<br>Output windows same color as the pills.<br>In Overview the buttons Show graph and Open CSV become a pill design identical to "Stop" and move to that row. So the row will look like this: Run all tests, Stop, Show graph, Open CSV.<br>The text "Hints" becomes a placeholder text in that output window like "Text output appears here."<br>Text size and weight  in the test boxes become the same as the ones in the CU unlock boxes.<br>The colors, green. blue, orange, become the same as used in CU unlock.<br>In the Help section the first page we remove the icon there.<br>In about and print results we remove the icon there. | Open |
 | 2 | BC-250 GPU Manager | Manage the cyan-skillfish GPU governor, with tuning, safe points, profiles and backups. | | |
 | 3 | BC-250 Upscaler Manager | Deploy HelixSR into games. HelixSR is a drop-in upscaler for FSR 3.1 with DLSS-style networks. | | |
@@ -24,8 +25,8 @@
 | 19 | BC-250 PS Remote Play | Find, wake and register PS4 and PS5 consoles on the network, and start a Remote Play session. | | |
 | 20 | BC-250 XB Remote Play | Stream your XBOX (Remote Play) or games from XBOX Cloud Gaming to the board, signed in with your Microsoft account. | | |
 | 21 | BC-250 shadPS4 Manager | PS4 games with the shadPS4 emulator. It sets up a tested shadPS4 release, finds your games or unpacks them from .pkg files, and adds them to Steam. | | |
-| 22 | Bazzite DatStation | PlayStation console history, system versions, region codes, user guides and news. | | |
-| 23 | BC-250 PlayStation Quiz | Play a PlayStation quiz against the clock, and keep your scores and trophies. | | |
+| 22 | Bazzite DatStation | PlayStation console history, system versions, region codes, user guides and news. | Update the firmware history.<br>Add the search database. | |
+| 23 | BC-250 PlayStation Quiz | Play a PlayStation quiz against the clock, and keep your scores and trophies. | Add new questions for the quiz for PlayStation 5 with the latest developments since the last question. | |
 | 24 | BC-250 PPSSPP Manager | PSP games with the PPSSPP emulator. It sets up a tested PPSSPP release, finds your games and adds them to Steam. | | |
 | 25 | BC-250 PCSX2 Manager | PS2 games with the PCSX2 emulator. It sets up a tested PCSX2 release and your PS2 BIOS, finds your games and adds them to Steam. | | |
 | 26 | BC-250 Vita3K Manager | PS Vita games with the Vita3K emulator. It sets up a tested Vita3K build and the firmware, installs your games through it and adds them to Steam. | | |
@@ -47,8 +48,8 @@
 | 42 | BC-250 KytyPS5 Manager | PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam. | | |
 | 43 | BC-250 LED Manager | Sets what the Ethernet port's LEDs show. | | |
 | 44 | Nexus Dashboard for BC-250 | One door to the tools for working on the suite. Its tiles start the development apps of the checkout. | The dashboard gets the same design structure as the main portal, Big Picture Mode.<br>Test local apps get a separate tab<br>The app icons get the same size as the ones on the main dashboard.<br>The header title's font size gets the same size as the font size of the main portal.<br>The header gets  a minimize and close button like the main portal. | Done |
-| 45 | Nexus Dashboard for BC-250: Portal video tour | Records the portal's video tour from the checkout. It runs about four minutes, with a voice and music, at 1080p or 4K. | | |
-| 46 | Nexus Dashboard for BC-250: Apps video tour | Records a short video tour of each app you check, from the checkout. Each runs about 40 seconds, with music, at 1080p or 4K. | | |
+| 45 | Nexus Dashboard for BC-250: Portal video tour | Records the portal's video tour from the checkout. It runs about four minutes, with a voice and music, at 1080p or 4K. | Only save the video in one place when recording for a release. Do not save an extra copy in the users video's folder.<br>Create a similar portal video for Nexus dashboard. | |
+| 46 | Nexus Dashboard for BC-250: Apps video tour | Records a short video tour of each app you check, from the checkout. Each runs about 40 seconds, with music, at 1080p or 4K. | Create a similar video tour for Nexus apps. | |
 | 47 | Nexus Dashboard for BC-250: Convert icons | Makes a category's icons from new images, and their copies in the suite's apps. | | |
 | 48 | Nexus Dashboard for BC-250: Close issues | Shows the open issues on GitHub and closes the ones you check. | This can be dropped. | Done |
 | 49 | Nexus Dependencies for BC-250 | Shows the Python packages and external tools of the suite's apps installed on this machine, which apps use them, and what is missing or must be updated. | Check if we can speed up the results when starting the app, there is now a delay of 1 - 2 minutes before it shows if something needs an update.<br>Autorefresh after an update. | Open |

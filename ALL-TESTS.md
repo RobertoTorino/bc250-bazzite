@@ -3462,7 +3462,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_pins.py` | `test_the_pins_are_read_from_the_apps` |  |  | The pins are read from the apps. |
 | `test_pins.py` | `test_mesa_a_newer_release_and_the_ace_patch` |  |  | A release candidate is no release; the ACE patch is tried on the files it touches at the newest release. |
 | `test_pins.py` | `test_patch_applies_tries_it_for_real` |  |  | Patch applies tries it for real. |
-| `test_pins.py` | `test_ffmpeg_and_libva` |  |  | A point release on the pinned branch, a newer branch and a newer libva are each a row; a development tag (n8.1-dev) is no release. |
+| `test_pins.py` | `test_ffmpeg_and_libva` |  |  | A point release on the pinned branch and a newer libva are each a row; a newer branch is in the "i" alone. |
 | `test_pins.py` | `test_the_ffmpeg_card_has_move_pin_for_a_release_on_its_branch` |  |  | Move pin runs tools/move_pin.py ffmpeg; Fix never does, and a newer branch alone has no Move pin. |
 | `test_pins.py` | `test_webcam_firmware` |  |  | The file at the pinned commit, and the same file on the default branch: changed or gone there is a row. |
 | `test_pins.py` | `test_speedtest` |  |  | Speedtest. |
