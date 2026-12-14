@@ -1,3 +1,7 @@
+Changelog: 14-12-2026 23:36:28
+
+Release 36.8.0. Pins bc250-check-v6.7.0, bc250-quickfix-v2.7.0, bc250-gpu-v0.16.0, bc250-upscaler-v7.7.0, bc250-compute-v2.13.0, bc250-cores-v3.7.0, bc250-acpi-v1.6.0, bc250-overlay-v6.7.0, bc250-bios-v5.7.0, bc250-ace-v5.7.0, bc250-mesh-v5.8.0, bc250-vram-v7.9.0, bc250-fan-v5.7.0, bc250-cec-v5.7.0, bc250-sftp-v6.7.0, bc250-turing-v3.7.0, bc250-webcam-v3.7.0, bc250-controller-v3.7.0, bc250-rpcs3-v10.7.0, bc250-consoles-v6.8.0, bc250-clb-v5.8.0, bc250-shadps4-v10.10.0, bc250-datstation-v7.7.0, bc250-quiz-v1.7.0, bc250-ppsspp-v8.8.0, bc250-pcsx2-v10.10.0, bc250-vita3k-v8.11.0, bc250-xenia-v8.10.0, bc250-ssd-v5.7.0, bc250-btpair-v3.7.0, bc250-password-v2.7.0, bc250-kytyps5-v1.8.0, bc250-led-v0.6.0.
+
 Changelog: 14-12-2026 19:15:56
 
 Added. A Particles pill on the Settings page, after Wallpaper (owner, 14-12-2026). With it on, small glowing

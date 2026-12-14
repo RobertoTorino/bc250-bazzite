@@ -4,7 +4,7 @@ app uploads; then it is an ordinary USB video camera (uvcvideo)."""
 
 APP_NAME = "BC-250 Webcam Manager"
 APP_ID = "bc250-webcam"
-__version__ = "3.6.0"
+__version__ = "3.7.0"
 
 from pathlib import Path
 
