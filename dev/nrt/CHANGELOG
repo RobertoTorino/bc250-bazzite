@@ -1,3 +1,36 @@
+Changelog: 15-12-2026 23:32:12
+
+Added. Commit deletes the logs of the commands before it runs, today's too. So the log holds the
+release you are making and nothing older.
+
+Changelog: 15-12-2026 21:48:49
+
+Fixed. The Current release box stands still during the device test only. Every other wait counts, from the first
+step pressed to Finished, also while the tool is closed. Before, no waiting counted. The time of a push with
+nothing to release ends when GitHub runs nothing more for it, and is not compared with a release.
+
+Changelog: 15-12-2026 21:31:05
+
+Added. The text of the box under the release tab's pills can be selected and copied, with Ctrl+C or the right-click
+menu. A selection stays while a run goes on. A click on the box no longer opens GitHub. Open run does.
+
+Changelog: 15-12-2026 21:30:05
+
+Added. Publish also pulls in the release's Pin ... commit, so Pull (15) no longer waits for a press.
+
+Changelog: 15-12-2026 21:29:05
+
+Fixed. The Current release box counts the whole release, from the first step pressed (Commit, Push or Start new
+release) to Finished. It ended at the device test. Now it stops while it waits for you there and goes on with
+Publish and GitHub's last runs. Every time is this computer's clock. Get up to date no longer starts the time. The
+Deviation box compares only two releases timed here. Times recorded before this change are not compared.
+
+Changelog: 15-12-2026 21:11:14
+
+Added. Step 12 is now Finishing, lit while GitHub still runs the release's last runs. It read Finished while those
+ran. A new box, 14. Finished, gets a green edge once every run has ended, and is lit when the release is out and
+pulled in. Pull is now 15 and Open run 16. It is the same as in the Windows suite.
+
 Changelog: 14-12-2026 16:30:42
 
 Fixed. Record new video now runs tools/record-tour.sh --wiki-only (owner, 14-12-2026). A release makes one video,

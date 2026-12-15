@@ -67,7 +67,7 @@ override it. The portal's version says **auto**. The tool works it out when it w
 what the app releases need. You can type it too.
 
 The release tab holds the release's steps as numbered pills, in rows of five. They are in the order you do them.
-No pill is number 13, so the last two are 14 and 15:
+No pill is number 13, so the last three are 14, 15 and 16:
 
 - **1.** Git pull
 - **2.** Commit
@@ -80,12 +80,14 @@ No pill is number 13, so the last two are 14 and 15:
 - **9.** Device test
 - **10.** Publish
 - **11.** Not OK
-- **12.** Finished
-- **14.** Pull
-- **15.** Open run
+- **12.** Finishing
+- **14.** Finished
+- **15.** Pull
+- **16.** Open run
 
-**CI passes** and **Finished** are boxes with nothing to press. CI passes is lit while the release waits for
-GitHub's CI. Finished is lit while the release waits for GitHub's last runs.
+**CI passes**, **Finishing** and **Finished** are boxes with nothing to press. CI passes is lit while the release
+waits for GitHub's CI. Finishing is lit while the release waits for GitHub's last runs. Finished gets a green edge
+once every run has ended. It is lit when the release is out and pulled in and nothing is left to do.
 
 The left edge of a pill says where its step stands:
 
@@ -100,8 +102,8 @@ when its command ends. Its output is on the Commands tab. Only a lit pill does a
 or another tab. The round **i** at the right end of the header explains the release tab. Every other tab explains
 itself behind the round **i** in its first row. Click it to read the whole explanation.
 
-The numbered list below follows the release's ten steps. The step **CI passes** is the box of that name. **All runs
-finished** is the box **Finished**.
+The numbered list below follows the release's ten steps. The step **CI passes** is the box of that name. The step
+**Finishing** is the box of that name, and **Finished** follows it.
 
 1. **Get up to date** (**git pull**): you need this step only when this checkout lacks commits that GitHub has.
    They come from a push from the other machine.
@@ -197,7 +199,8 @@ finished** is the box **Finished**.
     meantime does not end the release. An example is a fix found during the device test. While its draft
     waits, Device test and Publish stay at hand for it.
 8. **Publish** when it works: the draft becomes a release, which makes its portal tag. It becomes GitHub's
-   **Latest** release. The installed portals offer it from then on. The same command fetches the new tag. So the step
+   **Latest** release. The installed portals offer it from then on. The same command fetches the new tag and
+   pulls in the release's `Pin ...` commit. So the step
    is done as soon as the command ends, and you press Publish once. A portal that was open during the device test
    shows its newest release as it was when it looked. **Y Check again** on its Settings page shows the release just
    published. So does the portal's hourly look.
@@ -207,33 +210,36 @@ finished** is the box **Finished**.
     new release**. Start new release builds the portal anew. A portal that was never published keeps its version, and
     the apps already out are skipped. Until the fix is committed, **Device test** and **Publish** stay at hand. They
     are there for a Not OK pressed by mistake.
-9. **All runs finished** (**Finished**): there is nothing to press. The box's caption counts the runs it waits
+9. **Finishing**: there is nothing to press. The box's caption counts the runs it waits
    for. Publish starts more runs on GitHub, the wiki and the runs on the
-   portal's tag. The step waits until they all finished and names the ones still running. **Pull** of the next
-   step stays off until then.
-10. **Bring in the pin commit** (**Pull**): this is the last step. The *Pin ...* commit is on main. The tool knows
-    of it once Publish fetched main, or once GitHub's runs on main show that commit. The step lights when GitHub runs
-    nothing more. After the pull, its line reads *The release is out and pulled in. Ready.* Every pill then has a green edge.
+   portal's tag. The step waits until they all finished and names the ones still running. **Finished** gets its
+   green edge after that. **Pull** of the next step stays off until then.
+10. **Bring in the pin commit** (**Pull**): this is the last step. The *Pin ...* commit is on main, and Publish
+    pulled it in already. So the step is mostly done by itself. It lights only when the commit is still missing here,
+    for example after a release published outside the tool. It lights when GitHub runs nothing more. After the pull,
+    its line reads *The release is out and pulled in. Ready.* Every pill then has a green edge, and
+    **Finished** is lit.
 
-In the header, after its pills, three boxes say how long a release takes up to its device test. They are **Previous
-release**, **Current release** and the **Deviation** between the two. A box writes a time short, such as
-*7m 03s*.
+In the header, after its pills, three boxes say how long a release takes. They are **Previous release**, **Current
+release** and the **Deviation** between the two. A box writes a time short, such as *7m 03s*.
 
 - **Previous release** is the last release that went out before the one you are making. Its time is the one the
   tool measured for it. The tool may not have timed a release. Then it is GitHub's own time, its CI before Start and
   its release run. The box's tooltip says which.
-- **Current release** is the release you are making. Its time starts with the first step you press. That is Get up
-  to date, Commit, Push or Start new release. It ends when the release on GitHub passed. It adds up the time the steps
-  work:
-    - a command that runs on this computer
-    - GitHub's CI on the commit
-    - the release run
+- **Current release** is the release you are making. Its time starts with the first step you press: Commit, Push
+  or Start new release. It ends when the tool sees **Finished**. Then GitHub runs nothing more for the release, and
+  the `Pin ...` commit is pulled in. The time stands still during the device test only, until you press Publish.
+  Every other wait counts, on this computer's clock.
 
-    The time the tool waits for you between two steps is not counted. Until you press a step, it shows a dash.
-    When you close the tool and open it again during a release, it keeps the time worked until then.
-- **Deviation** compares the current release with the previous one. When the current one takes over 2 minutes
-  longer, an orange banner shows it too. Otherwise, it shows in its box only, also at 0 or less. The limit is
-  `DEVIATION_LIMIT` in `dev/nrt/nexus_release_tool/flow.py`.
+    Until you press a step, it shows a dash. When you close the tool and open it again during a release, the time
+    goes on. The tool must be open to see the end. Otherwise, the release ends when you open it again.
+
+    A fix after CI failed, or after **Not OK**, stays part of the release. A push can hold nothing to release, such as
+    a change of a development app. Its time ends when GitHub runs nothing more for it. It is not compared.
+- **Deviation** compares the current release with the previous one, only when the tool measured both. GitHub's own
+  time leaves out this computer and the waiting, so the box shows a dash then. When the current one takes over 2
+  minutes longer, an orange banner shows it too. Otherwise, it shows in its box only, also at 0 or less. The limit
+  is `DEVIATION_LIMIT` in `dev/nrt/nexus_release_tool/flow.py`.
 
 You can start the same run by hand, without the tool. This starts it on the newest pushed commit:
 
@@ -312,7 +318,7 @@ command can change the checkout, such as a commit, a push or a tag. After it, th
 **Refresh** does. Every command is also kept in a file of the day,
 `~/.cache/nexus-release-tool/commands/commands-<YYYY-MM-DD>.log`. The file holds the command, its whole output and
 how it ended (its exit code). So you can read again afterward what a step said. You can also send the file along
-when a step went wrong.
+when a step went wrong. **Commit** deletes these files first, so the log starts with the release you are making.
 
 **GitHub build** in the header shows whether GitHub built your last push. It shows every workflow run on its commit,
 such as CI, Release and Wiki, tags included. It reads the newest 30 runs of the repository. A release of many apps
@@ -350,8 +356,13 @@ that push stand. So you need not open GitHub to follow a build. It shows these t
 
 The dot is blue while something runs. It is red when a run failed and green when all passed. A line wraps when it
 is longer than the box is wide, so its end is always visible. When there are more lines than the box is high, they
-scroll inside it. Click to open the
-job that runs, or failed, on GitHub. While a run has failed, **Run again** at its right starts that run's failed jobs
+scroll inside it.
+
+You can copy the text. Select it with the mouse and press Ctrl+C, or right-click it and choose **Copy**. While text
+is selected, the box does not refresh. Click in the text to end the selection. **Open run** opens the release run on
+GitHub.
+
+While a run has failed, **Run again** at its right starts that run's failed jobs
 again on the same commit. It runs `gh run rerun <id> --failed` in the Commands tab. The jobs need a gh login
 (`gh auth login`). With one, the ticker reads them every 10 seconds while a run goes. Without one, it shows the runs
 only. So the 60 requests an hour stay for the **GitHub build** pill.
@@ -471,6 +482,7 @@ nothing but what a release writes (`tools/release_commit.py`):
 - `VERSION` files and their copies
 - `Release x.y.z.` and `Version x.y.z.` entries on top of the CHANGELOGs
 - the `tag` and `sha256` lines of `apps.toml`
+- our own crate's version in a `Cargo.lock`, but no dependency's
 
 Then the CI that passed on its parent counts for it (`ci_state.py --release-commit`). The parent is the commit you
 pushed before Start new release. Any other change in the release commit makes the release wait for CI on that commit

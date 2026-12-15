@@ -79,6 +79,7 @@ def test_wiki_only_leaves_the_full_video_in_the_temporary_folder(tmp_path, monke
 
     monkeypatch.setattr(portal_tour, "Tour", Tour)
     monkeypatch.setattr(portal_tour, "prepare_home", lambda home: None)
+    monkeypatch.setattr(portal_tour, "start_theme", lambda name: None)
     monkeypatch.setattr(portal_tour.tour_frames, "mix", mix)
     monkeypatch.setattr(portal_tour, "wiki_copy", wiki_copy)
     monkeypatch.setattr(portal_tour, "write_stamp", lambda: made.append("stamp"))

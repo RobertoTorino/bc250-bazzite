@@ -120,7 +120,7 @@ asks before it installs or opens them. Every change is software-only, and you ca
 
 ## Video
 
-The Portal Tour shows the portal in four minutes. A voice reads every caption out.
+The Portal Tour shows the portal in five and a half minutes. A voice reads every caption out.
 
 ## Get it
 

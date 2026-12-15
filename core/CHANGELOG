@@ -1,3 +1,10 @@
+Changelog: 15-12-2026 20:38:37
+
+Fixed. The waves of Gunmetal Waves and the particles of Gunmetal move after a change of theme. Both themes have the
+same colors, so Qt sent no change of palette, and the timer that moves them never started: the waves stood still.
+waves.py and particles.py now also look at their timer when the widget is painted. New tests in tests/test_waves.py
+and tests/test_particles.py.
+
 Changelog: 14-12-2026 23:36:28
 
 Version 7.7.0.

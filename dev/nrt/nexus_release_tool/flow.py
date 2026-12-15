@@ -328,49 +328,57 @@ def release_times(root: Path, now: Callable[[], float] = time.time,
     return times
 
 
-# The release's clock (owner, 20-11-2026: "the release that is NOW started with step 1 in NRT", "all steps combined
-# up and until the device test step"): the Current release box adds up the time the steps of a release worked, from
-# the first step pressed to the device test. Only work counts: a command that runs here, GitHub's CI on the commit
-# and the release run. The time the tool waits for the owner between two steps does not (owner, 20-11-2026: "very
-# bizarre numbers": 48 minutes against 3, most of them a window left open between Get up to date and Commit).
-# The steps whose command starts it, and the ones that say the release on GitHub is through.
-CLOCK_STARTS = ("pull", "commit", "push", "ci", "start")
-CLOCK_ENDS = ("test", "finish", "ready", "")
+# The release's clock (owner, 15-12-2026: "I want to know the real time it takes", "Timer should ONLY! stop on device
+# test NOTHING! else"): the Current release box counts from the first step pressed to Finished, on this computer's
+# clock. It stands still during the device test and at no other wait. The end does not come from GitHub's clock: with
+# this computer's 25 s ahead of it, a release showed 25 s short. Get up to date does not start it (owner, 20-11-2026:
+# "very bizarre numbers", a window left open between Get up to date and Commit).
+CLOCK_STARTS = ("commit", "push", "start")
 CLOCK_STALE = 12 * 3600                 # a clock older than this that never ended is no release still being made
-Clock = tuple[float, float, float, float]       # start, end (0: not yet), seconds worked, working since (0: not now)
+CLOCK_SKEW = 120                        # how far GitHub's clock may be off this computer's, at most
+CLOCK_LATE = 120                        # GitHub lists a run it starts after Publish within this
+Clock = tuple[float, float, float, float]       # start, end (0: not yet), seconds counted, counting since (0: not now)
 NO_CLOCK: Clock = (0.0, 0.0, 0.0, 0.0)
 
 
-def clock_working(step: str, running: bool, facts: "Facts") -> bool:
-    """Whether something works for the release now: a command here, GitHub's CI on the commit or the release run."""
-    return running or (step == "ci" and facts.ci == "building") or \
-        (step == "run" and facts.run is not None and not facts.run.done)
+def clock_waits(step: str, running: bool) -> bool:
+    """Whether the clock stands still: at the device test, until a command runs again (Publish)."""
+    return step in ("test", "publish") and not running
 
 
 def clock_step(clock: Clock, step: str, running: bool, facts: "Facts", now: float) -> Clock:
-    """The clock after a look at the steps: it starts when a command runs for one of the first steps while no release
-    is being timed, adds the time up while something works (clock_working) and ends when the release on GitHub
-    passed (at the end of its run, as GitHub has it)."""
-    start, end, worked, since = clock
+    """The clock after a look at the steps, every time on this computer's clock: it starts when a command runs for
+    one of the first steps while no release is being timed, stands still at the device test (clock_waits) and ends
+    when nothing is left to do: the release's run passed, GitHub runs nothing more and the pin commit is pulled in,
+    or CI passed on a push that holds nothing to release. Nothing starts it anew before that. Start new release
+    writes and commits the versions, which looks like a Commit: a rule that took that for a new round lost the time
+    before it (owner, 15-12-2026: ten minutes showed as one). When GitHub lists a run it started after Publish only
+    after the clock ended, the clock goes on as if it had not (15-12-2026: a release ended 76 s before its wiki run
+    did)."""
+    start, end, counted, since = clock
     if running and step in CLOCK_STARTS and (not start or end):
         return now, 0.0, 0.0, now
+    if end and step == "ready" and facts.building and now - end <= CLOCK_LATE:
+        return start, 0.0, counted + max(0.0, now - end), now
     if not start or end:
         return clock
-    if facts.run is not None and facts.run.passed and step in CLOCK_ENDS:
-        stop = max(start, min(now, facts.run.ended or now))
-        return start, stop, worked + (max(0.0, stop - since) if since else 0.0), 0.0
-    working = clock_working(step, running, facts)
-    if working and not since:
-        return start, 0.0, worked, now
-    if not working and since:
-        return start, 0.0, worked + max(0.0, now - since), 0.0
+    started_run = facts.run is not None and (facts.run.started or 0.0) >= start - CLOCK_SKEW   # GitHub's clock
+    released = facts.run is not None and facts.run.passed and started_run
+    nothing_to_release = facts.run is None and facts.ci == "passed" and not facts.building
+    if step == "" and not running and (released or nothing_to_release):
+        return start, now, counted + (max(0.0, now - since) if since else 0.0), 0.0
+    waits = clock_waits(step, running)
+    if not waits and not since:
+        return start, 0.0, counted, now
+    if waits and since:
+        return start, 0.0, counted + max(0.0, now - since), 0.0
     return clock
 
 
 def clock_time(clock: Clock, now: float) -> float:
-    """The seconds the release's steps worked, the piece that is going on now included."""
-    _start, end, worked, since = clock
-    return worked + (max(0.0, now - since) if since and not end else 0.0)
+    """The seconds the release took so far, without the device test."""
+    _start, end, counted, since = clock
+    return counted + (max(0.0, now - since) if since and not end else 0.0)
 
 
 def deviation(current: float | None, previous: float | None) -> float | None:
@@ -412,10 +420,10 @@ STEPS = (
     ("publish", "Publish", "The test passed: publish the portal. Not OK leaves it a draft."),
     # The wait before the pull (owner, 20-11-2026: git pull could be pressed while jobs still ran, and the tool said
     # finished while git pull was still to press): the pull is the last thing to do, and nothing says ready before it
-    ("ready", "All runs finished", "GitHub still runs some jobs after Publish, such as the wiki and the runs on the "
-                                   "portal's tag. Wait until they all finish."),
-    ("finish", "Bring in the pin commit", "The release wrote a commit Pin ... on main. Pull it. This is the last "
-                                          "step."),
+    ("ready", "Finishing", "GitHub still runs some jobs after Publish, such as the wiki and the runs on the "
+                           "portal's tag. Wait until they all finish."),
+    ("finish", "Bring in the pin commit", "The release wrote a commit Pin ... on main. Publish pulls it in. Pull "
+                                          "it here only when it is still missing. This is the last step."),
 )
 READY = "The release is out and pulled in. Ready."      # the last step's line once nothing is left to do
 KEYS = tuple(key for key, _title, _what in STEPS)
@@ -679,8 +687,9 @@ def publish_command(tag: str) -> str:
     and GitHub's Latest, so the releases page opens on the portal and not on an app. The new tag is fetched at once,
     so the step sees the release published when the command ends (owner, 06-11-2026: Publish stayed lit until
     GitHub's runs were read again, and was pressed twice), and main with it: the pin commit, which the workflow
-    pushed with its token and so has no run of its own on main, lights Bring in the pin commit (owner, 15-11-2026)."""
-    return f"gh release edit {tag} --draft=false --latest && git fetch origin main tag {tag}"
+    pushed with its token and so has no run of its own on main, is pulled in at once: Bring in the pin commit has
+    nothing left to do then (owner, 15-12-2026)."""
+    return f"gh release edit {tag} --draft=false --latest && git fetch origin main tag {tag} && {rp.pull_command()}"
 
 
 def device_test_line(root: Path, tag: str) -> str:

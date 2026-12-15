@@ -6,8 +6,8 @@
 
 The portal is the BC250 Bazzite Suite's front door. It is one fullscreen view that installs, opens, updates and
 removes the suite's apps. It suits a TV and a controller as much as a desk, as Steam's Big Picture does for Steam. It
-works with the keyboard, the mouse or a controller alike. The [Portal Tour](portal-tour.md) shows it in a four-minute
-video.
+works with the keyboard, the mouse or a controller alike. The [Portal Tour](portal-tour.md) shows it in a video
+of about five and a half minutes.
 
 The portal opens with a short animated intro of about three seconds, with its own sound. The intro shows the suite's
 icon and its name, **BC250 BAZZITE SUITE**, before the view appears. To skip it, press any key, click, or press any

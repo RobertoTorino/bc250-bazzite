@@ -395,12 +395,24 @@ python tools/portal_screenshot.py          # from the venv; --out FILE to save i
 The video tours are made the same way, frame by frame from the real windows, offscreen. You make them from a
 terminal as below, or from [Nexus Dashboard for BC-250](dashboard.md#video-tours).
 
-`tools/record-tour.sh` records the portal's tour, about four minutes long. It opens as the portal does:
+`tools/record-tour.sh` records the portal's tour, about five and a half minutes long. It opens as the portal does:
 
 1. The title card shows in silence.
 2. The intro plays with its own sound.
 3. The welcome plays after the intro.
 4. The music starts when the welcome has ended and fades out over the last two seconds.
+
+The tour runs the real portal with examples of its own, so nothing of the recording computer shows:
+
+- It starts in Gunmetal with the particles on.
+- `INSTALLED` in `tools/portal_tour.py` names the installed apps, and `BEHIND` the one with an update.
+- The loads, the date and time, and the controller's battery are `LOADS`, `CLOCK` and `BATTERY`.
+- The weather comes from sample answers of Open-Meteo, not from the network.
+- The forecast is a picture of the page at yr.no, `tools/tour/forecast.webp`. When you change the clock's date, replace
+  it with the page of that day.
+
+The waves and the particles move one step per video frame. The themes at the end are the portal's own switch of
+theme. The tour stops with an error when a caption names a tile that the video does not show.
 
 The music is `tools/sounds/the_quiet_engine_remix.ogg`, made with generative AI tools. `--no-music` leaves it out.
 
@@ -437,7 +449,9 @@ It fails on a color that core's `theme.py` no longer draws. A red that is a fact
 - its poster
 - a fingerprint of the portal it was recorded from, `tools/portal-tour.stamp`
 
-The fingerprint covers the portal's code and pictures, core's colors in `theme.py` and the tour's script. It also
+The fingerprint covers the portal's code and pictures, core's `theme.py`, `waves.py` and
+`particles.py`, the forecast picture and the tour's scripts,
+`portal_tour.py` and `tour_frames.py`. It also
 covers the names, categories and marks of the portal's tiles in `portal/apps.toml`. It leaves out their tags and
 checksums.
 

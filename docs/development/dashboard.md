@@ -133,7 +133,7 @@ scale, so the text stays crisp. It takes about four times as long to record. Its
 A recording runs in the background, and its output shows in the dialog. **Stop** ends it. **Play** opens the video
 in your video player.
 
-- **Portal video tour** records the portal's tour, about four minutes long. The video is
+- **Portal video tour** records the portal's tour, about five and a half minutes long. The video is
   `bc250-portal-tour-v<portal version>.mp4`. The dialog checks **A voice reads the captions out, with Nexus
   TTS's speech engine** at first. Uncheck it for a tour without the voice. Check **Also write the copy on the wiki's
   Portal Tour page** to also write `docs/videos/portal-tour.mp4` and its poster in the checkout. You review and commit them.

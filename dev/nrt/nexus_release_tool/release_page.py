@@ -2,10 +2,10 @@
 """The release tab (owner, 30-10-2026): the whole release as numbered steps in their order, from your own
 changes to the portal published (owner: "if I open NRT I want to see exactly what has to be done in their logical
 sequence"): Get up to date, Commit your changes, Push them, CI passes, Start new release (with what the release holds
-on the Contents tab), the release on GitHub (Stop or Resume), Device test, Publish (or Not OK), All runs finished and
-Bring in the pin commit. The steps show as numbered pills in rows of five and nothing else (owner,
-11-12-2026: "Just pills for the steps"), with a box for each step that has nothing to press, CI passes and Finished
-(All runs finished): the edge of a pill says where its step stands, only the step to do now has
+on the Contents tab), the release on GitHub (Stop or Resume), Device test, Publish (or Not OK), Finishing, Finished
+and Bring in the pin commit. The steps show as numbered pills in rows of five and nothing else (owner,
+11-12-2026: "Just pills for the steps"), with a box for each step that has nothing to press, CI passes, Finishing and
+Finished: the edge of a pill says where its step stands, only the step to do now has
 its pill lit, and the line that stood beside a step is its pill's tooltip. The logic is flow.py's (current_step,
 step_states); the window (main_window.py) holds the command line the commands run in and the GitHub runs the header
 reads. It also places this page's three time boxes and its info symbol in the header, and its ticker under the
@@ -58,13 +58,13 @@ RUNNING = {
 RUNNING_ELSE = "A command runs. Its output is on the Commands tab. The steps go on when it ends."
 REJECTED_KEY = "release/rejected"     # "<run url>|<portal tag>" of each Not OK, the newest 20
 DEFAULT_MESSAGE = "see changelog"      # every commit's message (owner, 11-12-2026: no field for it anymore)
-PILLS_A_ROW = 5                       # the steps' pills: fourteen in three rows
-WAITS = ("ci_box", "ready_box")       # the steps with nothing to press: a box, lit while it is the step
+PILLS_A_ROW = 5                       # the steps' pills: fifteen in three rows
+WAITS = ("ci_box", "ready_box", "finished_box")     # the steps with nothing to press: a box, lit while it is the step
 
 
 def pill_number(place: int) -> int:
     """The number of the pill at *place*, from 1. No pill is number 13 (owner, 11-12-2026: an unlucky number), so
-    the thirteenth is 14 and the fourteenth 15."""
+    the thirteenth is 14, the fourteenth 15 and the fifteenth 16."""
     return place if place < 13 else place + 1
 
 
@@ -87,11 +87,11 @@ class StepBox(MetricBox):
 def short_time(text: str) -> str:
     """A time for a box of the header's row (owner, 11-12-2026): 7m 03s where a line says 7 min 03 s."""
     return text.replace(" min", "m").replace(" s", "s").replace(" h", "h")
-CLOCK_KEY = "release/clock"           # "<start> <end> <worked> <since>" of the release being made (flow.Clock)
+CLOCK_KEY = "release/clock"           # "<start> <end> <counted> <since>" of the release being made (flow.Clock)
                                       # while it is made
-# "<release commit>:<seconds>" of each release timed here, the newest 20 (release/recorded held the times of before,
-# waiting included)
-RECORDED_KEY = "release/worked"
+# "<release commit>:<seconds>" of each release timed here, the newest 20: the time from the first step to
+# Finished, without the device test (release/worked held the time up to the device test until 15-12-2026, release/recorded the times before)
+RECORDED_KEY = "release/took"
 # The pills in their order: the attribute, the steps whose lines its tooltip gives, its name, its caption and what
 # it does. The number before a name is its place here (pill_number). CI passes and Finished are boxes, not pills
 # (WAITS).
@@ -122,8 +122,12 @@ PILLS = (
     ("publish_button", ("publish",), "Publish", "The test passed",
      "The device test passed. Publish the draft, which makes the portal tag. The portals offer it from then on"),
     ("reject_button", ("publish",), "Not OK", "The test failed", "The device test failed. The draft stays unpublished"),
-    ("ready_box", ("ready",), "Finished", "Nothing to press",
-     "Nothing to press. This step waits until GitHub runs nothing more. Pull comes after it"),
+    # Finishing while GitHub still runs the release's last runs, Finished once every one of them ended (owner,
+    # 15-12-2026: "Finished" was lit while things still ran)
+    ("ready_box", ("ready",), "Finishing", "Nothing to press",
+     "Nothing to press. This step waits until GitHub runs nothing more. Finished follows it"),
+    ("finished_box", (), "Finished", "Nothing to press",
+     "Nothing to press. Done when every run of the release on GitHub ended"),
     ("finish_button", ("finish",), "Pull", "The pin commit", "Bring in the release's Pin ... commit"),
     ("open_button", (), "Open run", "The last release", "Open the last release's run on GitHub"),
 )
@@ -174,7 +178,7 @@ class ReleasePage(QWidget):
         banner.addWidget(self.record_button)
         self.video_banner.hide()
         self.video_reason = ""                  # why the video must be recorded first; read with the checkout
-        # How long the previous release took up to its device test, the one being made and the deviation between
+        # How long the previous release took from its first step to Finished, the one being made and the deviation between
         # the two (owner, 20-11-2026); a deviation over the limit also shows in an orange banner. The window places
         # the three in its header, after its own pills (owner, 11-12-2026).
         self.time_before = MetricBox("Previous release")
@@ -252,9 +256,10 @@ class ReleasePage(QWidget):
             "<b>9.</b> Device test installs the draft portal here.<br>"
             "<b>10.</b> Publish publishes the portal after a good test.<br>"
             "<b>11.</b> Not OK leaves it a draft.<br>"
-            "<b>12.</b> Finished has nothing to press. It waits until GitHub runs nothing more.<br>"
-            "<b>14.</b> Pull brings in the pin commit. This is the last step. No pill is number 13.<br>"
-            "<b>15.</b> Open run opens the last release on GitHub.<br>"
+            "<b>12.</b> Finishing has nothing to press. It waits until GitHub runs nothing more.<br>"
+            "<b>14.</b> Finished has nothing to press. It is done when every run ended. No pill is number 13.<br>"
+            "<b>15.</b> Pull brings in the pin commit. This is the last step.<br>"
+            "<b>16.</b> Open run opens the last release on GitHub.<br>"
             "The edge of a pill says where its step stands. Orange is the step to do now. Green is done. Red "
             "failed. Teal runs. Hover over a pill to read what it does and what there is to do. Only a lit pill "
             "does anything, so you never need a command or another tab. The new release starts by itself when CI "
@@ -315,20 +320,20 @@ class ReleasePage(QWidget):
 
     def kept_clock(self) -> flow.Clock:
         """The clock a window before this one left running, so a restart of the tool in the middle of a release keeps
-        its time: what was worked until then, not the time the tool was closed. One that ended is over (owner,
+        its time, the time the tool was closed included (only the device test is not counted). One that ended is over (owner,
         20-11-2026: "If I open NRT to start a new release ... everything before it is previous"), as is one that is
         too old to be a release still being made, and one kept in the form of before (start and end alone)."""
         settings = self.release_window.settings
         try:
-            start, end, worked, _since = (float(x) for x in str(settings.value(CLOCK_KEY, "") or "").split()) \
+            start, end, counted, since = (float(x) for x in str(settings.value(CLOCK_KEY, "") or "").split()) \
                 if settings is not None else flow.NO_CLOCK
         except ValueError:
             return flow.NO_CLOCK
-        return (start, 0.0, worked, 0.0) if start and not end and time.time() - start < flow.CLOCK_STALE \
+        return (start, 0.0, counted, since) if start and not end and time.time() - start < flow.CLOCK_STALE \
             else flow.NO_CLOCK
 
     def recorded(self) -> dict[str, float]:
-        """The releases this tool timed, by release commit: the seconds their steps worked up to the device test."""
+        """The releases this tool timed, by release commit: the seconds from their first step to Finished."""
         settings = self.release_window.settings
         marks = str(settings.value(RECORDED_KEY, "") or "").split() if settings is not None else self.recorded_here
         found = {}
@@ -346,6 +351,8 @@ class ReleasePage(QWidget):
         clock = flow.clock_step(self.clock, step, running, facts, time.time())
         if clock == self.clock:
             return
+        if clock[0] != self.clock[0]:           # a new round: the release before is the previous one now
+            self.clock_sha = ""
         self.clock = clock
         settings = self.release_window.settings
         if settings is not None:
@@ -364,7 +371,7 @@ class ReleasePage(QWidget):
         """Previous release, Current release and the deviation (owner, 20-11-2026). Previous: the last release that
         went out before the one being made, with the time this tool measured for it, or GitHub's own (its CI and its
         release run) for a release it did not time. Current: the release being made, from the first step pressed to
-        the device test, counting while it is made; a dash while none is. The banner when the current one takes more
+        Finished, counting while it is made; a dash while none is. The banner when the current one takes more
         than the limit longer; while it is made a deviation says nothing yet unless it is over the limit already."""
         times, limit = self.times, self.deviation_limit()
         start, end = self.clock[:2]
@@ -376,7 +383,7 @@ class ReleasePage(QWidget):
         # The previous one: out, and not the one the clock times (its commit is younger than the clock's start)
         before = next((t for t in times if not t.running and t.sha != self.clock_sha
                        and (not start or t.at < start)), None)
-        previous = None
+        previous = measured = None
         if before is None:
             self.time_before.set_value("—", "No release before this one on GitHub.")
         else:
@@ -384,7 +391,7 @@ class ReleasePage(QWidget):
             previous = measured if measured is not None else before.total
             self.time_before.set_value(
                 short_time(flow.duration_text(previous)), f"Release commit {before.sha[:7]}. " + (
-                    "Measured here: the time its steps worked, up to the device test."
+                    "Measured here: from the first step pressed to Finished, without the device test."
                     if measured is not None else
                     "Not timed by this tool, so this is GitHub's own time. " + (
                         f"Its CI before Start took {flow.duration_text(before.before)}. " if before.before else
@@ -395,9 +402,9 @@ class ReleasePage(QWidget):
         if start:
             current, counting = flow.clock_time(self.clock, time.time()), not end
             self.time_now.set_value(short_time(flow.duration_text(current)),
-                                    "The time the steps of this release worked, added up, from the first step "
-                                    "pressed to the device test. It counts the commands on this computer, GitHub's "
-                                    "CI and the release run. The time the tool waited for you is not counted.")
+                                    "The time this release takes, on this computer's clock, from the first step "
+                                    "pressed (Commit, Push or Start new release) to Finished. It stands still "
+                                    "during the device test only.")
         elif times and times[0].running:        # started elsewhere, or before this window: GitHub's time so far
             current, counting = times[0].total, True
             self.time_now.set_value(short_time(flow.duration_text(current)),
@@ -405,8 +412,11 @@ class ReleasePage(QWidget):
                                     "GitHub's own time so far, its CI before Start and its release run.")
         else:
             self.time_now.set_value("—", "No release is being made. The time starts with the first step you press. "
-                                         "That is Get up to date, Commit, Push or Start new release.")
-        more = flow.deviation(current, previous)
+                                         "That is Commit, Push or Start new release.")
+        # Only against a time measured the same way: GitHub's own leaves out this computer and the waiting. A push
+        # with nothing to release ended without a release to compare.
+        more = None if end and not self.clock_sha else \
+            flow.deviation(current, measured) if start else flow.deviation(current, previous)
         over = more is not None and round(more) > limit
         known = more is not None and (over or not counting)
         self.time_deviation.set_value(short_time(flow.deviation_text(more)) if known else "—",
@@ -416,7 +426,7 @@ class ReleasePage(QWidget):
         if over:
             self.slow_note.setText(
                 f"This release {'is taking' if counting else 'took'} {flow.duration_text(more)} longer than the "
-                f"previous one up to the device test ({flow.duration_text(current)} against "
+                f"previous one ({flow.duration_text(current)} against "
                 f"{flow.duration_text(previous)}).")
             self.slow_banner.show()
 
@@ -544,6 +554,8 @@ class ReleasePage(QWidget):
             state = states[keys[0]] if keys else "later"
             if pill is self.rerun_ci_button and state == "now":
                 state = "later"                 # the wait is the CI passes box's; this pill's turn is a failure
+            if pill is self.finished_box:       # done with Finishing, never the step to do itself
+                state = "done" if states["ready"] == "done" and facts.run is not None else "later"
             if self.edges.get(pill) != EDGES[state]:
                 self.edges[pill] = EDGES[state]
                 pill.set_colour(EDGES[state])
@@ -578,13 +590,15 @@ class ReleasePage(QWidget):
         self.publish_button.setEnabled(idle and now == "test")
         self.reject_button.setEnabled(now == "test")
         self.finish_button.setEnabled(idle and now == "finish")
-        # Finished: lit while GitHub's runs are what the release waits for. Its caption counts them, its tooltip
-        # names them.
+        # Finishing: lit while GitHub's runs are what the release waits for. Its caption counts them, its tooltip
+        # names them. Finished: lit once the release is through and pulled, when nothing is left to do.
         self.ready_box.setEnabled(now == "ready")
         runs = len(facts.building)
         self.ready_box.caption.setText(f"Waiting for {runs} run{'s' if runs != 1 else ''}" if now == "ready" else
-                                       "All runs finished" if now in ("finish", "") and facts.run is not None
-                                       else "Nothing to press")
+                                       "Nothing to press")
+        through = states["ready"] == "done" and facts.run is not None
+        self.finished_box.setEnabled(through and not now)
+        self.finished_box.caption.setText("All runs finished" if through else "Nothing to press")
         last = flow.release_run(window.build.runs)
         self.open_button.setEnabled(last is not None)
         self.open_button.caption.setText(f"Last {flow.WORKFLOW_NAME}: {last.outcome}" if last is not None else
@@ -726,6 +740,7 @@ class ReleasePage(QWidget):
     def commit(self) -> None:
         window = self.release_window
         try:
+            window.commands.clear_logs()        # before the portal's bump, which the new log names
             if not self.offer_portal_bumps():
                 return
             window.run_git(flow.commit_work_command(window.root, DEFAULT_MESSAGE, window.base(),
