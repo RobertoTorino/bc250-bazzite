@@ -4,7 +4,7 @@ temperatures."""
 
 APP_NAME = "BC-250 System Overlay"
 APP_ID = "bc250-system-overlay"
-__version__ = "6.7.0"
+__version__ = "6.7.1"
 
 from pathlib import Path
 
