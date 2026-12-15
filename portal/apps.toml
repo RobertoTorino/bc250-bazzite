@@ -396,8 +396,8 @@ launch = [["Open", "~/.local/bin/bc250-console-linkb"]]
 [apps.shadps4]
 name = "BC-250 shadPS4 Manager"
 summary = "PS4 games with the shadPS4 emulator. It sets up a tested shadPS4 release, finds your games or unpacks them from .pkg files, and adds them to Steam."
-tag = "bc250-shadps4-v10.10.0"
-sha256 = "601c4d94e057ba23662ebe784c5c081fd771e34635125b82ceddf6dc98fc4dd9"
+tag = "bc250-shadps4-v10.11.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -449,8 +449,8 @@ launch = [["Open", "~/.local/bin/bc250-ppsspp-manager"]]
 [apps.pcsx2]
 name = "BC-250 PCSX2 Manager"
 summary = "PS2 games with the PCSX2 emulator. It sets up a tested PCSX2 release and your PS2 BIOS, finds your games and adds them to Steam."
-tag = "bc250-pcsx2-v10.10.0"
-sha256 = "c6d32ce72ab8993c73b52877cd989829d9846a9b718e178ebc22d6e569726873"
+tag = "bc250-pcsx2-v10.11.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -462,8 +462,8 @@ launch = [["Open", "~/.local/bin/bc250-pcsx2-manager"]]
 [apps.vita3k]
 name = "BC-250 Vita3K Manager"
 summary = "PS Vita games with the Vita3K emulator. It sets up a tested Vita3K build and the firmware, installs your games through it and adds them to Steam."
-tag = "bc250-vita3k-v8.11.0"
-sha256 = "15910b095596c97dd9cfe8c8ef7318b62f12ea4bac7460064f324c0650ab4fb9"
+tag = "bc250-vita3k-v8.12.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
