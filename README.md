@@ -59,6 +59,7 @@ This list follows the portal's categories.
 - <img src="portal/images/apps/upscaler.webp" width="20" height="20" alt=""/> **[BC-250 Upscaler Manager](apps/upscaler)**: Deploy HelixSR into games. HelixSR is an FSR 3.1 drop-in upscaler with DLSS-style networks.
 - <img src="portal/images/apps/ace.webp" width="20" height="20" alt=""/> **[BC-250 ACE Queues](apps/ace)**: Async compute for games. It puts a patched RADV beside the system Mesa, built on the board and tested before use.
 - <img src="portal/images/apps/mesh.webp" width="20" height="20" alt=""/> **[BC-250 Mesh Shaders](apps/mesh)**: Mesh shaders for games. It puts RADV with DirectMesh beside the system Mesa, built on the board and tested before use.
+- <img src="portal/images/apps/benchmark.webp" width="20" height="20" alt=""/> **[BC-250 Game Benchmark](apps/benchmark)**: Compares a game's frame rate on Bazzite and Windows, from a log of every frame.
 
 **System**: handy tools around the board.
 

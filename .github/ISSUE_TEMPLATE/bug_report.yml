@@ -42,6 +42,7 @@ body:
         - password
         - kytyps5
         - led
+        - benchmark
     validations:
       required: true
   - type: textarea

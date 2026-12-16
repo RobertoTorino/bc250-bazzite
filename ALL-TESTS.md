@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4148 test functions (4673 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4173 test functions (4698 cases counting the parametrized ones) in 49 test folders, and 50 installer tests.
 
 ## Summary
 
@@ -12,6 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
+| [apps/benchmark](#appsbenchmark) | 3 | 22 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -31,7 +32,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/password](#appspassword) | 2 | 22 | 0.6 s |
 | [apps/pcsx2](#appspcsx2) | 14 | 154 | 21.5 s |
 | [apps/ppsspp](#appsppsspp) | 11 | 106 | 4.9 s |
-| [apps/quickfix](#appsquickfix) | 6 | 51 |  |
+| [apps/quickfix](#appsquickfix) | 6 | 53 |  |
 | [apps/quiz](#appsquiz) | 4 | 28 |  |
 | [apps/rpcs3](#appsrpcs3) | 11 | 123 | 6.4 s |
 | [apps/sftp](#appssftp) | 11 | 84 | 0.9 s |
@@ -57,8 +58,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 32 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
-| [tools](#tools) | 48 | 280 | 11.1 s |
-| **All** | | **4148** | **182 s** |
+| [tools](#tools) | 48 | 281 | 11.1 s |
+| **All** | | **4173** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -70,6 +71,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 |---|---|
 | `ace.sh` | Exercise apps/ace/install.sh. |
 | `acpi.sh` | Exercise apps/acpi/install.sh. |
+| `benchmark.sh` | Exercise apps/benchmark/install.sh. |
 | `bios.sh` | Exercise apps/bios/install.sh. |
 | `btpair.sh` | Exercise apps/btpair/install.sh. |
 | `cec.sh` | Exercise apps/cec/install.sh. |
@@ -183,6 +185,35 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_override.py` | `test_status_with_the_override_loaded` |  | 0.1 s | Status with the override loaded. |
 | `test_override.py` | `test_status_incomplete` |  |  | Status incomplete. |
 | `test_override.py` | `test_bad_arguments` |  |  | Bad arguments. |
+
+## apps/benchmark
+
+22 tests in 3 files.
+
+| File | Test | Cases | Time | What it checks |
+|---|---|---|---|---|
+| `test_frames.py` | `test_both_kinds_of_log_give_the_same_numbers` |  |  | Both kinds of log give the same numbers. |
+| `test_frames.py` | `test_a_log_without_every_frame_is_refused` |  |  | A log without every frame is refused. |
+| `test_frames.py` | `test_other_files_are_refused` |  |  | Other files are refused. |
+| `test_frames.py` | `test_older_mangohud_writes_microseconds` |  |  | Older mangohud writes microseconds. |
+| `test_frames.py` | `test_cut` |  |  | Cut. |
+| `test_frames.py` | `test_difference_is_clear_only_when_the_runs_do_not_overlap` |  |  | Difference is clear only when the runs do not overlap. |
+| `test_frames.py` | `test_middle_run` |  |  | Middle run. |
+| `test_logs.py` | `test_folders_of_the_settings_and_of_every_flatpak` |  |  | Folders of the settings and of every flatpak. |
+| `test_logs.py` | `test_files_leave_out_the_summaries` |  |  | Files leave out the summaries. |
+| `test_logs.py` | `test_add_windows_copies_only_new_presentmon_logs` |  |  | Add windows copies only new presentmon logs. |
+| `test_main_window.py` | `test_version_is_the_single_source` |  |  | Version is the single source. |
+| `test_main_window.py` | `test_icons_are_beside_the_package` |  |  | Icons are beside the package. |
+| `test_main_window.py` | `test_both_systems_side_by_side` |  |  | Both systems side by side. |
+| `test_main_window.py` | `test_a_window_without_logs` |  |  | A window without logs. |
+| `test_main_window.py` | `test_the_logs_are_read_off_the_gui_thread` |  |  | The logs are read off the gui thread. |
+| `test_main_window.py` | `test_an_unchecked_log_does_not_count` |  |  | An unchecked log does not count. |
+| `test_main_window.py` | `test_view_cuts_the_part_that_counts` |  |  | View cuts the part that counts. |
+| `test_main_window.py` | `test_view_of_a_whole_log_stores_nothing` |  |  | View of a whole log stores nothing. |
+| `test_main_window.py` | `test_edit_opens_the_file` |  |  | Edit opens the file. |
+| `test_main_window.py` | `test_delete_asks_what_to_keep` |  |  | Delete asks what to keep. |
+| `test_main_window.py` | `test_add_windows_runs` |  |  | Add windows runs. |
+| `test_main_window.py` | `test_save_writes_one_page` |  |  | Save writes one page. |
 
 ## apps/bios
 
@@ -1814,7 +1845,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/quickfix
 
-51 tests in 6 files.
+53 tests in 6 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -1825,6 +1856,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_icons_are_beside_the_package` |  |  | Icons are beside the package. |
 | `test_main_window.py` | `test_window_lists_every_quickfix_and_opens_one` |  |  | Window lists every quickfix and opens one. |
 | `test_state.py` | `test_mangohud_logging_lines` |  |  | Mangohud logging lines. |
+| `test_state.py` | `test_flatpak_folders` |  |  | Flatpak folders. |
 | `test_state.py` | `test_log_files` |  |  | Log files. |
 | `test_state.py` | `test_metrics` |  |  | Metrics. |
 | `test_state.py` | `test_sensors_with_either_driver` |  |  | Sensors with either driver. |
@@ -1857,6 +1889,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_windows.py` | `test_quickfix_lists_and_installs` |  |  | Quickfix lists and installs. |
 | `test_windows.py` | `test_a_switch_is_one_row_of_even_places_with_the_refresh_symbol_in_the_title_row` |  |  | Three boxes, Turn on and Turn off fill the row under the title; Refresh is the symbol at the right end of the title row, not a pill. |
 | `test_windows.py` | `test_mangohud_config_made_and_logging_set` |  |  | Mangohud config made and logging set. |
+| `test_windows.py` | `test_mangohud_log_interval` |  |  | Mangohud log interval. |
 | `test_windows.py` | `test_mangohud_deletes_only_old_logs` |  |  | Mangohud deletes only old logs. |
 | `test_windows.py` | `test_fix_gpu_metrics` |  |  | Fix gpu metrics. |
 | `test_windows.py` | `test_sensors_module_counts_either_driver` |  |  | Sensors module counts either driver. |
@@ -4317,7 +4350,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-280 tests in 48 files, 11.1 s in a local run.
+281 tests in 48 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4492,6 +4525,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_move_requirement.py` | `test_pypi_latest_skips_pre_releases_and_yanked_files` |  |  | Pypi latest skips pre releases and yanked files. |
 | `test_new_app.py` | `test_defaults` |  |  | Defaults. |
 | `test_new_app.py` | `test_writes_the_app_and_lists_it_everywhere` |  | 0.1 s | Writes the app and lists it everywhere. |
+| `test_new_app.py` | `test_the_new_apps_own_tests_pass_with_core` |  |  | The template compiled but its window did not open, after core's card lost its icon: run the app's tests. |
 | `test_new_app.py` | `test_names_are_the_owners` |  | 0.1 s | Names are the owners. |
 | `test_new_app.py` | `test_refusals` | 5 |  | Refusals. |
 | `test_new_app.py` | `test_a_folder_without_a_portal_is_refused` |  |  | A folder without a portal is refused. |

@@ -1,5 +1,5 @@
 {
- "next": 132,
+ "next": 133,
  "apps": [
   {
    "number": 0,
@@ -720,7 +720,15 @@
    "number": 32,
    "name": "BC-250 Quickfix: MangoHud Config",
    "description": "Open or create MangoHud's config, edit and save it. Turn on the FPS log Board Test reads.",
-   "issues": []
+   "issues": [
+    {
+     "id": 132,
+     "text": "MangoHud Config logs every frame, with a list for the interval.",
+     "copy": true,
+     "tag": "ps5-bazzite",
+     "note": "log_interval is 0 by default, where it was 500. At 500 the 1% low and the stutter come from about 1 frame in 60 at 120 FPS. A list beside FPS log sets the interval. Save also makes the log folder in ~/.var/app for each Flatpak that reads the home folder's MangoHud settings, because MangoHud writes no log when its folder is not there.\n\n**Where:** quickfix, wiki\n\n**Files:** `apps/quickfix/quickfix/state.py`, `apps/quickfix/quickfix/windows.py`, `apps/quickfix/tests/test_state.py`, `apps/quickfix/tests/test_windows.py`, `docs/apps/quickfix.md`, `docs/apps/check.md`\n\nChanged on 16-12."
+    }
+   ]
   },
   {
    "number": 33,
@@ -1108,6 +1116,12 @@
      "note": "Memory Manager's line says that it shows what the board runs. The article in the suite's website folder is written again.\n\n**Where:** website\n\n**Files:** `dev/website/nexus_website/copy.md`, the website folder's `index.html`\n\nChanged on 12-12 12:54."
     }
    ]
+  },
+  {
+   "number": 60,
+   "name": "BC-250 Game Benchmark",
+   "description": "Compares a game's frame rate on Bazzite and Windows, from a log of every frame.",
+   "issues": []
   }
  ]
 }

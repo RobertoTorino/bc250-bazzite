@@ -52,6 +52,7 @@ unstable unlock. [Memory Manager](apps/vram.md) sets the VRAM split.
 [BC-250 Upscaler Manager](apps/upscaler.md) puts an FSR 3.1 drop-in upscaler into games.
 [ACE Queues](apps/ace.md) and [Mesh Shaders](apps/mesh.md) bring async compute and mesh shaders.
 They work beside the system Mesa.
+[Game Benchmark](apps/benchmark.md) compares a game's frame rate on Bazzite and Windows.
 </div>
 <div class="home-card" markdown>
 #### :material-television: Living room

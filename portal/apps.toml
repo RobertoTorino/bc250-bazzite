@@ -700,3 +700,16 @@ install = ["bash install.sh"]
 uninstall = ["bash install.sh --uninstall"]
 detect = ["~/.local/bin/bc250-led"]
 launch = [["Open", "~/.local/bin/bc250-led"]]
+
+[apps.benchmark]
+name = "BC-250 Game Benchmark"
+summary = "Compares a game's frame rate on Bazzite and Windows, from a log of every frame."
+tag = "bc250-benchmark-v0.1.0"
+sha256 = ""
+required = false
+changes_board = false
+category = "graphics"
+install = ["bash install.sh"]
+uninstall = ["bash install.sh --uninstall"]
+detect = ["~/.local/bin/bc250-game-benchmark"]
+launch = [["Open", "~/.local/bin/bc250-game-benchmark"]]

@@ -168,6 +168,10 @@ launchers = ["~/.local/bin/bc250-playstation-quiz"]
 name = "BC-250 LED Manager"
 launchers = ["~/.local/bin/bc250-led"]
 
+[app.benchmark]
+name = "BC-250 Game Benchmark"
+launchers = ["~/.local/bin/bc250-game-benchmark"]
+
 [[tool]]
 name = "flashrom"
 rpm = "flashrom"
@@ -1879,6 +1883,10 @@ specifier = ">=6.11,<7"
 
 [[dependency.source]]
 owner = "led"
+specifier = ">=6.11,<7"
+
+[[dependency.source]]
+owner = "benchmark"
 specifier = ">=6.11,<7"
 
 [[dependency]]

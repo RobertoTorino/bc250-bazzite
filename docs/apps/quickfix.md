@@ -78,7 +78,7 @@ three lines that Board Test needs:
 ```ini
 output_folder=/home/<you>/mangohud-logs
 autostart_log=1
-log_interval=500
+log_interval=0
 ```
 
 When a line sets one of them already, **FPS log** changes that line where it is. It adds the others at the end.
@@ -86,6 +86,13 @@ When a line sets one of them already, **FPS log** changes that line where it is.
 launch option `mangohud %command%`. MangoHud writes a log file per game session. **Delete logs** removes the ones
 older than 30 days. **Log folder** opens the folder. Without the log, Board Test still shows the game's name and its
 CPU and GPU share.
+
+The list beside **FPS log** sets how often MangoHud writes a line. **Every frame** is the default. The 1% low, the
+stutter and [BC-250 Game Benchmark](benchmark.md) need it. An hour at 60 frames per second makes a file of about 20 MB.
+A longer interval makes a smaller file, but then those numbers are wrong.
+
+A Flatpak such as Heroic has a home folder of its own. MangoHud writes no log when the log folder is not there. So
+**Save** also makes it for each Flatpak that uses your MangoHud settings, in `~/.var/app/<app>/`.
 
 ## Fix GPU Metrics
 

@@ -152,6 +152,7 @@ There is no deviation. The last ones were unified on 26-10-2026.
 | --- | --- | --- | --- |
 | ![#8a5a2e](design/colors/block-8a5a2e.svg) | `#8a5a2e` | brand or icon | Upscaler's copper boxes. Its teal `#0e6f75` boxes and cyan `#26a9b0` outlines go with them. These are the icon's colors. |
 | ![#ad1457](design/colors/block-ad1457.svg) | `#ad1457` | brand or icon | The check app's System overview, a chart with a color for each series. Cores use this color. Threads use `#00796b`, upload `#3949ab` and NVMe `#6d4c41`. Packages use `#5e35b1`, BIOS `#00838f` and a seventh series `#5d4037`. Each series stands apart from the others. |
+| ![#ba68c8](design/colors/block-ba68c8.svg) | `#ba68c8` | brand or icon | Game Benchmark's charts. Bazzite has this purple and Windows the amber `#d28e05`. A color-blind person can tell them apart. |
 
 ## The apps
 
@@ -958,7 +959,7 @@ Every app has the icon of its category. `icons/categories.toml` assigns them, an
 | Icon | Category | Apps |
 | --- | --- | --- |
 | <img src="icons/gaming/gaming-128.png" width="64" alt=""> | Gaming | BC-250 KytyPS5 Manager (`kytyps5`)<br>BC-250 PCSX2 Manager (`pcsx2`)<br>BC-250 PPSSPP Manager (`ppsspp`)<br>BC-250 PS Remote Play (`consoles`)<br>BC-250 PlayStation Quiz (`quiz`)<br>BC-250 RPCS3 Manager (`rpcs3`)<br>BC-250 Vita3K Manager (`vita3k`)<br>BC-250 XB Remote Play (`clb`)<br>BC-250 Xenia Manager (`xenia`)<br>BC-250 shadPS4 Manager (`shadps4`)<br>Bazzite DatStation (`datstation`) |
-| <img src="icons/graphics/graphics-128.png" width="64" alt=""> | Graphics | BC-250 ACE Queues (`ace`)<br>BC-250 Mesh Shaders (`mesh`)<br>BC-250 Upscaler Manager (`upscaler`) |
+| <img src="icons/graphics/graphics-128.png" width="64" alt=""> | Graphics | BC-250 ACE Queues (`ace`)<br>BC-250 Game Benchmark (`benchmark`)<br>BC-250 Mesh Shaders (`mesh`)<br>BC-250 Upscaler Manager (`upscaler`) |
 | <img src="icons/management/management-128.png" width="64" alt=""> | Management | BC-250 Bluetooth Manager (`btpair`)<br>BC-250 CEC Manager (`cec`)<br>BC-250 Controller Manager (`controller`)<br>BC-250 Password Manager (`password`)<br>BC-250 SFTP Manager (`sftp`)<br>BC-250 Screen Manager (`turing`)<br>BC-250 Webcam Manager (`webcam`) |
 | <img src="icons/sustainable/sustainable-128.png" width="64" alt=""> | Sustainable | BC-250 Board Test (`check`)<br>BC-250 CU Unlock (`compute`)<br>BC-250 Core Unlock (`cores`)<br>BC-250 Fan Control (`fan`)<br>BC-250 GPU Manager (`gpu`)<br>BC-250 LED Manager (`led`)<br>BC-250 Memory Manager (`vram`)<br>BC-250 Persistent ACPI (`acpi`)<br>BC-250 SSD Check (`ssd`)<br>BC-250 System Overlay (`overlay`) |
 | <img src="icons/system/system-128.png" width="64" alt=""> | System | BC-250 BIOS Reader (`bios`)<br>BC-250 Quickfix (`quickfix`) |
@@ -1053,6 +1054,7 @@ Characters of the font that the apps use as icons in labels and buttons.
 | BC-250 Controller Manager | ✓ ✕ › △ ○ □ |
 | BC-250 Core Unlock | ✔ ✖ ▶ ■ |
 | BC-250 GPU Manager | ✔ ✖ ⚠ ▶ ● |
+| BC-250 Game Benchmark | ■ |
 | BC-250 Memory Manager | ✔ ✖ ▶ ■ ● |
 | BC-250 PS Remote Play | ✓ ✗ |
 | BC-250 Persistent ACPI | ● |

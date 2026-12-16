@@ -160,8 +160,10 @@ MANGOHUD_INFO = ("<b>MangoHud Config</b> opens MangoHud's own settings file, <co
                  "MangoHud.conf</code>, to edit and save. When the file is not there yet, Save makes it.<br><br>"
                  "<b>FPS log</b> sets the three lines BC-250 Board Test needs to show a game's FPS:<br>"
                  "<code>output_folder=~/mangohud-logs</code><br><code>autostart_log=1</code><br>"
-                 "<code>log_interval=500</code><br>Save then makes the folder. MangoHud writes a log file per game "
-                 "session while the game runs. Delete logs removes the ones older than 30 days.<br><br>"
+                 "<code>log_interval=0</code><br>Save then makes the folder, also for Flatpaks such as Heroic. MangoHud "
+                 "writes a log file per game session while the game runs. Delete logs removes the ones older than 30 "
+                 "days.<br><br><b>Every frame</b> logs each frame. The 1% low, the stutter and BC-250 Game Benchmark "
+                 "need that. A longer interval makes smaller files.<br><br>"
                  "MangoHud must be active for the game, for example with the Steam launch option "
                  "<code>mangohud %command%</code>. Without the log, Board Test still shows the game's name and its "
                  "CPU and GPU share.")
@@ -180,6 +182,11 @@ class MangoHudWindow(QuickfixWindow):
         self.log_button = ActionPill("FPS log", "Set in the text")
         self.log_button.setToolTip("Set the three lines of the FPS log in the text. Save writes them")
         self.log_button.clicked.connect(self.add_logging)
+        self.interval = QComboBox()
+        self.interval.setToolTip("How often MangoHud writes a line. The 1% low and the stutter need every frame")
+        for ms in state.LOG_INTERVALS:
+            self.interval.addItem(f"Every {ms} ms" if ms else "Every frame", ms)
+        self.interval.activated.connect(lambda _i: self.set_interval())
         self.save_button = ActionPill("Save", "Your edits")
         self.save_button.clicked.connect(self.save)
         self.revert_button = ActionPill("Revert", "Revert changes")
@@ -192,7 +199,7 @@ class MangoHudWindow(QuickfixWindow):
         self.clean_button.setToolTip(f"Remove the log files older than {OLD_LOG_DAYS} days")
         self.clean_button.clicked.connect(self.delete_old_logs)
         self.set_rows([self.file_box, self.log_box, self.logs_box, self.revert_button, self.save_button],
-                      [self.log_button, self.folder_button, self.clean_button])
+                      [self.log_button, self.interval, self.folder_button, self.clean_button])
         self.editor = QPlainTextEdit()
         self.editor.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
         self.editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
@@ -232,12 +239,33 @@ class MangoHudWindow(QuickfixWindow):
         self.log_box.set_value("On" if on else "Off", f"Logs to {values['output_folder']}" if on else
                                "MangoHud writes no log. FPS log turns it on.")
         self.log_box.set_colour(GREEN if on else GREY)
-        self.log_button.setEnabled(state.with_logging(text, self.folder) != (text if text.endswith("\n") or not text
-                                                                             else text + "\n"))
+        self.show_interval(state.log_interval(values))
+        self.log_button.setEnabled(self.with_logging(text) != (text if text.endswith("\n") or not text
+                                                               else text + "\n"))
         self.state.set_status("Edited, not saved" if changed else "Saved", "warn" if changed else "ok")
 
+    def with_logging(self, text: str) -> str:
+        return state.with_logging(text, self.folder, self.interval.currentData())
+
     def add_logging(self) -> None:
-        self.editor.setPlainText(state.with_logging(self.editor.toPlainText(), self.folder))
+        self.editor.setPlainText(self.with_logging(self.editor.toPlainText()))
+
+    def show_interval(self, ms: int | None) -> None:
+        """The list follows the text. An interval of the user's own is added to it."""
+        if ms is None or ms == self.interval.currentData():
+            return
+        if self.interval.findData(ms) < 0:
+            self.interval.addItem(f"Every {ms} ms", ms)
+        self.interval.setCurrentIndex(self.interval.findData(ms))
+
+    def set_interval(self) -> None:
+        """A choice from the list goes into the text when the log is on; else FPS log writes it."""
+        text = self.editor.toPlainText()
+        if state.logging_on(values := state.conf_values(text)):
+            folder = Path(values["output_folder"])
+            self.editor.setPlainText(state.with_logging(text, folder, self.interval.currentData()))
+        else:
+            self.show_changed()
 
     def save(self) -> None:
         text = self.editor.toPlainText()
@@ -250,7 +278,9 @@ class MangoHudWindow(QuickfixWindow):
             tmp.replace(self.path)
             folder = state.conf_values(text).get("output_folder", "")
             if folder:
-                Path(folder).expanduser().mkdir(parents=True, exist_ok=True)
+                path = Path(folder).expanduser()
+                for place in [path, *state.flatpak_folders(self.home, path)]:
+                    place.mkdir(parents=True, exist_ok=True)
         except OSError as exc:
             QMessageBox.warning(self, window_title("Save"), f"{self.path} could not be written: {exc}")
             return

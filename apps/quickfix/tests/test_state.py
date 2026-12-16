@@ -29,7 +29,16 @@ def test_mangohud_logging_lines():
     assert state.logging_on(state.conf_values(new))
     assert state.with_logging(new, Path("/home/u/mangohud-logs")) == new                # set already: unchanged
     assert state.with_logging("", Path("/l")).splitlines()[1:] == ["output_folder=/l", "autostart_log=1",
-                                                                   "log_interval=500"]
+                                                                   "log_interval=0"]
+    assert state.with_logging(new, Path("/l"), 500).splitlines()[-1] == "log_interval=500"
+    assert state.log_interval({"log_interval": "500"}) == 500 and state.log_interval({"log_interval": "x"}) is None
+
+
+def test_flatpak_folders(tmp_path):
+    (tmp_path / ".var/app/org.example.Launcher/config/MangoHud").mkdir(parents=True)
+    (tmp_path / ".var/app/org.example.Other/config").mkdir(parents=True)
+    assert state.flatpak_folders(tmp_path, tmp_path / "logs") == [tmp_path / ".var/app/org.example.Launcher/logs"]
+    assert state.flatpak_folders(tmp_path, Path("/mnt/logs")) == []
 
 
 def test_log_files(tmp_path):

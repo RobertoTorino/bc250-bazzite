@@ -79,6 +79,7 @@ nav:
           - BC-250 System Overlay: apps/overlay.md
       - Graphics:
           - BC-250 ACE Queues: apps/ace.md
+          - BC-250 Game Benchmark: apps/benchmark.md
           - BC-250 Mesh Shaders: apps/mesh.md
           - BC-250 Upscaler Manager: apps/upscaler.md
       - System:

@@ -63,7 +63,7 @@ Set this once in `~/.config/MangoHud/MangoHud.conf`:
 ```
 output_folder=~/mangohud-logs
 autostart_log=1
-log_interval=500
+log_interval=0
 ```
 * Create that log folder, and make sure MangoHud is on for the game.
 * MangoHud writes one log file per session, so delete old ones now and then.

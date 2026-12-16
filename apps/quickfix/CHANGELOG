@@ -1,3 +1,10 @@
+Changelog: 16-12-2026 16:35:13
+
+Added. MangoHud Config has a list that sets how often MangoHud writes a line to its log: every frame, 100, 500 or 1000 ms
+(owner, 16-12-2026). Every frame is the new default, where it was 500 ms. At 500 ms the log holds about 1 frame in 60 at
+120 FPS, so Board Test's 1% low and stutter were wrong. Save also makes the log folder for each Flatpak that uses the
+MangoHud settings, such as Heroic. MangoHud writes no log when the folder is not there.
+
 Changelog: 16-12-2026 03:08:10
 
 Release 2.8.0.

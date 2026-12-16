@@ -52,6 +52,7 @@ never acts in it. The same apps as above leave the controller to what they do.
 | ![](../assets/apps/upscaler.webp){ .app-icon } [BC-250 Upscaler Manager](upscaler.md) | Deploy HelixSR (FSR 3.1 drop-in upscaler with DLSS-style networks) into games. |
 | ![](../assets/apps/ace.webp){ .app-icon } [BC-250 ACE Queues](ace.md) | Async compute for games: a patched RADV beside the system Mesa, built on the board and tested before use. **Changes the board.** |
 | ![](../assets/apps/mesh.webp){ .app-icon } [BC-250 Mesh Shaders](mesh.md) | Mesh shaders for games: RADV with DirectMesh beside the system Mesa, built on the board and tested before use. **Changes the board.** |
+| ![](../assets/apps/benchmark.webp){ .app-icon } [BC-250 Game Benchmark](benchmark.md) | Compares a game's frame rate on Bazzite and Windows, from a log of every frame. |
 
 **System**: handy tools around the board.
 

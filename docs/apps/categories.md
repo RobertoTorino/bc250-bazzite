@@ -55,6 +55,7 @@ Every app with its icon and its category.
 | ![](../assets/apps/upscaler.webp){ .app-icon } [BC-250 Upscaler Manager](upscaler.md) | Graphics |
 | ![](../assets/apps/ace.webp){ .app-icon } [BC-250 ACE Queues](ace.md) | Graphics |
 | ![](../assets/apps/mesh.webp){ .app-icon } [BC-250 Mesh Shaders](mesh.md) | Graphics |
+| ![](../assets/apps/benchmark.webp){ .app-icon } [BC-250 Game Benchmark](benchmark.md) | Graphics |
 | ![](../assets/apps/bios.webp){ .app-icon } [BC-250 BIOS Reader](bios.md) | System |
 | ![](../assets/apps/quickfix.webp){ .app-icon } [BC-250 Quickfix](quickfix.md) | System |
 | ![](../assets/apps/turing.webp){ .app-icon } [BC-250 Screen Manager](turing.md) | Management |

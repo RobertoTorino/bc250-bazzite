@@ -367,6 +367,8 @@ FAMILIES = [
                              "color. Threads use `#00796b`, upload `#3949ab` and NVMe `#6d4c41`. Packages use "
                              "`#5e35b1`, BIOS `#00838f` and a seventh series `#5d4037`. Each series stands apart "
                              "from the others."),
+        ("#ba68c8", "brand", "Game Benchmark's charts. Bazzite has this purple and Windows the amber `#d28e05`. A "
+                             "color-blind person can tell them apart."),
     ]),
 ]
 KINDS = {"family": "the family", "tint": "text tint", "line": "line tint", "brand": "brand or icon",

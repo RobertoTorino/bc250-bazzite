@@ -7,6 +7,7 @@
 -r tools/requirements-dev.txt
 -r apps/ace/requirements-dev.txt
 -r apps/acpi/requirements-dev.txt
+-r apps/benchmark/requirements-dev.txt
 -r apps/bios/requirements-dev.txt
 -r apps/btpair/requirements-dev.txt
 -r apps/cec/requirements-dev.txt

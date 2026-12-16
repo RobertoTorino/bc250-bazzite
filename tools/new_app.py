@@ -198,9 +198,8 @@ if __name__ == "__main__":
 '''
 
 WINDOW_PY = '''# SPDX-License-Identifier: GPL-3.0-or-later
-"""The window, a card (core's card.py): the icon at 96 px, the name with the version, the state and the info symbol
-beside it, the refresh symbol at the right end, the boxes and pills on the row under the title (five on a row at
-most) and the page below it."""
+"""The window, a card (core's card.py): the name and the state, the refresh symbol and the info symbol at the
+right end, the boxes and pills on the row under the title (five on a row at most) and the page below it."""
 
 from __future__ import annotations
 
@@ -208,12 +207,12 @@ from @CORE@.card import CardWindow
 from @CORE@.theme import GREY
 from @CORE@.widgets import MetricBox, hint_label
 
-from . import APP_NAME, LOGO_PATH, __version__
+from . import APP_NAME, __version__
 
 
 class MainWindow(CardWindow):
     def __init__(self) -> None:
-        super().__init__(LOGO_PATH, APP_NAME, __version__, "@SUMMARY_QUOTED@")
+        super().__init__(APP_NAME, __version__, "@SUMMARY_QUOTED@")
         self.status_box = MetricBox("Status")
         self.set_rows([self.status_box])        # a second list is a second row
         self.page.addWidget(hint_label("@SUMMARY_QUOTED@"))
@@ -590,7 +589,7 @@ How to install and use it: [@APP_NAME@ in the wiki](@WIKI@apps/@NAME@/).
 GPL-3.0-or-later, see [LICENSE](LICENSE).
 '''
 
-GITIGNORE = "/.idea/\n.DS_Store\n__pycache__/\n*.pyc\n\n.pytest_cache/\n"
+GITIGNORE = "# SPDX-License-Identifier: GPL-3.0-or-later\n/.idea/\n.DS_Store\n__pycache__/\n*.pyc\n\n.pytest_cache/\n"
 REQUIREMENTS = "# SPDX-License-Identifier: GPL-3.0-or-later\nPyQt6@PYQT@\n"
 REQUIREMENTS_DEV = "# SPDX-License-Identifier: GPL-3.0-or-later\n-r requirements.txt\npytest>=8\n"
 

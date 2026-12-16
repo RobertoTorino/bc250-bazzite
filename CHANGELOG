@@ -1,3 +1,14 @@
+Changelog: 16-12-2026 16:39:50
+
+Fixed. tools/new_app.py writes an app whose window opens: its template gave core's card an icon, which the card no longer
+takes. The .gitignore it writes opens with the license line. A test opens the window of a generated app.
+
+Changelog: 16-12-2026 16:35:13
+
+Added. A new app, BC-250 Game Benchmark, on the portal's Graphics tab (owner, 16-12-2026). It has its own wiki chapter. The
+wiki's Board Test chapter and board test plan set MangoHud's log_interval to 0, where they set 500: the 1% low and the
+stutter need every frame. DESIGN.md has the two colors of its charts.
+
 Changelog: 16-12-2026 09:19:07
 
 Fixed. The wiki's Portal chapter and home page describe the marks on a tile's icon, where the text under the name was

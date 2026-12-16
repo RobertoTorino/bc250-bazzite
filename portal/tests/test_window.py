@@ -769,7 +769,7 @@ def test_a_category_per_tab_in_order(window):
     for key, tile in window.big.tiles.items():
         inside = [c for c, grid in window.big.grids.items() if grid.indexOf(tile) >= 0]
         assert inside in ([window.states[key].entry.category], []), key    # laid out once its category opens
-    assert {k for k, s in window.states.items() if s.entry.category == "graphics"} == {"upscaler", "ace", "mesh"}
+    assert {k for k, s in window.states.items() if s.entry.category == "graphics"} == {"upscaler", "ace", "mesh", "benchmark"}
     assert window.big.bar.currentIndex() == 0                               # the first category, the first time
 
 

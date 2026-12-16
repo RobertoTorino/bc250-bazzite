@@ -430,8 +430,10 @@ The FPS comes from MangoHud's log, which it writes while the game runs. Turn it 
 ```ini
 output_folder=/home/<you>/mangohud-logs
 autostart_log=1
-log_interval=500
+log_interval=0
 ```
+
+An interval of 0 logs every frame. The 1% low and the stutter need that.
 
 Create the folder, and make sure MangoHud is active for the game. One way is the Steam launch option
 `mangohud %command%`. MangoHud writes a log file per game session, so delete old ones now and then. Without

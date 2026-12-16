@@ -1,0 +1,6 @@
+Changelog: 16-12-2026 16:35:13
+
+Added. BC-250 Game Benchmark compares how a game runs on Bazzite and on Windows (owner, 16-12-2026). It reads MangoHud's
+logs and the PresentMon logs of Win Board Test, and uses the same math for both. Compare shows the average, the 1% low and
+the 0.1% low of each system's runs, and the frame times. Save writes them as one page. Logs lists every log. A log can be
+viewed, cut to the part that counts, edited, left out or deleted. A log without every frame is refused.

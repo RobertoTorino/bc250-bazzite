@@ -95,7 +95,8 @@ def installer(board_test: Path = BOARD_TEST, checkout: Path | None = None) -> Pa
 # --------------------------------------------------------------------------------------------- MangoHud Config
 MANGOHUD_CONF = ".config/MangoHud/MangoHud.conf"                # in the home folder
 LOG_FOLDER = "mangohud-logs"                                    # in the home folder
-LOG_INTERVAL = 500
+LOG_INTERVALS = (0, 100, 500, 1000)         # ms between two lines of the log; 0 is a line for every frame
+LOG_INTERVAL = 0                            # the 1% low and the stutter need every frame
 
 
 def mangohud_conf(home: Path | None = None) -> Path:
@@ -114,10 +115,10 @@ def conf_values(text: str) -> dict[str, str]:
     return values
 
 
-def with_logging(text: str, folder: Path) -> str:
+def with_logging(text: str, folder: Path, interval: int = LOG_INTERVAL) -> str:
     """*text* with MangoHud's log turned on: output_folder, autostart_log and log_interval set (a line that sets one
     is replaced where it is, the others are added at the end); every other line stays."""
-    want = {"output_folder": str(folder), "autostart_log": "1", "log_interval": str(LOG_INTERVAL)}
+    want = {"output_folder": str(folder), "autostart_log": "1", "log_interval": str(interval)}
     lines = text.splitlines()
     for i, line in enumerate(lines):
         key = line.split("#", 1)[0].partition("=")[0].strip()
@@ -129,6 +130,21 @@ def with_logging(text: str, folder: Path) -> str:
         lines.append("# FPS log, read by BC-250 Board Test (written by BC-250 Quickfix)")
         lines += [f"{key}={value}" for key, value in want.items()]
     return "\n".join(lines) + "\n"
+
+
+def log_interval(values: dict[str, str]) -> int | None:
+    """The ms between two lines of the log as the text sets it; None when it does not, or not with a number."""
+    value = values.get("log_interval", "")
+    return int(value) if value.isdecimal() else None
+
+
+def flatpak_folders(home: Path, folder: Path) -> list[Path]:
+    """*folder* as each Flatpak that reads the home folder's MangoHud settings sees it. A Flatpak without access to
+    the home folder has one of its own in ~/.var/app, and MangoHud writes no log when the folder is not there."""
+    if not folder.is_relative_to(home):
+        return []
+    return [config.parent.parent / folder.relative_to(home)
+            for config in sorted((home / ".var" / "app").glob("*/config/MangoHud")) if config.is_dir()]
 
 
 def logging_on(values: dict[str, str]) -> bool:

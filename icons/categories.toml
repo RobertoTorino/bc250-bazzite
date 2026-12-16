@@ -179,3 +179,8 @@ tile = "portal/images/apps/quiz.webp"
 category = "sustainable"
 icons = ["apps/led/images/bc250-led"]
 tile = "portal/images/apps/led.webp"
+
+[benchmark]
+category = "graphics"
+icons = ["apps/benchmark/images/bc250-game-benchmark"]
+tile = "portal/images/apps/benchmark.webp"

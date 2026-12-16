@@ -97,6 +97,20 @@ def test_mangohud_config_made_and_logging_set(qapp, tmp_path):
     assert window.state.text() == "Saved" and not window.save_button.isEnabled()
 
 
+def test_mangohud_log_interval(qapp, tmp_path):
+    home = tmp_path / "home"
+    conf = put(home, state.MANGOHUD_CONF, f"output_folder={home / 'own'}\nautostart_log=1\nlog_interval=250\n")
+    (home / ".var/app/org.example.Launcher/config/MangoHud").mkdir(parents=True)
+    window = windows.MangoHudWindow(home=home)
+    assert window.interval.currentText() == "Every 250 ms" and not window.save_button.isEnabled()
+    window.interval.setCurrentIndex(window.interval.findData(0))
+    window.interval.activated.emit(0)
+    assert window.interval.currentText() == "Every frame" and window.save_button.isEnabled()
+    window.save_button.click()
+    assert conf.read_text() == f"output_folder={home / 'own'}\nautostart_log=1\nlog_interval=0\n"
+    assert (home / "own").is_dir() and (home / ".var/app/org.example.Launcher/own").is_dir()
+
+
 def test_mangohud_deletes_only_old_logs(qapp, tmp_path, monkeypatch):
     home = tmp_path / "home"
     old, new = put(home, "mangohud-logs/old.csv"), put(home, "mangohud-logs/new.csv")
