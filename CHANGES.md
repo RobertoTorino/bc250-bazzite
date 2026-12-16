@@ -233,6 +233,13 @@ Built on 05-12-2026, not released yet. The portal keeps its own pills, menus and
 |---|---|---|---|---|
 | 114 | 14-12 19:15 | core, portal, wiki, tools | Gunmetal carries `PARTICLES`, a `ParticleLook` in `theme.py`. The other themes have none. Core's new `particles.py` has `ParticleSurface`, which draws small glowing orange particles with a long smoky tail on one widget. Each particle is a picture drawn once. Frames come 20 times a second, only while the portal has the focus. The portal's view has one. A new **Particles** pill on the Settings page, after Wallpaper, turns them on, saved as `portal/particles`. The pill is No and grayed out in another theme and while a wallpaper shows. `DESIGN.md` lists the four colors. ps5-bazzite has the same change, with its own `ps5_core`. bc250-windows keeps its own design. | `core/bc250_core/theme.py`, `core/bc250_core/particles.py`, `core/tests/test_particles.py`, `core/tests/test_theme.py`, `portal/bc250_portal/looks.py`, `portal/bc250_portal/main_window.py`, `portal/tests/test_bigpicture.py`, `portal/tests/test_window.py`, `tools/make_design.py`, `DESIGN.md`, `design/colors/`, `docs/portal.md`, `docs/development/architecture.md`, `docs/development/index.md`, `ALL-TESTS.md` |
 
+## Nexus Release Tool's small banners and its clock
+
+| # | When | Where | Change | Files |
+|---|---|---|---|---|
+| 115 | 16-12 01:11 | nrt, wiki | Only a command that commits or pushes starts the Current release box (`flow.starts_clock`). The recording of the portal video started it before. bc250-windows has the same change. | `dev/nrt/nexus_release_tool/flow.py`, `release_page.py`, `dev/nrt/tests/test_flow.py`, `docs/development/releases.md` |
+| 116 | 16-12 01:11 | nrt, website, deps, wiki | Two orange banners, 28 px high, side by side. **Record new video** has the button **Record**. **Release the website** shows while the suite's website is behind the checkout, with the reason in its tooltip. It holds no release. NRT asks `python -m nexus_website --check` (`flow.website_reason`, `behind` in Nexus Website). bc250-windows has the same change. | `dev/nrt/nexus_release_tool/flow.py`, `release_page.py`, `dev/nrt/tests/`, `dev/website/nexus_website/__main__.py`, `main_window.py`, `dev/website/tests/test_main_window.py`, `dev/deps/nexus_deps/catalogs/<suite>.toml`, `dev/deps/tests/test_window.py`, `docs/development/` |
+
 ## Copied to ps5-bazzite
 
 On 06-12-2026, rows 1 to 93 are in the working tree of ps5-bazzite, with the PS5 names and keys. They wait for the

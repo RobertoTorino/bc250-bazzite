@@ -739,6 +739,10 @@ The globe beside the round **i** opens the website in the browser. Its address c
 `CNAME` file there gives a domain of your own. Without one, the address is GitHub Pages' address of the repository,
 such as `https://robertotorino.github.io/bc250-bazzite-suite/`. The globe is off until Publish knows the folder.
 
+`python -m nexus_website --check` says why the website is behind this checkout, a line each, and exits with 1. It
+exits with 0 when the website is up to date. [Nexus Release Tool](releases.md) runs it for its orange banner
+**Release the website**.
+
 ## Text Check
 
 **Nexus Text Check for BC-250** (`dev/textcheck/`) shows what the suite's text check finds. The text check is

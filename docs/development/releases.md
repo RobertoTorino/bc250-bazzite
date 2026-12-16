@@ -135,11 +135,16 @@ The numbered list below follows the release's ten steps. The step **CI passes** 
    degraded. Then **Run CI again** starts the failed jobs again on the same commit. Once you press it, it stays off
    for those runs until GitHub shows them running again. When a run fails again, you can start it again.
 5. **Start new release** (**Start release**): when the wiki's Portal Tour is older than the portal, its window or its tiles, an
-   orange banner above the pills says so. The banner's place stays empty while there is none, so the pills never move. It holds **Record new video now** (`tools/record-tour.sh --wiki-only`). The
+   orange banner above the pills says **Record new video**. The banner's place stays empty while there is none, so the pills never move. Its button **Record** runs `tools/record-tour.sh --wiki-only`. The
    recording takes a few minutes, and its output is on the Commands tab. It makes only the wiki's copy, so nothing
    goes to `~/Videos`. The tour's voice needs Nexus TTS's speech
    engine. This step waits until the video is
    recorded.
+
+    A second orange banner beside it says **Release the website** while the suite's website is behind this checkout.
+    Hover over it to read why. The release does not wait for it. Publish the website with
+    [Nexus Website](dashboard.md#website), then press **Refresh**. The banner counts the files to publish only once
+    you chose the website's folder there.
 
     The release can start by itself, without the pill and its question. It does so when CI passes on the commit
     while the tool's window is open and waits for it. So check the versions on the Contents tab before then. A
@@ -231,7 +236,7 @@ release** and the **Deviation** between the two. A box writes a time short, such
   the `Pin ...` commit is pulled in. The time stands still during the device test only, until you press Publish.
   Every other wait counts, on this computer's clock.
 
-    Until you press a step, it shows a dash. When you close the tool and open it again during a release, the time
+    Until you press a step, it shows a dash. Recording the portal video does not start it. When you close the tool and open it again during a release, the time
     goes on. The tool must be open to see the end. Otherwise, the release ends when you open it again.
 
     A fix after CI failed, or after **Not OK**, stays part of the release. A push can hold nothing to release, such as

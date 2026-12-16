@@ -456,7 +456,7 @@ covers the names, categories and marks of the portal's tiles in `portal/apps.tom
 checksums.
 
 The video shows no version number, so a release does not make it out of date. While it is out of date,
-[Nexus Release Tool](releases.md) shows an orange banner with **Record new video now**. Its Start new release waits
+[Nexus Release Tool](releases.md) shows an orange banner, **Record new video**, with the button **Record**. Its Start new release waits
 for the new video. When the portal changed since, the checks fail until you record the tour again with `--wiki`.
 From a terminal, `python3 tools/portal_tour.py --check` says so. The option `--stamp` marks the video as current
 for a change that does not show in it. A change the wiki describes goes into its [Portal](../portal.md) page in the same change.
@@ -464,7 +464,7 @@ for a change that does not show in it. A change the wiki describes goes into its
 The video itself goes to `~/Videos`, outside the repository, at 1920 × 1080. For YouTube, record it at 4K.
 
 `tools/record-tour.sh --wiki-only` writes the same three files and nothing in `~/Videos`. Nexus Release Tool's
-**Record new video now** uses it, so a release makes one video, the wiki's copy. The full video stays in the tour's
+**Record new video** uses it, so a release makes one video, the wiki's copy. The full video stays in the tour's
 temporary folder, which goes when the recording ends.
 `--size 2160p` renders the same tour at 3840 × 2160 into `~/Videos/bc250-portal-tour-v<portal version>-2160p.mp4`.
 It draws the window at 240 % instead of 120 %, so the text stays crisp. That takes about four times as long. YouTube shows a 4K upload far sharper than a 1080p one, since it gives it a better codec and

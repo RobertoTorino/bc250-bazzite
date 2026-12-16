@@ -788,6 +788,23 @@ def test_the_portal_video_check(tmp_path):
     assert "could not run" in flow.video_reason(tmp_path, str(tmp_path / "no-python"))
 
 
+def test_the_website_check(tmp_path):
+    """Nexus Website's --check: "" when the website is up to date or the suite has no website app, else its lines."""
+    import sys
+    from nexus_release_tool import flow
+    assert flow.website_reason(tmp_path) == ""                                 # no website app in this suite
+    main = tmp_path / "dev" / "website" / "nexus_website" / "__main__.py"
+    main.parent.mkdir(parents=True)
+    main.write_text("import sys\nprint('3 files to publish.')\nsys.exit(1)\n")
+    assert flow.website_reason(tmp_path, sys.executable) == "3 files to publish."
+    main.write_text("import sys\nsys.exit(0)\n")
+    assert flow.website_reason(tmp_path, sys.executable) == ""
+    main.write_text("raise ValueError('no such thing')\n")                     # a crash is not "behind"
+    assert flow.website_reason(tmp_path, sys.executable) == \
+        "The website check could not run (ValueError: no such thing)."
+    assert "could not run" in flow.website_reason(tmp_path, str(tmp_path / "no-python"))
+
+
 # --- how long a release takes ---------------------------------------------------------------------------------------
 
 def _timed(sha, file, started, ended, conclusion="success", ref="main"):
@@ -870,6 +887,24 @@ def test_the_clock_runs_from_the_first_step_to_finished_and_stands_still_at_the_
     assert done == (100, 880, 685, 0) and flow.clock_time(done, 9000) == 685
     assert flow.clock_step(done, "", False, flow.Facts(run=passed.run), 1500) == done
     assert flow.clock_step(done, "commit", True, none, 2000) == (2000, 0, 0, 2000)       # the next release: anew
+
+
+def test_only_a_commit_or_a_push_starts_the_clock(release_window, monkeypatch):
+    """The owner, 15-12-2026: the recording of the portal video started the clock before Commit was pressed."""
+    w, page = release_window, release_window.release_page
+    for command in (rp.commit_command("x", "origin/main"), rp.push_command(), flow.start_command("Release a-v1.0.0")):
+        assert flow.starts_clock(command)
+    for command in (flow.RECORD_VIDEO, "git status", rp.pull_command(), ""):
+        assert not flow.starts_clock(command)
+    monkeypatch.setattr(page, "read_facts", lambda: flow.Facts(dirty=True))
+    monkeypatch.setattr(w.commands, "is_running", lambda: True)
+    w.commands.running = flow.RECORD_VIDEO
+    page.show_state()
+    assert page.clock == flow.NO_CLOCK
+    w.commands.running = rp.commit_command("x", "origin/main")
+    page.show_state()
+    assert page.clock[0] and not page.clock[1]
+    monkeypatch.setattr(w.commands, "is_running", lambda: False)               # the window closes after the test
 
 
 def test_a_push_with_nothing_to_release_ends_the_clock_once_github_is_done():
@@ -1112,8 +1147,9 @@ def test_the_ticker_is_a_box_under_the_pills_with_every_run_and_its_jobs(release
     assert w.ticker.parent() is page and page.layout().indexOf(w.ticker) > page.layout().indexOf(page.banners)
     # The banners' place is kept while none shows, so the pills stay where they are
     assert page.video_banner.isHidden() and page.slow_banner.isHidden()
-    assert page.banners.minimumHeight() == page.video_banner.sizeHint().height() > 0
-    assert page.video_banner.parent() is page.slow_banner.parent() is page.why_not.parent() is page.banners
+    assert page.banners.minimumHeight() == page.video_banner.height() == page.website_banner.height() == 28
+    assert page.video_banner.parent() is page.website_banner.parent() is page.banners
+    assert page.slow_banner.parent() is page.why_not.parent() is page.banners
     # The pills are at the same height before GitHub's runs are in (the ticker hidden) and after (owner,
     # 11-12-2026: they jumped up when the window opened)
     from PyQt6.QtWidgets import QApplication

@@ -1,3 +1,7 @@
+Changelog: 16-12-2026 01:10:55
+
+Added. python -m nexus_website --check says why the website is behind this checkout and exits with 1, or with 0 when it is up to date. Nexus Release Tool's banner uses it.
+
 Changelog: 15-12-2026 21:12:09
 
 Fixed. The Portal Tour's text says that the video is five and a half minutes long.
