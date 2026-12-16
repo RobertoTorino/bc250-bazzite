@@ -1,3 +1,7 @@
+Changelog: 16-12-2026 03:08:11
+
+Version 7.8.0.
+
 Changelog: 16-12-2026 02:14:30
 
 Added. Drifting particles for the Gunmetal theme (owner, 16-12-2026). theme.py has DriftLook and DRIFT, and Gunmetal
