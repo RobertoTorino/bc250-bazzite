@@ -328,6 +328,7 @@ def test_writes_the_app_and_lists_it_everywhere(checkout, capsys):
 
 def test_the_new_apps_own_tests_pass_with_core(checkout):
     """The template compiled but its window did not open, after core's card lost its icon: run the app's tests."""
+    pytest.importorskip("PyQt6.QtWidgets", reason="the window's PyQt6 is not installed here")   # as in CI's tools job
     assert na.main(["fan2", "BC-250 Fan Two", "--summary", "A second fan.", "--no-check", "--root",
                     str(checkout)]) == 0
     shutil.rmtree(checkout / "core")

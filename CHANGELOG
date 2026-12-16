@@ -1,3 +1,8 @@
+Changelog: 16-12-2026 18:32:51
+
+Fixed. The test that opens the window of a generated app is skipped where PyQt6 is not installed. CI's tools job has no
+PyQt6, so the test failed there and Nexus Release Tool stopped before the push.
+
 Changelog: 16-12-2026 16:39:50
 
 Fixed. tools/new_app.py writes an app whose window opens: its template gave core's card an icon, which the card no longer
