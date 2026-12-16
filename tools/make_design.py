@@ -128,6 +128,13 @@ THEMES = [
      "The small orange particles that fall behind the portal's main view, with a tail of smoke (owner, "
      "14-12-2026). The **Particles** pill turns them on, in Gunmetal alone and only without a wallpaper. They are "
      "`PARTICLES` in `core/bc250_core/theme.py`."),
+    ("Gunmetal's drifting particles", [],
+     [("#ffd9b0", "The hot center of a small particle."),
+      ("#ffb97f", "The glow around that center, and the middle of a big particle."),
+      ("#ef6c00", "The outer glow of every particle, the suite's orange.")],
+     "The orange particles in eight sizes that drift behind the portal's main view and follow the controller's "
+     "motion (owner, 16-12-2026). Their radius goes from 1.6 to 30 px. The **Particles II** pill turns them on, in "
+     "Gunmetal alone and only without a wallpaper. They are `DRIFT` in `core/bc250_core/theme.py`."),
     ("Silver (light)",
      [("#1e2226", "Text on every surface."),
       ("#7a7d81", "Muted text: versions, hints, placeholders and disabled buttons."),
@@ -313,7 +320,7 @@ FAMILIES = [
                             "in-game checks, history and scores. ACPI, CU Unlock and Core Unlock use it for error "
                             "labels. SFTP Tools uses it for password advice not followed."),
         ("#ffb97f", "line", "The bright line in the middle of Gunmetal Waves' orange lines, the orange 60 % lighter."),
-        ("#ffd9b0", "line", "The hot center of the falling particles in Gunmetal."),
+        ("#ffd9b0", "line", "The hot center of the particles in Gunmetal."),
         ("#ffd166", "brand", "DatStation's PS News symbol."),
         ("#ffd700", "brand", "BC-250 PlayStation Quiz's gold, for trophies and stars. Its silver is `#c0c0c0` and its bronze "
                              "`#cd7f32`."),

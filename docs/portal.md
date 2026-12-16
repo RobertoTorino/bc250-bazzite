@@ -181,6 +181,9 @@ too. In an app the portal opened, the app's own touchpad mouse takes over, at th
 lists it as **BC250 Bazzite Suite touchpad** while the portal runs. Bazzite gives you the access it needs. A
 controller that Steam Input owns has the touchpad of Steam's desktop layout instead.
 
+**The motion sensor.** The particles of **Particles II** on the Settings page follow the controller as you move it.
+The portal reads the motion sensor only while they show and the portal has the focus.
+
 **Handhelds.** The view is made for a TV at 1080 p or 4K as much as for a handheld. Examples are the Steam Deck at
 1280 x 800 and the ROG XBOX Ally X. The Ally X has 1920 x 1080, shown at 1280 x 720 with the desktop's scaling. Below
 1000 px of height, the portal draws the icons, the type, the header and its symbols smaller, down to about two
@@ -348,7 +351,7 @@ since that tab holds no apps.
   comes back. On a desktop without a system tray, the portal goes to the taskbar instead.
 - **☰ Settings** is the symbol at the top right. The ☰ button on the controller opens the page too. That button is
   Start, or Options on a PlayStation controller. The Settings page takes the place of the category strip and the
-  tiles, under the same header. It holds the eleven settings below, as pills in rows of five. Hold the pointer over a
+  tiles, under the same header. It holds the twelve settings below, as pills in rows of five. Hold the pointer over a
   pill to read what it does. On a small screen, the page scrolls and follows the focus. Move between the settings with the arrow keys, the d-pad or
   the joystick. Press A or Enter to change one. B, Escape or ☰ again goes back to the apps.
 - **Icons on Desktop**, on the Settings page, says Yes or No. Click it to switch. When it is on, every installed app
@@ -432,6 +435,22 @@ since that tab holds no apps.
   second, only while the portal has the focus. A game takes the focus, so they stand still while you play. The
   portal remembers the choice. The pill is No and grayed out in another theme than Gunmetal. It is also grayed out
   while a wallpaper shows. Your choice comes back with Gunmetal and without a wallpaper.
+
+- **Particles II**, on the Settings page, says Yes or No. Click it to switch. With Particles II on, glowing orange
+  particles in different sizes drift behind the portal's main view. They follow the controller as you move it:
+
+    - Turn or tilt it, and the particles go the same way.
+    - Roll it, and they turn around the middle of the view.
+    - Hold it still, and they glide on for a moment, then drift slowly again.
+
+    Big particles move more than small ones. This works with a DualSense, a DualSense Edge, a DualShock 4 and any
+    other controller whose motion sensor SDL can read. With another controller, or without one, the particles only
+    drift. They only drift too when Steam Input owns the controller.
+
+    The particles move 30 times a second, only while the portal has the focus. A game takes the focus, so they
+    stand still while you play. The portal then turns the motion sensor off too. One kind of particles shows at a
+    time, so turning on Particles II turns off Particles, and the other way around. The pill follows the same rules as
+    Particles. It works in the Gunmetal theme alone, without a wallpaper, and the portal remembers your choice.
 
 - **Clock**, on the Settings page, shows **12 h** or **24 h**. It sets how the time in the status reads. Click it
   for its menu:

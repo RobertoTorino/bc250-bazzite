@@ -1,3 +1,10 @@
+Changelog: 16-12-2026 02:14:30
+
+Added. tools/make_design.py lists Gunmetal's drifting particles (owner, 16-12-2026), and DESIGN.md with them. The
+Portal Tour shows the Particles II pill, and its fingerprint covers core's drift.py. The video must be recorded again.
+The wiki's Portal chapter describes the pill and the motion sensor. Its Portal Tour, Architecture and Development pages
+name them too.
+
 Changelog: 15-12-2026 21:48:49
 
 Fixed. The check of the Portal Tour's video also follows tools/tour_frames.py, which draws the video's frames. A

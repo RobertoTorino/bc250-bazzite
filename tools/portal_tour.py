@@ -99,10 +99,10 @@ WIKI_VIDEO = SUITE / "docs" / "videos" / "portal-tour.mp4"
 WIKI_POSTER = SUITE / "docs" / "images" / "portal" / "portal-tour-poster.webp"
 STAMP = SUITE / "tools" / "portal-tour.stamp"       # the fingerprint of the portal the wiki's video was recorded from
 # What the video shows, with this script: the portal's code and pictures, and core's colors (owner, 06-12-2026), its
-# waves and its particles
+# waves and its two kinds of particles
 SHOWN = (SUITE / "portal" / "bc250_portal", SUITE / "portal" / "images", SUITE / "core" / "bc250_core" / "theme.py",
-         SUITE / "core" / "bc250_core" / "waves.py", SUITE / "core" / "bc250_core" / "particles.py", FORECAST,
-         SUITE / "tools" / "tour_frames.py")
+         SUITE / "core" / "bc250_core" / "waves.py", SUITE / "core" / "bc250_core" / "particles.py",
+         SUITE / "core" / "bc250_core" / "drift.py", FORECAST, SUITE / "tools" / "tour_frames.py")
 MANIFEST = SUITE / "portal" / "apps.toml"            # its tiles show in the video (tiles())
 
 
@@ -184,7 +184,7 @@ class Tour(Recorder):
         window.big.set_status(LOADS, CLOCK)
         window.big.set_batteries([Device(*BATTERY)])
         app.sendPostedEvents(None, QEvent.Type.DeferredDelete)      # the recording computer's own battery goes now
-        for surface in (window.big.waves, window.big.particles):     # they move by the video's frames, not the clock
+        for surface in (window.big.waves, window.big.particles, window.big.drift):   # they move by the video's frames, not the clock
             surface.timer.timeout.disconnect(surface.tick)
         tour_frames.place(window)
         window.show()
@@ -330,6 +330,14 @@ class Tour(Recorder):
         self.say("Another click, and they fall again. They belong to the Gunmetal theme, without a wallpaper.")
         self.click(lambda: w.particles_box.setChecked(True))
         self.hold(2.5)
+        self.say("Particles II: sparks in many sizes. They follow a DualSense as you move it.")
+        self.move(self.at(w.drift_box), 0.6)
+        self.click(lambda: w.drift_box.setChecked(True))
+        self.hold(3)
+        self.say("One kind shows at a time, so a click on Particles brings the falling ones back.")
+        self.move(self.at(w.particles_box), 0.6)
+        self.click(lambda: w.particles_box.setChecked(True))
+        self.hold(2)
 
         self.say("Weather: choose a place, and its weather shows at the top.")
         self.move(self.at(w.weather_pill), 0.6)
@@ -552,7 +560,8 @@ class Tour(Recorder):
     # --- what moves behind the portal ------------------------------------------------------------------------
     def moving(self) -> bool:
         big = self.window.big
-        return self.overlay is None and (big.waves.look() is not None or big.particles.look() is not None)
+        return self.overlay is None and any(
+            surface.look() is not None for surface in (big.waves, big.particles, big.drift))
 
     def stay(self, frames: int) -> None:
         """Each frame of its own while the waves or the particles move, else the same picture."""
@@ -566,7 +575,7 @@ class Tour(Recorder):
     def frame(self):
         """The next frame, the waves and the particles a frame further."""
         if self.ffmpeg is not None and self.moving():
-            for surface in (self.window.big.waves, self.window.big.particles):
+            for surface in (self.window.big.waves, self.window.big.particles, self.window.big.drift):
                 look = surface.look()
                 if look is not None:
                     surface.clock += 1 / self.fps

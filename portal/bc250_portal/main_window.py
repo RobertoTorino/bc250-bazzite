@@ -18,7 +18,7 @@ second) and, with a place chosen, the weather (weather.py, from Open-Meteo every
 place's name, the temperature and the sky; a click opens its forecast at yr.no in Brave Browser. ☰ opens the Settings page (owner, 04-11-2026, as the Windows Portable Suite's portal;
 the ☰ button on the controller too, B back): the Desktop icons (Yes or No; a click switches), Sound, the theme (a
 click goes to the next one), the wallpaper, the clock (12 or 24 hours, the seconds, the board's time zone, CET or
-UTC), the weather's place, the touchpad's speed and Start at login (autostart.py), each pill with a short line. Then a category strip (the category of the apps' icons, apps.toml) with the notice of updates beside it, and the tiles of
+UTC), the weather's place, the two kinds of particles, the touchpad's speed and Start at login (autostart.py), each pill with a short line. Then a category strip (the category of the apps' icons, apps.toml) with the notice of updates beside it, and the tiles of
 the open category; check is the first tile on Sustainable (owner, 20-10-2026). The portal always opens on the
 first category (owner, 20-10-2026). Everything is reached with the keyboard, the mouse or a controller
 (gamepad.py).
@@ -171,6 +171,9 @@ PLACE_KEY = "portal/weather_place"
 TOUCH_KEY = "portal/touchpad_speed"
 PARTICLES_TIP = ("Small orange particles that fall behind the main view. They move only while the portal is in "
                  "front. Click to switch.")
+DRIFT_KEY = "portal/particles_2"            # the Particles II pill (owner, 16-12-2026)
+DRIFT_TIP = ("Orange particles in different sizes that drift behind the main view. They follow a DualSense or a "
+             "DualShock 4 as you move it, while the portal is in front. It turns Particles off. Click to switch.")
 PARTICLES_OFF = "Only in the Gunmetal theme, without a wallpaper."
 WEBSITE_URL = "https://robertotorino.github.io/bc250-bazzite-suite/"    # the suite's website (owner, 29-11-2026)
 TOUCH_SPEEDS = (50, 75, 100, 125, 150)    # % of gamepad.TOUCH_SPEED: the Touchpad pill's steps, a click the next
@@ -832,6 +835,11 @@ class MainWindow(QMainWindow):
         self.particles_on = self.settings.value(PARTICLES_KEY, False, type=bool)
         self.particles_box = TogglePill("Particles", PARTICLES_TIP, self.particles_on)
         self.particles_box.toggled.connect(self._set_particles)
+        # Particles II (owner, 16-12-2026): they follow the controller's motion; one of the two is on at a time
+        self.drift_on = self.settings.value(DRIFT_KEY, False, type=bool)
+        self.drift_box = TogglePill("Particles II", DRIFT_TIP, self.drift_on)
+        self.drift_box.toggled.connect(self._set_drift)
+        self.big.drift.motion = self.gamepad.turning
         self.clock_pill = HeaderPill("12 h", "Clock")
         self.clock_pill.clicked.connect(self._clock_menu)
         self.weather_pill = HeaderPill("None", "Weather")
@@ -871,8 +879,8 @@ class MainWindow(QMainWindow):
         self.weather_job.finished.connect(self._weather_came)
         self.weather_job.failed.connect(self._weather_failed)
         self.setting_pills = [self.icons_box, self.sound_box, self.music_box, self.track_pill, self.theme_pill,
-                              self.wallpaper_pill, self.particles_box, self.clock_pill, self.weather_pill,
-                              self.touch_pill, self.login_box]
+                              self.wallpaper_pill, self.particles_box, self.drift_box, self.clock_pill,
+                              self.weather_pill, self.touch_pill, self.login_box]
         self.big.place_settings(self.setting_pills)
 
         self._show_sound()
@@ -1883,20 +1891,32 @@ class MainWindow(QMainWindow):
         self._sync_music()
 
     def _show_particles(self) -> None:
-        """The Particles pill: the user's choice, or No and grayed out in a theme without particles or with a
-        wallpaper, its tooltip saying why. The view's particles follow it."""
-        available = current_theme().particles is not None and wallpaper.shown() is None
-        on = self.particles_on and available
-        self.particles_box.blockSignals(True)
-        self.particles_box.setChecked(on)
-        self.particles_box.blockSignals(False)
-        self.particles_box.set_value("Yes" if on else "No", PARTICLES_TIP if available else PARTICLES_OFF)
-        self.particles_box.setEnabled(available)
-        self.big.set_particles(on)
+        """The Particles and Particles II pills: the user's choice, or No and grayed out in a theme without them or
+        with a wallpaper, the tooltip saying why. The view's particles follow them."""
+        theme, plain = current_theme(), wallpaper.shown() is None
+        for pill, look, chosen, tip, show in (
+                (self.particles_box, theme.particles, self.particles_on, PARTICLES_TIP, self.big.set_particles),
+                (self.drift_box, theme.drift, self.drift_on, DRIFT_TIP, self.big.set_drift)):
+            available = look is not None and plain
+            on = chosen and available
+            pill.blockSignals(True)
+            pill.setChecked(on)
+            pill.blockSignals(False)
+            pill.set_value("Yes" if on else "No", tip if available else PARTICLES_OFF)
+            pill.setEnabled(available)
+            show(on)
 
     def _set_particles(self, on: bool) -> None:
-        self.particles_on = on
-        self.settings.setValue(PARTICLES_KEY, on)
+        self._choose_particles(on, self.drift_on and not on)
+
+    def _set_drift(self, on: bool) -> None:
+        self._choose_particles(self.particles_on and not on, on)
+
+    def _choose_particles(self, particles: bool, drift: bool) -> None:
+        """One kind at a time: turning one on turns the other off (owner, 16-12-2026)."""
+        self.particles_on, self.drift_on = particles, drift
+        self.settings.setValue(PARTICLES_KEY, particles)
+        self.settings.setValue(DRIFT_KEY, drift)
         self._show_particles()
 
     def _track_menu(self) -> None:

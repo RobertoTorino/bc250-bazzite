@@ -562,7 +562,7 @@ def test_the_settings_page_holds_the_settings(made, monkeypatch):
     """The Settings page behind ☰ (owner, 04-11-2026, as the Windows Portable Suite's portal): the ☰ pill or the
     controller's ☰ button shows it in place of the category strip and the tiles, under the same header; its pills
     (Desktop icons, Sound, the music and its track, the theme, the wallpaper, the clock, the weather and the touchpad,
-    owner 05-11-2026 and 14-11-2026; Start at login and Particles, owner 14-12-2026), in
+    owner 05-11-2026 and 14-11-2026; Start at login and Particles, owner 14-12-2026; Particles II, owner 16-12-2026), in
     rows of five, work as before; B, Escape or ☰ again go back to the tiles."""
     window, pad = made()
     start(window)
@@ -570,13 +570,13 @@ def test_the_settings_page_holds_the_settings(made, monkeypatch):
     QApplication.processEvents()
     big = window.big
     assert window.setting_pills == [window.icons_box, window.sound_box, window.music_box, window.track_pill,
-                                    window.theme_pill, window.wallpaper_pill, window.particles_box, window.clock_pill,
-                                    window.weather_pill, window.touch_pill, window.login_box]
+                                    window.theme_pill, window.wallpaper_pill, window.particles_box, window.drift_box,
+                                    window.clock_pill, window.weather_pill, window.touch_pill, window.login_box]
     assert not any(p in window.header_buttons for p in window.setting_pills)
     assert all(big.settings_page.isAncestorOf(p) for p in window.setting_pills)
     # Rows of five from the left, no line beside them (owner, 04-12-2026): what each does is in its tooltip
     places = [big.settings_grid.getItemPosition(big.settings_grid.indexOf(p))[:2] for p in window.setting_pills]
-    assert places == [(n // 5, n % 5) for n in range(11)]
+    assert places == [(n // 5, n % 5) for n in range(12)]
     assert all(any(p.isAncestorOf(label) for p in window.setting_pills) for label in big.settings_page.findChildren(QLabel))
     assert not big.in_settings() and big.keys.text() == bigpicture.LEGEND
     window.settings_button.click()
@@ -897,6 +897,101 @@ def test_the_particles_pill(made):
     assert not view.particles.shown and not window.settings.value(mw.PARTICLES_KEY, type=bool)
 
 
+def test_the_particles_ii_pill(made):
+    """The Particles II pill (owner, 16-12-2026): off at first and remembered, in Gunmetal alone and without a
+    wallpaper, as Particles; turning one of the two on turns the other off. They follow the portal's controller."""
+    window, _ = made()
+    first, second, view = window.particles_box, window.drift_box, window.big
+    assert second.isEnabled() and not second.isChecked() and not view.drift.shown
+    assert view.drift.motion == window.gamepad.turning
+    first.click()
+    second.click()
+    assert second.value.text() == "Yes" and view.drift.shown
+    assert first.value.text() == "No" and not view.particles.shown
+    assert window.settings.value(mw.DRIFT_KEY, type=bool) and not window.settings.value(mw.PARTICLES_KEY, type=bool)
+    window.apply_wallpaper(Path(mw.wallpaper.EXAMPLE))
+    assert not second.isEnabled() and second.value.text() == "No" and not view.drift.shown
+    assert mw.PARTICLES_OFF in second.toolTip()
+    window.remove_wallpaper()
+    assert second.value.text() == "Yes" and view.drift.shown
+    window._next_theme()
+    assert not second.isEnabled() and not view.drift.shown
+    for _ in range(3):
+        window._next_theme()
+    assert view.drift.shown and not view.particles.shown
+    first.click()
+    assert view.particles.shown and not view.drift.shown and second.value.text() == "No"
+    assert not window.settings.value(mw.DRIFT_KEY, type=bool)
+
+
+def test_the_motion_sensor_is_on_only_while_asked(qapp):
+    """turning() passes the controller's turn on; MOTION_REST s after the last question the sensor goes off, as when
+    a game takes the focus. Without a controller, or with a source without a sensor, nothing turns."""
+    from bc250_portal.gamepad import MOTION_REST, STILL
+
+    class Sensor(FakePad):
+        rests = 0
+
+        def turning(self):
+            return (0.0, 1.5, 0.0)
+
+        def rest(self):
+            self.rests += 1
+
+    pad, clock = Sensor(), Clock()
+    gamepad = Gamepad(source_factory=lambda: pad, clock=clock)
+    assert gamepad.turning() == STILL
+    gamepad.start()
+    assert gamepad.turning() == (0.0, 1.5, 0.0)
+    clock.now = MOTION_REST / 2
+    gamepad.poll()
+    assert pad.rests == 0
+    clock.now = MOTION_REST * 2
+    gamepad.poll()
+    gamepad.poll()
+    assert pad.rests == 1
+    gamepad.stop()
+    plain = Gamepad(source_factory=FakePad, clock=clock)
+    plain.start()
+    assert plain.turning() == STILL
+    plain.stop()
+
+
+def test_the_source_asks_sdl_for_the_pads_turn():
+    """The motion sensor goes on at the first question, for a pad that has one; the pad that turns the most counts;
+    rest() turns it off."""
+    from bc250_portal.gamepad import SENSOR_GYRO, STILL, PygameSource
+
+    class Sdl:
+        turns = {1: (0.1, 0.0, 0.0), 2: (0.0, -2.0, 0.5)}
+
+        def __init__(self):
+            self.switched = []
+
+        def SDL_GameControllerFromInstanceID(self, pad):    # noqa: N802 (SDL's name)
+            return pad
+
+        def SDL_GameControllerHasSensor(self, pad, sensor):     # noqa: N802
+            return int(sensor == SENSOR_GYRO and pad in self.turns)
+
+        def SDL_GameControllerSetSensorEnabled(self, pad, _sensor, on):     # noqa: N802
+            self.switched.append((pad, on))
+            return 0
+
+        def SDL_GameControllerGetSensorData(self, pad, _sensor, data, _count):  # noqa: N802
+            data[:] = self.turns[pad]
+            return 0
+
+    source = PygameSource.__new__(PygameSource)
+    source.sdl, source.sensing, source.pads = Sdl(), set(), {1: None, 2: None, 3: None}     # 3 has no sensor
+    assert source.turning() == source.turning() == (0.0, -2.0, 0.5)
+    assert source.sdl.switched == [(1, 1), (2, 1)]
+    source.rest()
+    assert sorted(source.sdl.switched[2:]) == [(1, 0), (2, 0)] and not source.sensing
+    source.sdl = None
+    assert source.turning() == STILL
+
+
 # ------------------------------------------------------------------------------------- a handheld's 1280 px screen
 @pytest.mark.parametrize("height, small", [(720, True), (800, True), (1080, False)])
 def test_the_view_scales_down_for_a_handheld_screen(made, height, small):
@@ -1075,7 +1170,7 @@ def test_the_settings_page_scrolls_to_the_pill_with_the_focus(made, monkeypatch)
         pad.queue = [("button", move, True), ("button", move, False)]
         window.gamepad.poll()
     QApplication.processEvents()
-    assert window.focusWidget() is window.touch_pill
+    assert window.focusWidget() is window.weather_pill
     viewport = window.big.settings_scroll.viewport()
-    top = window.touch_pill.mapTo(viewport, window.touch_pill.rect().topLeft()).y()
-    assert 0 <= top and top + window.touch_pill.height() <= viewport.height()      # in sight
+    top = window.weather_pill.mapTo(viewport, window.weather_pill.rect().topLeft()).y()
+    assert 0 <= top and top + window.weather_pill.height() <= viewport.height()    # in sight

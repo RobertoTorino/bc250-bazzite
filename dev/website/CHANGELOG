@@ -1,3 +1,7 @@
+Changelog: 16-12-2026 02:14:30
+
+Added. The article's Portal list names the particles that follow the DualSense (copy.md; owner, 16-12-2026).
+
 Changelog: 16-12-2026 01:10:55
 
 Added. python -m nexus_website --check says why the website is behind this checkout and exits with 1, or with 0 when it is up to date. Nexus Release Tool's banner uses it.

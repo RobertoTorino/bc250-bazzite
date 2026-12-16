@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4107 test functions (4632 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4117 test functions (4642 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -43,7 +43,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 14 | 133 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
-| [core](#core) | 38 | 311 | 4.6 s |
+| [core](#core) | 39 | 318 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 48 | 3.3 s |
 | [dev/deps](#devdeps) | 7 | 143 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
@@ -56,9 +56,9 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 32 |  |
-| [portal](#portal) | 20 | 257 | 29.0 s |
+| [portal](#portal) | 20 | 260 | 29.0 s |
 | [tools](#tools) | 48 | 280 | 11.1 s |
-| **All** | | **4107** | **182 s** |
+| **All** | | **4117** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3029,7 +3029,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-311 tests in 38 files, 4.6 s in a local run.
+318 tests in 39 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3076,6 +3076,13 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_covers.py` | `test_no_lookup_after_a_refused_key_or_no_network` | 3 |  | No lookup after a refused key or no network. |
 | `test_covers.py` | `test_a_picture_that_does_not_download_is_asked_for_again` |  |  | A picture that does not download is asked for again. |
 | `test_covers.py` | `test_the_pictures_fitted_to_steams_sizes` |  | 0.3 s | The pictures fitted to steams sizes. |
+| `test_drift.py` | `test_only_once_shown_and_in_gunmetal_alone` |  |  | Nothing until the pill turns them on, and nothing in another theme. |
+| `test_drift.py` | `test_they_come_in_different_sizes` |  |  | A picture for each size, each wider than the one before; the view shows several of them. |
+| `test_drift.py` | `test_they_drift_without_a_controller` |  |  | Without a motion sensor each goes its own slow way. |
+| `test_drift.py` | `test_they_follow_the_controller` |  |  | Turned right or left, tilted up or down: they all go the same way, a big one further than a small one. |
+| `test_drift.py` | `test_a_roll_turns_them_around_the_middle` |  |  | Rolled counterclockwise: those right of the middle go up, those left of it go down. |
+| `test_drift.py` | `test_the_push_fades_and_they_stay_on_the_view` |  |  | They glide on after the turn, slower and slower; one that leaves comes back at the other side. |
+| `test_drift.py` | `test_a_game_stops_them` |  |  | Frames, and questions to the motion sensor, only while the window has the focus, as the falling ones. |
 | `test_drives.py` | `test_removable_drives_are_the_mount_points_under_the_media_folders` |  |  | udisks mounts a drive at /run/media/<user>/<drive>, Bazzite's media-automount at /run/media/system/<drive> (media-automount links to it): each mount point once, a plain folder never, a missing root skipped. |
 | `test_drives.py` | `test_game_folders_are_made_and_found` |  |  | Game folders are made and found. |
 | `test_exit_keys.py` | `test_escape_closes_the_window_from_the_widget_with_the_focus` |  |  | Escape closes the window from the widget with the focus. |
@@ -4012,7 +4019,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## portal
 
-257 tests in 20 files, 29.0 s in a local run.
+260 tests in 20 files, 29.0 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4051,7 +4058,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_bigpicture.py` | `test_a_symbols_badge_and_its_disabled_look` |  | 0.2 s | The badge holds a short figure; a disabled symbol draws its glyph muted, an enabled one in the theme's text. |
 | `test_bigpicture.py` | `test_the_symbols_and_the_pills_work_as_before` |  | 0.2 s | The symbols and the pills work as before. |
 | `test_bigpicture.py` | `test_the_focus_reaches_the_symbols_and_back_with_the_controller` |  | 0.3 s | The focus reaches the symbols and back with the controller. |
-| `test_bigpicture.py` | `test_the_settings_page_holds_the_settings` |  | 0.2 s | The Settings page behind ☰ (owner, 04-11-2026, as the Windows Portable Suite's portal): the ☰ pill or the controller's ☰ button shows it in place of the category strip and the tiles, under the same header; its pills (Desktop icons, Sound, the music and its track, the theme, the wallpaper, the clock, the weather and the touchpad, owner 05-11-2026 and 14-11-2026; Start at login and Particles, owner 14-12-2026), in rows of five, work as before; B, Escape or ☰ again go back to the tiles. |
+| `test_bigpicture.py` | `test_the_settings_page_holds_the_settings` |  | 0.2 s | The Settings page behind ☰ (owner, 04-11-2026, as the Windows Portable Suite's portal): the ☰ pill or the controller's ☰ button shows it in place of the category strip and the tiles, under the same header; its pills (Desktop icons, Sound, the music and its track, the theme, the wallpaper, the clock, the weather and the touchpad, owner 05-11-2026 and 14-11-2026; Start at login and Particles, owner 14-12-2026; Particles II, owner 16-12-2026), in rows of five, work as before; B, Escape or ☰ again go back to the tiles. |
 | `test_bigpicture.py` | `test_the_arrow_keys_move_from_a_symbol_and_enter_presses_a_button` |  | 0.2 s | The arrow keys move from a symbol and enter presses a button. |
 | `test_bigpicture.py` | `test_the_local_build_banner_is_in_the_view` |  | 0.4 s | The local build banner is in the view. |
 | `test_bigpicture.py` | `test_arrow_keys_move_between_tiles_and_enter_opens` |  | 0.2 s | Arrow keys move between tiles and enter opens. |
@@ -4067,6 +4074,9 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_bigpicture.py` | `test_wallpaper_and_veil_reach_the_view` |  | 0.4 s | Wallpaper and veil reach the view. |
 | `test_bigpicture.py` | `test_the_waves_only_without_a_wallpaper` |  |  | A theme with waves draws them behind the portal's main view, only without a wallpaper (owner, 14-12-2026). |
 | `test_bigpicture.py` | `test_the_particles_pill` |  |  | The Particles pill (owner, 14-12-2026): off at first and remembered; on, the particles fall behind the main view. |
+| `test_bigpicture.py` | `test_the_particles_ii_pill` |  |  | The Particles II pill (owner, 16-12-2026): off at first and remembered, in Gunmetal alone and without a wallpaper, as Particles; turning one of the two on turns the other off. |
+| `test_bigpicture.py` | `test_the_motion_sensor_is_on_only_while_asked` |  |  | turning() passes the controller's turn on; MOTION_REST s after the last question the sensor goes off, as when a game takes the focus. |
+| `test_bigpicture.py` | `test_the_source_asks_sdl_for_the_pads_turn` |  |  | The motion sensor goes on at the first question, for a pad that has one; the pad that turns the most counts; rest() turns it off. |
 | `test_bigpicture.py` | `test_the_view_scales_down_for_a_handheld_screen` | 3 | 0.7 s | The view scales down for a handheld screen. |
 | `test_bigpicture.py` | `test_the_weather_symbol_fits_its_place_at_every_screen_scale` |  |  | The symbol is as large as a line of text at every scale of the screen (owner, 24-11-2026: at 150 % on a 3840 px wide screen it was drawn 1.5 times too large and cut off). |
 | `test_bigpicture.py` | `test_each_category_keeps_its_own_columns` |  | 0.2 s | Each category keeps its own columns. |

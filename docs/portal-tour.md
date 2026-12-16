@@ -9,7 +9,7 @@ in the video starts in the Gunmetal theme, with its particles on and without a w
 
 - the intro, with its sound and the welcome
 - the header and its symbols
-- every setting on the Settings page, with the particles turned off and on again
+- every setting on the Settings page, with the particles turned off and on again, and Particles II
 - the weather: its place, its line at the top and its tip
 - the forecast at Yr, which a click on the weather opens
 - the orange dot on an app with an update, and the notice of updates
