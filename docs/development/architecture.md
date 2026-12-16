@@ -309,7 +309,8 @@ controller works like this:
 - The d-pad and the left stick move the focus to the nearest control in that direction (`ExitKeys.nearest()`). They
   move through a list's rows and an open menu first.
 - A sends Space to what has the focus. It sends Enter to an open menu, and to a list row without a box.
-- LB and RB change the tab of the `QTabWidget` around the focus. They pass over an `ActionTab`.
+- LB and RB change the tab of the `QTabWidget` around the focus. They pass over an `ActionTab`. A window
+  whose pages are pills has no tabs. LB and RB call its `step_page()`.
 - The touchpad moves a uinput mouse of the app's own. That mouse is `VirtualMouse`, as in the portal's
   `pointer.py`. It moves at the speed of the portal's **Touchpad** setting (`portal_touch_speed()`).
 
@@ -321,6 +322,7 @@ key, such as a stream, sets the class attribute `exit_keys = False`.
 An app may have its own color, taken from its icon. The color is set in a `style.py` beside its window. The
 emulator managers share one look, core's `gaming.py`. Their `style.py` takes it from there and holds only what
 is the app's own. The managers pass its black theme to `create_app()`, so they stay black whatever theme is chosen.
+BC-250 Game Benchmark does the same with `BLACK` from core's `theme.py`.
 Their states are round symbols from core's `symbols.py` at the right end of the title row. The app's version is
 behind the info symbol after them, not in the title. These parts take the color, over the theme:
 

@@ -1,3 +1,8 @@
+Changelog: 16-12-2026 20:00:07
+
+Fixed. Escape and a controller's B close the window, and the controller works the app, as in every app of the suite. The
+app's __main__.py did not install core's exit_keys.
+
 Changelog: 16-12-2026 03:08:10
 
 Release 0.7.0.

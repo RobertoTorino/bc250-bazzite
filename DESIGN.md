@@ -308,6 +308,38 @@ Background colors:
 | ![#b59a6e](design/colors/block-b59a6e.svg) | `#b59a6e` | Accent: selection, progress. |
 | ![#c0c4c9](design/colors/block-c0c4c9.svg) | `#c0c4c9` | Silver outline: the border under the mouse, with the focus and of the chosen tab or item (owner, 05-11-2026). |
 
+### Black (dark)
+
+BC-250 CU Unlock's black design for an app that stays black whatever theme is chosen (owner, 16-12-2026). It is no choice of the user's. BC-250 Game Benchmark has it. It is `BLACK` in `core/bc250_core/theme.py`.
+
+Text colors:
+
+- `#c0c0c0` Text on every surface.
+
+  ![Sample text in #c0c0c0](design/colors/text-c0c0c0.svg)
+
+- `#606060` Muted text: hints, placeholders and disabled buttons.
+
+  ![Sample text in #606060](design/colors/text-606060.svg)
+
+- `#000000` Text on the accent.
+
+  ![Sample text in #000000](design/colors/text-000000.svg)
+
+Background colors:
+
+| Color | Hex | Used for |
+| --- | --- | --- |
+| ![#000000](design/colors/block-000000.svg) | `#000000` | Window, dialog and menu background. |
+| ![#050505](design/colors/block-050505.svg) | `#050505` | Text fields, lists and tables. |
+| ![#0c0c0c](design/colors/block-0c0c0c.svg) | `#0c0c0c` | Every other row of a list or table. |
+| ![#1a1a1a](design/colors/block-1a1a1a.svg) | `#1a1a1a` | Pills and buttons, top of their sheen. |
+| ![#0a0a0a](design/colors/block-0a0a0a.svg) | `#0a0a0a` | Pills and buttons, bottom of their sheen. |
+| ![#333333](design/colors/block-333333.svg) | `#333333` | Borders, a menu's edge and a round symbol's ring. |
+| ![#a8a9ad](design/colors/block-a8a9ad.svg) | `#a8a9ad` | Accent: the chosen row. |
+| ![#a0a0a0](design/colors/block-a0a0a0.svg) | `#a0a0a0` | The frame of a check box. Qt draws it a bit darker than this. |
+| ![#c0c0c0](design/colors/block-c0c0c0.svg) | `#c0c0c0` | Silver outline: the border under the mouse, with the focus and of the open page's pill. |
+
 ### State colors
 
 A state shows as a colored edge or dot on the theme's surfaces. It looks the same in every theme.

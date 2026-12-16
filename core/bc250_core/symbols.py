@@ -53,6 +53,16 @@ def globe(painter: QPainter, colour: QColor) -> None:
     _line(painter, (12, 32), (52, 32))
 
 
+def camera(painter: QPainter, colour: QColor) -> None:
+    """A camera, as the portal's Screenshot: print what the window shows (picture_dialog.py)."""
+    pen = painter.pen()
+    pen.setWidthF(5)
+    painter.setPen(pen)
+    _line(painter, (22, 18), (26, 11), (38, 11), (42, 18))
+    painter.drawRoundedRect(QRectF(7, 18, 50, 35), 6, 6)
+    painter.drawEllipse(QRectF(22, 24, 20, 20))
+
+
 def steam(painter: QPainter, colour: QColor) -> None:
     """Steam: a disc with a piston's rod cut out of it, a large ring at its head and a small one at its foot."""
     painter.setBrush(colour)

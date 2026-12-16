@@ -1,5 +1,5 @@
 {
- "next": 133,
+ "next": 135,
  "apps": [
   {
    "number": 0,
@@ -219,6 +219,20 @@
      "copy": true,
      "tag": "bc250-windows",
      "note": "A triangle with an exclamation mark at the lower left marks an app that changes the board. At the lower right, a dot means an update, and a symbol shows that the app installs, updates or is removed. An app that is not available has a gray icon only. The words are in the text on hover. A tile is 270 px high.\n\n**Where:** portal\n\n**Files:** `portal/bc250_portal/bigpicture.py`, `main_window.py`, `design.py`, the portal's tests, `tools/portal_tour.py`, `docs/portal.md`\n\nChanged on 16-12."
+    },
+    {
+     "id": 133,
+     "text": "Core has a black theme for an app that stays black, and a print window for its graphs.",
+     "copy": true,
+     "tag": "ps5-bazzite",
+     "note": "`theme.py` has `BLACK`, BC-250 CU Unlock's black design, and a theme's new `check` colors the frame of a check box. `picture_dialog.py` has `PictureDialog`, with Save, Copy and Share as in Board Test's Print results. `symbols.py` has the drawing `camera`. BC-250 Game Benchmark is the first app that uses them. Board Test still has its own `results_dialog.py`.\n\n**Where:** core, wiki\n\n**Files:** `core/bc250_core/theme.py`, `picture_dialog.py`, `symbols.py`, `core/tests/test_picture_dialog.py`, `tools/make_design.py`, `docs/development/index.md`\n\nChanged on 16-12."
+    },
+    {
+     "id": 134,
+     "text": "A new app installs core's exit_keys, and a test checks every app.",
+     "copy": true,
+     "tag": "ps5-bazzite",
+     "note": "The template in `tools/new_app.py` had no `exit_keys.install(app)`, so the apps written from it missed Escape and the controller. Check the apps there with the new test. LB and RB also call `step_page()` of a window whose pages are pills.\n\n**Where:** tools, core, led, password, wiki\n\n**Files:** `tools/new_app.py`, `tools/tests/test_layout.py`, `core/bc250_core/exit_keys.py`, `core/tests/test_exit_keys.py`, the `__main__.py` of the apps, `docs/development/architecture.md`\n\nChanged on 16-12."
     }
    ]
   },

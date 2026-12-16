@@ -12,7 +12,7 @@ from pathlib import Path
 
 from bc250_core.platform import data_home
 
-from . import APP_ID, frames
+from . import APP_ID, frames, names
 
 CONFIGS = (".config/MangoHud/MangoHud.conf", ".config/bc250-board-test/MangoHud.conf")
 DEFAULT_FOLDER = "mangohud-logs"                    # BC-250 Quickfix's MangoHud Config sets it
@@ -21,10 +21,11 @@ _OUTPUT = re.compile(r"^\s*output_folder\s*=\s*(.+?)\s*$", re.M)
 
 @dataclass
 class Entry:
-    """A file of the list: its log, or why it cannot be used."""
+    """A file of the list: its log and the game it is of (names.py), or why it cannot be used."""
     path: Path
     log: frames.Log | None
     problem: str = ""
+    game: str = ""
 
 
 def windows_folder() -> Path:
@@ -57,13 +58,17 @@ def files(home: Path, windows: Path) -> list[Path]:
     return sorted(found, key=lambda path: path.stat().st_mtime, reverse=True)
 
 
-def read(paths: list[Path]) -> list[Entry]:
+def read(paths: list[Path], known: names.Titles | None = None) -> list[Entry]:
+    """The logs at *paths*, each with its game's title. *known*: the installed games."""
     entries = []
     for path in paths:
         try:
             entries.append(Entry(path, frames.read(path)))
         except frames.LogError as error:
             entries.append(Entry(path, None, str(error)))
+    games = names.games((entry.log.game for entry in entries if entry.log), known or names.Titles())
+    for entry in entries:
+        entry.game = games[entry.log.game] if entry.log else ""
     return entries
 
 

@@ -4,22 +4,28 @@ the menus and loading screens around a benchmark are cut off here. The file itse
 
 from __future__ import annotations
 
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QDoubleSpinBox, QHBoxLayout, QLabel, QVBoxLayout, QWidget)
 
-from bc250_core.widgets import MetricBox, hint_label, same_width
+from bc250_core.picture_dialog import PictureDialog, share_folder
+from bc250_core.symbols import RoundSymbol, camera
+from bc250_core.widgets import InfoButton, MetricBox, same_width
 
-from . import frames
-from .charts import NUMBERS, Lines
+from . import APP_ID, frames
+from .charts import NUMBERS, Lines, titled, without
 
 
 class LogDialog(QDialog):
-    def __init__(self, log: frames.Log, start: float, end: float, parent: QWidget | None = None) -> None:
+    def __init__(self, log: frames.Log, game: str, start: float, end: float, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setWindowTitle(f"{log.game} on {log.system}")
+        self.setWindowTitle(f"{game} on {log.system}")
         self.resize(820, 460)
-        self.log = log
+        self.log, self.game = log, game
         self.length = frames.seconds(log.times)
         layout = QVBoxLayout(self)
+        self.graphs = QWidget()                     # what the camera prints
+        graphs = QVBoxLayout(self.graphs)
+        graphs.setContentsMargins(0, 0, 0, 0)
         self.boxes = {key: MetricBox(name) for name, key in NUMBERS}
         self.boxes["stutter"] = MetricBox("Stutter")
         self.boxes["seconds"] = MetricBox("Seconds")
@@ -28,10 +34,18 @@ class LogDialog(QDialog):
         for box in self.boxes.values():
             row.addWidget(box)
         row.addStretch(1)
-        layout.addLayout(row)
+        self.print_button = RoundSymbol("Print: a picture of the graph, to save, copy or share", camera)
+        self.print_button.clicked.connect(self.print_graph)
+        self.info = InfoButton("Set the part that counts, without menus and loading screens. The file stays as it is.",
+                               "Which part counts")
+        self.symbols = (self.print_button, self.info)
+        for symbol in self.symbols:
+            row.addWidget(symbol, 0, Qt.AlignmentFlag.AlignTop)
+        graphs.addLayout(row)
         self.lines = Lines()
         self.lines.show_times({log.system: log.times})
-        layout.addWidget(self.lines, 1)
+        graphs.addWidget(self.lines, 1)
+        layout.addWidget(self.graphs, 1)
         self.start, self.end = self._second(start), self._second(end if end > 0 else self.length)
         cut = QHBoxLayout()
         for text, field in (("From", self.start), ("To", self.end)):
@@ -39,8 +53,6 @@ class LogDialog(QDialog):
             cut.addWidget(field)
         cut.addStretch(1)
         layout.addLayout(cut)
-        layout.addWidget(hint_label("Set the part that counts, without menus and loading screens. The file stays as "
-                                    "it is."))
         self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
@@ -56,6 +68,10 @@ class LogDialog(QDialog):
         field.setRange(0, round(self.length + 0.05, 1))
         field.setValue(value)
         return field
+
+    def print_graph(self) -> None:
+        picture = titled(without(self.graphs, self.symbols), self.game, f"1 {self.log.system} run")
+        PictureDialog(picture, f"{self.game} on {self.log.system}", share_folder(APP_ID), self).exec()
 
     def part(self) -> tuple[float, float]:
         """(start, end) in seconds; an end of 0 is the log's own end."""

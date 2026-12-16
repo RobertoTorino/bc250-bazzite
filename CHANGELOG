@@ -1,3 +1,9 @@
+Changelog: 16-12-2026 20:00:07
+
+Fixed. tools/new_app.py writes an app that installs core's exit_keys, so Escape and a controller close its window. The
+template missed it, and BC-250 LED Manager, BC-250 Password Manager and BC-250 Game Benchmark had none. A new test in
+tools/tests/test_layout.py checks every app.
+
 Changelog: 16-12-2026 18:32:51
 
 Fixed. The test that opens the window of a generated app is skipped where PyQt6 is not installed. CI's tools job has no

@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4173 test functions (4698 cases counting the parametrized ones) in 49 test folders, and 50 installer tests.
+4199 test functions (4724 cases counting the parametrized ones) in 49 test folders, and 50 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/benchmark](#appsbenchmark) | 3 | 22 |  |
+| [apps/benchmark](#appsbenchmark) | 4 | 37 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -44,7 +44,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 14 | 133 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
-| [core](#core) | 39 | 318 | 4.6 s |
+| [core](#core) | 40 | 328 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 49 | 3.3 s |
 | [dev/deps](#devdeps) | 7 | 143 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
@@ -58,8 +58,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 32 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
-| [tools](#tools) | 48 | 281 | 11.1 s |
-| **All** | | **4173** | **182 s** |
+| [tools](#tools) | 48 | 282 | 11.1 s |
+| **All** | | **4199** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -188,7 +188,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/benchmark
 
-22 tests in 3 files.
+37 tests in 4 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -206,6 +206,13 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_icons_are_beside_the_package` |  |  | Icons are beside the package. |
 | `test_main_window.py` | `test_both_systems_side_by_side` |  |  | Both systems side by side. |
 | `test_main_window.py` | `test_a_window_without_logs` |  |  | A window without logs. |
+| `test_main_window.py` | `test_the_pages_are_pills_with_their_own_after_them` |  |  | Compare, Logs, Game, Add, Save, and Compare, Logs, Game, View, Edit, Delete, Folder (owner, 16-12-2026). |
+| `test_main_window.py` | `test_a_controller_steps_through_the_pages` |  |  | A controller steps through the pages. |
+| `test_main_window.py` | `test_the_game_pill_is_as_wide_as_four_pills` |  |  | The game pill is as wide as four pills. |
+| `test_main_window.py` | `test_the_pages_are_in_line_with_the_header` |  |  | The pages are in line with the header. |
+| `test_main_window.py` | `test_the_game_pill_chooses_the_game_of_both_pages` |  |  | The game pill chooses the game of both pages. |
+| `test_main_window.py` | `test_print_shows_the_graphs_without_their_symbols` |  |  | Print shows the graphs without their symbols. |
+| `test_main_window.py` | `test_print_of_one_log` |  |  | Print of one log. |
 | `test_main_window.py` | `test_the_logs_are_read_off_the_gui_thread` |  |  | The logs are read off the gui thread. |
 | `test_main_window.py` | `test_an_unchecked_log_does_not_count` |  |  | An unchecked log does not count. |
 | `test_main_window.py` | `test_view_cuts_the_part_that_counts` |  |  | View cuts the part that counts. |
@@ -214,6 +221,14 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_delete_asks_what_to_keep` |  |  | Delete asks what to keep. |
 | `test_main_window.py` | `test_add_windows_runs` |  |  | Add windows runs. |
 | `test_main_window.py` | `test_save_writes_one_page` |  |  | Save writes one page. |
+| `test_names.py` | `test_key` |  |  | Key. |
+| `test_names.py` | `test_initials` |  |  | Initials. |
+| `test_names.py` | `test_steams_games_in_every_library` |  |  | Steams games in every library. |
+| `test_names.py` | `test_heroics_games` |  |  | Heroics games. |
+| `test_names.py` | `test_broken_files_give_no_games` |  |  | Broken files give no games. |
+| `test_names.py` | `test_nothing_is_joined_when_two_games_fit` |  |  | Nothing is joined when two games fit. |
+| `test_names.py` | `test_a_game_that_is_not_installed` |  |  | The two names of the logs come together, and the capitals do not matter. |
+| `test_names.py` | `test_the_logs_of_both_systems_are_one_game` |  |  | The logs of both systems are one game. |
 
 ## apps/bios
 
@@ -3062,7 +3077,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-318 tests in 39 files, 4.6 s in a local run.
+328 tests in 40 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3138,6 +3153,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_exit_keys.py` | `test_in_a_list_the_dpad_goes_through_the_rows_then_leaves_it` |  |  | In a list the dpad goes through the rows then leaves it. |
 | `test_exit_keys.py` | `test_a_presses_a_button_and_checks_a_box` |  |  | A presses a button and checks a box. |
 | `test_exit_keys.py` | `test_lb_and_rb_change_the_tab_and_pass_over_a_tab_that_acts` |  |  | Lb and rb change the tab and pass over a tab that acts. |
+| `test_exit_keys.py` | `test_lb_and_rb_step_through_pages_that_are_pills` |  |  | A window without tabs opens its own pages (BC-250 Game Benchmark). |
 | `test_exit_keys.py` | `test_the_touchpad_moves_the_pointer_and_clicks` |  |  | The touchpad moves the pointer and clicks. |
 | `test_exit_keys.py` | `test_the_controller_does_nothing_without_the_focus_or_right_after_it_came` |  |  | The controller does nothing without the focus or right after it came. |
 | `test_exit_keys.py` | `test_the_portals_touchpad_speed_is_read_from_its_settings` |  |  | The portals touchpad speed is read from its settings. |
@@ -3186,6 +3202,15 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_particles.py` | `test_frames_only_while_the_window_has_the_focus` |  |  | 20 frames a second while the window is active and they show; none hidden, in another theme or once another window has the focus. |
 | `test_particles.py` | `test_frames_after_a_theme_with_the_same_palette` |  |  | From Gunmetal Waves the frames start too (owner, 15-12-2026: the waves stood still). |
 | `test_particles.py` | `test_still_while_inactive` |  |  | Without the focus a frame moves nothing: the view keeps its picture. |
+| `test_picture_dialog.py` | `test_the_preview_is_scaled_down` |  |  | The preview is scaled down. |
+| `test_picture_dialog.py` | `test_save_adds_the_ending` |  |  | Save adds the ending. |
+| `test_picture_dialog.py` | `test_copy` |  |  | Copy. |
+| `test_picture_dialog.py` | `test_share` |  |  | Share. |
+| `test_picture_dialog.py` | `test_share_says_what_failed` |  |  | Share says what failed. |
+| `test_picture_dialog.py` | `test_no_phone_in_reach` |  |  | No phone in reach. |
+| `test_picture_dialog.py` | `test_the_share_folder_is_the_apps_cache` |  |  | The share folder is the apps cache. |
+| `test_picture_dialog.py` | `test_the_camera_is_drawn` |  |  | The camera is drawn. |
+| `test_picture_dialog.py` | `test_the_black_theme` |  |  | CU Unlock's black design for any app (owner, 16-12-2026): its lists and fields are black too. |
 | `test_platform.py` | `test_terminal_command_plain_keeps_window_open` |  |  | Terminal command plain keeps window open. |
 | `test_platform.py` | `test_terminal_command_exit_file_covers_whole_command` |  |  | Terminal command exit file covers whole command. |
 | `test_platform.py` | `test_terminal_command_on_error_pauses_only_after_a_failure` |  |  | keep_open="on_error" (owner, 26-10-2026): the window of a command that ended well closes by itself, one with an error waits for Enter; the exit file gets the status either way. |
@@ -4350,7 +4375,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-281 tests in 48 files, 11.1 s in a local run.
+282 tests in 48 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4475,6 +4500,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_issue_templates.py` | `test_the_bug_reports_apps_are_the_manifests` |  |  | The bug reports apps are the manifests. |
 | `test_layout.py` | `test_packages_sit_at_the_app_root` |  |  | apps/<name>/<package>/__main__.py, never apps/<name>/<folder>/<package>/__main__.py. |
 | `test_layout.py` | `test_every_app_has_a_package_and_images_at_its_root` |  |  | Every app has a package and images at its root. |
+| `test_layout.py` | `test_escape_and_the_controller_work_in_every_app` |  |  | Each app that opens a window installs core's exit_keys. |
 | `test_layout.py` | `test_every_app_has_an_installer_at_its_root` |  |  | Every app has an installer at its root. |
 | `test_layout.py` | `test_installers_take_the_standard_options_and_refuse_root` |  |  | --no-desktop-shortcut, --uninstall, --uninstall --purge, --help; run as your own user, not with sudo. |
 | `test_layout.py` | `test_installers_upgrade_the_python_packages` |  |  | pip install -r with --upgrade: installing again brings each package to the newest version its requirements allow, a security fix within the range included (owner's decision, 13-10-2026). |

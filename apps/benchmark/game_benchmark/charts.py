@@ -4,16 +4,20 @@
 from __future__ import annotations
 
 import statistics
+from collections.abc import Sequence
 
 from PyQt6.QtCore import QPointF, QRectF, Qt
-from PyQt6.QtGui import QColor, QPainter, QPalette, QPen, QPolygonF
-from PyQt6.QtWidgets import QHBoxLayout, QLabel, QWidget
+from PyQt6.QtGui import QColor, QFont, QPainter, QPalette, QPen, QPixmap, QPolygonF
+from PyQt6.QtWidgets import QApplication, QHBoxLayout, QLabel, QWidget
+
+from bc250_core.widgets import InfoButton
 
 from . import frames
 
 # The suite's purple and Windows' amber, in steps a color-blind person can tell apart on the dark window
 COLORS = {frames.BAZZITE: "#ba68c8", frames.WINDOWS: "#d28e05"}
 NUMBERS = (("Average", "avg"), ("1% low", "low1"), ("0.1% low", "low01"))
+MARGIN, TITLE = 20, 60          # px: around a printed picture, and the room for its title
 BUCKET_S = 0.5                  # the lines show the slowest frame of every half second
 _VCENTER, _RIGHT = Qt.AlignmentFlag.AlignVCenter, Qt.AlignmentFlag.AlignRight
 
@@ -29,15 +33,23 @@ def _grid(widget: QWidget) -> QColor:
     return color
 
 
-def legend(title: str) -> QWidget:
-    """The chart's title, and which color is which system."""
+def heading(title: str, info: InfoButton) -> tuple[QWidget, QHBoxLayout]:
+    """A part's title with its info symbol, and the row they are in."""
     widget = QWidget()
     row = QHBoxLayout(widget)
     row.setContentsMargins(0, 8, 0, 0)
     label = QLabel(title)
     label.setStyleSheet("font-size:16px; font-weight:700;")
     row.addWidget(label)
+    row.addSpacing(4)
+    row.addWidget(info)
     row.addStretch(1)
+    return widget, row
+
+
+def legend(title: str, info: InfoButton) -> QWidget:
+    """The chart's title with its info symbol, and which color is which system."""
+    widget, row = heading(title, info)
     for system, color in COLORS.items():
         row.addWidget(QLabel(f'<span style="color:{color}">■</span> {system}'))
         row.addSpacing(8)
@@ -178,3 +190,38 @@ class Lines(QWidget):
             for left, right in ((0.0, self.kept[0]), (self.kept[1], self.span)):
                 if right > left:
                     painter.fillRect(QRectF(x(left), self.TOP, x(right) - x(left), height), shade)
+
+
+def without(widget: QWidget, symbols: Sequence[QWidget]) -> QPixmap:
+    """A picture of *widget* without its symbols, which do nothing in a picture. Their room stays."""
+    for symbol in symbols:
+        policy = symbol.sizePolicy()
+        policy.setRetainSizeWhenHidden(True)
+        symbol.setSizePolicy(policy)
+        symbol.hide()
+    picture = widget.grab()
+    for symbol in symbols:
+        symbol.show()
+    return picture
+
+
+def titled(picture: QPixmap, title: str, runs: str) -> QPixmap:
+    """The picture to print: the game's name and its *runs* above the charts, on the window's color."""
+    ratio = picture.devicePixelRatio()
+    width, height = round(picture.width() / ratio), round(picture.height() / ratio)
+    page = QPixmap(round((width + 2 * MARGIN) * ratio), round((height + TITLE + MARGIN) * ratio))
+    page.setDevicePixelRatio(ratio)
+    palette = QApplication.palette()
+    page.fill(palette.color(QPalette.ColorRole.Window))
+    painter = QPainter(page)
+    painter.setPen(palette.color(QPalette.ColorRole.WindowText))
+    font = QFont(QApplication.font())
+    for size, weight, side, text in ((22, QFont.Weight.Bold, Qt.AlignmentFlag.AlignLeft, title),
+                                     (13, QFont.Weight.Normal, _RIGHT, runs)):
+        font.setPixelSize(size)
+        font.setWeight(weight)
+        painter.setFont(font)
+        painter.drawText(QRectF(MARGIN, 0, width, TITLE), side | _VCENTER, text)
+    painter.drawPixmap(QPointF(MARGIN, TITLE), picture)
+    painter.end()
+    return page

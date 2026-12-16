@@ -87,6 +87,7 @@ if $UNINSTALL; then
     if $PURGE; then
         info "Removing the settings"
         rm -rf "${CONFIG_DIR:?}/${APP_ID:?}"
+        rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/${APP_ID:?}"       # the last picture that was shared
     fi
     info "$APP_NAME is uninstalled."
     exit 0

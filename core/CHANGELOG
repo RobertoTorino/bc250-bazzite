@@ -1,3 +1,11 @@
+Changelog: 16-12-2026 19:49:08
+
+Added. The theme BLACK in theme.py, BC-250 CU Unlock's black design for an app that keeps it whatever the theme (owner,
+16-12-2026). A theme's new check is the color of a check box's frame, which did not show on black. The other themes have
+none and look as before. The new picture_dialog.py has PictureDialog, a picture of what a window shows with Save, Copy and
+Share, as Board Test's Print results. symbols.py has the drawing camera. In exit_keys.py LB and RB call step_page() of a window whose pages are pills. BC-250 Game Benchmark uses them. New tests in
+tests/test_picture_dialog.py.
+
 Changelog: 16-12-2026 03:08:11
 
 Version 7.8.0.

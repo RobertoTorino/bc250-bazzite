@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The window: the runs of both systems side by side, and the logs viewed, cut, left out, opened and deleted."""
+"""The window: the runs of both systems side by side, the logs viewed, cut, left out, opened and deleted, and the graphs
+printed."""
 
 from __future__ import annotations
 
@@ -9,6 +10,8 @@ from PyQt6.QtWidgets import QFileDialog
 from samples import mangohud, presentmon
 
 from bc250_core.keep_dialog import KeepDialog
+from bc250_core.picture_dialog import PictureDialog
+from bc250_core.widgets import outline
 from game_benchmark import APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__, main_window
 from game_benchmark.charts import verdict
 from game_benchmark.log_dialog import LogDialog
@@ -39,10 +42,10 @@ def test_icons_are_beside_the_package():
 
 
 def test_both_systems_side_by_side(window):
-    assert window.windowTitle() == APP_NAME and window.game_box.count() == 1
+    assert window.windowTitle() == APP_NAME and window.game_pill.title == "Game"
     assert [len(window.stats[system]) for system in ("Bazzite", "Windows")] == [3, 3]
     assert verdict(window.stats, "avg") == "Windows -16.5%"
-    assert "at least 3" not in window.runs_note.text()
+    assert "at least 3" not in window.runs_info.text_
     window.show()
     window.grab()                               # paints both charts
 
@@ -51,9 +54,87 @@ def test_a_window_without_logs(qapp, tmp_path):
     window = MainWindow(home=tmp_path, windows=tmp_path / "none", threaded=False)
     window.show()
     window.grab()
-    assert window.logs_note.text().startswith("No logs yet") and not window.save_pill.isEnabled()
+    assert window.note.text().startswith("No logs yet") and not window.save_pill.isEnabled()
+    assert not window.game_pill.isEnabled() and not window.print_button.isEnabled()
     assert not any(p.isEnabled() for p in (window.view_pill, window.edit_pill, window.delete_pill))
     window.close()
+
+
+def test_the_pages_are_pills_with_their_own_after_them(window):
+    """Compare, Logs, Game, Add, Save, and Compare, Logs, Game, View, Edit, Delete, Folder (owner, 16-12-2026)."""
+    window.show()
+    row = [window.centralWidget().layout().itemAt(0).right.itemAt(1).layout().itemAt(n).widget() for n in range(9)]
+
+    def seen():
+        return [pill.text() for pill in row if pill.isVisible()]
+    assert seen() == ["Compare", "Logs", "Game", "Add", "Save"] and window.print_button.isVisible()
+    window.logs_pill.click()
+    assert seen() == ["Compare", "Logs", "Game", "View", "Edit", "Delete", "Folder"] and not window.print_button.isVisible()
+    assert window.pages.currentIndex() == 1
+    framed = f"#pill {{ border-color:{outline()}; }}"
+    assert framed in window.logs_pill.styleSheet() and framed not in window.compare_pill.styleSheet()
+
+
+def test_a_controller_steps_through_the_pages(window):
+    window.step_page(1)
+    assert window.pages.currentIndex() == 1
+    window.step_page(1)
+    assert window.pages.currentIndex() == 0
+
+
+def test_the_game_pill_is_as_wide_as_four_pills(window):
+    window.show()
+    four = 4 * window.logs_pill.width() + 3 * 8
+    for page in (0, 1):
+        window.show_page(page)
+        window.centralWidget().layout().activate()
+        assert window.game_pill.width() == four
+    title = "Warhammer 40,000: Space Marine 2 - Anniversary Edition"
+    height = window.game_pill.height()
+    assert height == window.logs_pill.height()
+    window.games = {"long": title}
+    window.choose_game("long")
+    assert window.game_pill.value.text() == title and window.game_pill.height() == height
+    window.resize(1100, 780)                    # a small screen: the pill gives way, not the window
+    assert window.width() == 1100 and window.game_pill.value.text().endswith("…")
+    assert window.game_pill.title == title
+
+
+def test_the_pages_are_in_line_with_the_header(window):
+    window.show()
+    window.show_page(1)
+    left = window.compare_pill.mapTo(window, window.compare_pill.rect().topLeft()).x()
+    assert window.table.mapTo(window, window.table.rect().topLeft()).x() == left
+
+
+def test_the_game_pill_chooses_the_game_of_both_pages(window, tmp_path):
+    mangohud(tmp_path / "mangohud-logs/Other_2026-12-15_16-20-30.csv", [10.0] * 1000)
+    (tmp_path / "mangohud-logs/broken.csv").write_text("x\n", encoding="utf-8")
+    window.refresh()
+    assert window.game_pill.title == "Game" and window.table.rowCount() == 7     # and the log that is refused
+    other = next(action for action in window.game_menu.actions() if action.text() == "Other")
+    other.trigger()
+    assert window.game_pill.title == "Other" and window.table.rowCount() == 2
+    assert [len(window.stats[system]) for system in ("Bazzite", "Windows")] == [1, 0]
+    window.refresh()
+    assert window.game_pill.title == "Other"
+
+
+def test_print_shows_the_graphs_without_their_symbols(window, monkeypatch):
+    shown = []
+    monkeypatch.setattr(PictureDialog, "exec", lambda dialog: shown.append(dialog))
+    window.show()
+    window.print_button.click()
+    assert shown[0].name == "Game on Bazzite and Windows" and shown[0].picture.width() > window.charts.width()
+    assert all(symbol.isVisible() for symbol in window.symbols)
+
+
+def test_print_of_one_log(window, monkeypatch):
+    shown = []
+    monkeypatch.setattr(PictureDialog, "exec", lambda dialog: shown.append(dialog))
+    dialog = LogDialog(window.entries[0].log, "Game", 0, 0, window)
+    dialog.print_button.click()
+    assert shown[0].name in ("Game on Windows", "Game on Bazzite")
 
 
 def test_the_logs_are_read_off_the_gui_thread(qapp, tmp_path):
@@ -70,7 +151,7 @@ def test_the_logs_are_read_off_the_gui_thread(qapp, tmp_path):
 def test_an_unchecked_log_does_not_count(window, tmp_path):
     row = row_of(window, "run-0.csv")
     window.table.item(row, 0).setCheckState(Qt.CheckState.Unchecked)
-    assert len(window.stats["Windows"]) == 2 and "at least 3" in window.runs_note.text()
+    assert len(window.stats["Windows"]) == 2 and "at least 3" in window.runs_info.text_
     window.refresh()
     assert window.table.item(row, 0).checkState() == Qt.CheckState.Unchecked
     window.table.item(row, 0).setCheckState(Qt.CheckState.Checked)
@@ -129,7 +210,7 @@ def test_add_windows_runs(window, tmp_path, monkeypatch):
     presentmon(tmp_path / "usb/game-logs/frames/new-1.csv", [12.0] * 1000)
     monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *_a: str(tmp_path / "usb"))
     window.add_pill.click()
-    assert len(window.stats["Windows"]) == 4 and window.runs_note.text() == "1 Windows run added."
+    assert len(window.stats["Windows"]) == 4 and window.note.text() == "1 Windows run added."
 
 
 def test_save_writes_one_page(window, tmp_path, monkeypatch):

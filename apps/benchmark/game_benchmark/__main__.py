@@ -6,8 +6,9 @@ from __future__ import annotations
 import argparse
 import sys
 
-from bc250_core import __version__ as CORE_VERSION, instance
+from bc250_core import __version__ as CORE_VERSION, exit_keys, instance
 from bc250_core.app import create_app, exec_app
+from bc250_core.theme import BLACK
 
 from . import APP_NAME, INFO, __version__
 from .main_window import MainWindow
@@ -18,7 +19,8 @@ def main() -> int:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__} (core {CORE_VERSION})")
     _args, qt_args = parser.parse_known_args()
 
-    app = create_app(INFO, qt_args)
+    app = create_app(INFO, qt_args, theme=BLACK)    # CU Unlock's black design, whatever the theme (owner, 16-12-2026)
+    exit_keys.install(app)                  # Escape and a controller's B close the window
     if instance.already_running(INFO.app_id):       # a second launch brings the open window to the front
         return 0
     window = MainWindow()

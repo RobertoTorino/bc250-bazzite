@@ -49,9 +49,27 @@ Then click **Add** and choose it.
 - Run the GPU at the same clock on both. A different clock changes the result more than the system does.
 - Play the benchmark once before you record. The first run also builds shaders.
 
+## Choose the game
+
+The app makes the list of games from the logs. Click the wide **Game** pill to open the list. It shows the
+chosen game, which counts for **Compare** and for **Logs**.
+
+A game's program can have another name on each system. Shadow of the Tomb Raider is `ShadowOfTheTombRaider` on Linux
+and `SOTTR.exe` on Windows. The app finds the game's title in three ways:
+
+- by the program's file in the folder of a game that Steam or Heroic installed
+- by a title that is spelled the same
+- by the title's initials, from three words on
+
+Runs with the same title are compared. When two games fit, the app joins nothing. Point at the pill to see the names
+in the logs.
+
+A game's Linux version and its Windows version through Proton get the same title. Uncheck the runs of the one you don't
+want to compare.
+
 ## Compare
 
-Choose a game to see its runs on both systems side by side.
+**Compare** shows a game's runs on both systems side by side. The **i** beside each chart says what it shows.
 
 | Number | What it means |
 |---|---|
@@ -69,9 +87,21 @@ stutter.
 **Save** writes the comparison as one page for a browser. It has the numbers, the charts and the share of frames that
 stutter.
 
+## Print the graphs
+
+The camera symbol at the top right makes a picture of the graphs. The window that **View** opens has one too. You see
+the picture first, with three pills under it:
+
+| Pill | What it does |
+|---|---|
+| Save | Saves the picture as a PNG where you choose |
+| Copy | Puts it on the clipboard, to paste in a chat or a forum post |
+| Share | Sends it to a phone paired with KDE Connect, opens an email with it, or shows it in the file manager |
+
 ## Logs
 
-The **Logs** tab lists every log. Only checked logs count. Uncheck a run that went wrong.
+**Logs** lists the logs of the chosen game. Only checked logs count. Uncheck a run that went wrong. A log that cannot be
+used is listed with every game, and its note says why. Click a row to choose the log for the pills:
 
 | Pill | What it does |
 |---|---|
@@ -93,5 +123,6 @@ A log starts when the game starts, so it also holds the menus and loading screen
 | `~/mangohud-logs` | MangoHud's logs, or the folder its settings name |
 | `~/.local/share/bc250-game-benchmark-windows-logs` | The Windows logs you added |
 | `~/.config/bc250-game-benchmark` | Which logs count, and which part of each |
+| `~/.cache/bc250-game-benchmark` | The last picture you shared |
 
-The app does not use the network.
+The app itself does not use the network. **Share** hands the picture to KDE Connect or to your mail app.

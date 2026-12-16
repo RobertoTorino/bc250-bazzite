@@ -33,6 +33,6 @@ def page(game: str, stats: dict[str, list[frames.Stats]], kernels: list[str], pi
     return (f'<!DOCTYPE html>\n<!-- SPDX-License-Identifier: GPL-3.0-or-later -->\n<html lang="en"><head>'
             f'<meta charset="utf-8"><title>{escape(game)}</title><style>{STYLE}</style></head><body>'
             f"<h1>{escape(game)}</h1><p>Frames per second. Each number is the median of the runs, with the worst and "
-            f"the best run after it.</p><table><tr><th></th>{heads}<th>Difference</th></tr>{rows}</table>{kernel}"
+            f"the best run after it. The white line on a bar runs from the worst run to the best.</p><table><tr><th></th>{heads}<th>Difference</th></tr>{rows}</table>{kernel}"
             f'<img alt="The charts of the table and of the frame times" src="data:image/webp;base64,{image}">'
             f"<p>Made with {APP_NAME}.</p></body></html>\n")

@@ -1651,6 +1651,11 @@ owner = "check"
 need = "optional"
 usage = "Share sends the results to a phone paired with KDE Connect."
 
+[[tool.source]]
+owner = "core"
+need = "optional"
+usage = "Share in a print window sends the picture to a phone paired with KDE Connect. BC-250 Game Benchmark has one."
+
 [[tool]]
 name = "xdg-email"
 rpm = "xdg-utils"
@@ -1661,6 +1666,11 @@ executables = ["xdg-email"]
 owner = "check"
 need = "optional"
 usage = "Share opens a new mail with the results attached."
+
+[[tool.source]]
+owner = "core"
+need = "optional"
+usage = "Share in a print window opens a new mail with the picture attached. BC-250 Game Benchmark has one."
 
 [[tool]]
 name = "Screenshot tool"

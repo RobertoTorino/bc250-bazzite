@@ -37,6 +37,14 @@ def test_every_app_has_a_package_and_images_at_its_root():
         assert (app / "images").is_dir(), f"{app.name}: no images/ at the app root"
 
 
+def test_escape_and_the_controller_work_in_every_app():
+    """Each app that opens a window installs core's exit_keys. Three apps that tools/new_app.py wrote had none, since
+    its template missed it (owner, 16-12-2026)."""
+    missing = [str(main.relative_to(SUITE)) for main in sorted((SUITE / "apps").glob("*/*/__main__.py"))
+               if "create_app(" in (text := main.read_text(encoding="utf-8")) and "exit_keys.install(app" not in text]
+    assert not missing, f"no exit_keys.install(app): {', '.join(missing)}"
+
+
 def _installer(app: Path) -> Path:
     """An app's installer: install.sh."""
     return app / "install.sh"
