@@ -133,6 +133,10 @@ scale, so the text stays crisp. It takes about four times as long to record. Its
 A recording runs in the background, and its output shows in the dialog. **Stop** ends it. **Play** opens the video
 in your video player.
 
+In **Portal video tour**, **Play** opens the newest video there is, also when you recorded it another time.
+**Open folder** opens the folder that video is in. [Nexus Release Tool](releases.md) records only the wiki's copy,
+so after a release that folder is `docs/videos` in the checkout.
+
 - **Portal video tour** records the portal's tour, about six minutes long. The video is
   `bc250-portal-tour-v<portal version>.mp4`. The dialog checks **A voice reads the captions out, with Nexus
   TTS's speech engine** at first. Uncheck it for a tour without the voice. Check **Also write the copy on the wiki's

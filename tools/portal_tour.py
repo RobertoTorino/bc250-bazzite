@@ -943,7 +943,8 @@ def main() -> int:
             code = wiki_copy(out)
             if code == 0:
                 write_stamp()
-                print(WIKI_VIDEO.relative_to(SUITE).as_posix(), WIKI_POSTER.relative_to(SUITE).as_posix())
+                print(f"Written in the checkout {SUITE.name}:", WIKI_VIDEO.relative_to(SUITE).as_posix(), "and",
+                      WIKI_POSTER.relative_to(SUITE).as_posix())
     if code:
         print(f"ffmpeg failed ({code})")
     elif not args.wiki_only:                        # with --wiki-only, the wiki's files above are the output

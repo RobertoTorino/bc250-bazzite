@@ -1,3 +1,9 @@
+Changelog: 16-12-2026 06:57:18
+
+Added. Portal video tour opens the recorded video with Play and its folder with Open folder, also one recorded another
+time or by Nexus Release Tool (owner, 16-12-2026). Play worked only after a recording in the same window, and Open
+folder always opened the Videos folder. The tooltips name the file and the folder. The wiki's Dashboard chapter says so.
+
 Changelog: 13-12-2026 06:41:43
 
 Fixed. install.sh makes the checkout's dev venv when there is none (tools/dev-venv.sh), so the installed app

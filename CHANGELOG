@@ -1,3 +1,9 @@
+Changelog: 16-12-2026 06:57:18
+
+Fixed. tools/record-tour.sh --wiki-only, which Nexus Release Tool runs, says that the video is in the checkout and that
+nothing is stored in your own Videos folder (owner, 16-12-2026). It named only docs/videos, which read as the Videos
+folder.
+
 Changelog: 16-12-2026 06:26:34
 
 Fixed. The picture of the portal on the wiki's home page and the example in the Portal chapter show the weather in
