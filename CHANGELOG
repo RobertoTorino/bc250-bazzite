@@ -1,3 +1,17 @@
+Changelog: 16-12-2026 06:26:34
+
+Fixed. The picture of the portal on the wiki's home page and the example in the Portal chapter show the weather in
+Brăila (owner, 16-12-2026). The wiki's Categories page has the portal's new text for System.
+
+Changelog: 16-12-2026 06:11:44
+
+Fixed. The Portal Tour's captions and voice are clearer (owner, 16-12-2026). The tour now names the battery indicator,
+which also shows the battery level of the controllers. The weather's place is Brăila in Romania, with the forecast of
+16-12-2026 as tools/tour/forecast.webp. The voice says "Particles two" and says BIOS right. New captions tell how the
+particles follow the motion sensor of a DualSense controller, what left and right do in the wallpaper picker, what the
+System category holds, what X and Y do, and how the theme switcher works. The video is recorded again and is about six
+minutes long. The wiki's Portal Tour, Portal, Development and Nexus Dashboard pages say so.
+
 Changelog: 16-12-2026 02:14:30
 
 Added. tools/make_design.py lists Gunmetal's drifting particles (owner, 16-12-2026), and DESIGN.md with them. The

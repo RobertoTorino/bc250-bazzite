@@ -17,7 +17,7 @@
 3. Git write actions are only done by the owner: no commit, tag, push, clone, add, mv or rm. Read-only git commands, such as status, diff and log, are fine. Edit with file tools, finish in the working tree, say what is ready and don't offer to commit.
 4. Releases are the owner's. Never bump a `VERSION` (or its copies, or `portal/VERSION`), tag, build or publish release assets, pin a release in `portal/apps.toml` or write release entries in the CHANGELOGs. Claude may change the release tools and their tests.
 5. Releases are tagged with `tools/tag-release.sh <prefix><app>-v<x.y.z>`, which tags only a pushed commit that passed CI. Nexus Dependencies says when an upstream an app pins moved past the pin.
-6. Never record a new or updated Portal Tour. NRT checks that.
+6. Never record a new or updated Portal Tour. NRT checks that. Exception on this rule: when it is needed for a test, then you can record the video.
 7. Only run the tests of what changed. Don't run a full CI test: NRT runs one.
 8. If work has to be done on multiple Suites, finish one first so it can get released, then start with the next one. You don't have to wait for the release to finish.
 9. Always make sure relevant changes are added to the documentation; the wiki's and the websites for the Website app.

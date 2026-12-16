@@ -183,7 +183,7 @@ LAUNCH_ICON_FILES: dict[tuple[str, str], str] = {}  # (key, label): an icon of o
 CATEGORY_HINTS = {
     "sustainable": "The board itself: test it, tune it, unlock it, cool it, and keep it running well for a long time.",
     "graphics": "Upscaling, async compute and mesh shaders for games on the board's GPU.",
-    "system": "Handy tools around the board: its BIOS settings and small quickfixes.",
+    "system": "Handy tools for the board, such as the BIOS settings and small quickfixes.",
     "management": "Manage what goes with the board. They include the Turing Smart Screen, the PS5 HD Camera as a webcam "
                   "and the DualSense's firmware. Others cover the TV over HDMI-CEC, file transfer, Bluetooth pairing "
                   "at boot and passwords.",

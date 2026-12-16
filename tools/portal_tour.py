@@ -74,15 +74,16 @@ BEHIND = "overlay"
 BOARD = "gpu"                                       # the tile whose mark the tour points at
 BOARD_TIP = "quickfix"                              # its quickfix that changes the board has a tip that fits
 THEME = "gunmetal"                                  # the theme it starts in: the one with the particles
-LOADS, CLOCK = "CPU 12% 54°C | GPU 3% 61°C", "Tuesday 12/15/26 | 08:05 PM CET"    # not the recording computer's own
-WEATHER_AT = "20:05"                                # CLOCK's time, as the weather's tip writes it
+LOADS, CLOCK = "CPU 12% 54°C | GPU 3% 61°C", "Wednesday 12/16/26 | 07:10 AM CET"    # not this computer's own
+WEATHER_AT = "07:10"                                # CLOCK's time, as the weather's tip writes it
 BATTERY = ("Controller", "DualSense Wireless Controller", 80, False)
-TOWN = "Amsterdam"                                  # the weather's place, and Open-Meteo's sample answers about it
-PLACES = {"results": [
-    {"name": TOWN, "admin1": "North Holland", "country": "The Netherlands", "latitude": 52.37403, "longitude": 4.88969},
-    {"name": TOWN, "admin1": "New York", "country": "United States", "latitude": 42.93869, "longitude": -74.18819}]}
-NOW = {"current": {"temperature_2m": 11, "weather_code": 3, "wind_speed_10m": 22, "relative_humidity_2m": 86,
-                   "is_day": 0}}
+TOWN = "Braila"                                     # the weather's place as typed (owner, 16-12-2026)
+PLACES = {"results": [                              # Open-Meteo's sample answers about it, with its own spelling
+    {"name": "Brăila", "admin1": "Brăila County", "country": "Romania", "latitude": 45.27152, "longitude": 27.97429},
+    {"name": "Brăila", "admin1": "Ialoveni District", "country": "Moldova", "latitude": 46.91233,
+     "longitude": 28.84293}]}
+NOW = {"current": {"temperature_2m": -3, "weather_code": 2, "wind_speed_10m": 11, "relative_humidity_2m": 97,
+                   "is_day": 1}}
 FORECAST = SUITE / "tools" / "tour" / "forecast.webp"    # yr.no's page about TOWN on CLOCK's day
 MUSIC = tour_frames.MUSIC_DIR / "the_quiet_engine_remix.ogg"
 FADE = 2.0                                          # the music fades out over the video's last seconds
@@ -236,6 +237,15 @@ class Tour(Recorder):
         self.move(self.at(w.refresh_button), 0.6)
         self.hold(2.6)
 
+        battery = w.big.batteries[0]
+        self.say("The battery indicator shows the battery level of each connected device, your controllers included.")
+        self.move(self.at(battery), 0.6)
+        self.hold(3)
+        self.say("Its tip names the device, here a DualSense controller.")
+        self.show_tip(battery)
+        self.hold(3)
+        self.hide_tip()
+
         self.settings()
         self.weather()
 
@@ -330,7 +340,7 @@ class Tour(Recorder):
         self.say("Another click, and they fall again. They belong to the Gunmetal theme, without a wallpaper.")
         self.click(lambda: w.particles_box.setChecked(True))
         self.hold(2.5)
-        self.say("Particles II: sparks in many sizes. They follow a DualSense as you move it.")
+        self.say("Particles II: sparks in many sizes. They follow the motion sensor of a DualSense controller.")
         self.move(self.at(w.drift_box), 0.6)
         self.click(lambda: w.drift_box.setChecked(True))
         self.hold(3)
@@ -466,7 +476,7 @@ class Tour(Recorder):
         from PyQt6.QtWidgets import QMessageBox
 
         self.hold(1.5)
-        self.say("The arrows go to the next picture and back, and so do left and right on a controller.")
+        self.say("The arrows go to the next picture and back. Left and right on a controller do the same.")
         self.move(self.over(dialog.next_button), 0.6)
         self.click(lambda: dialog.step(1))
         self.hold(1.6)
@@ -496,7 +506,7 @@ class Tour(Recorder):
         self.move(self.at(w.settings_button), 0.6)
         self.click(w.toggle_settings)
         self.hold(0.6)
-        self.say("The theme switcher has four looks. The portal shows each one at once, an app when it starts again.")
+        self.say("The theme switcher has four looks. Each click changes the portal to the next one.")
         self.move(self.at(w.theme_pill))
         w.theme_pill.setFocus()                     # its frame has the theme's own color
         self.hold(2)
@@ -623,7 +633,8 @@ class Tour(Recorder):
         pointer, self.pointer = self.pointer, (-100, -100)
         w.big.focus_first()
         self.pump()
-        self.say("The d-pad, the joystick or the arrow keys move the focus; A or Enter opens the app, X its menu, Y updates.")
+        self.say("The d-pad, the joystick or the arrow keys move the focus. A or Enter opens the app. "
+                 "X opens its menu, and Y updates it.")
         self.hold(1.2)
         for direction in ("right", "right", "right", "right", "left", "left"):     # the top row: above the captions
             self.press(lambda: w.big.move_focus(direction))

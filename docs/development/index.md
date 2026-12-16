@@ -395,7 +395,7 @@ python tools/portal_screenshot.py          # from the venv; --out FILE to save i
 The video tours are made the same way, frame by frame from the real windows, offscreen. You make them from a
 terminal as below, or from [Nexus Dashboard for BC-250](dashboard.md#video-tours).
 
-`tools/record-tour.sh` records the portal's tour, about five and a half minutes long. It opens as the portal does:
+`tools/record-tour.sh` records the portal's tour, about six minutes long. It opens as the portal does:
 
 1. The title card shows in silence.
 2. The intro plays with its own sound.
@@ -407,9 +407,10 @@ The tour runs the real portal with examples of its own, so nothing of the record
 - It starts in Gunmetal with the particles on.
 - `INSTALLED` in `tools/portal_tour.py` names the installed apps, and `BEHIND` the one with an update.
 - The loads, the date and time, and the controller's battery are `LOADS`, `CLOCK` and `BATTERY`.
-- The weather comes from sample answers of Open-Meteo, not from the network.
-- The forecast is a picture of the page at yr.no, `tools/tour/forecast.webp`. When you change the clock's date, replace
-  it with the page of that day.
+- The weather comes from sample answers of Open-Meteo, not from the network. Its place is Brăila in Romania, which
+  `TOWN` and `PLACES` name.
+- The forecast is a picture of the page at yr.no, `tools/tour/forecast.webp`. When you change the clock's date or the
+  place, replace it with the page of that day and place.
 
 The waves and the particles move one step per video frame. The themes at the end are the portal's own switch of
 theme. The tour stops with an error when a caption names a tile that the video does not show.
@@ -420,7 +421,7 @@ A voice reads every caption out. Nexus TTS's speech engine makes it, in its defa
 [Nexus TTS](dashboard.md#nexus-tts) with **Set up the speech engine**. The music plays quietly under the voice. A
 caption stays on screen until the voice has spoken it. The tour spells a few words another way for the voice, so it
 says them right. It says the A button as the letter's name, and "Settings" for ☰. It says CEC letter by
-letter. The list is `SPOKEN` in
+letter, and the II of Particles II as "two". BIOS has a spelling of its own. The list is `SPOKEN` in
 `tools/tour_frames.py`. With `--no-voice` the tour has no voice. The music then plays at full volume. Without the voice, a caption stays until there was time to read it.
 
 The picture, the caption and the voice keep together. What the tour does after a caption is that caption's picture.

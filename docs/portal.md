@@ -7,7 +7,7 @@
 The portal is the BC250 Bazzite Suite's front door. It is one fullscreen view that installs, opens, updates and
 removes the suite's apps. It suits a TV and a controller as much as a desk, as Steam's Big Picture does for Steam. It
 works with the keyboard, the mouse or a controller alike. The [Portal Tour](portal-tour.md) shows it in a video
-of about five and a half minutes.
+of about six minutes.
 
 The portal opens with a short animated intro of about three seconds, with its own sound. The intro shows the suite's
 icon and its name, **BC250 BAZZITE SUITE**, before the view appears. To skip it, press any key, click, or press any
@@ -28,7 +28,7 @@ none.
 
 Under them is the status, one line:
 
-- The weather in the place you chose on the Settings page, after its symbol, as in **Amsterdam 8°C Partly cloudy**
+- The weather in the place you chose on the Settings page, after its symbol, as in **Brăila 8°C Partly cloudy**
 - The CPU's and the GPU's load and temperature, as in **CPU 12% 54°C | GPU 3% 61°C**
 - The date and the time, as in **Thursday 11/5/26 | 07:44 PM CEST**
 
