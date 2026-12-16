@@ -107,23 +107,29 @@ keys, the d-pad or the joystick, or point at a tile with the mouse. A tile has t
   the quickfixes have no Uninstall. The portal's own uninstall removes them.
 - **A quickfix** is a tile of its own on System, such as Quickfix, MangoHud Config and Fix GPU Metrics.
   [BC-250 Quickfix](apps/quickfix.md) is an app of small quickfixes, each for one job. Pressing a quickfix's tile
-  opens that quickfix's window. A quickfix that changes the board says so under its name and asks first. Reinstall
+  opens that quickfix's window. A quickfix that changes the board has the orange triangle and asks first. Reinstall
   in its menu reinstalls the whole app, since every quickfix's tile shows the app's state.
-- **An orange dot** in the icon and **Update** under the name mean that an update is available.
-- **An orange circular arrow** in the icon and **Reinstall needed** under the name mean that you should reinstall the
-  app. The app is installed, but not by this portal. It was installed by hand, or under an earlier name of the app.
-  So the portal does not know its version. Reinstall in its menu installs the version this portal pins. An app
-  installed from a checkout of the repository without its version recorded shows it too.
-- **changes the board**, in orange under the name, marks an app that changes how the board runs. Hover over the tile
-  to read its popup. The popup says what the app touches and what stays after a restart or a power off. It also says
-  what the app never touches and how you undo the change. It is the same text that opens the app's chapter of this
-  wiki.
-- **App not available**, in orange under the name, means that this app's release was withdrawn because of a problem.
-  The problem may be privacy, security or another reason. Hover over the tile to read which. You cannot install or
-  open the app. When it is installed, the portal says so at start. Then the portal removes the app with the app's
-  own uninstaller in a terminal. If that fails, Uninstall stays in its menu, so you can try again.
-- **Installing…**, **Removing…** or **Downloading…** shows in blue under the name while that runs on the app. A
-  download counts its megabytes as they come in, as in **Downloading… 40 MB**.
+- **The marks** in the icon's lower corners are all orange. A tile has no text for them. Hover over the tile to read
+  what its mark means.
+- **An orange triangle** with an exclamation mark, at the lower left, marks an app that changes how the board runs.
+  Hover over the tile to read its popup. The popup says what the app touches and what stays after a restart or a power
+  off. It also says what the app never touches and how you undo the change. It is the same text that opens the app's
+  chapter of this wiki.
+- **An orange dot** at the lower right means that an update is available.
+- **A symbol** at the lower right shows what runs on the app. It takes the dot's place until that is done:
+    - an arrow into a tray while the app installs
+    - an arrow down in a circular arrow while it updates
+    - a bin while it is removed
+- **An orange circular arrow** at the lower right means that you should reinstall the app. The app is installed,
+  but not by this portal. It was installed by hand, or under an earlier name of the app. So the portal does not know
+  its version. Reinstall in its menu installs the version this portal pins. An app installed from a checkout of the
+  repository without its version recorded shows it too.
+- **App not available** has a gray icon without a mark. It means that this app's release was withdrawn because of a
+  problem. The problem may be privacy, security or another reason. Hover over the tile to read which. You cannot
+  install or open the app. When it is installed, the portal says so at start. Then the portal removes the app with the
+  app's own uninstaller in a terminal. If that fails, Uninstall stays in its menu, so you can try again.
+- **Installing…**, **Removing…** or **Downloading…** shows in the popup while that runs on the app. A download counts
+  its megabytes as they come in, as in **Downloading… 40 MB**.
 
 **The categories.** The line under the title says what the open category is for. [The apps](apps/index.md) lists the
 apps by category. To change the category, click a name in the strip. You can also press LB or RB on the controller,
@@ -238,7 +244,7 @@ install, the Development tab's tile opens it too.
   ask for the sudo password, and they print what they do. The portal watches for the result and refreshes. A
   terminal whose installer ended well closes by itself. One that failed stays open with what happened until you
   press Enter.
-- Apps that change how the board runs are marked **changes the board**. They cover the CU/core unlocks, the GPU
+- Apps that change how the board runs are marked with an orange triangle. They cover the CU/core unlocks, the GPU
   governor, GPU overclocking, the ACPI override, the VRAM split and a patched GPU driver. The portal warns before it
   installs or opens them. The tile's popup says what each one changes and how you undo it.
 - Each portal release pins one tested release of every app in
@@ -273,8 +279,8 @@ install, the Development tab's tile opens it too.
     offered a newer version. The unpacked release stays in `~/.local/share/bc250-bazzite-suite/state/portal-update/`
     until the next one. Its tarball and `SHA256SUMS` are removed once it is installed.
 
-- **Outside the suite:** a tile says in orange under the name when a program outside the suite has a newer
-  release, for example **HelixSR 1.9.3 is out**. Each is a program that an installed app installs in its newest
+- **Outside the suite:** a tile has the orange dot too when a program outside the suite has a newer release. Its popup
+  names the program, for example **HelixSR 1.9.3 is out**. Each is a program that an installed app installs in its newest
   version, so the app can install it now. This covers HelixSR, in the BC-250 Upscaler Manager. The portal shows
   what the app found the last time it looked, so open the app now and then. When you come back to the portal, the
   tile follows. The tile leaves out the programs an app pins. These are shadPS4, PPSSPP, RPCS3, Vita3K, PCSX2's

@@ -102,7 +102,7 @@ one is for. When that list changes, change `DEV_FORMULAE` in the script with it.
 
 Some things exist only on a machine and in its backups, so a fresh setup cannot bring them back:
 
-- The workspace's own files, such as `CLAUDE.md`, `ACTION-LIST.md` and `ANALYSIS.md`
+- The workspace's own files, such as `CLAUDE.md`
 - Claude Code's memory and settings
 - The suites' app settings
 

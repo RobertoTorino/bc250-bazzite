@@ -37,7 +37,7 @@ PRESETS: tuple[tuple[str, int | None], ...] = (
     ("16 GiB: all the RAM, whatever the split", 4194304),
 )
 
-# The PS5 emulator profile's GPU driver options (ACTION-LIST row 6, owner 27-11-2026): not tested on a board yet
+# The PS5 emulator profile's GPU driver options (owner, 27-11-2026): not tested on a board yet
 DRIVER: tuple[str, ...] = ("amdgpu.sched_policy=2", "amdgpu.vm_update_mode=0", "amdgpu.cwsr_enable=0")
 
 Run = Callable[[list[str]], tuple[int, str, str]]   # (exit code, stdout, stderr)

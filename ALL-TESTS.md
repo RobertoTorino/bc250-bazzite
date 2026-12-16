@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4120 test functions (4645 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
+4148 test functions (4673 cases counting the parametrized ones) in 48 test folders, and 49 installer tests.
 
 ## Summary
 
@@ -48,7 +48,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/deps](#devdeps) | 7 | 143 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 11 |  |
-| [dev/improvements](#devimprovements) | 2 | 12 |  |
+| [dev/improvements](#devimprovements) | 3 | 39 |  |
 | [dev/itests](#devitests) | 1 | 15 | 0.4 s |
 | [dev/nrt](#devnrt) | 5 | 150 | 24.8 s |
 | [dev/sounds](#devsounds) | 2 | 22 | 0.7 s |
@@ -56,9 +56,9 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 32 |  |
-| [portal](#portal) | 20 | 260 | 29.0 s |
+| [portal](#portal) | 20 | 261 | 29.0 s |
 | [tools](#tools) | 48 | 280 | 11.1 s |
-| **All** | | **4120** | **182 s** |
+| **All** | | **4148** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -2734,7 +2734,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_the_log_tab_lists_the_sessions_with_the_crash_report` |  |  | The owner's board, 27-11-2026: Steam, started from the suite, crashed in the suite's unit. |
 | `test_main_window.py` | `test_the_log_tab_says_when_nothing_is_recorded` |  |  | The log tab says when nothing is recorded. |
 | `test_main_window.py` | `test_a_profile_for_each_kind_of_game_and_the_notifications_question` |  |  | The window picks a profile for Steam's games and each manager's; --profile asks the profile's question, and after the write offers the restart (owner, 28-11-2026). |
-| `test_main_window.py` | `test_the_ps5_emulator_profile_and_back_to_games` |  |  | ACTION-LIST row 6: the 512 MB split, the 14 GiB limit and the GPU driver options, the limit and the options in one rpm-ostree call, with the screen's advice in the question; the Games profile then takes the options out. |
+| `test_main_window.py` | `test_the_ps5_emulator_profile_and_back_to_games` |  |  | The PS5 emulator profile: the 512 MB split, the 14 GiB limit and the GPU driver options, the limit and the options in one rpm-ostree call, with the screen's advice in the question; the Games profile then takes the options out. |
 | `test_main_window.py` | `test_the_header_holds_the_title_and_the_sub_header_only` |  |  | Owner, 12-12-2026: no text in the header besides the header and the sub header; the symbols at the right. |
 | `test_main_window.py` | `test_the_overview_names_the_profile_and_what_the_review_found` |  |  | The overview names the profile and what the review found. |
 | `test_main_window.py` | `test_a_note_about_a_change_shows_in_its_boot_only` |  |  | Owner's board, 12-12-2026: "The 6 GB split from the last change is active" under a board with 512 MB. |
@@ -3607,22 +3607,49 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/improvements
 
-12 tests in 2 files.
+39 tests in 3 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
-| `test_main_window.py` | `test_the_app_reads_the_table_in_the_checkout` |  |  | The app reads the table in the checkout. |
-| `test_main_window.py` | `test_the_window_lists_the_apps_and_shows_the_first` |  |  | The window lists the apps and shows the first. |
-| `test_main_window.py` | `test_save_writes_the_row_and_marks_the_app` |  |  | Save writes the row and marks the app. |
-| `test_main_window.py` | `test_moving_on_with_changes_asks_first` |  |  | Moving on with changes asks first. |
-| `test_main_window.py` | `test_closing_with_changes_can_be_canceled` |  |  | Closing with changes can be canceled. |
-| `test_main_window.py` | `test_without_a_table_the_window_says_so` |  |  | Without a table the window says so. |
-| `test_table.py` | `test_the_rows_are_the_apps_without_the_heading` |  |  | The rows are the apps without the heading. |
-| `test_table.py` | `test_text_becomes_a_cell_on_one_line_and_back` |  |  | Text becomes a cell on one line and back. |
-| `test_table.py` | `test_an_empty_row_is_written_as_the_table_has_it` |  |  | An empty row is written as the table has it. |
-| `test_table.py` | `test_save_changes_only_the_apps_row` |  |  | Save changes only the apps row. |
-| `test_table.py` | `test_save_reads_the_file_again_so_other_changes_stay` |  |  | Save reads the file again so other changes stay. |
-| `test_table.py` | `test_save_of_an_app_without_a_row_changes_nothing` |  |  | Save of an app without a row changes nothing. |
+| `test_formatting.py` | `test_a_format_is_markdown_both_ways` |  |  | A format is markdown both ways. |
+| `test_formatting.py` | `test_a_sign_that_is_only_a_sign_stays` |  |  | A sign that is only a sign stays. |
+| `test_formatting.py` | `test_a_space_at_the_edge_stays_outside_the_signs` |  |  | A space at the edge stays outside the signs. |
+| `test_main_window.py` | `test_the_app_reads_its_own_issues` |  |  | The app reads its own issues. |
+| `test_main_window.py` | `test_the_pills_count_and_the_window_opens_on_the_open_issues` |  |  | The pills count and the window opens on the open issues. |
+| `test_main_window.py` | `test_the_other_lists_have_only_the_apps_with_something_in_them` |  |  | The other lists have only the apps with something in them. |
+| `test_main_window.py` | `test_closing_an_issue_asks_first` |  |  | Closing an issue asks first. |
+| `test_main_window.py` | `test_opening_an_issue_again_does_not_ask` |  |  | Opening an issue again does not ask. |
+| `test_main_window.py` | `test_checking_an_issue_moves_it_to_done_and_unchecking_brings_it_back` |  |  | Checking an issue moves it to done and unchecking brings it back. |
+| `test_main_window.py` | `test_an_empty_list_says_so` |  |  | An empty list says so. |
+| `test_main_window.py` | `test_add_issue_opens_a_window_for_the_chosen_app` |  |  | Add issue opens a window for the chosen app. |
+| `test_main_window.py` | `test_enter_saves_a_new_issue_and_shift_enter_starts_a_line` |  |  | Enter saves a new issue and shift enter starts a line. |
+| `test_main_window.py` | `test_a_new_issue_for_another_app_is_shown_from_every_list` |  |  | A new issue for another app is shown from every list. |
+| `test_main_window.py` | `test_close_adds_nothing` |  |  | Close adds nothing. |
+| `test_main_window.py` | `test_a_new_issue_that_cannot_be_saved_stays_in_its_window` |  |  | A new issue that cannot be saved stays in its window. |
+| `test_main_window.py` | `test_strikethrough_covers_the_whole_issue_or_the_chosen_words` |  |  | Strikethrough covers the whole issue or the chosen words. |
+| `test_main_window.py` | `test_the_menu_formats_and_marks_as_done` |  |  | The menu formats and marks as done. |
+| `test_main_window.py` | `test_the_open_issues_show_their_priority_and_the_other_lists_do_not` |  |  | The open issues show their priority and the other lists do not. |
+| `test_main_window.py` | `test_dragging_an_issue_by_its_dots_changes_its_priority` |  |  | Dragging an issue by its dots changes its priority. |
+| `test_main_window.py` | `test_esc_stops_a_drag` |  |  | Esc stops a drag. |
+| `test_main_window.py` | `test_a_click_on_the_dots_moves_nothing` |  |  | A click on the dots moves nothing. |
+| `test_main_window.py` | `test_the_menu_moves_an_issue` |  |  | The menu moves an issue. |
+| `test_main_window.py` | `test_an_issue_is_edited_in_place` |  |  | An issue is edited in place. |
+| `test_main_window.py` | `test_an_edit_is_saved_when_the_window_goes_on` |  |  | An edit is saved when the window goes on. |
+| `test_main_window.py` | `test_a_note_opens_and_is_changed` |  |  | A note opens and is changed. |
+| `test_main_window.py` | `test_an_issue_without_a_note_opens_to_type_one` |  |  | An issue without a note opens to type one. |
+| `test_main_window.py` | `test_delete_asks_first` |  |  | Delete asks first. |
+| `test_main_window.py` | `test_an_issue_deleted_elsewhere_says_so` |  |  | An issue deleted elsewhere says so. |
+| `test_main_window.py` | `test_a_missing_file_says_so_and_refresh_reads_it_again` |  |  | A missing file says so and refresh reads it again. |
+| `test_main_window.py` | `test_every_row_of_the_suites_own_issues_is_shown` |  |  | Every row of the suites own issues is shown. |
+| `test_store.py` | `test_each_issue_is_in_one_list` |  |  | Each issue is in one list. |
+| `test_store.py` | `test_writing_leaves_the_empty_values_out_and_no_other_file` |  |  | Writing leaves the empty values out and no other file. |
+| `test_store.py` | `test_a_new_issue_takes_the_next_number_and_no_number_comes_back` |  |  | A new issue takes the next number and no number comes back. |
+| `test_store.py` | `test_done_keeps_the_date_and_an_issue_to_copy_opens_as_one_to_copy` |  |  | Done keeps the date and an issue to copy opens as one to copy. |
+| `test_store.py` | `test_moving_an_issue_leaves_the_other_lists_in_their_places` |  |  | Moving an issue leaves the other lists in their places. |
+| `test_store.py` | `test_a_change_made_elsewhere_stays` |  |  | A change made elsewhere stays. |
+| `test_store.py` | `test_an_issue_deleted_elsewhere_is_gone` |  |  | An issue deleted elsewhere is gone. |
+| `test_store.py` | `test_a_file_that_holds_no_issues_is_a_value_error` |  |  | A file that holds no issues is a value error. |
+| `test_store.py` | `test_the_suites_own_issues` |  |  | Each number once and below the next one, each app once, and a text in every issue. |
 
 ## dev/itests
 
@@ -4022,7 +4049,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## portal
 
-260 tests in 20 files, 29.0 s in a local run.
+261 tests in 20 files, 29.0 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4045,6 +4072,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_bigpicture.py` | `test_no_pygame_means_no_controller_and_no_error` |  |  | No pygame means no controller and no error. |
 | `test_bigpicture.py` | `test_nearest_tile_in_a_direction` |  |  | Nearest tile in a direction. |
 | `test_bigpicture.py` | `test_view_has_a_tile_per_app_and_shows_each_state` |  | 0.3 s | View has a tile per app and shows each state. |
+| `test_bigpicture.py` | `test_every_mark_is_drawn_in_the_icons_lower_corners` |  |  | The triangle at the left, the dot, the circle or a symbol at the right, all in the orange. |
 | `test_bigpicture.py` | `test_the_view_is_the_window_with_the_suites_name` |  |  | One view (owner, 01-11-2026): the window's central widget, the header without an icon (owner, 04-12-2026), the suite's name as the title with the stage. |
 | `test_bigpicture.py` | `test_the_play_symbol_plays_the_portal_tour_and_the_book_opens_the_wiki` |  |  | Owner, 14-11-2026: the play symbol beside the book (owner, 04-12-2026: in place of the icon) plays the Portal Tour in the portal (the wiki's video), the book opens the wiki (owner, 29-11-2026: the name itself no longer does); a tour that cannot be played opens the wiki's Portal Tour page in the browser. |
 | `test_bigpicture.py` | `test_the_portal_opens_with_the_intro_and_its_sound` |  | 0.3 s | The intro plays before the portal shows itself (owner, 01-11-2026): dark from its first frame, the suite's name in capitals; its sound plays; when it ends the focus is on the first tile and the controller listens. |
@@ -4207,7 +4235,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_short_names_drop_the_suite_prefix` |  | 0.2 s | Short names drop the suite prefix. |
 | `test_window.py` | `test_a_tile_opens_only_an_installed_program` |  | 0.2 s | A tile opens only an installed program. |
 | `test_window.py` | `test_icon_is_greyed_until_installed` |  | 0.2 s | Icon is greyed until installed. |
-| `test_window.py` | `test_board_warning_under_the_icon` |  | 0.2 s | Board warning under the icon. |
+| `test_window.py` | `test_an_app_that_changes_the_board_has_a_triangle` |  |  | An app that changes the board has a triangle. |
 | `test_window.py` | `test_states_follow_detection_and_records` |  | 0.2 s | States follow detection and records. |
 | `test_window.py` | `test_bazzite_test_has_only_reinstall` |  | 0.2 s | With the arrow into a tray, as every app (owner, 14-10-2026), and the version it reinstalls. |
 | `test_window.py` | `test_board_change_needs_confirmation` |  | 0.2 s | Board change needs confirmation. |
@@ -4223,7 +4251,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_window.py` | `test_stop_waiting_ends_the_batch` |  | 0.2 s | Stop waiting ends the batch. |
 | `test_window.py` | `test_install_all_apps_is_a_symbol_that_fills_the_open_category` |  | 0.4 s | Install all apps (owner, 26-10-2026; in the header since the tabs went, 01-11-2026, a big symbol since 05-11-2026, the number of apps of the open category not installed yet in its tooltip). |
 | `test_window.py` | `test_no_updates_no_batch` |  | 0.2 s | No updates no batch. |
-| `test_window.py` | `test_updates_outside_the_suite` |  | 0.2 s | On the app's tile, in orange (owner, 02-12-2026: the orange notice beside the category strip is gone). |
+| `test_window.py` | `test_updates_outside_the_suite` |  | 0.2 s | The update's dot on the app's tile, and its name on hover (owner, 16-12-2026: no text on a tile). |
 | `test_window.py` | `test_circular_arrow_and_count_for_reinstalls` |  | 0.2 s | Circular arrow and count for reinstalls. |
 | `test_window.py` | `test_not_installed_and_withdrawn_need_no_reinstall` |  | 0.2 s | Not installed and withdrawn need no reinstall. |
 | `test_window.py` | `test_local_build_banner` |  | 0.3 s | Local build banner. |

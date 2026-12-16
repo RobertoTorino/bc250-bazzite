@@ -1,0 +1,1113 @@
+{
+ "next": 132,
+ "apps": [
+  {
+   "number": 0,
+   "name": "BC250 Bazzite Suite",
+   "description": "The suite itself: the tools for the AMD BC-250 running Bazzite, and the portal that installs, opens, updates and removes them.",
+   "issues": [
+    {
+     "id": 1,
+     "text": "Add the GPU info to the system overview.",
+     "done": "16-12-2026",
+     "tag": "Looks finished",
+     "note": "Sys info on the portal lists the GPU. Say if you meant another place."
+    },
+    {
+     "id": 2,
+     "text": "Add a new theme with glowing waves.n Has to be fixed, the waves are static now.",
+     "done": "16-12-2026",
+     "tag": "Looks finished",
+     "note": "The waves move. The fix is in core's CHANGELOG."
+    },
+    {
+     "id": 3,
+     "text": "Add an option to store wallpapers in a wallpapers folder.",
+     "done": "16-12-2026",
+     "tag": "Looks finished",
+     "note": "Choose a wallpaper… opens a picker on ~/Pictures/Wallpapers."
+    },
+    {
+     "id": 4,
+     "text": "Add a second default wallpaper included in the app. done.",
+     "done": "16-12-2026",
+     "tag": "Looks finished",
+     "note": "The second picture is wallpaper-braila-christmas.webp."
+    },
+    {
+     "id": 5,
+     "text": "Add an option to turn on glowing falling particles on the background.",
+     "done": "16-12-2026",
+     "tag": "Looks finished",
+     "note": "The Particles pill on the Settings page."
+    },
+    {
+     "id": 129,
+     "text": "Drop the orange line with \"changes the board\", instead the title of that app becomes orange. Then we can decrease the pill size with the space it took. and the same goes for the second and third etc. rows, they move up with the space it took.",
+     "tag": "Looks finished",
+     "note": "The text under a tile's name is gone, and the tiles are 24 px lower. In place of an orange title, the owner chose orange marks on the icon on 16-12-2026: a triangle with an exclamation mark at the lower left for an app that changes the board, and at the lower right the dot of an update or the symbol of what runs. Built in bc250-bazzite, not released."
+    },
+    {
+     "id": 7,
+     "text": "Particles II a new second partticle option with a screen of moving particles in different sizes that react on the dual sense controler novements.",
+     "done": "16-12-2026",
+     "tag": "Looks finished",
+     "note": "The Particles II pill on the Settings page."
+    },
+    {
+     "id": 130,
+     "text": "The update all and install all symbols get an orange color if there is something to install or to update."
+    },
+    {
+     "id": 64,
+     "text": "Every tests/conftest.py imports the PyQt6 modules its folder uses before a widget exists, in a for module in (...) line.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Every `tests/conftest.py` imports the PyQt6 modules its folder uses before a widget exists, in a `for module in (...)` line. A first import while widgets exist crashed Python now and then. `test_qt_imports.py` names each module a `conftest.py` misses. `new_app.py` writes the line for a new app. In `ci_local.py` a step that installs has the venv to itself, as jobs with the same requirements share it.\n\n**Where:** tools, every tests folder, wiki\n\n**Files:** `tools/tests/test_qt_imports.py` (new), each `tests/conftest.py`, `tools/new_app.py`, `tools/ci_local.py`, `tools/tests/test_ci_local.py`, `docs/development/architecture.md`, `docs/development/index.md`, `ALL-TESTS.md`\n\nChanged on 11-12 16:42."
+    },
+    {
+     "id": 76,
+     "text": "Start at login is the tenth pill on the Settings page.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Start at login is the tenth pill on the Settings page. On, it writes the XDG autostart entry `~/.config/autostart/<portal id>.desktop`, which runs the portal's launcher at login. Off removes it, and an entry marked `Hidden=true` counts as off. `install.sh --uninstall` removes the entry. The wiki's Portal chapter and the article's Portal list name it.\n\n**Where:** portal, wiki, website\n\n**Files:** `portal/bc250_portal/autostart.py`, `portal/bc250_portal/main_window.py`, `portal/install.sh`, `portal/tests/test_autostart.py`, `portal/tests/test_bigpicture.py`, `portal/tests/test_window.py`, `tools/installer-tests/portal.sh`, `docs/portal.md`, `dev/website/nexus_website/copy.md`\n\nChanged on 14-12 12:11."
+    },
+    {
+     "id": 77,
+     "text": "Choose a wallpaper… opens a picker on ~/Pictures/Wallpapers: a 640 x 360 preview, ◀ ▶, Left and Right on the keyboard and the controller, Apply this wallpaper? Yes/No, Open folder.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Choose a wallpaper… opens a picker on `~/Pictures/Wallpapers`: a 640 x 360 preview, ◀ ▶, Left and Right on the keyboard and the controller, Apply this wallpaper? Yes/No, Open folder. The portal makes the folder at start with the example in it, once. The kept copy is WebP at quality 85, else the file as it is. Choose a picture… and Used before are gone. `wallpaper-source` records where the copy came from. The Portal Tour's caption names the folder.\n\n**Where:** portal, wiki, tools\n\n**Files:** `portal/bc250_portal/wallpaper.py`, `portal/bc250_portal/main_window.py`, `portal/bc250_portal/__main__.py`, `portal/bc250_portal/design.py`, `portal/tests/test_window.py`, `tools/portal_tour.py`, `docs/portal.md`, `DESIGN.md`, `ALL-TESTS.md`\n\nChanged on 14-12 15:56."
+    },
+    {
+     "id": 78,
+     "text": "A second picture ships: portal/images/wallpaper-braila-christmas.webp, the owner's own photo, cropped to 3840 x 2160 and saved as WebP at quality 85 without metadata. wallpaper.SHIPPED lists both pictures.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "A second picture ships: `portal/images/wallpaper-braila-christmas.webp`, the owner's own photo, cropped to 3840 x 2160 and saved as WebP at quality 85 without metadata. `wallpaper.SHIPPED` lists both pictures. A new `~/Pictures/Wallpapers` gets both.\n\n**Where:** portal, wiki\n\n**Files:** `portal/images/wallpaper-braila-christmas.webp`, `portal/bc250_portal/wallpaper.py`, `portal/tests/test_window.py`, `docs/portal.md`, `ALL-TESTS.md`\n\nChanged on 14-12 16:22."
+    },
+    {
+     "id": 79,
+     "text": "tools/record-tour.sh and tools/portal_tour.py have --wiki-only: the wiki's copy, its poster and the stamp, nothing in ~/Videos.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "`tools/record-tour.sh` and `tools/portal_tour.py` have `--wiki-only`: the wiki's copy, its poster and the stamp, nothing in `~/Videos`. NRT's Record new video now uses it, so a release makes one video. A recording by hand is unchanged.\n\n**Where:** tools, nrt, wiki\n\n**Files:** `tools/record-tour.sh`, `tools/portal_tour.py`, `tools/tests/test_record_tour.py`, `dev/nrt/nexus_release_tool/flow.py`, `docs/development/index.md`, `docs/development/releases.md`, `ALL-TESTS.md`\n\nChanged on 14-12 16:30."
+    },
+    {
+     "id": 80,
+     "text": "The Portal Tour names the battery indicator, with its tip.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The Portal Tour names the battery indicator, with its tip. The weather's place is Brăila in Romania, with a new `forecast.webp` and a new sample clock. `SPOKEN` says the II of Particles II as \"two\", and BIOS as \"byoss\". The portal's `CATEGORY_HINTS` has a new text for System, which the tour reads out. The wiki's home page picture shows Brăila too. The captions of Particles II, the wallpaper picker, the controller and the theme switcher are written again. The video is about six minutes long.\n\n**Where:** portal, tools, website, wiki\n\n**Files:** `portal/bc250_portal/main_window.py`, `docs/apps/categories.md`, `tools/portal_screenshot.py`, `docs/images/home/portal.webp`, `tools/portal_tour.py`, `tools/tour_frames.py`, `tools/tour/forecast.webp`, `tools/tests/test_tour_frames.py`, `dev/website/nexus_website/copy.md`, `docs/portal-tour.md`, `docs/portal.md`, `docs/development/`\n\nChanged on 16-12 06:11.\n\nGunmetal's waves and particles are not for bc250-windows."
+    },
+    {
+     "id": 6,
+     "text": "In quick a title to safely shutdown/reboot the system."
+    },
+    {
+     "id": 89,
+     "text": "The managers' own Settings are gone",
+     "done": "16-12-2026",
+     "tag": "Looks finished",
+     "note": "The Settings tab is gone from all six managers, and that is released: 8.0.0 of shadPS4, RPCS3 and PCSX2 Manager, 6.0.0 of PPSSPP, Vita3K and Xenia Manager.\n\nBuilt 29-11-2026 in both suites, not released. The Settings tab is removed from the six managers, and the emulator's own settings window is used. Xenia keeps the 11 settings its own window lacks behind a **More settings** button under the games. A muted emulator is named under the tabs, with an **Unmute** button under the games while muted (shadPS4, RPCS3, PCSX2). PCSX2's Player 2 and Select + Start switches went. The app still sets the quit chord.\n\nOwner, 29-11-2026.\n\nSuite: BC-250, PS5."
+    },
+    {
+     "id": 8,
+     "text": "In the header a new symbol to open the terminal."
+    },
+    {
+     "id": 88,
+     "text": "Try the direct start and the Screen setting in the six emulator managers",
+     "note": "Built 29-11-2026 in both suites, not released, not tried on a board. The shadPS4, RPCS3, PPSSPP, PCSX2, Vita3K and Xenia Managers have the tabs row of KytyPS5 Manager: Your games, Start game, Start in Steam, Memory cards, View logs, Clear logs. Start game runs the run wrapper with the Steam shortcut's own arguments through core's `processes.start` (`systemd-run --user --scope`, nothing as input). New Screen setting columns: shadPS4 Full screen, Borderless or Window, PPSSPP Original or Fill screen, Vita3K As the PS Vita or Fill screen, Xenia Keep the shape or Fill screen. Try on a board: a direct start of each emulator, and that each emulator picks up the game's own file.\n\nOwner, 29-11-2026 (picture approved). To check: shadPS4's own per-game window rewrites the game's file and sets full screen from the global value. Xenia saves every setting to its main file when it closes, so a game's Fill screen may reach games without a file of their own (read in Xenia's source, not seen). PCSX2: what its hotkey page writes when Shut Down is cleared. With no line, the app sets Select + Start again.\n\nSuite: BC-250, PS5."
+    },
+    {
+     "id": 91,
+     "text": "Round symbols in the emulator managers' header",
+     "note": "The state words Installed, Controller and Steam are round symbols, blue when fine and orange otherwise. shadPS4's shadNet and RPCS3's RPCN have a globe. An info symbol shows the app's version and the links to the release notes and the wiki. The symbols take CU Unlock's look. The window is black with silver text, whatever the theme.\n\nOwner, 04-12-2026, picture approved 05-12-2026. Built 05-12-2026 in all seven managers and core (`symbols.py`, `gaming.py`), not released. Not tried on a board. Then the other suites, under **To copy**.\n\nSuite: BC-250."
+    },
+    {
+     "id": 92,
+     "text": "The portal's Settings page in rows",
+     "note": "The Settings pills are as wide as a manager's pill, in rows of five, without the line beside them.\n\nOwner, 04-12-2026, picture approved 05-12-2026. Built 05-12-2026, not released. Not tried on a board. The marketing stills show the old page until they are made again.\n\nSuite: BC-250."
+    },
+    {
+     "id": 93,
+     "text": "The apps' new design",
+     "note": "Every app has silver text, a black right-click menu and CU Unlock's pills and round symbols. The version is in the info symbol only. Red is orange in the apps and the portal. The portal keeps its own pills, menus and white i.\n\nOwner, 05-12-2026, picture approved. Built 05-12-2026 in core, the portal and every app, not released. Not tried on a board. The Portal Tour needs a new recording or a stamp. Then the other suites, under **To copy**.\n\nSuite: BC-250."
+    },
+    {
+     "id": 110,
+     "text": "The temperature watch in the play mode",
+     "done": "16-12-2026",
+     "tag": "bc250-windows",
+     "note": "Windows Portable's play mode watches the heat while a game runs. The copy in bc250-windows's core (`play.py`) has the watch taken out.\n\nOwner, 03-12-2026: play mode as Windows Portable has it, the temperature watch left out. It needs the board's temperatures under Windows.\n\nSuite: Win."
+    },
+    {
+     "id": 111,
+     "text": "The game managers in the portal",
+     "done": "16-12-2026",
+     "tag": "bc250-windows",
+     "note": "Win Xenia Manager and Win shadPS4 Manager are in `apps/` with the `.standalone` marker, and `portal/apps.toml` does not list them. Listing one means an entry there, without the marker.\n\nOwner, 03-12-2026: in `apps/`, not in the portal, until Board Test is there. The same goes for the five managers that follow.\n\nSuite: Win."
+    },
+    {
+     "id": 95,
+     "text": "A longer welcome sound for the portal",
+     "note": "The portal's second intro sound, `portal/bc250_portal/sounds/welcome.wav`, stops abruptly. Make a new, longer one in Nexus Remix Studio. The voice plays in full and is not faded. Only the synthesizer fades out, smoothly to silence.\n\nOwner, 06-12-2026. Measured on 06-12-2026: the file is 4.56 s long (48 kHz, 16-bit stereo) and holds no audio after its end. Its last 50 ms still peak at about −27 dBFS. The level drops after about 3.3 s. The portal plays it to the end with `QSoundEffect`, so the cut is in the file, not in the code.\n\nSuite: BC-250."
+    },
+    {
+     "id": 116,
+     "text": "The new design for the portal and the apps",
+     "done": "16-12-2026",
+     "tag": "bc250-windows",
+     "note": "The owner tried a new design in CU Unlock and approved it for the whole suite. Backgrounds are black. Borders and text are silver. The close symbol is red. The info, refresh and share symbols are silver in a black circle with a silver border. The amber accent stays. Take the values from CU Unlock's code, show a screenshot of the portal and one manager, then change core's theme and widgets.\n\nOwner, 04-12-2026. The try-out is BC-250 CU Unlock's `cu_bisect/design.py` in bc250-bazzite, with `RoundSymbol` in its `widgets.py`. A proposal picture of Win shadPS4 Manager is shown and waits for the owner.\n\nSuite: Win."
+    },
+    {
+     "id": 117,
+     "text": "Rewrite the text of Nexus and Windows Portable",
+     "done": "16-12-2026",
+     "tag": "windows-portable",
+     "note": "All text to the writing standard, one app at a time with `/rewrite-text`. For every row: use the text check's\ntools (Vale and LanguageTool), and the spelling is American English. Every run also checks each fact of its units\nagainst the code, as the wiki fact check of 22-11-2026 did for the pages the rewrite had not reached, and runs\n`tools/check_wiki.py` and `tools/tests/test_wiki_names.py` before the handover. An app whose window text changes needs a\nrelease.\n\nThe same.\n\nSuite: Nexus."
+    },
+    {
+     "id": 118,
+     "text": "Windows Portable: the rest of the decoupling from Nexus",
+     "done": "16-12-2026",
+     "tag": "windows-portable",
+     "note": "The repository has its own core (from Nexus `68ad981a`), Nexus tools, `dev/` apps and `test.sh` since 06-12-2026, and its workflows no longer use Nexus. Left: the wiki's Development chapter (issue \"Windows Portable: the wiki's Development chapter\"). The release side: core's `SUITE_REPO_URL`, the portal's `RAW_URL` and `tools/check-release.ps1` still point to Nexus, and `release.yml` and the Release Tool have not released from this repository yet. The suite's 389 `wp-` tags and their GitHub releases, up to `wp-portal-v10.4.0`, are in Nexus's repository, and this one has none. NRT shows every app and the portal as never released, so it offers no versions from the CHANGELOG kinds. More links still point to Nexus: the wiki's address (`mkdocs.yml`, the READMEs, `CLAUDE.md`, `tools/portal_tour.py`), the download links (`README.md`, `docs/install.md`, `docs/index.md`), DatStation's `REPO_URL`, the release lookup in `ci.yml`, the CI badge `tools/new_app.py` writes and core's README. The icon work of 30-11-2026 (a Sustainable category icon and a new Utilities picture) was never committed.\n\nOn hold with the suite. Owner, 28-11-2026: windows-portable becomes a standalone project, decoupled from Nexus. Owner, 06-12-2026: MIGRATION.md is dropped. Owner, 06-12-2026: Nexus is obsolete after this move and will be decommissioned. Owner, 06-12-2026: work stopped on Linux after the move was finished in the working tree, and it resumes on Windows. Open questions: point every Nexus link to windows-portable; re-publish the current versions there or wait for each app's next release; tag the current versions there or start NRT fresh.\n\nSuite: Win."
+    },
+    {
+     "id": 96,
+     "text": "The video unit: start the derived project",
+     "note": "Can the BC-250 decode and encode video in hardware, as the PS5 board does? Step 1 is a read-only map: the firmware versions of the security processor and the SMU, the GPU's power-gating flags, and the unit's power state. It needs root and writes nothing.\n\nOwner, 06-12-2026: the repository is ready, [bc250-video-unit](https://github.com/RobertoTorino/bc250-video-unit), private. It has no checkout in the workspace yet. A derived project with its own rules. Open: which board it runs on, and the go for step 1. The facts and the four steps are in \"The video unit: the facts\" below.\n\nSuite: BC-250.\n\n## The video unit: the facts\n\nThe question: can the BC-250 decode and encode video in hardware, as the PS5 board does?\n\n### Measured on our board\n\nRead on 21-11-2026 on the development BC-250, without root. Bazzite 45.20261117.1, kernel 7.3.4-ogc8.1, stock\nP5.00 BIOS. Nothing was changed.\n\n| Fact | Value | What it means |\n|---|---|---|\n| GPU | PCI device `13fe` | The PS5's is `13fb` |\n| Unit in the hardware's own table | UVD 2.0.3, hardware ID 12 | The board reports the unit |\n| Its base addresses | `0x7800`, `0x7E00`, `0x02403000` | The same three the PS5 has, by others' account |\n| Harvest mark | `0x0`, as for the GPU, SDMA and display units | The table does not mark the unit as removed |\n| Kernel log | nothing about VCN | The kernel starts no video unit |\n| `vainfo` | fails: the system driver cannot start | No VA-API in hardware today |\n| Firmware files | `navi10_vcn.bin` is there. None is named for this chip. | |\n| GPU driver | a loadable module, `amdgpu.ko` | It can be swapped without replacing the kernel |\n| Module signatures | checked, not enforced | A module we build ourselves loads |\n| Kernel source | the source package of this exact kernel exists | A patched module can be built for it |\n| Crash capture | netconsole and pstore are available | A freeze can be logged to a second machine |\n\n### What the PS5 kernel patch does\n\nRead in the source: `ps5-linux/ps5-linux-patches`, commit `8081cd8`, \"Add VCN for PS5 (#38)\", 08-10-2026.\n\n- The mainline kernel has `case IP_VERSION(2, 0, 3): break;`. It starts nothing for this unit version.\n- The patch adds the `vcn_v2_0` block there, only for PCI device `13fb` and only in a kernel built for the PS5.\n- It loads a firmware file of its own, `amdgpu/ps5_vcn.bin` (404,544 bytes), built into the kernel. Its license\n  allows redistribution in binary form.\n- It adds PS5-specific code: no doorbell for the rings, the power gate opened by hand at start, a reset sequence\n  of its own, and a check that the firmware became ready.\n- A later commit, `20a9607` (#44), adds a patcher for that firmware.\n\n### What others report for the BC-250\n\nNot tested by us. Each line is that project's own account. Nobody has shown VCN decoding or encoding on a BC-250.\n\n- **[MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250)** ported PS5 patch #38 to device\n  `13fe`, behind `amdgpu.bc250_vcn=1`, \"tested on two boards\". Parked on 09-10-2026 (`0fc58a8`).\n  - It used the same `ps5_vcn.bin` as ps5-linux: AMD's `navi10_vcn.bin` rev 9 with two patches that skip a wait\n    for the SMU.\n  - The BC-250's PSP refuses the file with status `0xFFFF0008`.\n  - With the firmware loaded directly, every IP block initializes. The first read of `UVD_POWER_STATUS` then never\n    returns, and the machine freezes.\n  - Its summary: \"nothing in the driver powers it up\". The package `bc250-vcn-fw` is kept, opt-in.\n- **[rpf16rj/bc250-steamos-real-toolkit](https://github.com/rpf16rj/bc250-steamos-real-toolkit)**: its kernel-side\n  ungate wedged a boot once. Closed 24-09.\n- **[Shalasere/bc250-vcn-research](https://github.com/Shalasere/bc250-vcn-research)**: a direct-load path gets\n  amdgpu to load with VCN enumerated. SMU messages 0x2A and 0x2B answer \"rejected, prerequisite\". Halted 30-09.\n- **[thelamer/bc250-vcn](https://github.com/thelamer/bc250-vcn)**: VCN power domain 6 switched on from the SMU,\n  then \"held by a second gate\". The first ring operation hangs the board.\n- Mainline is unchanged, and linux-firmware has no VCN file for the chip.\n\nRead again on 06-12-2026:\n\n- Mainline v7.4-rc5 still has `case IP_VERSION(2, 0, 3): break;` at line 3258 of `amdgpu_discovery.c`.\n- linux-firmware's newest tag is 20261124. It has no VCN file for the chip.\n- MastaG's README still says \"parked\". Its kernels are 7.3.7 and 7.4-rc5.\n- ps5-linux-patches has three new commits, 25-11 to 29-11. They add a cpufreq driver and a Wi-Fi fix. None touches VCN.\n- [m2jgh8tg7r-bot/bc250-vcn-linux-research](https://github.com/m2jgh8tg7r-bot/bc250-vcn-linux-research) added a\n  review on 30-11. It found no public, reproducible VCN enablement for the BC-250. Its project stays paused.\n- [loddi-o/bc250-gpu-driver](https://github.com/loddi-o/bc250-gpu-driver) (v0.2.0, 28-11, GPL-2.0, SteamOS only) loads\n  a second amdgpu for one boot. It is a worked design for step 3 of the plan below.\n  - An early service writes one line to `/run/modprobe.d/`, which is empty again at every boot.\n  - It writes \"stock\" back to disk before the module loads.\n  - Its options are a whitelist. `bc250_vcn=1` cannot be set from it.\n\nTheir conditions differ from ours or are not stated: other kernels (CachyOS, SteamOS), BIOS versions, and the\nunit's power state at the test. Nobody published this test on Bazzite's kernel with the stock P5.00 BIOS.\n\n### Proposed test plan\n\nA derived project, outside both suites. Its repository is [bc250-video-unit](https://github.com/RobertoTorino/bc250-video-unit), private. Each step follows\nthe result of the one before.\n\n1. **Read-only map.** The security processor's and the SMU's firmware versions, the GPU's power-gating flags,\n   and the unit's power state as the kernel sees it. It needs root and writes nothing.\n2. **Build.** A patched `amdgpu.ko` for the running kernel from its source package, with the PS5 patch ported to\n   device `13fe` behind a switch that is off by default.\n3. **Safe test boot.** One boot with the GPU driver held back, entered by hand at the boot menu. The patched\n   module is loaded by hand over SSH, with netconsole logging to a second machine. Nothing is installed to load\n   at boot, so a power cycle brings the normal system back.\n4. **Narrow down.** If it freezes where others say, log register by register up to that point. The power gate\n   is the first suspect."
+    },
+    {
+     "id": 112,
+     "text": "The code check on efficiency and security for the Windows work",
+     "tag": "bc250-windows",
+     "note": "A full check of the code was done before, on efficiency and on code security. It looked for things such as cross-site scripting, buffer overflows and bad coding practices that leave vulnerable spots. Find what it was done with, then run it on Win Xenia Manager and the core changes that came with it (`steam`, `drives`, `builds`, `processes`, `play`, `notice`), and on each manager that follows.\n\nOwner, 04-12-2026: the owner looks up what was used. No tool for it is in the workspace, and the wikis' Security chapter covers only the packages' known vulnerabilities (Nexus Dependencies, OSV.dev). Not run on this work yet.\n\nSuite: Win."
+    },
+    {
+     "id": 119,
+     "text": "Pills, not small buttons",
+     "note": "Where a pill can be used, it is used. `PILLS-OR-BUTTONS.md` lists every button and pill of both suites with a proposal per line. 21 apps need only a swap, 14 need a new layout.\n\nLater: too much for now. The card template is there already (core's `card.py`, `CardWindow`; the wiki's Development chapter, **The card**): Quickfix uses it, and the redesign builds on it.\n\nSuite: Both."
+    },
+    {
+     "id": 122,
+     "text": "Windows Portable: the wiki's Development chapter",
+     "done": "16-12-2026",
+     "tag": "windows-portable",
+     "note": "The suite's wiki has no Development chapter. The Nexus tools, the Nexus apps in `dev/`, `test.sh` and the venvs were described on the Nexus page. bc250-bazzite has its chapter in `docs/development/`.\n\nOwner, 06-12-2026: add it. On hold with the suite.\n\nSuite: Win."
+    },
+    {
+     "id": 120,
+     "text": "UI Test, a new app that does the device tests",
+     "note": "An app like Cypress: it starts the draft portal and its apps, works them as a user would (clicks, keys, the controller), checks what the windows show, and reports each test as passed or failed. Nexus Release Tool calls it in step 7, **Device test**, where a person tests the draft by hand today.\n\nOwner, 29-11-2026: a development app (`dev/`, with Nexus's name and design). It is used during a release and replaces the manual test on the board step. The first version tests a portal install. A failed test presses Not OK by itself (owner, 29-11-2026). The tests are written in Python, as in the other development apps (owner, 29-11-2026).\n\nSuite: Both."
+    },
+    {
+     "id": 121,
+     "text": "The apps' default design",
+     "note": "Every color, font and size of the apps in one place, as the portal has now. About 1,300 values sit in 103 files of 33 apps: some 270 colors, 170 font sizes and 840 fixed sizes. Board Test, CU Unlock, GPU Manager, Core Unlock, DatStation and the Quiz hold the most. 14 apps have their own `style.py` or `design.py`. Core's shared widgets hold about 50 sizes of their own.\n\nOwner, 05-12-2026: for later. Two questions for the owner, to answer before the work starts. Question 1: where do an app's own values live, such as Board Test's graph colors or the Quiz's look? Option A: what all apps share goes into core, with the colors in THEMES and the sizes and fonts in a new core design file, and each app keeps its own values in one file of its own, its `style.py`. Option B: every value goes into core, an app's own values too, so core grows with values only one app uses. Question 2: how is the work split? Option A: in steps, core's shared widgets first, then groups of apps (the emulator managers, Board Test, the unlock and GPU apps, the rest), with a stop after each step to look and release. Option B: all apps in one change, proven at the end. Layout stays in code, as decided 05-12-2026. Prove each step unchanged with a pixel comparison of the app's windows, as for the portal.\n\nSuite: BC-250."
+    },
+    {
+     "id": 128,
+     "text": "Notes on other BC-250 projects",
+     "note": "Each line is the project's own account. None is work.\n\n- **IOMMU.** [lorek123/bc250-notes](https://github.com/lorek123/bc250-notes) says the IOMMU works with **SVM Mode**\n  and **IOMMU** turned on in the BIOS. Its test was kernel 6.19.14 in June 2026. Our IOMMU Off quickfix and its wiki\n  section call the IOMMU broken. A single report, so a note until a second board shows it.\n- **A display plugged in after boot.** MastaG's issue #20: on kernel 7.3.6 it shows a pink, frozen screen, with\n  \"Unsupported screen format RA24\". The fix is in mainline 7.4, marked for stable. One report, not tried on\n  Bazzite's kernel.\n- **A mask per core.** [RescueMei/BC250-DXEv3-Core-Unlock](https://github.com/RescueMei/BC250-DXEv3-Core-Unlock), MIT.\n  A BIOS driver for P3.00 that writes any core mask to SMN `0x0115A870` through SMU queue 3. It is a BIOS flash, so\n  not an app of ours.\n- **A patched amdgpu for one boot.** [loddi-o/bc250-gpu-driver](https://github.com/loddi-o/bc250-gpu-driver), v0.2.0,\n  GPL-2.0, SteamOS only. The suite has nothing like it: no app loads another amdgpu. It is a design to read for\n  the video unit's safe test boot, issue \"The video unit: start the derived project\".\n- **ROCm on Fedora.** [tom91136/bc250-fedora](https://github.com/tom91136/bc250-fedora), MIT. RPM packages with a\n  patched amdgpu through DKMS. Bazzite has no DKMS route. A reference for BC-250 Compute only.\n- **Per-game presets.** Necrosiak's plugin is at v0.6.5 (23-11), with a catalog of 2,000 games.\n- **BC5.** [RedMadKnight/BC5](https://github.com/RedMadKnight/BC5) says three tested titles are \"playable\" (03-12).\n  It has no release. AnyPS5 and BC5 come back when they show a stable record of running on BC-250 boards.\n\nSettled on 06-12-2026: GPU Manager already sets the GPU clock range live, through the governor's D-Bus service\n(`set_range` in `backends/dbus.py`, and a clock range per game in its launch options). The Decky plugin that does\nthe same brings nothing new.\n\n## The scan of 06-12-2026\n\n- **The 79 repositories the analyses name.** Each one's last push, and the commits and releases since 21-11 of the\n  21 that moved.\n- **New repositories.** GitHub searches on eight terms and four topics, created after 17-11 or pushed after 20-11.\n- **Mainline, linux-firmware and Bazzite.** The discovery file, the firmware tags and amdgpu commits, and Bazzite's\n  releases and issues that name the board.\n\nSeen in the search and not for the suite, by their descriptions only:\n\n- Windows drivers and BIOS modules\n- local-AI setups, cases, cables and power controllers\n- NixOS and other distributions\n- KytyPS5 forks for Windows or for one game\n\nNot reached:\n\n- GitHub's commit search gave nothing for the chip's names in mainline since 01-11. It may not index that repository.\n- Mesa's merge-request search gave nothing updated since 21-11 for four terms. It reads titles and descriptions only.\n- Two web searches found no article from November or December 2026. Phoronix, Reddit, lore.kernel.org and Discord\n  were not read directly.\n- The code of the new projects was not read, only their READMEs, release notes and commit titles.\n\nWhat other projects report is a lead with its own conditions, not a proven fact. None of it was tested by us. Read on 06-12-2026."
+    },
+    {
+     "id": 131,
+     "text": "A tile has orange marks on its icon, in place of the text under its name.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "A triangle with an exclamation mark at the lower left marks an app that changes the board. At the lower right, a dot means an update, and a symbol shows that the app installs, updates or is removed. An app that is not available has a gray icon only. The words are in the text on hover. A tile is 270 px high.\n\n**Where:** portal\n\n**Files:** `portal/bc250_portal/bigpicture.py`, `main_window.py`, `design.py`, the portal's tests, `tools/portal_tour.py`, `docs/portal.md`\n\nChanged on 16-12."
+    }
+   ]
+  },
+  {
+   "number": 1,
+   "name": "BC-250 Board Test",
+   "description": "Read-only diagnostics, stress test and benchmarks. Always installed.",
+   "issues": [
+    {
+     "id": 9,
+     "text": "Backgrounds black."
+    },
+    {
+     "id": 10,
+     "text": "Output windows same color as the pills."
+    },
+    {
+     "id": 11,
+     "text": "In Overview the buttons Show graph and Open CSV become a pill design identical to \"Stop\" and move to that row. So the row will look like this: Run all tests, Stop, Show graph, Open CSV."
+    },
+    {
+     "id": 12,
+     "text": "The text \"Hints\" becomes a placeholder text in that output window like \"Text output appears here.\""
+    },
+    {
+     "id": 13,
+     "text": "Text size and weight  in the test boxes become the same as the ones in the CU unlock boxes."
+    },
+    {
+     "id": 14,
+     "text": "The colors, green. blue, orange, become the same as used in CU unlock."
+    },
+    {
+     "id": 15,
+     "text": "In the Help section the first page we remove the icon there."
+    },
+    {
+     "id": 16,
+     "text": "In about and print results we remove the icon there."
+    },
+    {
+     "id": 86,
+     "text": "Game details lists every game Steam knows",
+     "note": "Board Test's **Game details** page lists all of Steam's games, the emulators' shortcuts included. A game that is not recorded yet is gray. The page shows **Monitoring** and **Started by** for the chosen game, and a **Turn on** pill.\n\nOwner, 27-11-2026, picture approved (`/var/tmp/game-details-proposal.png`). Today the page lists only games recorded by its wrapper, and no game on board 1 has the wrapper's line. The emulator games start our own run scripts, such as `bc250-shadps4-run`. To settle while building: how **Turn on** reaches an emulator game. Either the run scripts start the wrapper when Board Test has monitoring on for that game, or Board Test rewrites the shortcut with core's `steam.py`, which needs Steam closed. The PS5 suite has no Board Test with this page.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "name": "BC-250 GPU Manager",
+   "description": "Manage the cyan-skillfish GPU governor, with tuning, safe points, profiles and backups.",
+   "issues": [
+    {
+     "id": 100,
+     "text": "GPU Manager: the governor's start without a GPU device",
+     "note": "Since governor 0.4.15 the unit has `BindsTo=`/`After=dev-cyan_skillfish_gpu.device`. A start fails once instead of looping when the GPU device is missing. Check what GPU Manager's \"failed\" alert and help text say then, and add a line where needed.\n\nThe development board runs 0.4.15 (06-12-2026). `apps/gpu` names neither `BindsTo` nor that device. Upstream has no newer release.\n\nSuite: BC-250."
+    },
+    {
+     "id": 101,
+     "text": "The GPU clock with 8 cores",
+     "note": "Compare the GPU clock amdgpu reports with 6 and with 8 cores on our boards. Then decide what the wiki and the apps say about telemetry after a core unlock.\n\nA lead, not tested by us. MastaG says 8 cores on unpatched SMU firmware make clocks, power, temperatures and `gpu_busy_percent` \"read as garbage\". Our unlock does not patch the SMU. RescueMei/BC250-DXEv3-SMU-Patch names the cause: the SMU fills four arrays of six cores, and with 8 cores `C0Residency[6]` lands on `GfxclkFrequency`. The SMU patches are for P3.00. A P5 port, GabriWar/bc250-smu-unlock-bios5, is untested by us.\n\nSuite: BC-250."
+    },
+    {
+     "id": 127,
+     "text": "An overclock on trial",
+     "note": "- **An overclock on trial.** [ZenAppTeam/ZenControlCenter](https://github.com/ZenAppTeam/ZenControlCenter), MIT,\n  v1.0.6, for Bazzite with the governor. A new GPU curve is a trial that rolls back by itself. It can be saved only\n  after 5 minutes of running and a restart that stays up 3 minutes.\n  - GPU Manager has part of it. Its test mode is forgotten at the governor's next restart.\n  - It checks points against hard limits before a write and keeps a backup of every `config.toml` it replaces.\n  - Its sweep tests points across restarts.\n  - It lacks two parts: a saved curve does not roll back by itself after a crash, and nothing has to pass before\n    a save.\n\nOpen for the owner: whether GPU Manager should get the two parts it lacks.\n\nWhat other projects report is a lead with its own conditions, not a proven fact. None of it was tested by us. Read on 06-12-2026."
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "name": "BC-250 Upscaler Manager",
+   "description": "Deploy HelixSR into games. HelixSR is a drop-in upscaler for FSR 3.1 with DLSS-style networks.",
+   "issues": [
+    {
+     "id": 17,
+     "text": "Install the latest HelixSR and test it."
+    },
+    {
+     "id": 107,
+     "text": "HelixSR frame generation in BC-250 Upscaler",
+     "note": "2x to 6x through HelixSR Scaler, only in DirectX 12 games with DLSS Frame Generation (`FGInput=nvngxfg`).\n\nThe Upscaler sets up HelixSR 3.4.1, the newest, without frame generation. From HelixSR 1.9.0 on, the setup can build it (about 400 MB from NVIDIA). A window change needs a picture first.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "name": "BC-250 CU Unlock",
+   "description": "Tell bad CUs apart from an unstable CU unlock, and apply a tested unlock.",
+   "issues": [
+    {
+     "id": 84,
+     "text": "The unlock apps turn off Steam's autostart during a test",
+     "note": "BC-250 CU Unlock and BC-250 Core Unlock turn off Steam's autostart when a test starts. They turn it back on when the test is done. A restart during the test then comes up without Steam.\n\nOwner, 27-11-2026: the apps do it themselves while testing. Decided: autostart comes back on when the test finishes or is stopped, and a running Steam is closed when the test starts. Autostart that was off before stays off. Game Mode has no autostart to turn off. The Start question gets one line more, so show a picture first. Build after the CU write test on board 1. Both suites.\n\nSuite: BC-250, PS5."
+    },
+    {
+     "id": 85,
+     "text": "Back up and put back the unlock tests' results",
+     "note": "CU Unlock and Core Unlock save their test results to one file and read such a file back. A fresh install then needs no new test, only Install and a restart. Also a way back from a passed combined test to the choice of the count, without **Start over**.\n\nOwner, 27-11-2026. The results are plain files in `~/.local/share/<prefix>-cu-bisect/` and `~/.local/share/<prefix>-cores-bisect/`. Nothing in them is tied to the install. They belong to one chip, so the file must not go to another board. Owner, 28-11-2026: the file is shared through a share feature, to Google Drive or any other service. Owner, 29-11-2026: no MAC fingerprint. The file's name carries the computer name, and **Load** asks with this board's name. The file is one plain JSON text file with one sha256 (owner chose this over a .tar.gz). Built 29-11-2026 in CU Unlock and Core Unlock, both suites, not released (picture approved): a share symbol right of the refresh symbol opens KDE's share list in `plasmawindowed`, and a blue **Load** pill on step 1 while there are no results. Tried on board 1's real CU results (pack and load into a spare folder). Not tried: the share list itself on a board, Google Drive through it, and a load after a fresh install. Built 29-11-2026 in CU Unlock, both suites, not released (picture approved): the way back from a passed combined test, an **Other count** pill with **Back**. Core Unlock has no count to choose. Not tried on a board. Owner, 02-12-2026: the share list lost a row's background and text under the mouse, was too wide, Google Drive must open Google Drive, and the file needs no logs. Built 02-12-2026 in CU Unlock and Core Unlock, both suites, not released: Plasma's own buttons on an opaque background, the window as wide as its rows, a **Google Drive** row that opens drive.google.com in the browser in place of KDE's upload, and a file with only the results. A file with logs from before still loads. Not tried: the hover by the owner. Hand copies of both boards' results of 27-11-2026 are in `~/Documents/unlock-results/` on board 1.\n\nSuite: BC-250, PS5."
+    },
+    {
+     "id": 125,
+     "text": "CU Unlock's black design, a trial",
+     "note": "The owner tries a new design in CU Unlock only: a black background and silver text, in the window and in its share window. Then the owner decides whether it stays, goes or spreads.\n\nOwner, 02-12-2026 (picture approved). Built 02-12-2026 in bc250-bazzite only, not released: `cu_bisect/design.py` takes theme.py's look with a black theme, the share window draws its own Use buttons in the same colors. theme.py stays equal to core's. Not tried by the owner yet. Owner, 03-12-2026: lines #333333, the i, refresh and share symbols black with silver and a thin #333333 ring; a #101010 background was tried and dropped, black stays. The symbols are a quarter bigger (28 px), their signs one size and centered; owner approved from a picture. The wiki's window picture shows the black design. Built the same night, not released.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "name": "BC-250 Core Unlock",
+   "description": "Tell bad CPU cores apart from an unstable core unlock, before you persist the 8C/16T unlock.",
+   "issues": [
+    {
+     "id": 103,
+     "text": "Core Unlock: boards with another 6-core mask",
+     "note": "Check what Core Unlock does on a board whose stock mask is not 0x77.\n\nA code path to check. control-center 1.22.10 (21-11-2026) offers three masks, 0x77, 0xB7 and 0x7E, and says boards that report another mask than 0x77 can then unlock too. Both our boards' masks are to read first.\n\nSuite: BC-250."
+    },
+    {
+     "id": 104,
+     "text": "Core Unlock: park one bad core",
+     "note": "An option that turns on every core except a bad one. Today the unlock is all-or-nothing, as the wiki says.\n\nFrom evilpotato/bc250-partial-core-unlock (MIT): mask 0xFF, kernel argument `maxcpus=1`, then an early service onlines every CPU except the bad core's two threads. It cannot help when core 0 is bad. Not tested by us. A window change needs a picture first.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "name": "BC-250 Persistent ACPI",
+   "description": "CPU C-states and frequency scaling through a persistent ACPI override (GRUB early initrd).",
+   "issues": [
+    {
+     "id": 102,
+     "text": "ACPI Fix on a board with 8 cores",
+     "note": "Check which threads get P-states from BC-250 ACPI Fix when all 8 cores are on.\n\nA code path to check. lorek123/bc250-notes says its own P-state table covers 12 threads only, so threads 13 to 16 get none. Whether ours has the same gap is not read yet.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "name": "BC-250 System Overlay",
+   "description": "CPU, GPU, refresh rate, fan and temperatures in a small window that stays on top.",
+   "issues": []
+  },
+  {
+   "number": 8,
+   "name": "BC-250 BIOS Reader",
+   "description": "The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only.",
+   "issues": [
+    {
+     "id": 90,
+     "text": "Find out what the BIOS's Mode Config clocks do",
+     "note": "BIOS P5.00 has a menu AMD CBS > SMU Debug > Mode Config. A switch **GfxCLKFreq Control** (Auto or Manual) shows seven GPU clocks in MHz, one for each of these modes: Native, Native Split GL, Native Split PVL, Multimedia 4K, Multimedia 2K, Navigation 4K and Navigation 2K. Nothing public explains the modes. Find out which code reads these settings, what it sends to the SMU, and what changes on the board. Then decide whether an app can use them.\n\nOwner, 02-12-2026. Known facts: the values sit in `AmdSetup` at bytes 1825 (the switch, 255 = Auto) and 1826 to 1839 (seven 2-byte clocks). On board 1 the switch is Auto and every clock is 0. The menu \"SMU Debug Options\" is linked from no other menu, so the stock setup screen never shows it. `AmdSetup` has the attributes NV, BS and RT, so a running Linux can read it and could write it. Linux's interface files for this chip (`smu11_driver_if_cyan_skillfish.h`, `smu_v11_8_ppsmc.h`) name no modes. They name a table `TABLE_BIOS_IF` without its contents. Steps: (1) read the BIOS image only, with a flash dump from BC-250 BIOS Reader, and find the module that reads bytes 1825 to 1839 and where the values go, for example an SMU message or the BIOS interface table; (2) find out how a wrong value is undone before anything is written, for example whether Load defaults or a CMOS clear resets `AmdSetup`; (3) only then, with the owner's approval, set Manual and one clock on one board, and watch the GPU clock under Linux and on Windows, where no clock governor of ours runs.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "name": "BC-250 ACE Queues",
+   "description": "Async compute for games with a patched RADV beside the system Mesa. The driver is built on the board and tested before use.",
+   "issues": [
+    {
+     "id": 98,
+     "text": "Mesa 26.3 for ACE Queues and Mesh Shaders",
+     "note": "Bazzite stable has Mesa 26.3.1. Build ACE Queues on a board and try a game. Check whether Mesh Shaders' 26.2.1 driver still works beside the system's 26.3.1. Move Mesh Shaders to 26.3 when DirectMesh has a patch for it.\n\nRead on the development board on 06-12-2026: Bazzite 45.20261205, Mesa 26.3.1. On 06-12-2026 ACE Queues' patch applied to the 26.3.1 source in a check, without a build. Mesh Shaders pins Mesa 26.2.1 (`MESA_VER` in `bc250-mesh-shaders.sh`). DirectMesh's newest release is v1.4, with no patch for 26.3.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "name": "BC-250 Mesh Shaders",
+   "description": "Mesh shaders for games with RADV and DirectMesh beside the system Mesa. The driver is built on the board and tested before use.",
+   "issues": []
+  },
+  {
+   "number": 11,
+   "name": "BC-250 Memory Manager",
+   "description": "The VRAM split in CMOS, with the GTT, TTM limit and swap layout that go with it.",
+   "issues": [
+    {
+     "id": 18,
+     "text": "The logic; the UI is still not noob friendly.",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 19,
+     "text": "I think I have now one profile active: PS5 Emulator profile. But I'm not sure about that. The UI does not tell me that.",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 20,
+     "text": "Also the swap is not clearv, it explains what it does but what is the best setting?",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 21,
+     "text": "I have a 2TB SSD with DRAM cache now, can I use it for swap, does it give me any benfit, can I use it for something else memory related?",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 22,
+     "text": "Same for VRAM split, GTT limit.",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 23,
+     "text": "Also we have to analyze the logs for unexpected program ends or other crashes. Same goes for the watcher we are running, results from the watcher should be analyzed. Preferred way is to automate that.",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 24,
+     "text": "Also are there any other methods, fixes, changes, whatever, memory related that we can implement here to improve memory management?",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 25,
+     "text": "And the goal of this app was to automate it, like a self learning service.",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 26,
+     "text": "We have to improve the app more to achive our goal",
+     "done": "13-12-2026"
+    },
+    {
+     "id": 65,
+     "text": "The memory review reads the journal of the last 30 days for the kernel's kills, the guard's kills, crashes and the GPU's errors.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The memory review reads the journal of the last 30 days for the kernel's kills, the guard's kills, crashes and the GPU's errors. It names what each kernel kill was short of. The watcher's `main()` starts it every six hours and it writes `review.json`. `--purge` and the installer test name the file. The window does not show it yet.\n\n**Where:** vram, wiki, tools\n\n**Files:** `apps/vram/vram_manager/review.py`, `watch.py`, `install.sh`, `tests/test_review.py`, `tools/installer-tests/vram.sh`, `docs/apps/vram.md`, `docs/development/memory-manager.md`\n\nChanged on 12-12 04:36."
+    },
+    {
+     "id": 66,
+     "text": "The window opens on an Overview tab that names the running profile and shows the review's findings as cards.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The window opens on an Overview tab that names the running profile and shows the review's findings as cards. The header holds only the title and one line, with the symbols at the right end. The boxes and the state word moved to the Overview tab.\n\n**Where:** vram, wiki\n\n**Files:** `overview.py`, `steps.py` (`Card`), `main_window.py`, `tests/test_overview.py`, `docs/`\n\nChanged on 12-12 04:48."
+    },
+    {
+     "id": 67,
+     "text": "The learning steps count the review's kernel kills during a game (learn.with_events, learn.pending).",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The learning steps count the review's kernel kills during a game (`learn.with_events`, `learn.pending`). The watcher names a prepared change once (`offer_change`, `State.told`). A game started outside Steam counts as a game (`watch.game_of`, `Session.game`). The sessions keep 200 games beside 50 other programs.\n\n**Where:** vram, wiki\n\n**Files:** `learn.py`, `watch.py`, `review.py`, tests, `docs/`\n\nChanged on 12-12 04:48."
+    },
+    {
+     "id": 68,
+     "text": "Four text fixes.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Four text fixes. The learned table says \"Changed outside the learning steps\". Step 3 says when round 1's sessions left the records. A note about a change shows only in its boot (`set_outcome`, `outcome`). A program's name shows without systemd's escapes and with the home folder as ~ (`watch.shown_name`). The Overview's state word shows only while something waits.\n\n**Where:** vram\n\n**Files:** `main_window.py`, `watch.py`, `programs_dialog.py`, tests\n\nChanged on 12-12 04:53."
+    },
+    {
+     "id": 69,
+     "text": "The Learning, Advanced and Log tabs are built from the Overview's cards (steps.py: Card, Rows, Setting, StepLines). StepRow, the tables and every QPushButton and QGroupBox of the window are gone.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The Learning, Advanced and Log tabs are built from the Overview's cards (`steps.py`: `Card`, `Rows`, `Setting`, `StepLines`). `StepRow`, the tables and every `QPushButton` and `QGroupBox` of the window are gone. The state card holds the step's pill (`state_card`, `state_title`). Profiles come first on the Advanced tab and the running one says \"Runs now\". The Log opens on what went wrong (`log_row`, `log_shown`, `log_count`). Labels changed: Apply, Read, Delete and the profiles' names.\n\n**Where:** vram, wiki\n\n**Files:** `vram_manager/steps.py`, `vram_manager/main_window.py`, `tests/test_main_window.py`, `docs/apps/vram.md`, `docs/development/memory-manager.md`, `DESIGN.md`, `ALL-TESTS.md`\n\nChanged on 12-12 12:32."
+    },
+    {
+     "id": 70,
+     "text": "The Advanced tab is three tabs: Profiles, GPU memory and System memory (pages, targets).",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The Advanced tab is three tabs: Profiles, GPU memory and System memory (`pages`, `targets`). Each profile is a card with a Write pill (`profile_cards`, `PROFILE_FOR`, `refresh_profiles`, `running_key`). `advanced`, `advanced_scroll` and the Profiles card of the change \"The Learning, Advanced and Log tabs are built from the Overview's cards (steps.py: Card, Rows, Setting, StepLines)\" are gone.\n\n**Where:** vram, wiki\n\n**Files:** `vram_manager/main_window.py`, `vram_manager/steps.py`, `vram_manager/overview.py`, `tests/test_main_window.py`, `docs/apps/vram.md`, `docs/development/memory-manager.md`, `ALL-TESTS.md`\n\nChanged on 12-12 12:50."
+    },
+    {
+     "id": 72,
+     "text": "Memory Manager's Changes the board text names the Delete pill in place of \"Delete swap file\".",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Memory Manager's Changes the board text names the Delete pill in place of \"Delete swap file\". The wiki's line on undoing the swap layout says **Delete**.\n\n**Where:** vram, portal, wiki\n\n**Files:** `portal/apps.toml`, `docs/apps/vram.md`\n\nChanged on 12-12 13:02."
+    },
+    {
+     "id": 73,
+     "text": "Memory Manager's README no longer says it records with the suite's guard, and names the learning and the memory review.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Memory Manager's README no longer says it records with the suite's guard, and names the learning and the memory review. The Deps catalog lists the app under journalctl, as optional.\n\n**Where:** vram, deps\n\n**Files:** `apps/vram/README.md`, `dev/deps/nexus_deps/catalogs/<suite>.toml`\n\nChanged on 12-12 13:08."
+    },
+    {
+     "id": 74,
+     "text": "The Log tab's last line is three sentences, without the colon.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The Log tab's last line is three sentences, without the colon. The Deps catalog lists Memory Manager under systemctl, notify-send and sudo, and under rpm-ostree in bc250-bazzite and pkexec in ps5-bazzite. ps5-bazzite's catalog gained the swap layout's six tools.\n\n**Where:** vram, deps\n\n**Files:** `vram_manager/main_window.py`, `tests/test_main_window.py`, `dev/deps/nexus_deps/catalogs/<suite>.toml`, `dev/deps/tests/`\n\nChanged on 12-12 13:12."
+    },
+    {
+     "id": 75,
+     "text": "The questions of step 4 and of Undo say \"The board restarts 15 s after the app writes the change.\" and \"... writes the setting.\" in place of \"after the write\".",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The questions of step 4 and of Undo say \"The board restarts 15 s after the app writes the change.\" and \"... writes the setting.\" in place of \"after the write\".\n\n**Where:** vram\n\n**Files:** `vram_manager/main_window.py`, `tests/test_main_window.py`\n\nChanged on 12-12 13:31."
+    },
+    {
+     "id": 83,
+     "text": "Memory guard and sessions in BC-250 Memory Manager",
+     "note": "A guard box that sets systemd-oomd's limits at once, without a restart. A watcher service that records each program's peak RAM, GPU borrowing, swap and memory pressure, and how it ended. A proposal for the GTT limit and swap size from those sessions. A Smooth profile that sets the split, the GTT limit, the swap and the guard together. A Programs window with the memory over time, each program's peak and average, and programs closed for games.\n\nOwner, 26-11-2026, after kernel OOM kills on 25-11 (KytyPS5, GTT) and 26-11 (shadPS4, zram full). Built 26-11-2026, not released. Next: test on the boards, with LUMINES REMASTERED and VS Code open. The guard's values and the GTT margin are starting values. Built 12-12-2026, not released: the memory review (`review.py`), which the watcher runs every six hours. Its first run on board 1 found 15 kernel kill events from 15-11 to 01-12-2026, 12 of them with 2 to 6 GiB of swap free and 8.5 to 14 GiB of the RAM outside the programs. Built 12-12-2026, not released, after the owner's decisions: the Overview tab with the running profile, a header with only the title and one line, the learning steps counting the review's kills during a game, the service naming a prepared change once, games started outside Steam as games, and 200 games kept beside 50 other programs. Not tried on a board: a game started from a manager's Start game, and the change notification. Owner, 12-12-2026: the PS5 emulator profile keeps its 14 GiB limit. Code paths still to check: the 14 GiB limit leaves the system 1.2 GiB and 7 kill events came under it. A game that starts later inside a long-lived unit, such as the suite's, is not found. `--purge` leaves `profiles.json`. Owner, 12-12-2026: the Overview tab comes close to an accepted design. Built 12-12-2026, not released, from pictures the owner approved: the Learning and Log tabs in the Overview's cards, the Log open on what went wrong, and the Advanced tab as three tabs, Profiles with a card for each profile, GPU memory and System memory. Not tried by the owner in the window yet. Owner, 12-12-2026: the website's line and article are written, in bc250-bazzite-suite and ps5-bazzite-suite. Built 12-12-2026 in ps5-bazzite, not released: the memory review, the Overview tab and the tabs in cards, as PS5 Memory Manager. Not tried on a PS5. bc250-windows has no Memory Manager.\n\nSuite: BC-250."
+    },
+    {
+     "id": 97,
+     "text": "Game Mode with the 512 MB split on Bazzite 45",
+     "note": "Find out whether a game that fills the 512 MB ends Game Mode on our boards. Test in Game Mode with `dmemcg-booster-system.service` on, then off.\n\nA lead, not tested by us. Bazzite issue #6334 (open) reports `Failed to pin framebuffer: -ENOMEM` on the BC-250 after the move to the F45 image, and two more owners report the same. The reporter's BIOS is P3.00. Thunkar's Bazzite image masks `dmemcg-booster` for it. Our conditions match: the development board has kernel 7.3.6, a 512 MB split and the service active on 06-12-2026, and Memory Manager's PS5 emulator profile sets that split. The suite names `dmemcg` nowhere. This is not the kernel OOM kill of 28-11-2026.\n\nSuite: BC-250."
+    },
+    {
+     "id": 124,
+     "text": "Memory Manager's crash notification after a kernel kill",
+     "note": "Its notification called the VS Code crash of 27-11-2026 17:59 \"Memory was not short\", three seconds after the kernel killed the emulator for lack of memory. Find why, from the sessions and the journal of that boot.\n\nFrom the work on the PS5 emulator profile, built 28-11-2026.\n\nSuite: BC-250."
+    },
+    {
+     "id": 126,
+     "text": "Memory values only while a game runs",
+     "note": "- **Memory values only while a game runs.** Seen in a Decky plugin: it sets swappiness, compaction and the\n  watermark at a game's start and puts the earlier values back at its end.\n  - Memory Manager does not have it. Its watcher reads which profile a game wants and only notifies.\n  - A profile's split, GTT limit and swap layout take effect at the next boot, so they cannot follow a game.\n  - Only values the kernel takes at once could. Of those three we set `vm.swappiness`, with the swap layout, for\n    every program. We set no compaction or watermark value.\n\nOpen for the owner: whether Memory Manager should get it.\n\nWhat other projects report is a lead with its own conditions, not a proven fact. None of it was tested by us. Read on 06-12-2026."
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "name": "BC-250 Fan Control",
+   "description": "The fans, and a thermal guard that warns, cools and shuts down cleanly at a critical temperature.",
+   "issues": []
+  },
+  {
+   "number": 13,
+   "name": "BC-250 CEC Manager",
+   "description": "Turn the TV on and off with the board, switch its input and use its remote, over HDMI-CEC.",
+   "issues": []
+  },
+  {
+   "number": 14,
+   "name": "BC-250 SFTP Manager",
+   "description": "Move files between computers over SFTP, and manage the SSH server of a Bazzite host.",
+   "issues": []
+  },
+  {
+   "number": 15,
+   "name": "BC-250 Screen Manager",
+   "description": "CPU, GPU, memory, fan and temperatures on a Turzx USB IPS screen (Turing Smart Screen 3.5\").",
+   "issues": []
+  },
+  {
+   "number": 16,
+   "name": "BC-250 Webcam Manager",
+   "description": "The PS5 HD Camera (CFI-ZEY1) as a webcam. It loads its firmware at every plug-in and shows its picture.",
+   "issues": []
+  },
+  {
+   "number": 17,
+   "name": "BC-250 Controller Manager",
+   "description": "The DualSense and DualSense Edge on the board, with battery, firmware updates from the official server and the Edge's profiles.",
+   "issues": []
+  },
+  {
+   "number": 18,
+   "name": "BC-250 RPCS3 Manager",
+   "description": "PS3 games with the RPCS3 emulator. It sets up a tested RPCS3 build and the firmware, finds your games and adds them to Steam.",
+   "issues": []
+  },
+  {
+   "number": 19,
+   "name": "BC-250 PS Remote Play",
+   "description": "Find, wake and register PS4 and PS5 consoles on the network, and start a Remote Play session.",
+   "issues": []
+  },
+  {
+   "number": 20,
+   "name": "BC-250 XB Remote Play",
+   "description": "Stream your XBOX (Remote Play) or games from XBOX Cloud Gaming to the board, signed in with your Microsoft account.",
+   "issues": []
+  },
+  {
+   "number": 21,
+   "name": "BC-250 shadPS4 Manager",
+   "description": "PS4 games with the shadPS4 emulator. It sets up a tested shadPS4 release, finds your games or unpacks them from .pkg files, and adds them to Steam.",
+   "issues": [
+    {
+     "id": 113,
+     "text": "Unmute in Win shadPS4 Manager",
+     "tag": "bc250-windows",
+     "note": "BC-250 shadPS4 Manager reads the volume Bazzite remembers for shadPS4, says when it is muted and has an Unmute button. Win shadPS4 Manager has none of it. Find where Windows keeps a program's volume and mute, then show a proposal.\n\nCore's `sound` still reads WirePlumber's file and runs `pactl`. Whether Windows keeps shadPS4 muted between runs is not checked on the board.\n\nSuite: Win."
+    },
+    {
+     "id": 114,
+     "text": "The terminal package extractor in a release",
+     "tag": "bc250-windows",
+     "note": "Bazzite installs `bc250-shadps4-pkg-cli`, which extracts a package without a window. On Windows it runs from a checkout only, as `python -m shadps4_manager.pkgxtractor.cli`. A release has one program, built for a window.\n\nCheck on the board what a windowed program prints in a terminal before choosing a way.\n\nSuite: Win."
+    },
+    {
+     "id": 115,
+     "text": "shadPS4 and Steam's virtual controller on Windows",
+     "tag": "bc250-windows",
+     "note": "Bazzite's run wrapper has shadPS4 read the real controller when Steam started the game, for the touchpad and motion sensors. Win shadPS4 Manager's play mode changes nothing there. Check on the board what shadPS4 sees when Steam starts it.\n\nNot checked on the board. The wrapper's rule reads Linux's input devices, so it cannot be copied.\n\nSuite: Win."
+    }
+   ]
+  },
+  {
+   "number": 22,
+   "name": "Bazzite DatStation",
+   "description": "PlayStation console history, system versions, region codes, user guides and news.",
+   "issues": [
+    {
+     "id": 27,
+     "text": "Update the firmware history."
+    },
+    {
+     "id": 28,
+     "text": "Add the search database."
+    }
+   ]
+  },
+  {
+   "number": 23,
+   "name": "BC-250 PlayStation Quiz",
+   "description": "Play a PlayStation quiz against the clock, and keep your scores and trophies.",
+   "issues": [
+    {
+     "id": 29,
+     "text": "Add new questions for the quiz for PlayStation 5 with the latest developments since the last question."
+    },
+    {
+     "id": 94,
+     "text": "PlayStation Quiz, a better design",
+     "note": "Built 02-12-2026 in both suites, not released: the quiz moved out of DatStation into PS5 PlayStation Quiz and BC-250 PlayStation Quiz (key `quiz`). Iteration 2 built the same evening in both suites: no icon, name or Steam state at the top, a big PlayStation Quiz heading with a line under it, four tiles (Quick Quiz, Scores & Trophies, Music On/Off, Menu), black with the gaming blue, no mention of DatStation. More improvements come later.\n\nOwner, 02-12-2026: iteration 2 approved from a picture, \"drop Not in Steam\". One quiz at a time: Quick Quiz is off during a round and its results. Not tried on a board. The portal shows a new tile, so the wiki's Portal Tour needs a new recording or a stamp.\n\nSuite: BC-250, PS5."
+    }
+   ]
+  },
+  {
+   "number": 24,
+   "name": "BC-250 PPSSPP Manager",
+   "description": "PSP games with the PPSSPP emulator. It sets up a tested PPSSPP release, finds your games and adds them to Steam.",
+   "issues": []
+  },
+  {
+   "number": 25,
+   "name": "BC-250 PCSX2 Manager",
+   "description": "PS2 games with the PCSX2 emulator. It sets up a tested PCSX2 release and your PS2 BIOS, finds your games and adds them to Steam.",
+   "issues": []
+  },
+  {
+   "number": 26,
+   "name": "BC-250 Vita3K Manager",
+   "description": "PS Vita games with the Vita3K emulator. It sets up a tested Vita3K build and the firmware, installs your games through it and adds them to Steam.",
+   "issues": [
+    {
+     "id": 87,
+     "text": "The files the new emulator builds write themselves",
+     "note": "Vita3K Manager's test file `config-4464.yml` is build 4377's `config.yml` with `fps-hack` replaced by `vblank-rate: 60`, the only key that changed in Vita3K's source. PCSX2 Manager's `pcsx2_defaults.ini` is the file PCSX2 2.8.2 wrote. Replace both with the files the new builds write at their first start.\n\n28-11-2026: the downloaded builds could not be started on the development machine. Start each once on a board with an empty settings folder and copy its file in.\n\nSuite: BC-250, PS5."
+    }
+   ]
+  },
+  {
+   "number": 27,
+   "name": "BC-250 Xenia Manager",
+   "description": "XBOX 360 games with the Xenia emulator, which is experimental on Linux. It sets up a tested Xenia build, finds your games and adds them to Steam.",
+   "issues": [
+    {
+     "id": 108,
+     "text": "Recording and screenshots in the game managers",
+     "tag": "bc250-windows",
+     "note": "The Bazzite managers record a game with F8 and F9, stop with F10 and take a screenshot with F11. Win Xenia Manager has none of it: no record command, no keys and no Recording and Screenshot lines in its window.\n\nOwner, 03-12-2026: the managers first, recording later. Bazzite's form uses `ffmpeg`, `xwininfo` and `pactl` on the KDE desktop, so Windows needs its own.\n\nSuite: Win."
+    },
+    {
+     "id": 109,
+     "text": "Say on the desktop that no controller is connected",
+     "tag": "bc250-windows",
+     "note": "The Bazzite managers send a desktop notification when their window opens without a controller. Win Xenia Manager shows it in its Controller state and its log only.\n\nCore's `platform.notify()` still runs `notify-send`. Core's `notice.Banner` can show a notice, which is a design change to show first.\n\nSuite: Win."
+    }
+   ]
+  },
+  {
+   "number": 28,
+   "name": "BC-250 SSD Check",
+   "description": "The health, power cycles and power-on hours of the board's SSDs.",
+   "issues": []
+  },
+  {
+   "number": 29,
+   "name": "BC-250 Bluetooth Manager",
+   "description": "Pair your Bluetooth keyboard, mouse and controllers at boot, with no USB keyboard or mouse needed.",
+   "issues": []
+  },
+  {
+   "number": 30,
+   "name": "BC-250 Quickfix",
+   "description": "Small quickfixes for one job each. They cover Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU and the CPU mitigations. Always installed.",
+   "issues": [
+    {
+     "id": 105,
+     "text": "A quickfix that blocks suspend",
+     "note": "A Quickfix item that keeps the board from going to sleep, since it does not wake up.\n\nBoard Test 28 says s2idle resume is broken. On the development board the sleep targets are unmasked and `mem_sleep` is `[s2idle]`. From zvgelo/bc250-tool-kit (MIT): it masks the `sleep`, `suspend`, `hibernate`, `hybrid-sleep` and `suspend-then-hibernate` targets, writes `/etc/systemd/logind.conf.d/10-bc250-nosuspend.conf` (`IdleAction=ignore`) and records earlier masks in `/var/lib/bc250-nosuspend/previous-mask-state`. It fits as a `Quickfix` entry in `catalog.py`, a `SwitchWindow` subclass in `windows.py`, the root part in `system.py` through pkexec, reading in `state.py`. Real sleep, superkeka/bc250-sleep, needs a P3.00-based BIOS for S3 and a swap file for hibernation, so it does not fit our P5.00 boards.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 31,
+   "name": "BC-250 Quickfix: Quickfix",
+   "description": "Shows the optional tools Board Test's tests use and which of them are there. It installs the missing ones.",
+   "issues": []
+  },
+  {
+   "number": 32,
+   "name": "BC-250 Quickfix: MangoHud Config",
+   "description": "Open or create MangoHud's config, edit and save it. Turn on the FPS log Board Test reads.",
+   "issues": []
+  },
+  {
+   "number": 33,
+   "name": "BC-250 Quickfix: Fix GPU Metrics",
+   "description": "Let the GPU governor write the real GPU load into gpu_metrics, for the overlays.",
+   "issues": []
+  },
+  {
+   "number": 34,
+   "name": "BC-250 Quickfix: Sensors Module",
+   "description": "Load a driver for the board's SuperIO chip at every boot, for its temperatures and fans.",
+   "issues": []
+  },
+  {
+   "number": 35,
+   "name": "BC-250 Quickfix: VRM Sensors",
+   "description": "Build and load the module that reads the voltage, current and temperature of the CPU and GPU supply.",
+   "issues": [
+    {
+     "id": 99,
+     "text": "VRM Sensors: does a read leave the bus changed?",
+     "note": "Quickfix's `bc250_vrm_core.c` writes the PMBus PAGE before a read and has no restore. Find out on a board whether that harms another reader of the bus, and whether a wedged bus gives stale values.\n\nA code path to check. Hexxeh/bc250-vrm-dkms PR #2 (open, unmerged on 06-12-2026) says the driver does not restore the PMBus PAGE and EC SMBus settings after a read. A third party says a wedged SMBus master makes the module repeat one stale word for every register, for example 797 °C everywhere. The module is pinned at v1.1.0, upstream's newest tag.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 36,
+   "name": "BC-250 Quickfix: Game Memory Map",
+   "description": "Raise vm.max_map_count, the number of memory areas a game may map.",
+   "issues": []
+  },
+  {
+   "number": 37,
+   "name": "BC-250 Quickfix: Persistent Journal",
+   "description": "Keep the system journal on the disk, so the logs of a boot that crashed can be read after it.",
+   "issues": []
+  },
+  {
+   "number": 38,
+   "name": "BC-250 Quickfix: IOMMU Off",
+   "description": "Keep the kernel from using the board's IOMMU, which is broken on the BC-250 (amd_iommu=off).",
+   "issues": []
+  },
+  {
+   "number": 39,
+   "name": "BC-250 Quickfix: CPU Mitigations Off",
+   "description": "Turn off the kernel's CPU mitigations, which cost speed in games (mitigations=off).",
+   "issues": []
+  },
+  {
+   "number": 40,
+   "name": "BC-250 Quickfix: Bluetooth ERTM On",
+   "description": "Turn on Bluetooth's ERTM mode, which sending files over Bluetooth needs (bluetooth.disable_ertm=0).",
+   "issues": []
+  },
+  {
+   "number": 41,
+   "name": "BC-250 Password Manager",
+   "description": "Makes a random password of 8 or 15 characters, with a capital letter, a small letter, a number and a special character. It keeps the password nowhere.",
+   "issues": []
+  },
+  {
+   "number": 42,
+   "name": "BC-250 KytyPS5 Manager",
+   "description": "PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam.",
+   "issues": [
+    {
+     "id": 106,
+     "text": "Test the KytyPS5 fork of dmorazasanchez",
+     "note": "Try the BC-250 fork of KytyPS5-Native on a board, beside the release KytyPS5 Manager installs. Then decide whether it becomes a second source in the manager.\n\nOwner, 06-12-2026. `dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-` (GPL-2.0, was `KytyPS5-Native-beta`). Its own account, not tested by us: v0.1.0 and beta 12 are plain releases of 03-12-2026, each with an AppImage, a tarball, a source tarball and `SHA256SUMS`. It adds frame generation, title profiles and automatic HDR. It requires the patched amdgpu with 36 or more CUs and names routes for CachyOS and SteamOS only. On the stock driver games start but use about 60% of the GPU. `--doctor` checks the system and changes nothing. `--prepare-system --dry-run` shows its changes, `--prepare-system` sets the amdgpu options and `ttm.pages_limit` as kernel arguments and installs the `kyty-lodhw` service, and `--revert` removes them. It records them in `/var/lib/kyty-beta-system/prepare-system.json`. Its README says the 0.1.0 AppImage has newer library requirements, and Bazzite is \"less tested\". First steps: `--doctor`, then a game on the stock driver. A patched amdgpu on Bazzite exists only in image projects (62fixolab's `-40cu` images, Thunkar/bc250-bazzite-toolkit), which are a rebase. Measured on our board with KytyPS5-Native: ASTRO BOT ran 20 minutes with the 512 MB split and a 14 GiB GTT (27-11-2026), and both runs from Steam on 28-11-2026 ended in the kernel's OOM killer.\n\nSuite: BC-250."
+    }
+   ]
+  },
+  {
+   "number": 43,
+   "name": "BC-250 LED Manager",
+   "description": "Sets what the Ethernet port's LEDs show.",
+   "issues": []
+  },
+  {
+   "number": 44,
+   "name": "Nexus Dashboard for BC-250",
+   "description": "One door to the tools for working on the suite. Its tiles start the development apps of the checkout.",
+   "issues": [
+    {
+     "id": 30,
+     "text": "The dashboard gets the same design structure as the main portal, Big Picture Mode.",
+     "done": "11-12-2026"
+    },
+    {
+     "id": 31,
+     "text": "Test local apps get a separate tab",
+     "done": "11-12-2026"
+    },
+    {
+     "id": 32,
+     "text": "The app icons get the same size as the ones on the main dashboard.",
+     "done": "11-12-2026"
+    },
+    {
+     "id": 33,
+     "text": "The header title's font size gets the same size as the font size of the main portal.",
+     "done": "11-12-2026"
+    },
+    {
+     "id": 34,
+     "text": "The header gets  a minimize and close button like the main portal.",
+     "done": "11-12-2026"
+    },
+    {
+     "id": 81,
+     "text": "In Portal video tour, Play opens the newest recorded video and Open folder the folder it is in, also when Nexus Release Tool recorded it (portal_videos, last_video, folder, shown).",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "In Portal video tour, Play opens the newest recorded video and Open folder the folder it is in, also when Nexus Release Tool recorded it (`portal_videos`, `last_video`, `folder`, `shown`). The recording for a release says that the video is in the checkout and that nothing is stored in your own Videos folder.\n\n**Where:** dash, tools, wiki\n\n**Files:** `dev/dash/nexus_dashboard/tours.py`, `dev/dash/tests/test_tours.py`, `tools/record-tour.sh`, `tools/portal_tour.py`, `tools/tests/test_record_tour.py`, `docs/development/dashboard.md`\n\nChanged on 16-12 06:57."
+    }
+   ]
+  },
+  {
+   "number": 45,
+   "name": "Nexus Dashboard for BC-250: Portal video tour",
+   "description": "Records the portal's video tour from the checkout. It runs about four minutes, with a voice and music, at 1080p or 4K.",
+   "issues": [
+    {
+     "id": 35,
+     "text": "Only save the video in one place when recording for a release. Do not save an extra copy in the users video's folder.",
+     "tag": "Looks finished",
+     "note": "A recording for a release makes only the video in the checkout."
+    },
+    {
+     "id": 36,
+     "text": "Create a similar portal video for Nexus dashboard."
+    },
+    {
+     "id": 37,
+     "text": "Make sure the Video tour picks up new features. Start the Videotour with the fallen particles, and the new settings in the video tour.. Also add the weather location an clicking on the location showing extended weather info. Video duration might increase but that's ok.",
+     "tag": "Looks finished",
+     "note": "The video shows the particles, the new settings, the weather's place and the forecast."
+    },
+    {
+     "id": 38,
+     "text": "In the portal video name the battery indicator and that it shows the battery status of the controllers also.",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    },
+    {
+     "id": 39,
+     "text": "The weather, the place is now Amsterdam, that should change in Braila, Romania.",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    },
+    {
+     "id": 40,
+     "text": "The dialogue is wrong here, it says Particles Roman 2, instead it should say Particles two.",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    },
+    {
+     "id": 41,
+     "text": "The dialogue is wrong here: they follow a DualSense as you move it. Instead it should be: they follow the motion sensor of a DualSense Controller.",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    },
+    {
+     "id": 42,
+     "text": "Dialogue is wrong here: The arrows go to the next picture and back, and sodo left and right on a controller. sodo should be something else. Or spoken as \"so\" \"do\" not \"sodo\".",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    },
+    {
+     "id": 43,
+     "text": "Dialogue is wrong here: System; handy tools around the board; its BIOS settings and small quickfixes. \"Its BIOS settings\" is spoken unnatural.",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    },
+    {
+     "id": 44,
+     "text": "Dialogue is wrong here: The d pad the joystick or the arrow keys move the focus A or Enter opens the app, X its menu, Y updates. \"X its menu\" is spoken unnatural.",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    },
+    {
+     "id": 45,
+     "text": "Diaolgue is strange here: The theme switcher has four looks. The portal shows each one at once, an app when it starts again. \"An app when it starts again\" is completele wrong, I have no clue what it means here.",
+     "tag": "Looks finished",
+     "note": "The Portal Tour in portal 36.11.1 says it the new way."
+    }
+   ]
+  },
+  {
+   "number": 46,
+   "name": "Nexus Dashboard for BC-250: Apps video tour",
+   "description": "Records a short video tour of each app you check, from the checkout. Each runs about 40 seconds, with music, at 1080p or 4K.",
+   "issues": [
+    {
+     "id": 46,
+     "text": "Create a similar video tour for Nexus apps."
+    }
+   ]
+  },
+  {
+   "number": 47,
+   "name": "Nexus Dashboard for BC-250: Convert icons",
+   "description": "Makes a category's icons from new images, and their copies in the suite's apps.",
+   "issues": [
+    {
+     "id": 47,
+     "text": "Add a feature to convert ant image to webp format with quaklity settings and preview."
+    }
+   ]
+  },
+  {
+   "number": 48,
+   "name": "Nexus Dashboard for BC-250: Close issues",
+   "description": "Shows the open issues on GitHub and closes the ones you check.",
+   "issues": [
+    {
+     "id": 48,
+     "text": "This can be dropped.",
+     "done": "11-12-2026"
+    }
+   ]
+  },
+  {
+   "number": 49,
+   "name": "Nexus Dependencies for BC-250",
+   "description": "Shows the Python packages and external tools of the suite's apps installed on this machine, which apps use them, and what is missing or must be updated.",
+   "issues": [
+    {
+     "id": 49,
+     "text": "Check if we can speed up the results when starting the app, there is now a delay of 1 - 2 minutes before it shows if something needs an update.",
+     "tag": "Looks finished",
+     "note": "All cards were in after 6 seconds, says the CHANGELOG of 13-12-2026."
+    },
+    {
+     "id": 50,
+     "text": "Autorefresh after an update.",
+     "tag": "Looks finished",
+     "note": "The window checks again as soon as the commands of Fix or Update are over."
+    },
+    {
+     "id": 51,
+     "text": "Show an Orange dot or banner in the header of Nexus das\\hboard when updates are available."
+    }
+   ]
+  },
+  {
+   "number": 50,
+   "name": "Nexus Flight Recorder",
+   "description": "Writes down what the board does, one line per second, so the minutes before a fault are there afterward.",
+   "issues": []
+  },
+  {
+   "number": 51,
+   "name": "Nexus Garbage Remover",
+   "description": "Finds the garbage on this machine and deletes the places you check.",
+   "issues": []
+  },
+  {
+   "number": 52,
+   "name": "Nexus Improvements for BC-250",
+   "description": "Fills in this table: choose an app, type its improvements and status, and save them into its row.",
+   "issues": [
+    {
+     "id": 52,
+     "text": "Add a striketrough option on right click and/or format options for text.",
+     "tag": "Looks finished",
+     "note": "Right-click an issue."
+    },
+    {
+     "id": 53,
+     "text": "Issues that are done are stored in settings/database as done and can be retrieved and shown. Extra pills fior this feature, with the number of issues.",
+     "tag": "Looks finished",
+     "note": "The Done issues pill."
+    },
+    {
+     "id": 54,
+     "text": "Show the number of open issues in a pill.",
+     "tag": "Looks finished",
+     "note": "The Open issues pill."
+    }
+   ]
+  },
+  {
+   "number": 53,
+   "name": "Nexus Installer Tests",
+   "description": "Runs the suite's installer tests one at a time, with their live output and each one's result.",
+   "issues": [
+    {
+     "id": 55,
+     "text": "make it part of the board test, analyze if this is possible."
+    }
+   ]
+  },
+  {
+   "number": 54,
+   "name": "Nexus Release Tool",
+   "description": "The suite's release front end. It writes the versions, CHANGELOG entries, pins and portal bump of a release.",
+   "issues": [
+    {
+     "id": 56,
+     "text": "NRT simplified, Just pills for the steps:\n1 Git pull\n2 Commit (no changelog text anymore)\n3 Push\n4 Run CI again\n5 Start new release\n6 Stop run\n7 Resume run\n8 Device test\n9 Publish\n10 Not ok\n11 Pull\n12 Open the run\nRows with 4 or 5 pills each, depends on how it looks in the UI.\nIf text is missing now it goes into the popup on hover.\nGithub build info moves to the bottom in a bigger window.\nCommands stay.\nWe should end up with a much more compact design.",
+     "done": "12-12-2026"
+    },
+    {
+     "id": 82,
+     "text": "An error no code caught shows a box, goes into the log and leaves NRT open (show_error, applog.setup).",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "An error no code caught shows a box, goes into the log and leaves NRT open (`show_error`, `applog.setup`). PyQt6 ended the tool before.\n\n**Where:** nrt, wiki\n\n**Files:** `dev/nrt/nexus_release_tool/__main__.py`, `dev/nrt/tests/test_main.py`, `docs/development/releases.md`\n\nChanged on 16-12 07:28."
+    }
+   ]
+  },
+  {
+   "number": 55,
+   "name": "Nexus Sound Lab",
+   "description": "Makes and tries short sound effects for the suite's windows.",
+   "issues": [
+    {
+     "id": 57,
+     "text": "Maybe integrate with remix studio, analyze the possibilities"
+    }
+   ]
+  },
+  {
+   "number": 56,
+   "name": "Nexus Remix Studio",
+   "description": "Mixes a voice with a synthesized background and saves the result as a sound file.",
+   "issues": [
+    {
+     "id": 58,
+     "text": "Save presets."
+    },
+    {
+     "id": 59,
+     "text": "Add a sound wave, the soun created moves like a wave goes from volume up to volume low, to volume up again like a wave."
+    },
+    {
+     "id": 60,
+     "text": "Save and load projects, sound, music, voice, settings."
+    }
+   ]
+  },
+  {
+   "number": 57,
+   "name": "Nexus TTS",
+   "description": "Speaks an English text in a natural voice and saves the speech as a sound file.",
+   "issues": [
+    {
+     "id": 61,
+     "text": "Check for newer voices."
+    },
+    {
+     "id": 62,
+     "text": "Add male voices."
+    }
+   ]
+  },
+  {
+   "number": 58,
+   "name": "Nexus Text Check for BC-250",
+   "description": "Shows what the suite's text check finds, with the files worst first and their problems per check.",
+   "issues": [
+    {
+     "id": 123,
+     "text": "The text check reads HTML in code",
+     "note": "`tools/text_check.py` does not read the HTML of a Help page inside Python code, such as BC-250 GPU Manager's `help.py`. It should check that text too.\n\nAfter the bc250-bazzite rewrite.\n\nSuite: Both."
+    }
+   ]
+  },
+  {
+   "number": 59,
+   "name": "Nexus Website for BC-250",
+   "description": "Writes an article that presents the portal and every app in it.",
+   "issues": [
+    {
+     "id": 63,
+     "text": "Make sure that everything is committed through this app, now other changes have to be done manually."
+    },
+    {
+     "id": 71,
+     "text": "Memory Manager's line says that it shows what the board runs.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Memory Manager's line says that it shows what the board runs. The article in the suite's website folder is written again.\n\n**Where:** website\n\n**Files:** `dev/website/nexus_website/copy.md`, the website folder's `index.html`\n\nChanged on 12-12 12:54."
+    }
+   ]
+  }
+ ]
+}

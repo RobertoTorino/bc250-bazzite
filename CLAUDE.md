@@ -7,7 +7,7 @@
     - the wiki: the app's chapter and every other chapter that names what changed
     - the website: the app's line in Nexus Website's `copy.md`, and the article written into `bc250-bazzite-suite`
     - the CHANGELOGs: an entry with its kind for each part that changed, the website's included
-    - `CHANGES.md` in the workspace root: what the other suites need to copy
+    - Nexus Improvements (`dev/improvements/issues.json`): under To copy, what the other suites need to copy
     - `portal/apps.toml`: the app's entry, and its `board_change` matching the wiki box
     - the READMEs, the home page and the apps lists
     - the Privacy page and the disclaimer: every app that goes over the network, and every name that belongs to someone else
@@ -24,14 +24,14 @@
 10. When code changes, search the whole wiki for the changed files and the names they define, and correct every mention, not only the app's own chapter. `tools/check_wiki.py` lists the sections that name a changed file, and `tools/tests/test_wiki_names.py` fails on a name the wiki gives that is gone.
 11. Play a nice sound when your work is finished or if you have to stop for a question.
 12. Never assume anything: not what a name refers to, what hardware offers, what the owner means or what code does. Find the fact in the code, the files or the hardware's output, or ask the owner. Never build a plan or a proposal on an assumption.
-13. An unverified outside claim is never written into the wiki or an app as fact, and is not put on the action list.
+13. An unverified outside claim is never written into the wiki or an app as fact, and is not put in Nexus Improvements.
 14. What other projects report is a lead with its conditions, not a fact. We test it ourselves. Never conclude "cannot be done" or "out of scope" from a write-up.
 15. An issue reported by someone else is not work by itself. First check that it matches our hardware, firmware, kernel revision and OS. A single unreproduced report goes in as a note at most. Only an issue reproduced on several boards is worth testing.
 16. Every change gets a CHANGELOG entry: the root one for suite-wide changes, otherwise the app's, core's, portal's or dev app's. Format: a `Changelog: DD-MM-YYYY HH:MM:SS` line, a blank line, then plain sentences, newest first. Use Europe/Amsterdam time: `python3 -c "import datetime, zoneinfo; print(datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Amsterdam')).strftime('%d-%m-%Y %H:%M:%S'))"` (on Windows with `.venv-windows/Scripts/python.exe`; never `TZ=Europe/Amsterdam date`).
 17. Every CHANGELOG entry starts with its kind: `Breaking.` (major), `Added.` (minor) or `Fixed.` (patch), 0.x apps too.
 18. NRT works out versions from the CHANGELOG kinds since the last tag. `dev/` apps are never released.
 19. `VERSION` is the single source of an app's version. Copies in code (`__version__`, shell `VERSION=`, pyproject, Cargo) must match: `tools/check_versions.py`.
-20. READMEs, docs and the wiki hold no status, plans, step numbers or decision notes, and no placeholder folders for future work. CHANGELOG entries are history and may mention steps. Plans go in `ACTION-LIST.md` in the workspace root.
+20. READMEs, docs and the wiki hold no status, plans, step numbers or decision notes, and no placeholder folders for future work. CHANGELOG entries are history and may mention steps. Plans go in Nexus Improvements (`dev/improvements/issues.json`).
 21. An app's README has a short introduction, then "How to install and use it: [<app name> in the wiki](https://robertotorino.github.io/ps5-bazzite/apps/<key>/).", then its License section (in bc250-bazzite the address is `https://robertotorino.github.io/bc250-bazzite/apps/<key>/`, in bc250-windows `https://robertotorino.github.io/bc250-windows/apps/<key>/`). Badges, install blocks and license notices stay.
 22. Keep the wiki current: new information, ways of working or logic go into its chapter in the same change as the code, written for the person using it. The handover names the chapters changed. Nexus's tooling is documented on the Nexus page (`nexus/docs/`); the Bazzite suites document their own copies in their own wikis.
 23. Every text file opens with its `SPDX-License-Identifier` line, in the comment of its format: GPL-3.0-or-later, or the app's own license where it has another. `tools/tests/test_spdx.py` checks it and lists each file that would break with it, with the reason. A generated file gets the line from its generator.

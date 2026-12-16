@@ -420,8 +420,8 @@ Background colors:
 
 The dashboard has the portal's Big Picture layout in Nexus's colors. It opens fullscreen. Its sizes are the portal's
 `design.py`, copied in `dev/dash/nexus_dashboard/bigview.py`. `dev/dash/tests/test_bigview.py` fails when the two
-differ. Its tiles are the portal's 244 x 294 px, with the icon at 184 px. The title is 44 px. Minimize and close are
-the portal's 78 px symbols.
+differ. Its tiles are 244 x 294 px, higher than the portal's for the line under the name. The icon is 184 px. The title
+is 44 px. Minimize and close are the portal's 78 px symbols.
 
 - `#c0c0c0` Silver: the open tab's frame and the line under the header, where the portal has white.
 - `#17b6a7` Teal: a tile's or a symbol's frame with the focus, and its fill under the mouse.
@@ -881,17 +881,15 @@ Every color of the portal is in `PORTAL_THEMES`. Its own colors are `PORTAL_COLO
 
 | Name | Value | What it is |
 |---|---|---|
-| `TILE_W, TILE_H` | `244, 294` | the state under the name about half as far from it as before (owner, 02-12-2026) |
+| `TILE_W, TILE_H` | `244, 270` | no text under the name: marks on the icon say its state (owner, 16-12-2026) |
 | `ICON_PX` | `184` | the icon on a tile |
 | `GAP` | `20` | between the tiles |
 | `TILE_RADIUS` | `22` | the frame with the focus or under the mouse |
 | `ICON_TOP` | `18` | the icon's distance from the tile's top |
-| `UPDATE_DOT` | `28` | the orange dot of an update on the icon |
+| `MARK_PX` | `28` | a mark in the icon's lower corners: the triangle with a ! of an app that changes the board at the left, and the dot of an update or the symbol of what runs at the right |
 | `REINSTALL_BADGE` | `36` | the circle of a reinstall on the icon |
 | `NAME_FONT` | `Size(22, 15)` | the app's name on its tile |
 | `NAME_GAP, NAME_H` | `12, 56` | the name under the icon: its distance from it and its room (two lines) |
-| `STATE_FONT` | `Size(15, 12)` | the state under the name, as Update |
-| `STATE_BOTTOM, STATE_H` | `38, 24` | the state's line: its distance from the tile's bottom and its height |
 
 ### The Settings page
 
@@ -1067,6 +1065,5 @@ Characters of the font that the apps use as icons in labels and buttons.
 | Bazzite DatStation | ← ○ □ ◇ ◆ |
 | Every app on core | ✓ ● ↻ |
 | Nexus Dependencies for BC-250 | ✓ ✗ |
-| Nexus Improvements for BC-250 | ● |
 | Nexus Installer Tests | ✓ ✗ |
 | Nexus Release Tool | ● ↓ ↑ |

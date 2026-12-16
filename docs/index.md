@@ -90,8 +90,8 @@ They work beside the system Mesa.
 
 The portal installs, opens, updates and removes the apps. It runs fullscreen, and you use it with the keyboard,
 the mouse or a controller. Each app is a tile. Press a tile to open its app. The tile's menu installs or removes the
-app. An orange dot shows an update. The portal marks the apps that **change the board**. It asks before it installs or
-opens them.
+app. An orange dot shows an update. An orange triangle marks an app that **changes the board**. The portal asks
+before it installs or opens such an app.
 
 [About the portal](portal.md){ .md-button }
 </div>
@@ -120,7 +120,7 @@ installs from the portal.
 
 ### Do the apps change my board?
 
-Only the apps marked **changes the board** do. These are the apps for:
+Only the apps with an orange triangle on their tile do. These are the apps for:
 
 - the unlocks
 - the GPU governor

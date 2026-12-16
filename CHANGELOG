@@ -1,3 +1,33 @@
+Changelog: 16-12-2026 09:19:07
+
+Fixed. The wiki's Portal chapter and home page describe the marks on a tile's icon, where the text under the name was
+(owner, 16-12-2026). The home page's picture of the portal is made again. The Portal Tour's script says that a gray icon
+is an app that is not installed, and that an orange triangle marks an app that changes the board. It points at the
+triangle. DESIGN.md has the portal's new sizes.
+
+Changelog: 16-12-2026 08:14:02
+
+Fixed. The notes in Nexus Improvements name an issue by its title where they named a row of a deleted list, and CLAUDE.md's
+rule on outside claims names Nexus Improvements in place of the action list (owner,
+16-12-2026).
+
+Changelog: 16-12-2026 08:10:58
+
+Fixed. CONTRIBUTING.md is gone (owner, 16-12-2026). The pull request template names the folder's LICENSE in its place,
+and the /rewrite-text command no longer lists the file.
+
+Changelog: 16-12-2026 08:05:26
+
+Fixed. ANALYSIS.md and BC250-ANALYSIS.md are gone (owner, 16-12-2026). The two open ideas and the notes of
+BC250-ANALYSIS.md are in Nexus Improvements for BC-250. What was open in ANALYSIS.md was there already or is in
+ps5-bazzite. The rest is in the git history.
+
+Changelog: 16-12-2026 07:59:20
+
+Fixed. IMPROVEMENTS.md, CHANGES.md and ACTION-LIST.md are gone (owner, 16-12-2026). Their rows are issues in Nexus
+Improvements for BC-250, in dev/improvements/issues.json. The four PS5 rows of ACTION-LIST.md are left out, as
+ps5-bazzite's own list has them word for word. CLAUDE.md, SETUP.md and machine-setup.sh name the new place.
+
 Changelog: 16-12-2026 06:57:18
 
 Fixed. tools/record-tour.sh --wiki-only, which Nexus Release Tool runs, says that the video is in the checkout and that

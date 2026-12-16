@@ -1,3 +1,13 @@
+Changelog: 16-12-2026 09:19:07
+
+Fixed. The check that the dashboard has the portal's sizes leaves out the tile's height and the line under the name
+(owner, 16-12-2026). The portal's tiles lost that line, and the dashboard's keep it for an app's version. The window did
+not change.
+
+Changelog: 16-12-2026 07:59:20
+
+Fixed. The About text says that Nexus Improvements for BC-250 keeps the issues of every app.
+
 Changelog: 16-12-2026 06:57:18
 
 Added. Portal video tour opens the recorded video with Play and its folder with Open folder, also one recorded another

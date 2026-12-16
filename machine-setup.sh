@@ -418,8 +418,7 @@ fresh() {
     - The hourly notifications of Nexus Dependencies and Nexus Garbage Remover: run dev/deps/install.sh and
       dev/garbage/install.sh in one checkout.
     - Signing in to Claude Code, from its panel in VS Code.
-    - The workspace's CLAUDE.md, ACTION-LIST.md and ANALYSIS.md, and Claude Code's memory: they live only on a
-      machine and in its backups.
+    - The workspace's CLAUDE.md and Claude Code's memory: they live only on a machine and in its backups.
 EOT
 }
 

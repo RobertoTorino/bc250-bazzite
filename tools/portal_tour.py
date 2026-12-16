@@ -66,10 +66,10 @@ sys.path.insert(0, str(ROOT / "tools"))             # tour_frames.py
 import tour_frames  # noqa: E402
 from tour_frames import SCALE, Recorder  # noqa: E402
 
-# The apps shown as installed. GPU Manager changes the board, so a tile of the first view shows that mark.
+# The apps shown as installed. GPU Manager changes the board, so a tile of the first view has its triangle.
 INSTALLED = ("check", "gpu", "overlay", "upscaler", "shadps4", "rpcs3", "cec", "sftp", "quickfix")
 # Installed from an older release: the dot and the notice. A tile of the first view's top row, so the dot is on screen
-# while its caption is spoken, and no app that changes the board: its tile shows that mark (owner, 06-12-2026).
+# while its caption is spoken, and no app that changes the board: its tile has that mark too (owner, 06-12-2026).
 BEHIND = "overlay"
 BOARD = "gpu"                                       # the tile whose mark the tour points at
 BOARD_TIP = "quickfix"                              # its quickfix that changes the board has a tip that fits
@@ -255,7 +255,7 @@ class Tour(Recorder):
         self.move(self.at(w.big.notice))
         self.hold(3.5)
         first = w.big.tiles["check"]
-        self.say("Every app has a tile: its own icon, its name, and under it whether it is installed.")
+        self.say("Every app has a tile: its own icon and its name. The icon is gray until the app is installed.")
         self.move(self.at(first, 0.5, 0.3))
         self.hold(3.5)
         self.say("Board Test checks the board. It is always installed, as the first tile on Sustainable.")
@@ -275,9 +275,9 @@ class Tour(Recorder):
         self.hold(3.5)
         self.close_popup()
         board = self.top_row_tile(installed=True, key=BOARD)
-        self.say("Apps that change how the board runs carry a mark, and the portal asks first. "
+        self.say("Apps that change how the board runs carry an orange triangle, and the portal asks first. "
                  "All of them are software-only and can be undone.")
-        self.move(self.at(board, 0.5, 0.97))        # beside its mark: its tip would reach under the caption
+        self.move(self.at(board, 0.26, 0.78))       # under its mark: its tip would reach under the caption
         self.hold(5)
 
         self.say("")
@@ -292,7 +292,7 @@ class Tour(Recorder):
             if board is not None:
                 self.say("The tip of a marked app says what it changes, and how you undo that.")
                 self.move(self.at(board, 0.5, 0.3), 0.6)
-                self.show_tip(board)                # under "Changes the board"
+                self.show_tip(board)                # with "Changes the board"
                 self.hold(5)
                 self.hide_tip()
         self.say("")

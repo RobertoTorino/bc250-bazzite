@@ -1,3 +1,11 @@
+Changelog: 16-12-2026 09:19:06
+
+Added. A tile has marks on its icon in place of the text under its name (owner, 16-12-2026). They are orange and stand in
+the icon's lower corners. A triangle with an exclamation mark at the left marks an app that changes the board, installed
+or not. At the right, a dot means an update, and a symbol shows that the app installs, updates or is removed. The circle
+of a reinstall stays. An app that is not available has a gray icon only. The words are in the text on hover, with the
+download's megabytes and a newer program outside the suite. A tile is 24 px lower, so the rows under the first move up.
+
 Changelog: 16-12-2026 06:35:17
 
 Release 36.11.1.
