@@ -36,8 +36,8 @@
 [apps.check]
 name = "BC-250 Board Test"
 summary = "Read-only diagnostics, stress test and benchmarks. Always installed."
-tag = "bc250-check-v6.8.0"
-sha256 = "81ea2379c992c25cfc8be589d6925faaf4c32a2df38dbc9a30ed9323d3523778"
+tag = "bc250-check-v6.8.1"
+sha256 = ""
 required = true
 changes_board = false
 category = "sustainable"
@@ -514,8 +514,8 @@ launch = [["Open", "~/.local/bin/bc250-bluetooth-pairing"]]
 [apps.quickfix]
 name = "BC-250 Quickfix"
 summary = "Small quickfixes for one job each. They cover Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU and the CPU mitigations. Always installed."
-tag = "bc250-quickfix-v2.8.0"
-sha256 = "34e405613fcee28d4a598c308383b34fd00d8a344dd72ae58b8c0414d8044450"
+tag = "bc250-quickfix-v2.9.0"
+sha256 = ""
 required = true
 changes_board = false
 category = "system"
