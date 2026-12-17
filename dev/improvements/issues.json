@@ -1,5 +1,5 @@
 {
- "next": 135,
+ "next": 137,
  "apps": [
   {
    "number": 0,
@@ -44,6 +44,7 @@
     {
      "id": 129,
      "text": "Drop the orange line with \"changes the board\", instead the title of that app becomes orange. Then we can decrease the pill size with the space it took. and the same goes for the second and third etc. rows, they move up with the space it took.",
+     "done": "17-12-2026",
      "tag": "Looks finished",
      "note": "The text under a tile's name is gone, and the tiles are 24 px lower. In place of an orange title, the owner chose orange marks on the icon on 16-12-2026: a triangle with an exclamation mark at the lower left for an app that changes the board, and at the lower right the dot of an update or the symbol of what runs. Built in bc250-bazzite, not released."
     },
@@ -233,6 +234,10 @@
      "copy": true,
      "tag": "ps5-bazzite",
      "note": "The template in `tools/new_app.py` had no `exit_keys.install(app)`, so the apps written from it missed Escape and the controller. Check the apps there with the new test. LB and RB also call `step_page()` of a window whose pages are pills.\n\n**Where:** tools, core, led, password, wiki\n\n**Files:** `tools/new_app.py`, `tools/tests/test_layout.py`, `core/bc250_core/exit_keys.py`, `core/tests/test_exit_keys.py`, the `__main__.py` of the apps, `docs/development/architecture.md`\n\nChanged on 16-12."
+    },
+    {
+     "id": 136,
+     "text": "Size of the popups and submenus should increase see screenshot example."
     }
    ]
   },
@@ -858,6 +863,10 @@
      "copy": true,
      "tag": "bc250-windows",
      "note": "In Portal video tour, Play opens the newest recorded video and Open folder the folder it is in, also when Nexus Release Tool recorded it (`portal_videos`, `last_video`, `folder`, `shown`). The recording for a release says that the video is in the checkout and that nothing is stored in your own Videos folder.\n\n**Where:** dash, tools, wiki\n\n**Files:** `dev/dash/nexus_dashboard/tours.py`, `dev/dash/tests/test_tours.py`, `tools/record-tour.sh`, `tools/portal_tour.py`, `tools/tests/test_record_tour.py`, `docs/development/dashboard.md`\n\nChanged on 16-12 06:57."
+    },
+    {
+     "id": 135,
+     "text": "Size of the pills equal to the size of the Portal pills the height has to be the same."
     }
    ]
   },
