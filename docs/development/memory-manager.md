@@ -420,4 +420,5 @@ The PS5 emulator profile also puts three GPU driver options in the next boot's a
 work on Bazzite. The GPU driver loads from the early boot image, before `/etc` is there. The limit and the options
 go in one `rpm-ostree kargs` call, so one deployment and one password. A missing word is added with
 `--append-if-missing`, and a key written with another value with `--replace`. The other profiles remove only these
-three words with `--delete`. After the call, the app reads the next boot's arguments again and checks both.
+three words with `--delete`. rpm-ostree refuses `--delete` beside `--replace`. So in a call that removes the words, a
+new limit is a `--delete` of the old value and an `--append` of the new one. After the call, the app reads the next boot's arguments again and checks both.

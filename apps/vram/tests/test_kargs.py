@@ -79,3 +79,13 @@ def test_the_ps5_emulators_driver_options_go_in_and_out_in_one_call():
     assert after.pages == 3670016 and kargs.has_driver(after.driver) and "amdgpu.cwsr_enable=1" not in after.driver
     assert kargs.apply(ostree, 3014656, 3670016, False, after.driver) == ""
     assert kargs.read_next_boot(ostree).driver == () and kargs.apply(ostree, 3014656, 3014656, False, ()) == ""
+
+
+
+def test_a_new_limit_and_the_driver_options_out_go_in_one_call():
+    """rpm-ostree refuses --delete beside --replace (owner's board, 17-12-2026): the limit is deleted and appended."""
+    cmd = kargs.command(3014656, 3364864, False, kargs.DRIVER)
+    assert not any(word.startswith("--replace=") for word in cmd)
+    assert cmd[2:4] == ["--delete=ttm.pages_limit=3364864", "--append=ttm.pages_limit=3014656"]
+    assert [w for w in cmd if w.startswith("--delete=amdgpu")] == [f"--delete={word}" for word in kargs.DRIVER]
+    assert kargs.command(3014656, 3364864, None, ())[2] == "--replace=ttm.pages_limit=3014656"     # alone: unchanged

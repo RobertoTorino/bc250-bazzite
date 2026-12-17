@@ -129,8 +129,15 @@ def command(pages: int | None, present: int | None, driver: bool | None = None,
     *present* is the value the next boot has now, None when it has none (--replace and --delete name it,
     --append-if-missing needs it absent). *driver* puts DRIVER's words in or out in the same call (None: leaves
     them); *driver_present* is what the next boot has of them now."""
-    return ["rpm-ostree", "kargs", *_limit_change(pages, present), *driver_change(driver, driver_present),
-            "--unchanged-exit-77"]
+    changes = [*_limit_change(pages, present), *driver_change(driver, driver_present)]
+    if any(change.startswith("--delete=") for change in changes):
+        # rpm-ostree refuses --delete beside --replace (owner's board, 17-12-2026: "Cannot specify both --delete and
+        # --replace" when the Games profile took the PS5 options out): a replace becomes a delete and an append
+        written = {KEY: f"{KEY}={present}", **{word.split("=", 1)[0]: word for word in driver_present}}
+        changes = [part for change in changes for part in (
+            [f"--delete={written[change[len('--replace='):].split('=', 1)[0]]}", f"--append={change[len('--replace='):]}"]
+            if change.startswith("--replace=") else [change])]
+    return ["rpm-ostree", "kargs", *changes, "--unchanged-exit-77"]
 
 
 def apply(run: Run, pages: int | None, present: int | None, driver: bool | None = None,

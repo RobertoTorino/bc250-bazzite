@@ -95,7 +95,7 @@ asks before it installs or opens them. Every change is software-only, and you ca
 | upscaler | Sharper games with HelixSR, a drop-in upscaler for FSR 3.1 with DLSS-style networks. |
 | ace | Async compute for your games. A patched RADV, built on the board and tested. |
 | mesh | Mesh shaders for your games, with RADV and DirectMesh beside the system Mesa. |
-| benchmark | Bazzite or Windows? Compare how your game runs on both, frame by frame. |
+| benchmark | Bazzite or Windows? It runs a game's own benchmark five times by itself, then compares both boards frame by frame. |
 | consoles | Play your PS4 and PS5 from the board. Find, wake and register them, then start Remote Play. |
 | clb | Stream your XBOX or XBOX Cloud Gaming to the board, signed in with your Microsoft account. |
 | shadps4 | PS4 games in Steam. It sets up shadPS4's newest nightly build, finds your games and unpacks .pkg files. |

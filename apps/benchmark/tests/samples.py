@@ -23,6 +23,17 @@ def mangohud(path: Path, times: list[float], every: int = 1) -> Path:
     return path
 
 
+def game(path: Path, times: list[float]) -> Path:
+    """The frame times Shadow of the Tomb Raider's own benchmark writes: the first frame's delta is 0."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    at, lines = 0.0, []
+    for n, ms in enumerate([0.0, *times], start=1):
+        at += ms
+        lines.append(f"{n:5d},{at:.3f},{ms:.3f},5248\r\n")
+    path.write_text("Frame, Time (ms), Delta (ms) , Memory (mb)\r\n" + "".join(lines), encoding="utf-8")
+    return path
+
+
 def presentmon(path: Path, times: list[float], program: str = "Game.exe") -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("Application,ProcessID,MsBetweenPresents\n" + "".join(f"{program},42,{ms}\n" for ms in times),

@@ -7,12 +7,12 @@ from __future__ import annotations
 import pytest
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QFileDialog
+from fake_game import FakeMachine
 from samples import mangohud, presentmon
 
 from bc250_core.keep_dialog import KeepDialog
 from bc250_core.picture_dialog import PictureDialog
-from bc250_core.widgets import outline
-from game_benchmark import APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__, main_window
+from game_benchmark import APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__, main_window, runner
 from game_benchmark.charts import verdict
 from game_benchmark.log_dialog import LogDialog
 from game_benchmark.main_window import MainWindow
@@ -54,56 +54,49 @@ def test_a_window_without_logs(qapp, tmp_path):
     window = MainWindow(home=tmp_path, windows=tmp_path / "none", threaded=False)
     window.show()
     window.grab()
-    assert window.note.text().startswith("No logs yet") and not window.save_pill.isEnabled()
-    assert not window.game_pill.isEnabled() and not window.print_button.isEnabled()
+    assert window.message_symbol.text_.startswith("No logs yet") and not window.save_pill.isEnabled()
+    assert window.game_pill.title == "Shadow of the Tomb Raider"         # the Run tab's game, before any log
+    assert not window.print_button.isEnabled() and window.start_pill.isEnabled()
     assert not any(p.isEnabled() for p in (window.view_pill, window.edit_pill, window.delete_pill))
     window.close()
 
 
-def test_the_pages_are_pills_with_their_own_after_them(window):
-    """Compare, Logs, Game, Add, Save, and Compare, Logs, Game, View, Edit, Delete, Folder (owner, 16-12-2026)."""
+def test_the_pages_are_tabs_and_their_pills_follow_the_game(window):
+    """Tabs under the header, and Game, Add, Save; Game, View, Edit, Delete, Folder; Game, Start, Stop (owner,
+    17-12-2026)."""
     window.show()
+    assert [window.tabs.tabText(n) for n in range(window.tabs.count())] == ["Compare", "Logs", "Run"]
     row = [window.centralWidget().layout().itemAt(0).right.itemAt(1).layout().itemAt(n).widget() for n in range(9)]
 
     def seen():
         return [pill.text() for pill in row if pill.isVisible()]
-    assert seen() == ["Compare", "Logs", "Game", "Add", "Save"] and window.print_button.isVisible()
-    window.logs_pill.click()
-    assert seen() == ["Compare", "Logs", "Game", "View", "Edit", "Delete", "Folder"] and not window.print_button.isVisible()
-    assert window.pages.currentIndex() == 1
-    framed = f"#pill {{ border-color:{outline()}; }}"
-    assert framed in window.logs_pill.styleSheet() and framed not in window.compare_pill.styleSheet()
+    assert seen() == ["Game", "Add", "Save"] and window.print_button.isVisible()
+    window.tabs.setCurrentIndex(1)
+    assert seen() == ["Game", "View", "Edit", "Delete", "Folder"] and not window.print_button.isVisible()
+    window.show_page(2)
+    assert seen() == ["Game", "Start", "Stop"] and window.tabs.currentIndex() == 2
 
 
-def test_a_controller_steps_through_the_pages(window):
-    window.step_page(1)
-    assert window.pages.currentIndex() == 1
-    window.step_page(1)
-    assert window.pages.currentIndex() == 0
-
-
-def test_the_game_pill_is_as_wide_as_four_pills(window):
+def test_the_game_pill_is_as_wide_as_two_pills(window):
     window.show()
-    four = 4 * window.logs_pill.width() + 3 * 8
-    for page in (0, 1):
+    two = 2 * window.add_pill.width() + 8
+    for page in (0, 1, 2):
         window.show_page(page)
         window.centralWidget().layout().activate()
-        assert window.game_pill.width() == four
+        assert window.game_pill.width() == two
     title = "Warhammer 40,000: Space Marine 2 - Anniversary Edition"
     height = window.game_pill.height()
-    assert height == window.logs_pill.height()
+    assert height == window.add_pill.height()
     window.games = {"long": title}
     window.choose_game("long")
-    assert window.game_pill.value.text() == title and window.game_pill.height() == height
-    window.resize(1100, 780)                    # a small screen: the pill gives way, not the window
-    assert window.width() == 1100 and window.game_pill.value.text().endswith("…")
-    assert window.game_pill.title == title
+    assert window.game_pill.value.text().endswith("…") and window.game_pill.height() == height
+    assert window.game_pill.title == title and window.width() == 820
 
 
 def test_the_pages_are_in_line_with_the_header(window):
     window.show()
     window.show_page(1)
-    left = window.compare_pill.mapTo(window, window.compare_pill.rect().topLeft()).x()
+    left = window.game_pill.mapTo(window, window.game_pill.rect().topLeft()).x()
     assert window.table.mapTo(window, window.table.rect().topLeft()).x() == left
 
 
@@ -210,7 +203,7 @@ def test_add_windows_runs(window, tmp_path, monkeypatch):
     presentmon(tmp_path / "usb/game-logs/frames/new-1.csv", [12.0] * 1000)
     monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *_a: str(tmp_path / "usb"))
     window.add_pill.click()
-    assert len(window.stats["Windows"]) == 4 and window.note.text() == "1 Windows run added."
+    assert len(window.stats["Windows"]) == 4 and window.message_symbol.text_ == "1 Windows run added."
 
 
 def test_save_writes_one_page(window, tmp_path, monkeypatch):
@@ -220,3 +213,69 @@ def test_save_writes_one_page(window, tmp_path, monkeypatch):
     text = target.read_text(encoding="utf-8")
     assert "Windows -16.5%" in text and "data:image/webp;base64,UklGR" in text and "7.3.6-ogc4.1" in text
     assert str(tmp_path) not in text
+
+
+def test_run_starts_a_series_of_the_chosen_game(qapp, tmp_path):
+    machine = FakeMachine(tmp_path / "board")
+    window = MainWindow(home=tmp_path, windows=tmp_path / "windows", threaded=False, runs=tmp_path / "runs",
+                        machine=machine)
+    assert window.game_pill.title == "Shadow of the Tomb Raider" and window.start_pill.isEnabled()
+    window.show_page(2)
+    window.start_pill.click()
+    assert window.message_symbol.text_ == "4 runs count. Compare shows them." and window.series is None
+    assert [window.run_page.runs.item(n, 2).text() for n in range(5)] == ["71.5", "72.5", "73.5", "74.5", "75.5"]
+    assert window.run_page.board.item(1, 1).text() == "38 (0x1f,0x1f,0x1f,0x1b)"
+    assert [len(window.stats[system]) for system in ("Bazzite", "Windows")] == [4, 0]
+    assert window.table.rowCount() == 4 and window.start_pill.isEnabled() and not window.stop_pill.isEnabled()
+    window.close()
+
+
+def test_run_needs_a_game_it_knows(window):
+    assert window.game_pill.title == "Game" and not window.start_pill.isEnabled()
+    window.start_series()
+    assert window.series is None
+
+
+def test_a_board_that_restarted_offers_resume_and_discard(qapp, tmp_path):
+    machine = FakeMachine(tmp_path / "board")
+    runs = tmp_path / "runs"
+    runner.save(runs, {"game": "Shadow of the Tomb Raider", "board": {}, "boot": "boot-0", "busy": True,
+                       "runs": [{"state": "Done", "average": "71.5", "note": "", "counts": False, "file": ""},
+                                {"state": "Running", "average": "—", "note": "", "counts": False, "file": ""}]})
+    window = MainWindow(home=tmp_path, windows=tmp_path / "windows", threaded=False, runs=runs, machine=machine)
+    assert window.message_symbol.problem and "The board restarted during a series" in window.message_symbol.text_
+    assert (window.start_pill.text(), window.start_pill.caption.text()) == ("Resume", "4 runs left")
+    assert window.stop_pill.text() == "Discard" and window.stop_pill.isEnabled()
+    assert window.run_page.runs.item(1, 1).text() == "Hung" and window.run_page.runs.rowCount() == 2
+    window.stop_pill.click()
+    assert runner.load(runs) is None and window.start_pill.text() == "Start" and not window.stop_pill.isEnabled()
+    window.close()
+
+
+def test_the_speech_bubble_holds_what_the_app_says(window, tmp_path, monkeypatch):
+    assert window.message_symbol.text_ == "Nothing to report." and not window.message_symbol.problem
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *_a: (str(tmp_path / "no/such/Game.html"), ""))
+    window.save_pill.click()
+    assert window.message_symbol.text_.startswith("Not saved") and window.message_symbol.problem
+    window.show()
+    window.grab()                               # paints the orange bubble
+
+
+def test_a_series_that_needs_a_hand_says_so_on_top(qapp, tmp_path, monkeypatch):
+    from game_benchmark import hand
+    rings = []
+    monkeypatch.setattr(hand, "ring", lambda: rings.append(1))
+    machine = FakeMachine(tmp_path / "board")
+    window = MainWindow(home=tmp_path, windows=tmp_path / "windows", threaded=False, runs=tmp_path / "runs",
+                        machine=machine)
+    window.show_page(2)
+    shown = []
+    monkeypatch.setattr(main_window.HandPopup, "show_on_top", lambda popup: (shown.append(popup.label.text()),
+                                                                              hand.ring()))
+    machine.by_hand_after = 120
+    window.start_pill.click()
+    assert shown == ["The keys did not start the benchmark. Click in the game first. Press Esc until you see the main menu. Choose Options, "
+                     "then Display and Graphics, and press R. The series goes on by itself once the benchmark runs."]
+    assert rings == [1]
+    assert window.hand_popup is None                # the run started by hand: it closed
+    window.close()

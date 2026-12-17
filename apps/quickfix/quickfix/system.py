@@ -13,6 +13,9 @@ in isolated mode (-I), one change per call, and it needs only the standard libra
                                                 value of it (Bazzite's =1), with rpm-ostree kargs
     system.py vrm on | off                      the bc250_vrm module: built in /var/lib/bc250-quickfix/vrm and loaded
                                                 at every boot by a service of its own (VRM_UNIT)
+    system.py rescue on | off                   the hardware watchdog: RuntimeWatchdogSec in /etc/systemd/system.conf.d
+                                                (RESCUE_CONF), now and at every boot (Rescue's controller service is
+                                                your own user's, which the app turns on itself)
 
 Each change touches only its own file (or, for metrics, the two lines of the governor's [gpu-usage] table, after a
 dated backup of config.toml beside it, the same as BC-250 GPU Manager's; for a kernel argument, that argument and a
@@ -65,6 +68,9 @@ VRM_MODULE = "bc250_vrm"
 VRM_DIR = "lib/bc250-quickfix/vrm"                                 # in /var: src/, the script, one build
 VRM_SCRIPT = "bc250-quickfix-vrm.sh"
 VRM_UNIT = "bc250-quickfix-vrm.service"                            # in /etc/systemd/system
+RESCUE_CONF = "systemd/system.conf.d/90-bc250-quickfix-rescue.conf"  # in /etc
+RESCUE_WATCHDOG = 30                                               # s: a kernel that stops restarts the board then
+WATCHDOG = "class/watchdog/watchdog0"                              # in /sys
 
 
 def karg_mark(var: Path, key: str) -> Path:
@@ -284,9 +290,25 @@ def vrm(etc: Path, var: Path, on: bool, source: Path = VRM_SOURCE) -> int:
     return 0
 
 
+def rescue(etc: Path, on: bool) -> int:
+    """systemd pings the board's hardware watchdog while the system runs. When the kernel stops, the pings stop, and
+    the watchdog restarts the board after RESCUE_WATCHDOG seconds. The drop-in keeps it on at every boot; the
+    manager's property turns it on or off now."""
+    conf = etc / RESCUE_CONF
+    if on:
+        write(conf, "# Written by BC-250 Quickfix (Rescue): the hardware watchdog restarts a board whose kernel "
+                    "stopped.\n[Manager]\n" f"RuntimeWatchdogSec={RESCUE_WATCHDOG}s\n")
+    else:
+        conf.unlink(missing_ok=True)
+        print(f"Removed {conf}")
+    value = RESCUE_WATCHDOG * 1_000_000 if on else 0
+    return run(["busctl", "set-property", "org.freedesktop.systemd1", "/org/freedesktop/systemd1",
+                "org.freedesktop.systemd1.Manager", "RuntimeWatchdogUSec", "t", str(value)])
+
+
 def main(argv: list[str] | None = None, etc: Path = Path("/etc"), var: Path = Path("/var")) -> int:
     parser = argparse.ArgumentParser(prog="system.py", description="BC-250 Quickfix, the part that runs as root")
-    parser.add_argument("change", choices=("metrics", "sensors", "mapcount", "journal", "vrm", *KARGS))
+    parser.add_argument("change", choices=("metrics", "sensors", "mapcount", "journal", "vrm", "rescue", *KARGS))
     parser.add_argument("state", choices=("on", "off"))
     parser.add_argument("--method", choices=METHODS)
     args = parser.parse_args(argv)
@@ -301,6 +323,8 @@ def main(argv: list[str] | None = None, etc: Path = Path("/etc"), var: Path = Pa
         return kargs(var, args.change, on)
     if args.change == "vrm":
         return vrm(etc, var, on)
+    if args.change == "rescue":
+        return rescue(etc, on)
     return journal(var, on)
 
 

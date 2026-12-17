@@ -513,7 +513,7 @@ launch = [["Open", "~/.local/bin/bc250-bluetooth-pairing"]]
 
 [apps.quickfix]
 name = "BC-250 Quickfix"
-summary = "Small quickfixes for one job each. They cover Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU and the CPU mitigations. Always installed."
+summary = "Small quickfixes for one job each. They cover Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU, the CPU mitigations, the rescue of a frozen board and the kernel's errors. Always installed."
 tag = "bc250-quickfix-v2.10.0"
 sha256 = "f186552ecaf387af1b5099c8b25df9294e4f9e4869aa5ce6c7d901306e1578cd"
 required = true
@@ -652,6 +652,27 @@ setup leaves it alone. Nothing is written to the BIOS or the firmware. Turn off 
 quickfix added. It puts back what was there with rpm-ostree kargs. Both need a restart, which the quickfix advises
 and never does.
 """
+
+[[apps.quickfix.quickfixes]]
+key = "rescue"
+name = "Rescue"
+summary = "Hold PS and Create to end a frozen game or restart the board. A watchdog restarts a frozen kernel."
+launch = "~/.local/bin/bc250-quickfix rescue"
+changes_board = true
+board_change = """
+Turn on writes /etc/systemd/system.conf.d/90-bc250-quickfix-rescue.conf, so systemd keeps the board's hardware
+watchdog going, now and at every boot. When the kernel stops, the watchdog restarts the board after 30 seconds. Turn on
+also starts a service as your own user that reads the game controllers. Holding PS and Create ends the running Steam
+game after 5 seconds and restarts the board after 15 seconds. Both stay across reboots and power offs. Nothing is
+written to the BIOS or the firmware. After a watchdog restart, the firmware itself can set another memory split. The
+service then shows a notification. Turn off removes the file and the service and stops the watchdog.
+"""
+
+[[apps.quickfix.quickfixes]]
+key = "kernel"
+name = "Kernel Errors"
+summary = "Count the kernel's errors and show a notification when they come, so none go by unseen."
+launch = "~/.local/bin/bc250-quickfix kernel"
 
 [apps.password]
 name = "BC-250 Password Manager"

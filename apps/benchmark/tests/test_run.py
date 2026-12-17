@@ -1,0 +1,222 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""A series with nobody at the keys: the agreed settings written, the board checked before every run, the warm-up left
+out, a run with other settings refused, and a run started by hand when the keys do not start it."""
+
+from __future__ import annotations
+
+import pytest
+from fake_game import BOARD, FakeMachine
+
+from game_benchmark import frames, games, runner
+from game_benchmark.profiles import SOTTR
+
+
+@pytest.fixture
+def machine(tmp_path):
+    return FakeMachine(tmp_path / "board")
+
+
+def series(machine, tmp_path, qapp):
+    found = runner.Series(SOTTR, machine, tmp_path / "runs")
+    seen = {"ran": [], "done": [], "checked": []}
+    found.ran.connect(lambda *args: seen["ran"].append(args))
+    found.done.connect(lambda *args: seen["done"].append(args))
+    found.checked.connect(lambda *args: seen["checked"].append(args))
+    return found, seen
+
+
+def test_a_series_runs_five_times_and_four_count(machine, tmp_path, qapp):
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(True, "4 runs count. Compare shows them.")]
+    done = [args for args in seen["ran"] if args[1] == "Done"]
+    assert [args[0] for args in done] == [0, 1, 2, 3, 4] and done[0][3] == "Warm-up, does not count"
+    assert [args[2] for args in done] == ["71.5", "72.5", "73.5", "74.5", "75.5"]
+    assert sorted(path.name for path in (tmp_path / "runs").glob("*.txt")) == [path.name for path in found.copied]
+    assert len(found.copied) == 4 and frames.read(found.copied[0]).game == "SOTTR"
+    # From the bottom of the wrapping main menu: with or without a save, three times up is Options (17-12-2026)
+    assert machine.pressed[:10] == ["enter", "up", "up", "up", "enter", "down", "down", "down", "enter", "r"]
+    assert machine.pressed.count("r") == 5 and not machine.on          # and the game quit
+    assert len(seen["checked"]) == 5
+
+
+def test_the_agreed_settings_are_written_first(machine, tmp_path, qapp):
+    found, _seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    text = (machine.pfx / "user.reg").read_text(encoding="utf-8")
+    assert '"VSync"=dword:00000000' in text and '"FullscreenWidth"=dword:00000780' in text
+    assert text.endswith('[Software\\\\Other] 1\n"X"=dword:00000001\n')      # another key stays as it was
+
+
+def test_a_run_with_other_settings_stops_the_series(machine, tmp_path, qapp):
+    machine.wrong = {"VSync": "true"}
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "The run had other settings: VSync.")]
+    assert seen["ran"][-1][1:] == ("Refused", "71.5", "Other settings") and not found.copied
+
+
+def test_a_board_that_changes_stops_the_series(machine, tmp_path, qapp):
+    machine.boards = [dict(BOARD), dict(BOARD), {**BOARD, "CUs": "24 (0x1f,0x1f,0x0,0x0)"}]
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "The board changed: CUs.")]
+    assert len(found.copied) == 1 and seen["checked"][-1][1]["CUs"].startswith("24")
+
+
+def test_a_run_the_keys_do_not_start_is_started_by_hand(machine, tmp_path, qapp):
+    machine.by_hand_after = 120                 # the menu's wait, the keys' half minute, and then a while
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert ("Waiting", "—", "Start the benchmark by hand") in [args[1:] for args in seen["ran"]]
+    assert seen["done"][0][0] is True
+
+
+def test_stop_ends_the_series_after_the_run(machine, tmp_path, qapp):
+    found, seen = series(machine, tmp_path, qapp)
+    found.ran.connect(lambda run, state, *_: found.stop_after_this_run() if state == "Running" and run == 1 else None)
+    found.start(threaded=False)
+    assert seen["done"] == [(True, "1 run counts. Compare shows them.")] and not machine.on
+
+
+def test_the_desktop_must_be_the_agreed_one(machine, tmp_path, qapp):
+    machine.desktop = "Resolution: 3840 x 2160, Refresh rate: 120hz"
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "The game did not see a desktop of 1920 x 1080, Refresh rate: 60hz.")]
+
+
+def test_a_running_game_or_one_never_started_is_refused(machine, tmp_path, qapp):
+    machine.on = True
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "Shadow of the Tomb Raider is running. Quit it first.")]
+    machine.on = False
+    machine.pfx = None
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "Start Shadow of the Tomb Raider once from Steam first.")]
+
+
+def test_a_game_that_closes_stops_the_series(machine, tmp_path, qapp):
+    found, seen = series(machine, tmp_path, qapp)
+    found.said.connect(lambda text: setattr(machine, "on", False) if text == "Waiting for the main menu" else None)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "Shadow of the Tomb Raider closed.")]
+
+
+def test_a_settings_key_the_game_has_not_written_yet(tmp_path):
+    reg = tmp_path / "user.reg"
+    reg.write_text("WINE REGISTRY Version 2\n", encoding="utf-8")
+    with pytest.raises(games.GameError, match="Start the game once"):
+        games.write_values(reg, SOTTR)
+
+
+def test_a_run_that_hangs_ends_the_game_and_resume_goes_on(machine, tmp_path, qapp):
+    machine.frozen_run = 3                      # the third run stands still
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "Run 3 hung: the game stood still for 60 s. The game was ended. "
+                                    "Resume goes on from here.")]
+    assert machine.killed == 1 and not machine.on
+    saved = runner.load(tmp_path / "runs")
+    assert [run["state"] for run in saved["runs"]] == ["Done", "Done", "Hung"] and runner.left(saved) == 3
+    machine.frozen_run = None
+    again, seen = series_of(machine, tmp_path, saved)
+    again.start(threaded=False)
+    assert seen["done"] == [(True, "3 runs count. Compare shows them.")]
+    assert [args[0] for args in seen["ran"] if args[1] == "Done"] == [3, 4, 5, 6]      # a warm-up, then three
+    assert runner.load(tmp_path / "runs") is None and len(list((tmp_path / "runs").glob("*.txt"))) == 4
+
+
+def test_resume_needs_the_board_of_the_start(machine, tmp_path, qapp):
+    saved = {"game": SOTTR.title, "board": {**BOARD, "CUs": "24"}, "runs": [], "busy": False}
+    found, seen = series_of(machine, tmp_path, saved)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "The board differs from the start of the series: CUs. "
+                                    "Discard it and start a new one.")]
+
+
+def test_a_restart_of_the_board_during_a_series(machine, tmp_path):
+    runs = tmp_path / "runs"
+    runner.save(runs, {"game": SOTTR.title, "board": BOARD, "boot": "boot-0", "busy": True,
+                       "runs": [{"state": "Done", "average": "71.5", "note": "", "counts": False, "file": ""},
+                                {"state": "Running", "average": "—", "note": "", "counts": False, "file": ""}]})
+    state = runner.after_restart(runs, machine)
+    assert [run["state"] for run in state["runs"]] == ["Done", "Hung"] and not state["busy"]
+    assert (runs / state["restarted"]).read_text() == "amdgpu: ring gfx timeout\n"
+    assert runner.after_restart(runs, machine) is None             # told once
+
+
+def series_of(machine, tmp_path, saved):
+    found = runner.Series(SOTTR, machine, tmp_path / "runs", saved)
+    seen = {"ran": [], "done": []}
+    found.ran.connect(lambda *args: seen["ran"].append(args))
+    found.done.connect(lambda *args: seen["done"].append(args))
+    return found, seen
+
+
+def test_flight_recorder_is_off_for_the_series(machine, tmp_path, qapp):
+    machine.boards = [{**BOARD, "Flight Recorder": "On"}]
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert machine.recorder_calls == [False, True] and seen["done"][0][0] is True
+    assert seen["checked"][0][0]["Flight Recorder"] == "Off"
+
+
+def test_no_password_no_series(machine, tmp_path, qapp):
+    machine.boards = [{**BOARD, "Flight Recorder": "On"}]
+    machine.password = False
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "Nexus Flight Recorder still runs. Give the password to stop it for the series.")]
+    assert machine.recorder_calls == [False]
+
+
+def test_mangohud_shows_the_run_and_the_pointer_goes_away(machine, tmp_path, qapp):
+    found, seen = series(machine, tmp_path, qapp)
+    measured = []
+    found.measured.connect(lambda *args: measured.append(args))
+    found.start(threaded=False)
+    assert machine.overlays[0] == "BC-250 Game Benchmark: starting"
+    assert "Run 1 of 5 (warm-up): running" in machine.overlays and "Run 5 of 5 (counts): running" in machine.overlays
+    assert machine.overlays[-1] is None and machine.pointer == 6          # after the launcher and before each run
+    assert [row for row, _values in measured] == [0, 1, 2, 3, 4]
+    assert measured[1][1]["GPU clock"] == "1573 MHz"
+
+
+def test_the_menu_and_quit_logs_of_a_series_are_hidden(machine, tmp_path, qapp):
+    from game_benchmark import logs
+    found, seen = series(machine, tmp_path, qapp)
+    original = machine.measure_log
+    machine.measure_log = lambda program, start: (machine.runs_logs.append(original(program, start)) or
+                                                  machine.runs_logs[-1])
+    found.start(threaded=False)
+    assert logs.hidden(tmp_path / "runs") == {"menu.csv", "quit.csv"}
+
+
+def test_a_waiting_system_update_stops_the_series_before_it_starts(machine, tmp_path, qapp):
+    machine.boards = [{**BOARD, "Update waiting": "45.20261224"}]
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "A system update waits for a restart (45.20261224). Restart the board first, so "
+                                    "the series runs on the system it keeps.")]
+    assert not machine.on
+
+
+def test_keys_wait_until_the_game_stops_freezing(machine, tmp_path, qapp):
+    machine.freezes = [50, 58]                  # clock times the game logs a freeze, during the menu's wait and after
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"][0][0] is True
+    assert machine.first_key_at("down") >= 58 + runner.QUIET
+
+
+def test_stop_in_the_hand_window_ends_the_game(machine, tmp_path, qapp):
+    machine.by_hand_after = 10_000
+    found, seen = series(machine, tmp_path, qapp)
+    asked = []
+    found.hand.connect(lambda text: (asked.append(text), found.abandon()))
+    found.start(threaded=False)
+    assert asked == [f"The keys did not start the benchmark. {SOTTR.by_hand}"]
+    assert seen["done"] == [(False, "Stopped by hand. The game was ended.")] and machine.killed == 1

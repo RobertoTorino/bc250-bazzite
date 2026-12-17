@@ -34,6 +34,8 @@ works like this:
 | [IOMMU Off](#iommu-off) | Keeps the kernel from using the board's IOMMU, which is broken on the BC-250 (`amd_iommu=off`). | Yes |
 | [CPU Mitigations Off](#cpu-mitigations-off) | Turns off the kernel's CPU mitigations, which cost speed in games (`mitigations=off`). | Yes |
 | [Bluetooth ERTM On](#bluetooth-ertm-on) | Turns on Bluetooth's ERTM mode, which sending files over Bluetooth needs (`bluetooth.disable_ertm=0`). | Yes |
+| [Rescue](#rescue) | Ends a frozen game or restarts the board from the controller. A watchdog restarts a frozen kernel. | Yes |
+| [Kernel Errors](#kernel-errors) | Counts the kernel's errors and shows a notification when they come. | No |
 
 ## Quickfix
 
@@ -302,6 +304,66 @@ The boxes show you four things:
 replaced. After a change, the window says **Reboot to apply** (`systemctl reboot`). After the restart, check your
 Bluetooth controllers, keyboard and mouse.
 
+## Rescue
+
+!!! warning "Changes the board"
+    Turn on writes /etc/systemd/system.conf.d/90-bc250-quickfix-rescue.conf, so systemd keeps the board's hardware
+    watchdog going, now and at every boot. When the kernel stops, the watchdog restarts the board after 30 seconds. Turn on
+    also starts a service as your own user that reads the game controllers. Holding PS and Create ends the running Steam
+    game after 5 seconds and restarts the board after 15 seconds. Both stay across reboots and power offs. Nothing is
+    written to the BIOS or the firmware. After a watchdog restart, the firmware itself can set another memory split. The
+    service then shows a notification. Turn off removes the file and the service and stops the watchdog.
+
+Rescue gets the board back when a game or the whole system freezes, so you don't need the power button.
+
+- Hold **PS** and **Create** on the controller for 5 seconds to end the running Steam game. The controller rumbles
+  once. The desktop comes back.
+- Hold them for 15 seconds to restart the board. The controller rumbles twice. First the kernel's last lines go to
+  `~/.local/share/bc250-quickfix-rescue/`.
+- When the kernel itself stops, nothing can read the controller. Then the board's hardware watchdog restarts the board
+  after 30 seconds.
+
+After the watchdog restarted the board, the firmware can set another memory split. After a test, it set 8 GB where
+512 MB was set. At each login the service compares the split with the one of the last normal start. When it
+changed, a notification says so, with **Open Memory Manager**. Memory Manager sets the split back, after a restart.
+
+Letting go of a button for less than a second does not start the count over. The buttons work on USB and on
+Bluetooth. The service finds a controller by its buttons, so a controller you connect
+later works too.
+
+The window shows three boxes:
+
+- **Watchdog**: whether systemd keeps the hardware watchdog going
+- **Controller service**: whether `bc250-quickfix-rescue.service` runs
+- **Controllers**: how many game controllers with PS and Create the service can read now
+
+**Turn on** asks for your password once, for the watchdog. The controller service runs as your own user.
+
+## Kernel Errors
+
+Kernel Errors counts the kernel's errors, so none go by unseen. The kernel writes them to its log, where nobody
+reads them. A service as your own user follows that log and counts:
+
+- the errors
+- a page allocation failure
+- a kernel WARNING or BUG
+- Out of memory
+
+The first error of a kind in a boot shows a notification. When more of that kind come, a notification with their
+count follows, at most once per 10 minutes. "VFS: Mount too revealing" doesn't count. The kernel writes it when a
+container starts, such as the LanguageTool container of the text check. The first 2 minutes after a start are left out. Every boot has its
+errors there, such as "RDSEED is not reliable".
+
+The window shows:
+
+- **This boot**: the errors since the last start
+- **Today**: the errors since midnight
+- a card for each kind of error today, with its count and the time it last came
+- the bell at the top right, blue while the service runs and orange while it is off
+
+**Turn on** starts `bc250-quickfix-kernel-errors.service`, now and at every login. It needs no password. The counts stay
+in `~/.local/share/bc250-quickfix-kernel-errors/`, one file per day.
+
 ## Install
 
 The portal installs the quickfixes together with itself. When you remove the portal, it removes them too. The portal
@@ -316,7 +378,7 @@ apps/quickfix/install.sh --uninstall             # remove it; --purge removes it
 
 The launcher is `~/.local/bin/bc250-quickfix`. Without an argument, it opens the list. With a quickfix's key, it opens
 that quickfix's own window, for example `bc250-quickfix tools`. The keys are `tools`, `mangohud`, `metrics`,
-`sensors`, `vrm`, `mapcount`, `journal`, `iommu`, `mitigations` and `ertm`.
+`sensors`, `vrm`, `mapcount`, `journal`, `iommu`, `mitigations`, `ertm` and `rescue`.
 
 The app runs on the suite's shared Python environment.
 
@@ -336,6 +398,11 @@ The quickfixes use these files:
   kernel argument. Each is there while its quickfix is on.
 - `/var/lib/bc250-quickfix/ertm.karg` notes that Bluetooth ERTM On added its kernel argument, and what it replaced. It
   is there while the quickfix is on.
+
+- `/etc/systemd/system.conf.d/90-bc250-quickfix-rescue.conf` keeps the hardware watchdog going while Rescue is on.
+  `~/.config/systemd/user/bc250-quickfix-rescue.service` is its controller service.
+  `~/.local/share/bc250-quickfix-rescue/` holds the kernel's lines of each restart from the controller.
+  Removing the app removes the controller service.
 
 Removing the app leaves all these files as they are. To undo a quickfix, turn it off first.
 

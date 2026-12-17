@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4199 test functions (4724 cases counting the parametrized ones) in 49 test folders, and 50 installer tests.
+4261 test functions (4786 cases counting the parametrized ones) in 49 test folders, and 50 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/benchmark](#appsbenchmark) | 4 | 37 |  |
+| [apps/benchmark](#appsbenchmark) | 8 | 84 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -32,7 +32,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/password](#appspassword) | 2 | 22 | 0.6 s |
 | [apps/pcsx2](#appspcsx2) | 14 | 154 | 21.5 s |
 | [apps/ppsspp](#appsppsspp) | 11 | 106 | 4.9 s |
-| [apps/quickfix](#appsquickfix) | 6 | 53 |  |
+| [apps/quickfix](#appsquickfix) | 8 | 67 |  |
 | [apps/quiz](#appsquiz) | 4 | 28 |  |
 | [apps/rpcs3](#appsrpcs3) | 11 | 123 | 6.4 s |
 | [apps/sftp](#appssftp) | 11 | 84 | 0.9 s |
@@ -41,7 +41,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/turing](#appsturing) | 9 | 79 | 1.4 s |
 | [apps/upscaler](#appsupscaler) | 12 | 120 | 1.6 s |
 | [apps/vita3k](#appsvita3k) | 9 | 89 | 5.3 s |
-| [apps/vram](#appsvram) | 14 | 133 | 0.6 s |
+| [apps/vram](#appsvram) | 14 | 134 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 40 | 328 | 4.6 s |
@@ -59,7 +59,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 32 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4199** | **182 s** |
+| **All** | | **4261** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -188,27 +188,46 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/benchmark
 
-37 tests in 4 files.
+84 tests in 8 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
+| `test_cyberpunk.py` | `test_steam_starts_it_through_heroic_s_shortcut` |  |  | Steam starts it through heroic s shortcut. |
+| `test_cyberpunk.py` | `test_without_the_shortcut_there_is_no_way_to_start_it` |  |  | Without the shortcut there is no way to start it. |
+| `test_cyberpunk.py` | `test_the_prefix_is_where_heroic_keeps_it` |  |  | The prefix is where heroic keeps it. |
+| `test_cyberpunk.py` | `test_the_agreed_settings_are_written_with_their_place_in_a_list` |  |  | The agreed settings are written with their place in a list. |
+| `test_cyberpunk.py` | `test_settings_without_an_agreed_value_are_refused` |  |  | Settings without an agreed value are refused. |
+| `test_cyberpunk.py` | `test_a_run_folder_is_counted_when_it_comes_and_when_it_ends` |  |  | A run folder is counted when it comes and when it ends. |
+| `test_cyberpunk.py` | `test_a_series_runs_five_times_and_four_count` |  |  | A series runs five times and four count. |
+| `test_cyberpunk.py` | `test_a_run_with_upscaling_stops_the_series` |  |  | A run with upscaling stops the series. |
+| `test_cyberpunk.py` | `test_the_pointer_step_presses_no_key` |  |  | The pointer step presses no key. |
 | `test_frames.py` | `test_both_kinds_of_log_give_the_same_numbers` |  |  | Both kinds of log give the same numbers. |
+| `test_frames.py` | `test_a_games_own_log_is_of_the_system_it_is_read_for` |  |  | A games own log is of the system it is read for. |
 | `test_frames.py` | `test_a_log_without_every_frame_is_refused` |  |  | A log without every frame is refused. |
 | `test_frames.py` | `test_other_files_are_refused` |  |  | Other files are refused. |
 | `test_frames.py` | `test_older_mangohud_writes_microseconds` |  |  | Older mangohud writes microseconds. |
 | `test_frames.py` | `test_cut` |  |  | Cut. |
 | `test_frames.py` | `test_difference_is_clear_only_when_the_runs_do_not_overlap` |  |  | Difference is clear only when the runs do not overlap. |
 | `test_frames.py` | `test_middle_run` |  |  | Middle run. |
+| `test_games.py` | `test_the_prefix_is_in_the_library_of_the_game` |  |  | The prefix is in the library of the game. |
+| `test_games.py` | `test_values_are_written_once` |  |  | Values are written once. |
+| `test_games.py` | `test_a_result_and_its_frame_times` |  |  | A result and its frame times. |
+| `test_games.py` | `test_the_profile_is_found_by_its_title` |  |  | The profile is found by its title. |
+| `test_games.py` | `test_the_board_is_read_without_admin_rights` |  |  | The board is read without admin rights. |
+| `test_games.py` | `test_an_update_that_waits_for_a_restart` |  |  | An update that waits for a restart. |
 | `test_logs.py` | `test_folders_of_the_settings_and_of_every_flatpak` |  |  | Folders of the settings and of every flatpak. |
 | `test_logs.py` | `test_files_leave_out_the_summaries` |  |  | Files leave out the summaries. |
+| `test_logs.py` | `test_a_games_own_logs_are_of_the_folder_they_are_in` |  |  | A games own logs are of the folder they are in. |
+| `test_logs.py` | `test_the_run_tabs_csv_copies_are_listed` |  |  | The run tabs csv copies are listed. |
+| `test_logs.py` | `test_add_windows_copies_a_games_own_logs_too` |  |  | Add windows copies a games own logs too. |
 | `test_logs.py` | `test_add_windows_copies_only_new_presentmon_logs` |  |  | Add windows copies only new presentmon logs. |
+| `test_logs.py` | `test_logs_a_series_hid_are_left_off` |  |  | Logs a series hid are left off. |
 | `test_main_window.py` | `test_version_is_the_single_source` |  |  | Version is the single source. |
 | `test_main_window.py` | `test_icons_are_beside_the_package` |  |  | Icons are beside the package. |
 | `test_main_window.py` | `test_both_systems_side_by_side` |  |  | Both systems side by side. |
 | `test_main_window.py` | `test_a_window_without_logs` |  |  | A window without logs. |
-| `test_main_window.py` | `test_the_pages_are_pills_with_their_own_after_them` |  |  | Compare, Logs, Game, Add, Save, and Compare, Logs, Game, View, Edit, Delete, Folder (owner, 16-12-2026). |
-| `test_main_window.py` | `test_a_controller_steps_through_the_pages` |  |  | A controller steps through the pages. |
-| `test_main_window.py` | `test_the_game_pill_is_as_wide_as_four_pills` |  |  | The game pill is as wide as four pills. |
+| `test_main_window.py` | `test_the_pages_are_tabs_and_their_pills_follow_the_game` |  |  | Tabs under the header, and Game, Add, Save; Game, View, Edit, Delete, Folder; Game, Start, Stop (owner, 17-12-2026). |
+| `test_main_window.py` | `test_the_game_pill_is_as_wide_as_two_pills` |  |  | The game pill is as wide as two pills. |
 | `test_main_window.py` | `test_the_pages_are_in_line_with_the_header` |  |  | The pages are in line with the header. |
 | `test_main_window.py` | `test_the_game_pill_chooses_the_game_of_both_pages` |  |  | The game pill chooses the game of both pages. |
 | `test_main_window.py` | `test_print_shows_the_graphs_without_their_symbols` |  |  | Print shows the graphs without their symbols. |
@@ -221,6 +240,11 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_delete_asks_what_to_keep` |  |  | Delete asks what to keep. |
 | `test_main_window.py` | `test_add_windows_runs` |  |  | Add windows runs. |
 | `test_main_window.py` | `test_save_writes_one_page` |  |  | Save writes one page. |
+| `test_main_window.py` | `test_run_starts_a_series_of_the_chosen_game` |  |  | Run starts a series of the chosen game. |
+| `test_main_window.py` | `test_run_needs_a_game_it_knows` |  |  | Run needs a game it knows. |
+| `test_main_window.py` | `test_a_board_that_restarted_offers_resume_and_discard` |  |  | A board that restarted offers resume and discard. |
+| `test_main_window.py` | `test_the_speech_bubble_holds_what_the_app_says` |  |  | The speech bubble holds what the app says. |
+| `test_main_window.py` | `test_a_series_that_needs_a_hand_says_so_on_top` |  |  | A series that needs a hand says so on top. |
 | `test_names.py` | `test_key` |  |  | Key. |
 | `test_names.py` | `test_initials` |  |  | Initials. |
 | `test_names.py` | `test_steams_games_in_every_library` |  |  | Steams games in every library. |
@@ -229,6 +253,29 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_names.py` | `test_nothing_is_joined_when_two_games_fit` |  |  | Nothing is joined when two games fit. |
 | `test_names.py` | `test_a_game_that_is_not_installed` |  |  | The two names of the logs come together, and the capitals do not matter. |
 | `test_names.py` | `test_the_logs_of_both_systems_are_one_game` |  |  | The logs of both systems are one game. |
+| `test_overlay.py` | `test_the_game_gets_mangohud_at_the_top_center_with_a_line` |  |  | The game gets mangohud at the top center with a line. |
+| `test_overlay.py` | `test_a_file_of_the_users_stays_as_it_is` |  |  | A file of the users stays as it is. |
+| `test_overlay.py` | `test_the_gpu_of_a_run_from_mangohuds_log` |  |  | The gpu of a run from mangohuds log. |
+| `test_run.py` | `test_a_series_runs_five_times_and_four_count` |  |  | A series runs five times and four count. |
+| `test_run.py` | `test_the_agreed_settings_are_written_first` |  |  | The agreed settings are written first. |
+| `test_run.py` | `test_a_run_with_other_settings_stops_the_series` |  |  | A run with other settings stops the series. |
+| `test_run.py` | `test_a_board_that_changes_stops_the_series` |  |  | A board that changes stops the series. |
+| `test_run.py` | `test_a_run_the_keys_do_not_start_is_started_by_hand` |  |  | A run the keys do not start is started by hand. |
+| `test_run.py` | `test_stop_ends_the_series_after_the_run` |  |  | Stop ends the series after the run. |
+| `test_run.py` | `test_the_desktop_must_be_the_agreed_one` |  |  | The desktop must be the agreed one. |
+| `test_run.py` | `test_a_running_game_or_one_never_started_is_refused` |  |  | A running game or one never started is refused. |
+| `test_run.py` | `test_a_game_that_closes_stops_the_series` |  |  | A game that closes stops the series. |
+| `test_run.py` | `test_a_settings_key_the_game_has_not_written_yet` |  |  | A settings key the game has not written yet. |
+| `test_run.py` | `test_a_run_that_hangs_ends_the_game_and_resume_goes_on` |  |  | A run that hangs ends the game and resume goes on. |
+| `test_run.py` | `test_resume_needs_the_board_of_the_start` |  |  | Resume needs the board of the start. |
+| `test_run.py` | `test_a_restart_of_the_board_during_a_series` |  |  | A restart of the board during a series. |
+| `test_run.py` | `test_flight_recorder_is_off_for_the_series` |  |  | Flight recorder is off for the series. |
+| `test_run.py` | `test_no_password_no_series` |  |  | No password no series. |
+| `test_run.py` | `test_mangohud_shows_the_run_and_the_pointer_goes_away` |  |  | Mangohud shows the run and the pointer goes away. |
+| `test_run.py` | `test_the_menu_and_quit_logs_of_a_series_are_hidden` |  |  | The menu and quit logs of a series are hidden. |
+| `test_run.py` | `test_a_waiting_system_update_stops_the_series_before_it_starts` |  |  | A waiting system update stops the series before it starts. |
+| `test_run.py` | `test_keys_wait_until_the_game_stops_freezing` |  |  | Keys wait until the game stops freezing. |
+| `test_run.py` | `test_stop_in_the_hand_window_ends_the_game` |  |  | Stop in the hand window ends the game. |
 
 ## apps/bios
 
@@ -1860,16 +1907,30 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/quickfix
 
-53 tests in 6 files.
+67 tests in 8 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
 | `test_catalog.py` | `test_the_portal_lists_every_quickfix` |  |  | The portal lists every quickfix. |
 | `test_catalog.py` | `test_the_groups_are_board_tests_installers` |  |  | The groups are board tests installers. |
 | `test_catalog.py` | `test_mprime_goes_where_cpu_tools_looks_and_is_checked_first` |  |  | Prime95's mprime: unpacked into ~/mprime, the first place Core Unlock's bisect looks in, with a link in ~/.local/bin, where this window looks; the download is compared with a pinned SHA-256 before it is unpacked. |
+| `test_kernel_errors.py` | `test_a_kind_drops_what_changes` |  |  | A kind drops what changes. |
+| `test_kernel_errors.py` | `test_counts_per_day_and_boot_and_notifications` |  |  | Counts per day and boot and notifications. |
+| `test_kernel_errors.py` | `test_the_window_shows_the_counts_and_the_bell` |  |  | The window shows the counts and the bell. |
+| `test_kernel_errors.py` | `test_the_service_reads_every_line_at_once` |  |  | 17-12-2026: select() on a buffered pipe gave one line per 5 s. |
 | `test_main_window.py` | `test_version_is_the_single_source` |  |  | Version is the single source. |
 | `test_main_window.py` | `test_icons_are_beside_the_package` |  |  | Icons are beside the package. |
 | `test_main_window.py` | `test_window_lists_every_quickfix_and_opens_one` |  |  | Window lists every quickfix and opens one. |
+| `test_rescue.py` | `test_a_controller_is_found_by_its_buttons` |  |  | A controller is found by its buttons. |
+| `test_rescue.py` | `test_holding_ps_and_create_ends_the_game_then_restarts` |  |  | Holding ps and create ends the game then restarts. |
+| `test_rescue.py` | `test_a_short_release_does_not_count` |  |  | A short release does not count. |
+| `test_rescue.py` | `test_a_steam_game_is_every_process_under_its_reaper` |  |  | A steam game is every process under its reaper. |
+| `test_rescue.py` | `test_the_service_runs_with_the_system_python` |  |  | The service runs with the system python. |
+| `test_rescue.py` | `test_the_watchdog_file_on_and_off` |  |  | The watchdog file on and off. |
+| `test_rescue.py` | `test_the_window_turns_on_both` |  |  | The window turns on both. |
+| `test_rescue.py` | `test_a_watchdog_restart_that_changed_the_split_is_told_once` |  |  | A watchdog restart that changed the split is told once. |
+| `test_rescue.py` | `test_the_reset_reason_and_the_split_are_read` |  |  | The reset reason and the split are read. |
+| `test_rescue.py` | `test_the_notification_waits_for_the_desktop` |  |  | The notification waits for the desktop. |
 | `test_state.py` | `test_mangohud_logging_lines` |  |  | Mangohud logging lines. |
 | `test_state.py` | `test_flatpak_folders` |  |  | Flatpak folders. |
 | `test_state.py` | `test_log_files` |  |  | Log files. |
@@ -2719,7 +2780,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/vram
 
-133 tests in 14 files, 0.6 s in a local run.
+134 tests in 14 files, 0.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -2746,6 +2807,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_kargs.py` | `test_apply` |  |  | Apply. |
 | `test_kargs.py` | `test_apply_checks_the_next_boot_afterwards` |  |  | The owner's board, 01-11-2026: a key-only --delete-if-present matched nothing, rpm-ostree said "unchanged" and the app took it for done. |
 | `test_kargs.py` | `test_the_ps5_emulators_driver_options_go_in_and_out_in_one_call` |  |  | In: each missing word appended, a key with another value replaced. |
+| `test_kargs.py` | `test_a_new_limit_and_the_driver_options_out_go_in_one_call` |  |  | rpm-ostree refuses --delete beside --replace (owner's board, 17-12-2026): the limit is deleted and appended. |
 | `test_learn.py` | `test_a_failed_game_points_at_once_otherwise_three_sessions_and_a_reason` |  |  | Owner, 26-11-2026: a freeze means something needs adjustment, at once. |
 | `test_learn.py` | `test_a_full_swap_points_to_one_zram_size_up_with_the_running_compressor_and_swappiness` |  |  | A full swap points to one zram size up with the running compressor and swappiness. |
 | `test_learn.py` | `test_a_gpu_kill_points_to_a_lower_gtt_limit_then_the_guard` |  |  | A gpu kill points to a lower gtt limit then the guard. |

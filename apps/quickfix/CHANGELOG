@@ -1,3 +1,15 @@
+Changelog: 17-12-2026 16:39:59
+
+Added. Kernel Errors, a new quickfix, counts the kernel's errors so none go by unseen (owner, 17-12-2026: 11,952 framebuffer errors went by unnoticed). A service as your own user follows the kernel's log and counts the errors, and the warnings that tell of trouble, per kind, per day and per boot. The first error of a kind in a boot shows a notification, and more of that kind give a count at most once per 10 minutes. The first 2 minutes after a start are left out, and so is "VFS: Mount too revealing", which a container's start writes, such as the text check's LanguageTool in podman. The window has This boot, Today, a dark card per kind, and a bell in the header that is blue while the service runs. The uninstaller removes the service.
+
+Changelog: 17-12-2026 16:23:52
+
+Added. Rescue warns after a watchdog restart that changed the memory split. The firmware set 8 GB where 512 MB was set after the watchdog test (17-12-2026). At its start the controller service compares the VRAM with the one of the last normal boot, and shows a notification with Open Memory Manager when it changed. The split of a normal boot is kept in ~/.local/share/bc250-quickfix-rescue/split.txt.
+
+Changelog: 17-12-2026 14:03:03
+
+Added. Rescue, a new quickfix that changes the board (owner, 17-12-2026: the board froze a few times and needed a hard reset). Turn on keeps the hardware watchdog going with RuntimeWatchdogSec=30s in /etc/systemd/system.conf.d/90-bc250-quickfix-rescue.conf, so a stopped kernel restarts the board after 30 s. It also starts bc250-quickfix-rescue.service as your own user (rescue.py, system python, standard library only). It finds game controllers by their buttons, on USB or Bluetooth. Holding PS and Create ends the running Steam game after 5 s and restarts the board after 15 s, with rumble, after keeping the kernel's last lines in ~/.local/share/bc250-quickfix-rescue. Turn off removes both. A release shorter than 1 s does not start the count over (owner, 17-12-2026). The service logs each press and release. install.sh --uninstall removes the controller service. New tests in tests/test_rescue.py.
+
 Changelog: 16-12-2026 20:35:14
 
 Release 2.10.0.

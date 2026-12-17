@@ -475,6 +475,33 @@ owner = "check"
 need = "optional"
 usage = "Vulkan information used by graphics diagnostics."
 
+[[tool.source]]
+owner = "benchmark"
+need = "optional"
+usage = "The Mesa version in the Run tab's board check."
+
+[[tool]]
+name = "ydotool"
+rpm = "ydotool"
+description = "Types keys and moves the mouse through the kernel's input device, in any window (ydotool)."
+executables = ["ydotool", "ydotoold"]
+
+[[tool.source]]
+owner = "benchmark"
+need = "required"
+usage = "The keys that start a game's own benchmark in the Run tab."
+
+[[tool]]
+name = "xdotool"
+rpm = "xdotool"
+description = "Finds X11 windows and brings them to the front (xdotool)."
+executables = ["xdotool"]
+
+[[tool.source]]
+owner = "benchmark"
+need = "required"
+usage = "Finds the game's window in the Run tab."
+
 [[tool]]
 name = "glxinfo"
 rpm = "glx-utils"

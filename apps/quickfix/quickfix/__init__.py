@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Small quickfixes for one job each, which come with the suite: Board Test's optional tools, MangoHud's config, GPU metrics,
-the sensors driver, the memory map, the journal, the IOMMU, the CPU mitigations and Bluetooth's ERTM."""
+the sensors driver, the memory map, the journal, the IOMMU, the CPU mitigations, Bluetooth's ERTM, the rescue of a
+frozen board and the kernel's errors."""
 
 APP_NAME = "BC-250 Quickfix"
 APP_ID = "bc250-quickfix"

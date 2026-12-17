@@ -1,3 +1,49 @@
+Changelog: 17-12-2026 22:24:09
+
+Fixed. Compare and Logs showed no Cyberpunk 2077 runs (owner, 17-12-2026). logs.files looked in the runs folder only
+for the .txt copies Shadow of the Tomb Raider makes, while a series copies Cyberpunk's frames.csv there as a .csv. It
+now lists both, as COPIED_LOGS names them. A Windows .csv was listed already.
+
+Changelog: 17-12-2026 19:32:25
+
+Added. The Run tab runs Cyberpunk 2077 from GOG, through Heroic (owner, 17-12-2026). The new profile in profiles.py
+holds its agreed settings: the High preset with Resolution Scaling off, which the game names Custom. A series writes
+them into the game's UserSettings.json, with games.write_settings. games.py finds the game's prefix in Heroic's settings
+for it, and Steam's shortcut to it in shortcuts.vdf. A run is followed by the game's folder per run in
+benchmarkResults: the folder comes at the start, summary.json at the end. The series checks the settings in
+summary.json, and copies frames.csv to the runs folder as Cyberpunk2077_<host>_frametimes_<date>.csv, which frames.py
+reads. A key step can move the pointer to the corner, as the game's main menu starts from the pointer. keys.py knows
+Space, Left, Right, B and 3. A profile can wait longer on the results screen. The game is ended by force through the
+WINEPREFIX of its Wine server, which a prefix with a space in its path broke.
+
+Changelog: 17-12-2026 11:39:06
+
+Added. The Run tab runs a game's own benchmark five times with nobody at the keys (owner, 17-12-2026). The first game
+is Shadow of the Tomb Raider from Steam, through Proton. The new profiles.py holds its agreed settings: 1920 x 1080,
+the High preset, DirectX 12, VSync, ray tracing and upscaling off. A series writes them into the game's registry first.
+It reads the board before every run with the new board.py: cores, CUs, GPU and CPU clock limits, memory split, kernel
+and Mesa. A board that changes stops the series. The new keys.py sends the keys with ydotool and finds the window with
+xdotool. The new runner.py starts the game, passes its launcher, opens the benchmark and reads the game's own results.
+The first run is a warm-up and does not count. A run with other settings stops the series. When the keys do not start
+a run, it waits for a start by hand. The frame times of the runs that count go to
+~/.local/share/bc250-game-benchmark-runs, and Compare and Logs show them. frames.py reads a game's own frame times, and
+Add takes them from Windows. The pages are tabs again, Compare, Logs and Run, under the header (owner, 17-12-2026). The
+header's row holds the game's pill, now two pills wide, and the open tab's pills. The window is 820 px wide. The line
+of text under the header is gone (owner, 17-12-2026: the design rules). What the app has to say is behind the new speech
+bubble at the top right, orange for a problem (message.py). Every run is watched: a game without CPU time for 60 s, or a
+run over 15 minutes, hung, and the game is ended by force. The series is kept in series.json after every step. Resume
+goes on with the runs that are left after a hang or a restart of the board, with a new warm-up. Discard forgets it. After a run the series waits for the game's results screen before it presses R, and presses it once more when a run
+does not start (17-12-2026: an R pressed before the screen showed was lost). When the series needs a hand, a window opens
+on top of the game with a warning sound (hand.py). The tests keep the runs folder in a temp folder. Nexus Flight Recorder stops for a series and starts again after it (owner, 17-12-2026), and the Board
+table shows it. One helper run by pkexec does both, so the password is asked once, at the start: a question at the end
+was behind the game and timed out. During a series MangoHud sits at the top center with a line on the run, from
+wine-SOTTR.conf, which the app writes and removes (overlay.py). The pointer moves to the lower right corner. Runs shows
+each run's GPU power, clock and temperature, MangoHud's means over the run (measures.py). Each change of the run line makes MangoHud start a new log: a series
+leaves one per run, and Logs leaves out its logs of the menu and of quitting, named in hidden.json in the runs folder
+(owner, 17-12-2026). The files stay. A series does not start while a system update waits for a restart, read from rpm-ostree status (owner, 17-12-2026: an update came in unseen between two series). Board shows System and Update waiting. Before the menu keys and before each run, the series waits until the game's log shows no freeze for 15 s (17-12-2026: the game stood still for 23 s after a Mesa update, and the keys were lost). The window that asks for a hand gives the steps and has Stop, which ends the series and the game. Fixed: the menu keys chose New Game once a save existed, because a save adds Continue and Load Game at the top of SOTTR's main menu. The keys now go up three times from the top of the wrapping menu, which is Options with or without a save. While a series runs, Esc doesn't close the app, and the hand window no longer takes the keyboard from the game. New tests in tests/test_overlay.py.
+After a restart during a series, the kernel's last lines before it go to restart-<date>.txt in the runs folder. New
+tests in tests/test_run.py and tests/test_games.py.
+
 Changelog: 16-12-2026 20:35:14
 
 Release 0.2.0.

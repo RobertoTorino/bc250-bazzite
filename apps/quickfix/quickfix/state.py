@@ -5,13 +5,16 @@ own."""
 
 from __future__ import annotations
 
+import datetime
 import os
 import shutil
+import subprocess
 import tomllib
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import kernel_errors as kernel_service, rescue as rescue_service
 from . import system
 
 ROOT = Path("/")
@@ -332,3 +335,68 @@ def ertm(root: Path = ROOT) -> bool | None:
     except OSError:
         return None
     return value.upper() in ("N", "0")
+
+
+# ------------------------------------------------------------------------------------------------------ Rescue
+SERVICE = rescue_service.SERVICE
+
+
+@dataclass(frozen=True)
+class Rescue:
+    watchdog: str               # "" without a hardware watchdog, else its name (SP5100 TCO timer)
+    active: bool                # systemd pings it now
+    ours: bool                  # the quickfix's drop-in keeps it on at every boot
+    service: bool               # the controller service's unit is there
+    running: bool               # and runs
+    controllers: int            # the game controllers the service can read now
+
+    @property
+    def on(self) -> bool:
+        return self.ours and self.service
+
+
+def rescue(root: Path = ROOT, home: Path | None = None, active: Callable[[str], bool] | None = None) -> Rescue:
+    watchdog = root / "sys" / system.WATCHDOG
+    try:
+        name = (watchdog / "identity").read_text(encoding="utf-8").strip()
+        ticking = (watchdog / "state").read_text(encoding="utf-8").strip() == "active"
+    except OSError:
+        name, ticking = "", False
+    unit = (home or Path.home()) / ".config" / "systemd" / "user" / SERVICE
+    is_active = active or _user_active
+    return Rescue(name, ticking, (root / "etc" / system.RESCUE_CONF).is_file(), unit.is_file(),
+                  unit.is_file() and is_active(SERVICE), len(rescue_service.controllers(root / "sys" / "class" / "input")))
+
+
+def _user_active(unit: str) -> bool:
+    try:
+        return subprocess.run(["systemctl", "--user", "is-active", "--quiet", unit], timeout=10).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+@dataclass(frozen=True)
+class KernelErrors:
+    service: bool               # the service's unit is there
+    running: bool               # and runs
+    boot: int                   # the errors since the last start
+    today: int                  # the errors since midnight
+    kinds: tuple[tuple[str, int, str], ...]     # today's kinds: the kind, its count, its last time; most first
+
+
+def kernel_errors(home: Path | None = None, active: Callable[[str], bool] | None = None,
+                  today: datetime.date | None = None, boot: str | None = None) -> KernelErrors:
+    home = home or Path.home()
+    unit = kernel_service.user_unit(home)
+    data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local" / "share") / kernel_service.FOLDER
+    day = kernel_service.read_day(kernel_service.day_file(data, today or datetime.date.today()))
+    try:
+        this_boot = boot if boot is not None else kernel_service.boot_id()
+    except OSError:
+        this_boot = ""
+    shown = {name: e for name, e in day["kinds"].items() if name not in kernel_service.IGNORED}   # counted before
+    kinds = sorted(((name, int(e.get("count", 0)), str(e.get("last", ""))) for name, e in shown.items()),
+                   key=lambda k: -k[1])
+    on_boot = sum(int(e.get("boots", {}).get(this_boot, 0)) for e in shown.values())
+    return KernelErrors(unit.is_file(), unit.is_file() and (active or _user_active)(kernel_service.SERVICE),
+                        on_boot, sum(k[1] for k in kinds), tuple(kinds))

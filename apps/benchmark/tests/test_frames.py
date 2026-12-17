@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Reading both kinds of log, and the math: the same as BC-250 Board Test's."""
+"""Reading the kinds of log, and the math: the same as BC-250 Board Test's."""
 
 from __future__ import annotations
 
 import pytest
-from samples import mangohud, presentmon
+from samples import game, mangohud, presentmon
 
 from game_benchmark import frames
 
@@ -20,6 +20,14 @@ def test_both_kinds_of_log_give_the_same_numbers(tmp_path):
     found = frames.stats(ours.times)
     assert (round(found.low1), round(found.low01), found.stutter) == (20, 20, 1.0)
     assert found.avg == pytest.approx(1000 * 1000 / 10400)
+
+
+def test_a_games_own_log_is_of_the_system_it_is_read_for(tmp_path):
+    path = game(tmp_path / "SOTTR_BC250-1_frametimes_2026-12-17_11.24.31.txt", TIMES)
+    found = frames.read(path)
+    assert (found.system, found.game, len(found.times)) == ("Bazzite", "SOTTR", 1000)
+    assert frames.stats(found.times) == frames.stats(TIMES)
+    assert frames.read(path, frames.WINDOWS).system == "Windows"
 
 
 def test_a_log_without_every_frame_is_refused(tmp_path):

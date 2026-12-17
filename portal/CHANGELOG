@@ -1,3 +1,19 @@
+Changelog: 17-12-2026 22:49:34
+
+Release 36.15.0.
+
+Changelog: 17-12-2026 16:39:59
+
+Added. A Kernel Errors tile under Quickfix, and the Quickfix summary names the kernel's errors.
+
+Changelog: 17-12-2026 16:23:52
+
+Fixed. Rescue's board_change says that the firmware can set another memory split after a watchdog restart, and that the service then shows a notification.
+
+Changelog: 17-12-2026 14:03:03
+
+Added. apps.toml has the Rescue quickfix of BC-250 Quickfix, with its board_change, and Quickfix's summary names it.
+
 Changelog: 16-12-2026 20:35:14
 
 Release 36.14.0. Pins bc250-check-v6.9.0, bc250-quickfix-v2.10.0, bc250-gpu-v0.18.0, bc250-upscaler-v7.9.0, bc250-compute-v2.15.0, bc250-cores-v3.9.0, bc250-acpi-v1.8.0, bc250-overlay-v6.9.0, bc250-bios-v5.9.0, bc250-ace-v5.9.0, bc250-mesh-v5.10.0, bc250-vram-v7.11.0, bc250-fan-v5.9.0, bc250-cec-v5.9.0, bc250-sftp-v6.9.0, bc250-turing-v3.9.0, bc250-webcam-v3.9.0, bc250-controller-v3.9.0, bc250-rpcs3-v10.9.0, bc250-consoles-v6.10.0, bc250-clb-v5.10.0, bc250-shadps4-v10.14.0, bc250-datstation-v7.9.0, bc250-quiz-v1.9.0, bc250-ppsspp-v8.10.0, bc250-pcsx2-v10.14.0, bc250-vita3k-v8.15.0, bc250-xenia-v8.12.0, bc250-ssd-v5.9.0, bc250-btpair-v3.9.0, bc250-password-v2.9.0, bc250-kytyps5-v1.10.0, bc250-led-v0.8.0, bc250-benchmark-v0.2.0.

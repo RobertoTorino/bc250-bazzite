@@ -72,6 +72,22 @@ if $UNINSTALL; then
         info "$APP_NAME is not installed: nothing to remove."
         exit 0
     fi
+    RESCUE_UNIT="$CONFIG_DIR/systemd/user/bc250-quickfix-rescue.service"
+    if [ -f "$RESCUE_UNIT" ]; then
+        # Its script goes with the app. The watchdog's file in /etc stays: Rescue's Turn off removes it.
+        info "Removing Rescue's controller service"
+        systemctl --user disable --now bc250-quickfix-rescue.service >/dev/null 2>&1 || true
+        rm -f "$RESCUE_UNIT"
+        systemctl --user daemon-reload >/dev/null 2>&1 || true
+    fi
+    KERNEL_UNIT="$CONFIG_DIR/systemd/user/bc250-quickfix-kernel-errors.service"
+    if [ -f "$KERNEL_UNIT" ]; then
+        # Its script goes with the app. The counts in ~/.local/share/bc250-quickfix-kernel-errors stay.
+        info "Removing Kernel Errors' service"
+        systemctl --user disable --now bc250-quickfix-kernel-errors.service >/dev/null 2>&1 || true
+        rm -f "$KERNEL_UNIT"
+        systemctl --user daemon-reload >/dev/null 2>&1 || true
+    fi
     info "Removing the launcher, the menu entry and the app"
     rm -f "$LAUNCHER" "$MENU_ENTRY" "$DESKTOP_ICON"
     command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q "$DATA_DIR/applications" || true

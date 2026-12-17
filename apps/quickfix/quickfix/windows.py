@@ -13,17 +13,18 @@ import shlex
 from collections.abc import Callable
 from pathlib import Path
 
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QFontDatabase
-from PyQt6.QtWidgets import QComboBox, QGridLayout, QLabel, QMessageBox, QPlainTextEdit
+from PyQt6.QtCore import QPointF, QRectF, Qt
+from PyQt6.QtGui import QColor, QFontDatabase, QPainter, QPainterPath
+from PyQt6.QtWidgets import QComboBox, QFrame, QGridLayout, QLabel, QMessageBox, QPlainTextEdit, QVBoxLayout
 
 from bc250_core import window_title
 from bc250_core.platform import launch_in_terminal, show_in_folder
-from bc250_core.theme import GREEN, GREY, ORANGE
+from bc250_core.symbols import StateSymbol
+from bc250_core.theme import BLUE, GREEN, GREY, ORANGE, muted, surface_style
 from bc250_core.card import CardWindow
 from bc250_core.widgets import ActionPill, MetricBox, hint_label, same_width
 
-from . import __version__, runner, state, system
+from . import __version__, kernel_errors, rescue, runner, state, system
 from .catalog import BY_KEY, Quickfix
 
 RootRunner = Callable[[list[str]], runner.Result]
@@ -661,8 +662,139 @@ class MitigationsWindow(KargWindow):
         self.refresh()
 
 
+RESCUE_INFO = ("<b>Rescue</b> gets the board back when a game or the whole system freezes, without the power button."
+               "<br><br>Hold <b>PS</b> and <b>Create</b> on the controller for 5 seconds to end the running Steam game "
+               "by force. The controller rumbles once. Hold them for 15 seconds to restart the board. The controller "
+               "rumbles twice, and the kernel's last lines go to <code>~/.local/share/bc250-quickfix-rescue</code> "
+               "first. Letting go for less than a second does not start the count over. This works on USB and on "
+               "Bluetooth.<br><br>When the kernel itself stops, nothing can read the "
+               "controller. Then the board's hardware watchdog restarts the board after "
+               f"{system.RESCUE_WATCHDOG} seconds. The firmware can then set another memory split. A notification "
+               "says so, with Open Memory Manager.<br><br>Turn on writes "
+               f"<code>/etc/{system.RESCUE_CONF}</code>, so systemd keeps the watchdog going at every boot. It also "
+               f"starts the controller service, <code>{state.SERVICE}</code>, as your own user. Turn off removes both.")
+
+
+class RescueWindow(SwitchWindow):
+    CHANGE = "rescue"
+
+    def __init__(self, service_on: Callable[[Path], bool] = rescue.turn_on,
+                 service_off: Callable[[Path], None] = rescue.turn_off,
+                 active: Callable[[str], bool] | None = None, **kwargs) -> None:
+        self.service_on, self.service_off, self.active = service_on, service_off, active
+        super().__init__(BY_KEY["rescue"], RESCUE_INFO, ("Watchdog", "Controller service", "Controllers"), **kwargs)
+        self.refresh()
+
+    def turn_on(self) -> None:
+        if self.as_root(self.on_args(), "Turn on") and not self.service_on(self.home):
+            QMessageBox.warning(self, window_title("Turn on"), f"systemd did not start {state.SERVICE}.")
+        self.refresh()
+
+    def turn_off(self) -> None:
+        self.service_off(self.home)
+        self.as_root([self.CHANGE, "off"], "Turn off")
+
+    def refresh(self) -> None:
+        r = state.rescue(self.root, self.home, self.active)
+        self.show_box("Watchdog", "On" if r.active else "Off" if r.watchdog else "None",
+                      f"{r.watchdog}, {system.RESCUE_WATCHDOG} s" if r.watchdog else "The board has no hardware "
+                      "watchdog", r.active if r.watchdog else None)
+        self.show_box("Controller service", "Runs" if r.running else "Stopped" if r.service else "Off",
+                      state.SERVICE, r.running if r.service else None)
+        self.show_box("Controllers", str(r.controllers), "Game controllers with PS and Create, on USB or Bluetooth",
+                      True if r.controllers else None)
+        self.on_button.setEnabled(bool(r.watchdog) and not (r.on and r.active and r.running))
+        self.off_button.setEnabled(r.ours or r.service)
+        self.state.set_status("On" if r.on else "Off", "ok" if r.on and r.active and r.running else
+                              "warn" if r.ours or r.service else "info")
+        self.note.setText("" if r.controllers or not r.on else "Connect a controller to use the buttons.")
+
+
+# ------------------------------------------------------------------------------------------------- Kernel Errors
+KERNEL_INFO = ("<b>Kernel Errors</b> counts the kernel's errors, so none go by unseen. A service as your own user "
+               "follows the kernel's log. It counts the errors, and the warnings that tell of trouble, such as a page "
+               "allocation failure. Each kind is a card, with its count today and the time it last came.<br><br>"
+               "The first error of a kind in a boot shows a notification. When more of that kind come, a "
+               f"notification with their count follows, at most once per {round(kernel_errors.EVERY / 60)} minutes."
+               "<br><br>The first "
+               f"{round(kernel_errors.GRACE / 60)} minutes after a start are left out. Every boot has its errors "
+               "there.<br><br>The bell is blue while the service runs. Turn on starts "
+               f"<code>{kernel_errors.SERVICE}</code>, now and at every login. It needs no password. The counts "
+               f"stay in <code>~/.local/share/{kernel_errors.FOLDER}</code>.")
+
+
+def bell(painter: QPainter, colour: QColor) -> None:
+    """A bell: notifications."""
+    painter.setBrush(colour)
+    path = QPainterPath(QPointF(6, 48))
+    path.cubicTo(QPointF(14, 40), QPointF(11, 28), QPointF(14, 18))
+    path.cubicTo(QPointF(19, 4), QPointF(45, 4), QPointF(50, 18))
+    path.cubicTo(QPointF(53, 28), QPointF(50, 40), QPointF(58, 48))
+    path.closeSubpath()
+    painter.drawPath(path)
+    painter.drawEllipse(QRectF(25, 50, 14, 10))
+
+
+class ErrorCard(QFrame):
+    """One kind of error: its name, then its count and last time."""
+
+    def __init__(self, name: str, count: int, last: str) -> None:
+        super().__init__()
+        self.setStyleSheet(surface_style(ORANGE) + "QLabel { background:transparent; border:none; }")
+        box = QVBoxLayout(self)
+        box.setContentsMargins(16, 10, 16, 10)
+        box.setSpacing(2)
+        self.name = QLabel(name)
+        self.name.setStyleSheet("font-size:17px; font-weight:700;")
+        self.name.setWordWrap(True)
+        self.line = QLabel(f"{count:,} {'time' if count == 1 else 'times'}, last at {last}")
+        self.line.setStyleSheet(f"font-size:13px; color:{muted()};")
+        box.addWidget(self.name)
+        box.addWidget(self.line)
+
+
+class KernelErrorsWindow(SwitchWindow):
+    """No password: the service is your own user's (owner, 17-12-2026: a bell in the header in place of a box)."""
+
+    def __init__(self, service_on: Callable[[Path], bool] = kernel_errors.turn_on,
+                 service_off: Callable[[Path], None] = kernel_errors.turn_off,
+                 active: Callable[[str], bool] | None = None, **kwargs) -> None:
+        self.service_on, self.service_off, self.active = service_on, service_off, active
+        super().__init__(BY_KEY["kernel"], KERNEL_INFO, ("This boot", "Today"), **kwargs)
+        self.state.hide()
+        self.bell = StateSymbol("Notifications", bell, BLUE, ORANGE)
+        self.header.add_action(self.bell)
+        self.note.hide()
+        self.cards: list[ErrorCard] = []
+        self.refresh()
+
+    def turn_on(self) -> None:
+        if not self.service_on(self.home):
+            QMessageBox.warning(self, window_title("Turn on"), f"systemd did not start {kernel_errors.SERVICE}.")
+        self.refresh()
+
+    def turn_off(self) -> None:
+        self.service_off(self.home)
+        self.refresh()
+
+    def refresh(self) -> None:
+        k = state.kernel_errors(self.home, self.active)
+        self.show_box("This boot", f"{k.boot:,}", "The kernel's errors since the last start", not k.boot)
+        self.show_box("Today", f"{k.today:,}", "The kernel's errors since midnight", not k.today)
+        self.bell.set_status("On" if k.running else "Off", "ok" if k.running else "warn",
+                             "The service follows the kernel's log" if k.running else "Nothing is counted now")
+        self.on_button.setEnabled(not k.running)
+        self.off_button.setEnabled(k.service)
+        for card in self.cards:
+            self.page.removeWidget(card)
+            card.deleteLater()
+        self.cards = [ErrorCard(name, count, last) for name, count, last in k.kinds]
+        for card in self.cards:
+            self.page.insertWidget(self.page.indexOf(self.note), card)
+
+
 WINDOWS: dict[str, Callable[..., QuickfixWindow]] = {
     "tools": ToolsWindow, "mangohud": MangoHudWindow, "metrics": MetricsWindow, "sensors": SensorsWindow,
     "vrm": VrmWindow, "mapcount": MapCountWindow, "journal": JournalWindow, "iommu": IommuWindow, "mitigations": MitigationsWindow,
-    "ertm": ErtmWindow,
+    "ertm": ErtmWindow, "rescue": RescueWindow, "kernel": KernelErrorsWindow,
 }

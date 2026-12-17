@@ -1,5 +1,5 @@
 {
- "next": 137,
+ "next": 151,
  "apps": [
   {
    "number": 0,
@@ -238,6 +238,11 @@
     {
      "id": 136,
      "text": "Size of the popups and submenus should increase see screenshot example."
+    },
+    {
+     "id": 140,
+     "text": "Cards: no state text beside the title; a speech-bubble symbol holds the state's explanation.",
+     "note": "Owner, 17-12-2026: the state text beside a card's title (core's CardWindow: StatusText, e.g. 'Off' with its dot) breaks the header rule, title and sub header only. Approved look: no state text; the boxes show On or Off already, so no value twice. The state's explanations (its tooltip, e.g. 'Install the GPU governor first') go behind a speech-bubble symbol at the right of the header, orange for a problem. The speech bubble is Game Benchmark's MessageSymbol (apps/benchmark/game_benchmark/message.py); it moves to core so every app shares it. Picture of the approved look: /var/tmp/benchmark-tabs/rescue-no-state.png.\n\n**Where:** core (card.py, widgets), every quickfix window, BC-250 Mesh Shaders, Game Benchmark (uses core's symbol then), wiki\n\nKernel Errors (Quickfix, 17-12-2026) shows its service as a bell symbol in the header in place of a box and the state text (owner approved). Bring it in line with this issue when it is built."
     }
    ]
   },
@@ -549,6 +554,16 @@
      "id": 126,
      "text": "Memory values only while a game runs",
      "note": "- **Memory values only while a game runs.** Seen in a Decky plugin: it sets swappiness, compaction and the\n  watermark at a game's start and puts the earlier values back at its end.\n  - Memory Manager does not have it. Its watcher reads which profile a game wants and only notifies.\n  - A profile's split, GTT limit and swap layout take effect at the next boot, so they cannot follow a game.\n  - Only values the kernel takes at once could. Of those three we set `vm.swappiness`, with the swap layout, for\n    every program. We set no compaction or watermark value.\n\nOpen for the owner: whether Memory Manager should get it.\n\nWhat other projects report is a lead with its own conditions, not a proven fact. None of it was tested by us. Read on 06-12-2026."
+    },
+    {
+     "id": 147,
+     "text": "Header: replace the state text \"Reboot to apply\" with a symbol.",
+     "note": "Owner, 17-12-2026: the orange dot with \"Reboot to apply\" at the right of the header's row breaks the header rule, title and sub header only. A symbol takes its place, as Kernel Errors' bell and the speech bubble of issue 140.\n\n**Where:** BC-250 Memory Manager (main_window.py), wiki"
+    },
+    {
+     "id": 148,
+     "text": "Profiles: one password per profile.",
+     "note": "Owner, 17-12-2026: writing a profile asks for the password twice, once for the split in CMOS (the privileged helper through pkexec) and once for rpm-ostree kargs (its own polkit check). The Smooth profile can ask a third time, for the memory guard. One root helper that writes every part of a profile asks once.\n\n**Where:** BC-250 Memory Manager (main_window.py, privileged.py), wiki"
     }
    ]
   },
@@ -726,6 +741,24 @@
      "id": 105,
      "text": "A quickfix that blocks suspend",
      "note": "A Quickfix item that keeps the board from going to sleep, since it does not wake up.\n\nBoard Test 28 says s2idle resume is broken. On the development board the sleep targets are unmasked and `mem_sleep` is `[s2idle]`. From zvgelo/bc250-tool-kit (MIT): it masks the `sleep`, `suspend`, `hibernate`, `hybrid-sleep` and `suspend-then-hibernate` targets, writes `/etc/systemd/logind.conf.d/10-bc250-nosuspend.conf` (`IdleAction=ignore`) and records earlier masks in `/var/lib/bc250-nosuspend/previous-mask-state`. It fits as a `Quickfix` entry in `catalog.py`, a `SwitchWindow` subclass in `windows.py`, the root part in `system.py` through pkexec, reading in `state.py`. Real sleep, superkeka/bc250-sleep, needs a P3.00-based BIOS for S3 and a swap file for hibernation, so it does not fit our P5.00 boards.\n\nSuite: BC-250."
+    },
+    {
+     "id": 139,
+     "text": "Rescue: a hardware watchdog and a controller service for a frozen board.",
+     "done": "17-12-2026",
+     "note": "Owner, 17-12-2026: the whole Bazzite board froze a few times in the past and needed a hard reset. Agreed direction, nothing built yet.\n\n**Hardware watchdog:** the board has an AMD SP5100 TCO watchdog (sp5100_tco, /dev/watchdog0), unused: RuntimeWatchdogSec=0. A systemd drop-in with RuntimeWatchdogSec=30s lets the chip restart the board when the kernel stops. Undo: remove the drop-in.\n\n**Rescue service:** a light user service without a window, started at login, that reads the controller (a DualSense Edge on USB, readable without admin). PS + Create held 5 s ends the running game by force and restarts the desktop. Held 15 s it writes to disk and restarts the board cleanly. Rumble and the light bar confirm each step. Before a restart it keeps the kernel's last lines.\n\nBoth change the board: changes_board, a board_change text and the wiki box (CLAUDE.md rule 25). kernel.sysrq is 16 now.\n\n**Where:** BC-250 Quickfix (owner, 17-12-2026)\n\nBuilt 17-12-2026: watchdog, controller service, rumble, kernel lines before a restart, the split warning. Tested on the Bazzite board: 5 s ends the game, 15 s restarts, the watchdog restarted a frozen kernel."
+    },
+    {
+     "id": 141,
+     "text": "Kernel Errors: count the kernel's errors and show a notification when they come.",
+     "done": "17-12-2026",
+     "note": "Owner, 17-12-2026: 11,952 amdgpu framebuffer errors went by unseen during the Game Benchmark series. A user service (kernel_errors.py) follows the kernel's log of this boot and counts the errors (priority err and lower) and the warnings that tell of trouble (page allocation failure, WARNING: CPU, BUG:, Out of memory) per kind, per day and per boot. The first of a kind in a boot shows a notification, more of that kind a count at most once per 10 minutes. The first 2 minutes after a start are left out. Window: This boot, Today, a dark card per kind, a bell in the header in place of a Service box (approved). No password, no changes_board.\n\n**Where:** BC-250 Quickfix, wiki Quickfix chapter, portal tile"
+    },
+    {
+     "id": 142,
+     "text": "Rescue: warn when a watchdog restart changed the memory split.",
+     "done": "17-12-2026",
+     "note": "Owner, 17-12-2026: after the watchdog test the firmware wrote WATCH_DOG_TIMER_FIRED in its CMOS memory block and set 8 GB where 512 MB was set. At its start the controller service compares the VRAM with the one of the last normal boot (split.txt) and shows a notification with Open Memory Manager. board_change and the wiki box say it.\n\n**Where:** BC-250 Quickfix (rescue.py), wiki, portal/apps.toml"
     }
    ]
   },
@@ -746,6 +779,14 @@
      "copy": true,
      "tag": "ps5-bazzite",
      "note": "log_interval is 0 by default, where it was 500. At 500 the 1% low and the stutter come from about 1 frame in 60 at 120 FPS. A list beside FPS log sets the interval. Save also makes the log folder in ~/.var/app for each Flatpak that reads the home folder's MangoHud settings, because MangoHud writes no log when its folder is not there.\n\n**Where:** quickfix, wiki\n\n**Files:** `apps/quickfix/quickfix/state.py`, `apps/quickfix/quickfix/windows.py`, `apps/quickfix/tests/test_state.py`, `apps/quickfix/tests/test_windows.py`, `docs/apps/quickfix.md`, `docs/apps/check.md`\n\nChanged on 16-12."
+    },
+    {
+     "id": 137,
+     "text": "The UX is very bad, there is not a logical sequence of steps to follow and the pills have text that does not explain what it does."
+    },
+    {
+     "id": 138,
+     "text": "The header has text when save is pressed, that is against the design rules, text goes into the info symbol, if it does not fit there it gets it's own symbol. If we don't have a symbol yet, we create a new one."
     }
    ]
   },
@@ -1144,7 +1185,42 @@
    "number": 60,
    "name": "BC-250 Game Benchmark",
    "description": "Compares a game's frame rate on Bazzite and Windows, from a log of every frame.",
-   "issues": []
+   "issues": [
+    {
+     "id": 143,
+     "text": "A series does not start while a system update waits for a restart.",
+     "done": "17-12-2026",
+     "note": "Owner, 17-12-2026: an update came in unseen between two series. rpm-ostree status --json; Board shows System and Update waiting."
+    },
+    {
+     "id": 144,
+     "text": "The menu keys work with and without a save game.",
+     "done": "17-12-2026",
+     "note": "17-12-2026: a save adds Continue and Load Game at the top of SOTTR's main menu, so two downs chose New Game and two series failed. The menu wraps: three times up from the top is Options. Tested on the game with a save and without one (Steam Cloud off)."
+    },
+    {
+     "id": 145,
+     "text": "Wait for the game to stop freezing before the keys; a hand window that gives the steps.",
+     "done": "17-12-2026",
+     "note": "17-12-2026: the game stood still for 23 s at the main menu and the keys were lost. The series waits for 15 s without a freeze in the game's log. The hand window gives the steps, has Stop, keeps the keys with the game, and Esc does not close the app during a series."
+    },
+    {
+     "id": 146,
+     "text": "Pills open the tabs.",
+     "note": "Owner, 17-12-2026."
+    },
+    {
+     "id": 149,
+     "text": "Run tab: Cyberpunk 2077 from GOG through Heroic.",
+     "done": "17-12-2026",
+     "note": "Built 17-12-2026: a profile with the High preset and Resolution Scaling off, written into UserSettings.json; the Steam shortcut Heroic adds; a folder per run in benchmarkResults; the main menu reached from the pointer in the corner. Heroic starts the game with --launcher-skip. A real series of five runs ran flawlessly, 60.5 to 60.9 FPS.\n\n**Where:** BC-250 Game Benchmark (profiles.py, games.py, runner.py, frames.py, keys.py), wiki"
+    },
+    {
+     "id": 150,
+     "text": "Run tab: a history of every series, with a series selector.",
+     "note": "Owner, 17-12-2026: keep the history in SQLite, with a selector in the app. Now a finished series deletes series.json, so a reopened window shows an empty Run tab, and the board table of a series is lost. Proposal: history.db in the runs folder, a row per series (game, start and end, the board table at the start, how it ended) and a row per run (state, average, GPU power, clock and temperature, note, its frame-time file). The series writes it after every run; series.json stays for resuming. The Run tab shows a picked past series read only; Start begins a new one.\n\n**Open:** Compare all runs of a game or only the picked series; add the series of 17-12-2026 without their board tables; a picture of the Run tab first.\n\n**Where:** BC-250 Game Benchmark (runner.py, run_page.py, main_window.py), wiki"
+    }
+   ]
   }
  ]
 }

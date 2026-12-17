@@ -43,6 +43,11 @@ QUICKFIXES: tuple[Quickfix, ...] = (
     Quickfix("ertm", "Bluetooth ERTM On",
            "Turn on Bluetooth's ERTM mode, which sending files over Bluetooth needs (bluetooth.disable_ertm=0).",
            changes_board=True),
+    Quickfix("rescue", "Rescue",
+           "Hold PS and Create to end a frozen game or restart the board. A watchdog restarts a frozen kernel.",
+           changes_board=True),
+    Quickfix("kernel", "Kernel Errors",
+           "Count the kernel's errors and show a notification when they come, so none go by unseen."),
 )
 
 BY_KEY = {quickfix.key: quickfix for quickfix in QUICKFIXES}

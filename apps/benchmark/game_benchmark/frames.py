@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The frame times of one log, MangoHud's (Bazzite) or PresentMon's (Windows), and the same math for both."""
+"""The frame times of one log, MangoHud's (Bazzite) or PresentMon's (Windows), or the frame times a game's own benchmark
+writes on either, and the same math for all."""
 
 from __future__ import annotations
 
@@ -17,6 +18,9 @@ MIN_COVERED = 0.9               # the frame times of a log of every frame add up
 PRESENTMON = ("MsBetweenPresents", "FrameTime")     # its console program's column, its capture application's
 HEADER_LINES = 10               # the columns' names are in the first lines or nowhere
 _DATE = re.compile(r"_\d{4}-\d{2}-\d{2}.*$")       # MangoHud names a log <program>_<date>.csv
+GAME = ("Frame", "Delta (ms)")                  # a game's own: Shadow of the Tomb Raider's <game>_<host>_frametimes_<date>.txt
+GAME_CSV = ("Frame index", "Frame time (ms)")   # Cyberpunk 2077's frames.csv, copied as <game>_<host>_frametimes_<date>.csv
+_GAME_NAME = re.compile(r"^(.+?)_.*_frametimes_")
 
 
 class LogError(ValueError):
@@ -51,8 +55,9 @@ def _program(name: str) -> str:
     return re.sub(r"\.exe$", "", name.strip(), flags=re.I)
 
 
-def read(path: Path) -> Log:
-    """The log at *path*. LogError says why it cannot be used."""
+def read(path: Path, system: str = BAZZITE) -> Log:
+    """The log at *path*. A game's own log does not say its system: *system* is it. LogError says why it cannot be
+    used."""
     try:
         with path.open(newline="", encoding="utf-8-sig", errors="replace") as fh:
             rows = [[cell.strip() for cell in row] for row in csv.reader(fh)]
@@ -65,7 +70,18 @@ def read(path: Path) -> Log:
             return Log(path, BAZZITE, _program(_DATE.sub("", path.stem)), times, info.get("kernel", ""))
         if column := next((c for c in PRESENTMON if c in row), None):
             return _presentmon(path, row, rows[n + 1:], row.index(column))
-    raise LogError("Not a log of MangoHud or PresentMon")
+        if all(name in row for name in GAME):
+            return _game(path, system, rows[n + 1:], row.index(GAME[1]))
+        if all(name in row for name in GAME_CSV):
+            return _game(path, system, rows[n + 1:], row.index(GAME_CSV[1]))
+    raise LogError("Not a log of MangoHud, PresentMon or a game's benchmark")
+
+
+def _game(path: Path, system: str, rows: list[list[str]], at: int) -> Log:
+    """The first frame's delta is 0: it has no frame before it."""
+    times = [v for r in rows if len(r) > at and (v := _number(r[at])) is not None and v > 0]
+    found = _GAME_NAME.match(path.stem)
+    return Log(path, system, found[1] if found else path.stem, _enough(times))
 
 
 def _presentmon(path: Path, header: list[str], rows: list[list[str]], at: int) -> Log:
