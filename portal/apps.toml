@@ -230,8 +230,8 @@ launch = [["Open", "~/.local/bin/bc250-mesh-shaders"]]
 [apps.vram]
 name = "BC-250 Memory Manager"
 summary = "The VRAM split in CMOS, with the GTT, TTM limit and swap layout that go with it."
-tag = "bc250-vram-v7.11.0"
-sha256 = "4681d688a3a9400a6c3931367633e0a1ce80df3ee162f0aa21d94931721c8cce"
+tag = "bc250-vram-v7.11.1"
+sha256 = ""
 required = false
 changes_board = true
 board_change = """
@@ -514,8 +514,8 @@ launch = [["Open", "~/.local/bin/bc250-bluetooth-pairing"]]
 [apps.quickfix]
 name = "BC-250 Quickfix"
 summary = "Small quickfixes for one job each. They cover Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU, the CPU mitigations, the rescue of a frozen board and the kernel's errors. Always installed."
-tag = "bc250-quickfix-v2.10.0"
-sha256 = "f186552ecaf387af1b5099c8b25df9294e4f9e4869aa5ce6c7d901306e1578cd"
+tag = "bc250-quickfix-v2.11.0"
+sha256 = ""
 required = true
 changes_board = false
 category = "system"
@@ -725,8 +725,8 @@ launch = [["Open", "~/.local/bin/bc250-led"]]
 [apps.benchmark]
 name = "BC-250 Game Benchmark"
 summary = "Compares a game's frame rate on Bazzite and Windows, from a log of every frame."
-tag = "bc250-benchmark-v0.2.0"
-sha256 = "30f986c18fb37a8afe3b027dc2f0a40e8cb4a9d827028bb0299f5c325dba77a5"
+tag = "bc250-benchmark-v0.3.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "graphics"

@@ -1,3 +1,7 @@
+Changelog: 18-12-2026 14:22:01
+
+Release 2.11.0.
+
 Changelog: 17-12-2026 16:39:59
 
 Added. Kernel Errors, a new quickfix, counts the kernel's errors so none go by unseen (owner, 17-12-2026: 11,952 framebuffer errors went by unnoticed). A service as your own user follows the kernel's log and counts the errors, and the warnings that tell of trouble, per kind, per day and per boot. The first error of a kind in a boot shows a notification, and more of that kind give a count at most once per 10 minutes. The first 2 minutes after a start are left out, and so is "VFS: Mount too revealing", which a container's start writes, such as the text check's LanguageTool in podman. The window has This boot, Today, a dark card per kind, and a bell in the header that is blue while the service runs. The uninstaller removes the service.

@@ -1,3 +1,7 @@
+Changelog: 18-12-2026 14:22:01
+
+Release 7.11.1.
+
 Changelog: 17-12-2026 17:23:21
 
 Fixed. Writing the Games, Smooth or Default profile after the PS5 emulator profile failed with "rpm-ostree kargs failed: error: Cannot specify both --delete and --replace" (owner's board, 17-12-2026). rpm-ostree refuses --delete beside --replace in one call. When the call removes the GPU driver options, a new GTT limit is now written as a delete of the old value and an append of the new one, still in one call with one password.
