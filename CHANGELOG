@@ -1,3 +1,8 @@
+Changelog: 18-12-2026 14:16:17
+
+Fixed. The color-words test passes BC-250 Game Benchmark's profiles.py: its red is CD Projekt Red, Cyberpunk 2077's
+maker, in the game's folders.
+
 Changelog: 16-12-2026 20:00:07
 
 Fixed. tools/new_app.py writes an app that installs core's exit_keys, so Escape and a controller close its window. The

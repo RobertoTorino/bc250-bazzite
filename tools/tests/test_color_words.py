@@ -24,6 +24,7 @@ TEXTS = ("tools/portal_tour.py", "tools/app_tour.py", "tools/tour_frames.py", "p
 SHOWN = ("apps/*/*/**/*.py", "core/bc250_core/**/*.py")
 NOT_SHOWN = {"tests", "development"}
 FACTS = {                                           # a file with a red that is a fact, and what is red
+    "apps/benchmark/game_benchmark/profiles.py": "CD Projekt Red, Cyberpunk 2077's maker, in the game's folders",
     "apps/cec/hdmi_cec/cec.py": "the remote's red key",
     "apps/cec/hdmi_cec/keys.py": "the remote's red key",
     "apps/consoles/consoles_link/controller_test.py": "the light bar's red",
