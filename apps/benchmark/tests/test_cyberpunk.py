@@ -114,5 +114,17 @@ def test_a_run_with_upscaling_stops_the_series(tmp_path, qapp):
     assert done == [(False, "The run had other settings: FSR2Enabled.")] and not found.copied
 
 
+def test_heroic_without_mangohud_stops_before_the_first_run(tmp_path, qapp):
+    machine = FakeCyberpunk(tmp_path / "board")
+    machine.logged = False                      # 18-12-2026: Heroic started it without MangoHud
+    found = runner.Series(CYBERPUNK, machine, tmp_path / "runs")
+    done = []
+    found.done.connect(lambda *args: done.append(args))
+    found.start(threaded=False)
+    assert done == [(False, "MangoHud writes no log of Cyberpunk 2077. Turn MangoHud on with MANGOHUD=1 in the "
+                            "game's environment variables in Heroic.")]
+    assert machine.runs == 0
+
+
 def test_the_pointer_step_presses_no_key():
     assert POINTER in dict(CYBERPUNK.to_benchmark) and all(name != POINTER for name, _wait in CYBERPUNK.launcher)

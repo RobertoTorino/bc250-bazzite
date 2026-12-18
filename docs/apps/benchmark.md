@@ -177,6 +177,8 @@ A series stops by itself in these cases:
 - The board differs from the start of the series. A changed value is orange under **Now**.
 - A run had other settings than the agreed ones. The note names them.
 - The game saw another desktop than 1920 x 1080 at 60 Hz.
+- MangoHud wrote no log of the game by its main menu. The message says where to turn MangoHud on.
+- MangoHud's log of the warm-up has no GPU power, clock or temperature.
 - The game closed.
 - A run hung.
 
@@ -193,7 +195,9 @@ MangoHud shows no run line.
 The app moves the mouse pointer to the lower right corner, so it does not stand in the game's picture.
 
 **Runs** also shows the GPU's power, clock and temperature of each run. They are MangoHud's means over the run,
-from the game's MangoHud log. They show once the game has quit. A game without MangoHud shows — there.
+from the game's MangoHud log. They show once the game has quit. A series runs only with MangoHud. Steam
+starts it with `MANGOHUD=1 %command%` in the game's launch options. Heroic starts it with `MANGOHUD=1` in the game's
+environment variables.
 
 Each change of the run line makes MangoHud start a new log, so a series leaves one MangoHud log per run. It also
 leaves a short log of the menu and one of quitting. **Logs** leaves those two out. The files stay in MangoHud's folder,

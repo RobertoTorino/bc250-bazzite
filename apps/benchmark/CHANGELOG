@@ -1,3 +1,10 @@
+Changelog: 18-12-2026 03:26:03
+
+Added. A series checks MangoHud before the runs that count (owner, 18-12-2026: Heroic started Cyberpunk 2077 without
+MangoHud, and a whole series had empty GPU columns). At the game's main menu, MangoHud must have started a log of the
+game, or the series stops before the first run and says where to turn MangoHud on. After the warm-up, its MangoHud log
+must hold the GPU's power, clock and temperature, or the series stops before a run counts.
+
 Changelog: 17-12-2026 22:24:09
 
 Fixed. Compare and Logs showed no Cyberpunk 2077 runs (owner, 17-12-2026). logs.files looked in the runs folder only

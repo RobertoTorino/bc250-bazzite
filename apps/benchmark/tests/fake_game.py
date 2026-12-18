@@ -60,6 +60,8 @@ class FakeMachine:
         self.mangohud = Path("/mangohud")
         self.runs_logs: list[Path] = []
         self.overlays: list[str | None] = []
+        self.logged = True                      # MangoHud runs in the game and writes its log
+        self.gpu = True                         # its log has the GPU's columns
 
     def missing(self) -> list[str]:
         return []
@@ -125,6 +127,8 @@ class FakeMachine:
         return True
 
     def measure(self, program: str, start: float, end: float) -> dict[str, str]:
+        if not self.gpu:
+            return {"GPU power": "—", "GPU clock": "—", "GPU temp": "—"}
         return {"GPU power": f"{end - start:.0f} W", "GPU clock": "1573 MHz", "GPU temp": "57 °C"}
 
     def wall(self) -> float:
@@ -134,6 +138,8 @@ class FakeMachine:
         return self.mangohud / f"run-{start:.0f}.csv"
 
     def mangohud_logs(self, program: str, start: float, end: float):
+        if not self.logged:
+            return []
         return [self.mangohud / "menu.csv", *self.runs_logs, self.mangohud / "quit.csv"]
 
     def boot(self) -> str:

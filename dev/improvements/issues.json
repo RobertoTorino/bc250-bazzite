@@ -1,5 +1,5 @@
 {
- "next": 151,
+ "next": 158,
  "apps": [
   {
    "number": 0,
@@ -564,6 +564,11 @@
      "id": 148,
      "text": "Profiles: one password per profile.",
      "note": "Owner, 17-12-2026: writing a profile asks for the password twice, once for the split in CMOS (the privileged helper through pkexec) and once for rpm-ostree kargs (its own polkit check). The Smooth profile can ask a third time, for the memory guard. One root helper that writes every part of a profile asks once.\n\n**Where:** BC-250 Memory Manager (main_window.py, privileged.py), wiki"
+    },
+    {
+     "id": 151,
+     "text": "A Windows version for bc250-windows: set the VRAM split of the Windows board through software.",
+     "note": "Measured 17-12-2026. The Windows board has an 8192 MB split, the Bazzite board 6144 MB, so the benchmark comparison is unequal. On both boards the BIOS options UMA Mode and UMA Frame buffer Size (AmdSetup offsets 606 and 607) are Auto, so the split comes from the CMOS block in bank 2 that this app writes. On Linux the app writes it through /dev/port. Windows gives a normal program no port access. Open: whether Windows on that board allows a software route at all, and how the bc250-windows driver is loaded. The owner wants no BIOS change by hand."
     }
    ]
   },
@@ -1218,7 +1223,37 @@
     {
      "id": 150,
      "text": "Run tab: a history of every series, with a series selector.",
-     "note": "Owner, 17-12-2026: keep the history in SQLite, with a selector in the app. Now a finished series deletes series.json, so a reopened window shows an empty Run tab, and the board table of a series is lost. Proposal: history.db in the runs folder, a row per series (game, start and end, the board table at the start, how it ended) and a row per run (state, average, GPU power, clock and temperature, note, its frame-time file). The series writes it after every run; series.json stays for resuming. The Run tab shows a picked past series read only; Start begins a new one.\n\n**Open:** Compare all runs of a game or only the picked series; add the series of 17-12-2026 without their board tables; a picture of the Run tab first.\n\n**Where:** BC-250 Game Benchmark (runner.py, run_page.py, main_window.py), wiki"
+     "note": "Owner, 17-12-2026: keep the history in SQLite, with a selector in the app. Now a finished series deletes series.json, so a reopened window shows an empty Run tab, and the board table of a series is lost. Proposal: history.db in the runs folder, a row per series (game, start and end, the board table at the start, how it ended) and a row per run (state, average, GPU power, clock and temperature, note, its frame-time file). The series writes it after every run; series.json stays for resuming. The Run tab shows a picked past series read only; Start begins a new one.\n\n**Open:** Compare all runs of a game or only the picked series; add the series of 17-12-2026 without their board tables; a picture of the Run tab first.\n\n**Where:** BC-250 Game Benchmark (runner.py, run_page.py, main_window.py), wiki Sync between the two boards, owner, 17-12-2026: through GitHub, in BC-250 Game Benchmark and Win Game Benchmark. Each series is a text file of its own: the frame times, the averages and the Board table. Its name holds the board, the game and the date, so Git never merges. The SQLite database is not synced. Each app builds it from those files, as the index for the series selector and Compare. A private repository of its own, not a suite repository: the files hold board names, paths and Steam folder names. Each board has its own access, such as a GitHub token. The app pulls before Compare and pushes after a series."
+    },
+    {
+     "id": 152,
+     "text": "Compare: show the board of each system beside its runs, also on the saved page.",
+     "note": "Owner, 17-12-2026. GPU memory, CUs, CPU clock limit, graphics driver and Windows or kernel version, from the Run tab Board table of each series. The runs then carry their board with them."
+    },
+    {
+     "id": 153,
+     "text": "Run tab: Cyberpunk 2077 and Red Dead Redemption 2 in Win Game Benchmark, and Red Dead Redemption 2 in BC-250 Game Benchmark.",
+     "note": "Owner, 17-12-2026: after Shadow of the Tomb Raider, the other games on both systems. Win Game Benchmark has only Shadow of the Tomb Raider. BC-250 Game Benchmark has it and Cyberpunk 2077."
+    },
+    {
+     "id": 154,
+     "text": "Win Game Benchmark: what Windows does not show yet.",
+     "note": "Measured 17-12-2026. The Board table shows a dash for CUs and GPU clock limit, and the runs a dash for GPU power, clock and temperature. The window has no Print symbol, because core on Windows has no picture dialog. Owner: both boards run 38 CUs. Sources found 18-12-2026: PresentMon is installed on the Windows board at %LOCALAPPDATA%\\bc250-windows-suite\\tools\\presentmon\\PresentMon.exe, as the counterpart of MangoHud for the CPU and GPU busy time per frame. GPU power, clock and temperature come from the board GPU driver tool bc250kmd_cli.exe through core sensors.py, as Win System Overlay reads them. Windows gives the power of the whole chip, MangoHud the GPU power. The frame rate stays on the game own log on both systems."
+    },
+    {
+     "id": 155,
+     "text": "Mesa: the two boards run another version.",
+     "note": "Measured 17-12-2026 with vulkaninfo. The Bazzite board runs Mesa 26.3.2, the Windows board Mesa 27.0.0-devel (git-735969fe5b), both RADV for the AMD BC-250 (GFX1013). Open: where the Windows board gets its Mesa from, and whether both boards can run the same version for the comparison."
+    },
+    {
+     "id": 156,
+     "text": "Cyberpunk 2077 from Steam hangs on Bazzite at its start screen.",
+     "note": "Measured 17-12-2026, app 1091500, Proton Experimental and Proton-CachyOS. The engine watchdog fires after 120 s. In PROTON_LOG the last calls of the main thread were netprofm GetConnectivity, a lead toward an online wait that is not tested yet. The GOG version through Heroic runs on the same board. Owner, 17-12-2026: it starts from Steam on the Windows board with 8 GB."
+    },
+    {
+     "id": 157,
+     "text": "Red Dead Redemption 2 from Steam runs out of memory on Bazzite.",
+     "note": "Measured 17-12-2026 with the 6 GB split. Four kernel kills. The game took about 5.5 to 5.8 GB, the Rockstar SocialClubHelper about 1.4 GB, and RAM and zram were both full. The owner reinstalls it through Heroic. Owner, 17-12-2026: it starts from Steam on the Windows board with 8 GB."
     }
    ]
   }

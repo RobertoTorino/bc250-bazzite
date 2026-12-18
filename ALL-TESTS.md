@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4261 test functions (4786 cases counting the parametrized ones) in 49 test folders, and 50 installer tests.
+4265 test functions (4790 cases counting the parametrized ones) in 49 test folders, and 50 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/benchmark](#appsbenchmark) | 8 | 84 |  |
+| [apps/benchmark](#appsbenchmark) | 8 | 87 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -56,10 +56,10 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/studio](#devstudio) | 6 | 65 |  |
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
-| [dev/website](#devwebsite) | 2 | 32 |  |
+| [dev/website](#devwebsite) | 2 | 33 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4261** | **182 s** |
+| **All** | | **4265** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -188,7 +188,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/benchmark
 
-84 tests in 8 files.
+87 tests in 8 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -200,6 +200,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_cyberpunk.py` | `test_a_run_folder_is_counted_when_it_comes_and_when_it_ends` |  |  | A run folder is counted when it comes and when it ends. |
 | `test_cyberpunk.py` | `test_a_series_runs_five_times_and_four_count` |  |  | A series runs five times and four count. |
 | `test_cyberpunk.py` | `test_a_run_with_upscaling_stops_the_series` |  |  | A run with upscaling stops the series. |
+| `test_cyberpunk.py` | `test_heroic_without_mangohud_stops_before_the_first_run` |  |  | Heroic without mangohud stops before the first run. |
 | `test_cyberpunk.py` | `test_the_pointer_step_presses_no_key` |  |  | The pointer step presses no key. |
 | `test_frames.py` | `test_both_kinds_of_log_give_the_same_numbers` |  |  | Both kinds of log give the same numbers. |
 | `test_frames.py` | `test_a_games_own_log_is_of_the_system_it_is_read_for` |  |  | A games own log is of the system it is read for. |
@@ -276,6 +277,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_run.py` | `test_a_waiting_system_update_stops_the_series_before_it_starts` |  |  | A waiting system update stops the series before it starts. |
 | `test_run.py` | `test_keys_wait_until_the_game_stops_freezing` |  |  | Keys wait until the game stops freezing. |
 | `test_run.py` | `test_stop_in_the_hand_window_ends_the_game` |  |  | Stop in the hand window ends the game. |
+| `test_run.py` | `test_a_game_without_mangohud_stops_before_the_first_run` |  |  | A game without mangohud stops before the first run. |
+| `test_run.py` | `test_a_warm_up_without_gpu_values_stops_the_series` |  |  | A warm up without gpu values stops the series. |
 
 ## apps/bios
 
@@ -4130,7 +4133,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/website
 
-32 tests in 2 files.
+33 tests in 2 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4155,6 +4158,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_article.py` | `test_unsent_is_empty_without_git` |  |  | Unsent is empty without git. |
 | `test_article.py` | `test_each_headline_line_in_the_copy_is_a_line_on_the_page` |  |  | copy.md sets where the headline breaks: a line there is a line on the page (owner, 25-11-2026). |
 | `test_article.py` | `test_the_specs_row_has_its_numbers_and_their_notes` |  |  | The board's numbers sit under the hero, a label with asterisks has its note at the bottom (owner, 26-11-2026), and a copy.md without the "Specs" part has no row. |
+| `test_article.py` | `test_the_newest_report_is_linked_from_a_pill_beside_the_suites_name` |  |  | The benchmark reports in results/: the newest goes along and a pill beside the suite's name links it (owner, 18-12-2026). |
 | `test_main_window.py` | `test_a_row_for_every_app` |  |  | A row for every app. |
 | `test_main_window.py` | `test_current_stills_cannot_be_taken_again` |  |  | Current stills cannot be taken again. |
 | `test_main_window.py` | `test_export_never_takes_a_folder_that_is_there` |  |  | Export never takes a folder that is there. |

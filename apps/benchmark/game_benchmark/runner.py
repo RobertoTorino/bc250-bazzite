@@ -51,6 +51,7 @@ CALM_WAIT = 240                         # s at most for that quiet
 RETRY = 15                              # s before the keys of a run that did not start are pressed once more
 QUIT_WAIT = 60                          # s for the game to end
 WINE_WAIT = 30                          # s for Wine to stop writing the registry
+LOG_WAIT = 30                           # s for MangoHud's log of the game, once it shows its main menu
 
 
 class Stopped(Exception):
@@ -337,6 +338,7 @@ class Series(QObject):
         text = _commands(log)
         if profile.desktop and profile.desktop not in text:
             raise Stopped(f"The game did not see a desktop of {profile.desktop.replace('Resolution: ', '')}.")
+        self._mangohud_logs()
         counted = 0
         first = len(self.state["runs"])                         # the rows of the series so far
         need = COUNTED - sum(run["counts"] for run in self.state["runs"])
@@ -378,6 +380,7 @@ class Series(QObject):
                 raise Stopped(f"The run had other settings: {', '.join(wrong)}.")
             if not counts:
                 self._record(run, "Done", f"{result.average:.1f}", warm)
+                self._measured(span)
             elif result.frametimes is None:
                 self._record(run, "Done", f"{result.average:.1f}", "No frame times")
             else:
@@ -406,6 +409,22 @@ class Series(QObject):
         extra = [log.name for log in m.mangohud_logs(program, self.launched, m.wall()) if log not in used]
         if extra:
             logs.hide(self.runs, extra)
+
+    def _mangohud_logs(self) -> None:
+        """MangoHud logs the game before a run starts (18-12-2026: Heroic started Cyberpunk 2077 without MangoHud, and a
+        whole series had no GPU columns)."""
+        m, profile = self.machine, self.profile
+        where = ("with MANGOHUD=1 in the game's environment variables in Heroic" if profile.heroic
+                 else "with MANGOHUD=1 %command% in the game's launch options in Steam")
+        self._wait(lambda: bool(m.mangohud_logs(profile.program, self.launched, m.wall())), LOG_WAIT,
+                   "Waiting for MangoHud's log", f"MangoHud writes no log of {profile.title}. "
+                   f"Turn MangoHud on {where}.")
+
+    def _measured(self, span: list[float]) -> None:
+        """MangoHud measured the GPU during the warm-up, so the runs that count get their GPU columns."""
+        values = self.machine.measure(self.profile.program, *span)
+        if missing := [name for name, value in values.items() if value == board.NONE]:
+            raise Stopped(f"MangoHud measured no {', '.join(missing)} in the warm-up. No run counts without them.")
 
     def _watch(self, run: int, ended: Callable[[], bool]) -> None:
         """Until the run ends. It hung when it takes too long, or when the game uses no CPU time for a while."""

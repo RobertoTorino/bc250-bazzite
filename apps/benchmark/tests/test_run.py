@@ -220,3 +220,21 @@ def test_stop_in_the_hand_window_ends_the_game(machine, tmp_path, qapp):
     found.start(threaded=False)
     assert asked == [f"The keys did not start the benchmark. {SOTTR.by_hand}"]
     assert seen["done"] == [(False, "Stopped by hand. The game was ended.")] and machine.killed == 1
+
+
+def test_a_game_without_mangohud_stops_before_the_first_run(machine, tmp_path, qapp):
+    machine.logged = False
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "MangoHud writes no log of Shadow of the Tomb Raider. Turn MangoHud on with "
+                                    "MANGOHUD=1 %command% in the game's launch options in Steam.")]
+    assert machine.runs == 0 and not seen["ran"]
+
+
+def test_a_warm_up_without_gpu_values_stops_the_series(machine, tmp_path, qapp):
+    machine.gpu = False
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"] == [(False, "MangoHud measured no GPU power, GPU clock, GPU temp in the warm-up. No run counts "
+                                    "without them.")]
+    assert machine.runs == 1 and not found.copied
