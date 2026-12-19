@@ -42,37 +42,36 @@
 28. Every app is built the same way. `apps/<name>/` holds its Python package directly (`<package>/__main__.py`, no wrapper folder), plus `images/`, `tests/`, `install.sh` and the four files. `<package>` is the app's name without the suite's prefix. A renamed app's old key goes in `RENAMED` in the portal's `manifest.py`. `tools/tests/test_layout.py` checks the layout.
 29. Shared code comes from core (bundled per app). The installer writes a launcher in `~/.local/bin` whose exec line names the app's python, a menu entry and an optional Desktop icon. Every app and every `portal/apps.toml` entry has an installer test, `tools/installer-tests/<name>.sh`, run by CI (`tools/tests/test_installer_tests.py` checks it).
 30. An app's icons are copies of its category's icon: `icons/categories.toml` assigns them and `tools/sync_icons.py` writes them.
-31. An app window starts with the title and a second line below it. The header has no icon and starts at the left edge, and a round symbol is 28 px. The owner converts it per category, Sustainable and the portal first. Actions are core's `ActionPill`, never small buttons. What is applied already cannot be applied again (Apply is off). A new app copies an existing one's structure; any deviation is the owner's decision.
-32. A new app's name carries the device prefix: "PS5 <Name>" in ps5-bazzite, "BC-250 <Name>" in bc250-bazzite, "Win <Name>" in bc250-windows. bc250-windows's tags start with `win-`, and its development apps are named "Nexus <Name> for Windows".
-33. A suite keeps the design of its system. Bazzite suites use the Bazzite design (purple), the Windows suites their own, Nexus its own (`nexus/docs/stylesheets/nexus.css`). bc250-windows uses Windows Portable's design: near-black with one amber, theme `portable`, and Windows Portable's logo. Never carry one system's design to another. `dev/` apps use Nexus's names and design (teal, theme `NEXUS`, icon from `tools/make_icons.py`).
-34. Text: every text file is LF in git and in the working tree (`* text=auto eol=lf`). On Windows, check line endings by counting bytes in Python.
-35. A checkout with `core.fileMode=false` records new files as 100644. Run `tools/fix-modes.sh` before committing so every `.sh` is executable; CI fails otherwise.
-36. One venv per OS at the repo root, `.venv-linux/` and `.venv-windows/`; `./test.sh` picks it. The system `python3` has no PyQt6. Create one with `python3 -m venv .venv-linux && .venv-linux/bin/python -m pip install -r requirements-dev.txt` (Windows, Git Bash: `py -m venv .venv-windows && .venv-windows/Scripts/python.exe -m pip install -r requirements-dev.txt`).
-37. Tests keep settings in a temp folder (conftest fixtures turn them into .ini files) and never write to the Windows registry.
-38. Keep path and link case exact: Linux and GitHub are case-sensitive.
-39. Development tools`./test.sh` runs core, tools and `dev/` everywhere, and only the suites whose `SYSTEM` matches (`NEXUS_SYSTEM=bazzite` or `windows` picks by hand).
-40. Install missing tooling right away and go on (`brew install` on Bazzite, or a distrobox); never ask first and never work around it. A tool needed more than once is installed for good and listed under The development machine in the Development chapter (`docs/development/index.md`) in each Bazzite suite, and in `nexus/docs/machine.md` in Nexus. Delete scratch files as soon as they are not needed. Put anything large under `/var/tmp` and remove it when done; never leave large files under `/tmp/claude-<uid>`.
-41. Code reads like the code around it: the same comment density, naming and idiom. Docs are plain, short sentences for the person using the tool, as `.claude/writing.md` describes. Run `python3 tools/text_check.py --details FILE` on new text. CHANGELOG entries don't go through the text check.
-42. American English in everything written: color, gray, center, canceled, license, catalog, labeled, behavior, authorized, afterward, toward, anymore; **check** and **uncheck** a box; **ID**. Identifiers, settings keys, file names and recorded data keep their spelling.
-43. Pictures are WebP wherever WebP is accepted. A PNG stays only where WebP isn't accepted: a favicon, the `-128.png` menu and Desktop icons, the source drawings in `icons/` and `nexus/images/`, and pictures a ported tool brought with it.
-44. The manual (`docs/`, built with MkDocs) is called "the wiki" in user-facing text. The header link and the Home page's footer say Wiki. The repository's own GitHub wiki stays unused.
-45. One fact per sentence, under 25 words, never over 30.
-46. No chains: no semicolon between facts, no colon followed by more sentence, no facts in parentheses. Parentheses hold a short name or unit of at most four words.
-47. Three or more parts make a list. A list item that isn't a sentence has no period and no semicolon.
-48. Plain words: "turn on" over "enable", "remove" over "uninstall", "restart" over "reboot".
-49. A dialog asks one question: the question first, then what will happen one fact per line, and last when you'll be asked for your password. The exception is the question before closing while a job runs: "A download ... is still running. Close anyway?"
-50. A rewrite keeps every command, path, number, link, limit, parsed string, settings key and the disclaimer. Headings stay word for word. Button and field labels change only to correct their English, with tests and wiki changing along. A wrong fact is corrected and named in the CHANGELOG.
-51. No version or build numbers in new text, except where the text is about that version.
-52. No user name on screen or in a log: show paths through core's `platform.private()` and log with `applog.setup(..., private=True)`.
-54. An app never deletes anything of the user's on its own. It shows core's `keep.py` page first: a row each with its size, marked Delete at first, A turns one to Keep, X deletes the rows still marked Delete, B deletes nothing.
-55. Install every app through the portal, so what is installed stays in step. A portal run from a checkout installs the released apps from that checkout.
-56. The portal installs as a copy in the home folder, with no `/opt` and no sudo.
-57. Core is bundled per app at release time. The suite's shared venv holds only PyQt6 and pygame-ce. `dev/` apps carry `.checkout-only`, import core directly and are no portal tiles. The portal never installs them. Its Development tab has one tile that starts Nexus Dashboard through the launcher of its own `install.sh`.
-58. Data an app's package reads sits in the package or beside it in the app folder. `docs/development/architecture.md` has the steps for a new app.
-59. System-wide packages' updates and security fixes are the system's. Our own code and the Python packages in our apps' environments are ours. An rpm-ostree change is active after a restart, which Nexus Deps advises and never does.
-60. GitHub's Latest release is the newest portal. The Windows suite's `release.yml` never makes it, and Nexus's `docs.yml` publishes its wiki.
-61. `.claude/text-decisions.md` holds the owner's decisions on the text. The `/rewrite-text` command rewrites text with its workflow.
-62. The root `VERSION` is Nexus's own, bumped by the owner.
-63. Before a change to a window's design, show a screenshot of the proposal and wait.
-64. Work that is not suite work becomes a derived project with its own rules.
-65. A controller reader gives SDL its dummy drivers only while SDL starts. A program our apps start never inherits them, and core starts Steam without them.
+31. A new app's name carries the device prefix: "PS5 <Name>" in ps5-bazzite, "BC-250 <Name>" in bc250-bazzite, "Win <Name>" in bc250-windows. bc250-windows's tags start with `win-`, and its development apps are named "Nexus <Name> for Windows".
+32. A suite keeps the design of its system. Bazzite suites use the Bazzite design (purple), the Windows suites their own, Nexus its own (`nexus/docs/stylesheets/nexus.css`). bc250-windows uses Windows Portable's design: near-black with one amber, theme `portable`, and Windows Portable's logo. Never carry one system's design to another. `dev/` apps use Nexus's names and design (teal, theme `NEXUS`, icon from `tools/make_icons.py`).
+33. Text: every text file is LF in git and in the working tree (`* text=auto eol=lf`). On Windows, check line endings by counting bytes in Python.
+34. A checkout with `core.fileMode=false` records new files as 100644. Run `tools/fix-modes.sh` before committing so every `.sh` is executable; CI fails otherwise.
+35. One venv per OS at the repo root, `.venv-linux/` and `.venv-windows/`; `./test.sh` picks it. The system `python3` has no PyQt6. Create one with `python3 -m venv .venv-linux && .venv-linux/bin/python -m pip install -r requirements-dev.txt` (Windows, Git Bash: `py -m venv .venv-windows && .venv-windows/Scripts/python.exe -m pip install -r requirements-dev.txt`).
+36. Tests keep settings in a temp folder (conftest fixtures turn them into .ini files) and never write to the Windows registry.
+37. Keep path and link case exact: Linux and GitHub are case-sensitive.
+38. Development tools`./test.sh` runs core, tools and `dev/` everywhere, and only the suites whose `SYSTEM` matches (`NEXUS_SYSTEM=bazzite` or `windows` picks by hand).
+39. Install missing tooling right away and go on (`brew install` on Bazzite, or a distrobox); never ask first and never work around it. A tool needed more than once is installed for good and listed under The development machine in the Development chapter (`docs/development/index.md`) in each Bazzite suite, and in `nexus/docs/machine.md` in Nexus. Delete scratch files as soon as they are not needed. Put anything large under `/var/tmp` and remove it when done; never leave large files under `/tmp/claude-<uid>`.
+40. Code reads like the code around it: the same comment density, naming and idiom. Docs are plain, short sentences for the person using the tool, as `.claude/writing.md` describes. Run `python3 tools/text_check.py --details FILE` on new text. CHANGELOG entries don't go through the text check.
+41. American English in everything written: color, gray, center, canceled, license, catalog, labeled, behavior, authorized, afterward, toward, anymore; **check** and **uncheck** a box; **ID**. Identifiers, settings keys, file names and recorded data keep their spelling.
+42. Pictures are WebP wherever WebP is accepted. A PNG stays only where WebP isn't accepted: a favicon, the `-128.png` menu and Desktop icons, the source drawings in `icons/` and `nexus/images/`, and pictures a ported tool brought with it.
+43. The manual (`docs/`, built with MkDocs) is called "the wiki" in user-facing text. The header link and the Home page's footer say Wiki. The repository's own GitHub wiki stays unused.
+44. One fact per sentence, under 25 words, never over 30.
+45. No chains: no semicolon between facts, no colon followed by more sentence, no facts in parentheses. Parentheses hold a short name or unit of at most four words.
+46. Three or more parts make a list. A list item that isn't a sentence has no period and no semicolon.
+47. Plain words: "turn on" over "enable", "remove" over "uninstall", "restart" over "reboot".
+48. A dialog asks one question: the question first, then what will happen one fact per line, and last when you'll be asked for your password. The exception is the question before closing while a job runs: "A download ... is still running. Close anyway?"
+49. A rewrite keeps every command, path, number, link, limit, parsed string, settings key and the disclaimer. Headings stay word for word. Button and field labels change only to correct their English, with tests and wiki changing along. A wrong fact is corrected and named in the CHANGELOG.
+50. No version or build numbers in new text, except where the text is about that version.
+51. No user name on screen or in a log: show paths through core's `platform.private()` and log with `applog.setup(..., private=True)`.
+52. An app never deletes anything of the user's on its own. It shows core's `keep.py` page first: a row each with its size, marked Delete at first, A turns one to Keep, X deletes the rows still marked Delete, B deletes nothing.
+53. Install every app through the portal, so what is installed stays in step. A portal run from a checkout installs the released apps from that checkout.
+54. The portal installs as a copy in the home folder, with no `/opt` and no sudo.
+55. Core is bundled per app at release time. The suite's shared venv holds only PyQt6 and pygame-ce. `dev/` apps carry `.checkout-only`, import core directly and are no portal tiles. The portal never installs them. Its Development tab has one tile that starts Nexus Dashboard through the launcher of its own `install.sh`.
+56. Data an app's package reads sits in the package or beside it in the app folder. `docs/development/architecture.md` has the steps for a new app.
+57. System-wide packages' updates and security fixes are the system's. Our own code and the Python packages in our apps' environments are ours. An rpm-ostree change is active after a restart, which Nexus Deps advises and never does.
+58. GitHub's Latest release is the newest portal. The Windows suite's `release.yml` never makes it, and Nexus's `docs.yml` publishes its wiki.
+59. `.claude/text-decisions.md` holds the owner's decisions on the text. The `/rewrite-text` command rewrites text with its workflow.
+60. The root `VERSION` is Nexus's own, bumped by the owner.
+61. Before a change to a window's design, show a screenshot of the proposal and wait.
+62. Work that is not suite work becomes a derived project with its own rules.
+63. A controller reader gives SDL its dummy drivers only while SDL starts. A program our apps start never inherits them, and core starts Steam without them.

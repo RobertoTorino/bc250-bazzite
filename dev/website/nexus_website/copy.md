@@ -117,7 +117,7 @@ asks before it installs or opens them. Every change is software-only, and you ca
 | ssd | Know how your SSDs are doing. It shows their health, power cycles and power-on hours. |
 | led | Your Ethernet LEDs, your way. Off, on while connected or blinking with traffic, kept over a restart. |
 | btpair | Your Bluetooth keyboard, mouse and controllers, paired at boot. No USB keyboard or mouse needed. |
-| quickfix | Always installed. Quickfixes for MangoHud, GPU metrics, sensors, the journal, the IOMMU and more. |
+| quickfix | Always installed. Rescue a frozen board with the controller, and fixes for MangoHud, sensors and more. |
 | password | A random password of 8 or 15 characters, kept nowhere. |
 
 ## Video

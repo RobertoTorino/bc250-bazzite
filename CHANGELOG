@@ -1,3 +1,7 @@
+Changelog: 19-12-2026 00:34:19
+
+Fixed. CLAUDE.md lost its rule on how an app window looks (owner, 19-12-2026), and its rules are numbered again.
+
 Changelog: 18-12-2026 14:16:17
 
 Fixed. The color-words test passes BC-250 Game Benchmark's profiles.py: its red is CD Projekt Red, Cyberpunk 2077's
