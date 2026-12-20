@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4337 test functions (4862 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4341 test functions (4866 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/benchmark](#appsbenchmark) | 9 | 103 |  |
+| [apps/benchmark](#appsbenchmark) | 9 | 105 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -45,7 +45,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/vram](#appsvram) | 14 | 137 | 0.6 s |
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
-| [core](#core) | 43 | 339 | 4.6 s |
+| [core](#core) | 43 | 341 | 4.6 s |
 | [dev/dash](#devdash) | 6 | 49 | 3.3 s |
 | [dev/deps](#devdeps) | 7 | 143 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
@@ -60,7 +60,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 33 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4337** | **182 s** |
+| **All** | | **4341** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -190,7 +190,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/benchmark
 
-103 tests in 9 files.
+105 tests in 9 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -201,6 +201,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_baseline.py` | `test_the_games_language_must_be_english` |  |  | The games language must be english. |
 | `test_baseline.py` | `test_what_the_board_runs_with` |  |  | What the board runs with. |
 | `test_baseline.py` | `test_the_question_pauses_what_runs` |  |  | The question pauses what runs. |
+| `test_baseline.py` | `test_the_open_portal_is_asked_to_close_unless_it_is_busy` |  |  | The open portal is asked to close unless it is busy. |
 | `test_cyberpunk.py` | `test_umu_run_starts_it_without_steam_or_heroic` |  |  | Umu run starts it without steam or heroic. |
 | `test_cyberpunk.py` | `test_why_it_cannot_start` |  |  | Why it cannot start. |
 | `test_cyberpunk.py` | `test_the_window_is_the_game_s_and_not_its_error_reporter_s` |  |  | The two titles, read on the Bazzite board on 19-12-2026: the keys went to the reporter's hidden window. |
@@ -260,6 +261,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_main_window.py` | `test_a_series_that_needs_a_hand_says_so_on_top` |  |  | A series that needs a hand says so on top. |
 | `test_main_window.py` | `test_a_setting_that_is_not_right_stops_the_series_unless_you_choose_otherwise` |  |  | A setting that is not right stops the series unless you choose otherwise. |
 | `test_main_window.py` | `test_the_question_before_a_series` |  |  | The question before a series. |
+| `test_main_window.py` | `test_the_portal_closes_on_request_and_is_no_unit_to_pause` |  |  | The portal closes on request and is no unit to pause. |
 | `test_measures.py` | `test_the_drive_of_a_place` |  |  | The drive of a place. |
 | `test_measures.py` | `test_the_drive_s_work_is_the_difference_between_two_readings` |  |  | The drive s work is the difference between two readings. |
 | `test_measures.py` | `test_the_loading_before_a_run_does_not_count` |  |  | The loading before a run does not count. |
@@ -3212,7 +3214,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## core
 
-339 tests in 43 files, 4.6 s in a local run.
+341 tests in 43 files, 4.6 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3325,6 +3327,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_instance.py` | `test_arguments_without_a_handler_or_malformed_only_show` |  | 0.1 s | Arguments without a handler or malformed only show. |
 | `test_instance.py` | `test_first_launch_takes_the_lock` |  |  | First launch takes the lock. |
 | `test_instance.py` | `test_launch_during_startup_waits_instead_of_opening_a_second_window` |  | 0.3 s | Launch during startup waits instead of opening a second window. |
+| `test_instance.py` | `test_another_app_asks_whether_it_is_busy_and_asks_it_to_close` |  |  | Another app asks whether it is busy and asks it to close. |
+| `test_instance.py` | `test_an_instance_without_a_quit_does_not_answer` |  |  | An instance without a quit does not answer. |
 | `test_keep.py` | `test_every_row_starts_as_delete_and_a_turns_it_to_keep_and_back` |  |  | Every row starts as delete and a turns it to keep and back. |
 | `test_keep.py` | `test_rows_say_the_mark_what_it_is_and_the_size` |  |  | Rows say the mark what it is and the size. |
 | `test_keep.py` | `test_sizes_read_as_a_person_reads_them` |  |  | Sizes read as a person reads them. |

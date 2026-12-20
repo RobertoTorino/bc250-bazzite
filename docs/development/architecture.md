@@ -138,6 +138,13 @@ port. Such an app hands those arguments to the open window instead of losing the
 - The window opens them as it would at start-up. The BC-250 shadPS4 Manager, for example, opens the package in Extract
   PKG.
 
+Another app may ask an open app to close, as BC-250 Game Benchmark does with the portal before a series:
+
+- `instance.serve(INFO.app_id, window, busy=..., on_quit=...)` lets it answer.
+- `instance.ask(app_id, instance.BUSY)` answers "yes" or "no". `instance.ask(app_id, instance.QUIT)` answers "yes"
+  when the app closes, and "no" while it is busy.
+- An app served without these answers neither.
+
 `--version` prints the app's version and the core it runs on.
 
 ## The window

@@ -112,7 +112,10 @@ class Machine:
         self.baseline.remember()
 
     def open_programs(self) -> list[Program]:
-        return programs.programs()
+        return [program for program in programs.programs() if program.key != ready.PORTAL]    # its own row
+
+    def quit_portal(self) -> bool:
+        return ready.quit_portal()
 
     def steps(self) -> list[Program]:
         return ready.rows()

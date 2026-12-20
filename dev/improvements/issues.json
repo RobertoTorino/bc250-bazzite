@@ -1,5 +1,5 @@
 {
- "next": 232,
+ "next": 233,
  "apps": [
   {
    "number": 0,
@@ -1576,6 +1576,13 @@
      "text": "A full-screen window in the design of BC-250 Game Loader.",
      "done": "19-12-2026",
      "note": "Owner, 19-12-2026: first not for now, then approved the same day from a picture.\n\nMeasured 19-12-2026 on the board: the same window in full screen takes 80 MB instead of 64 MB, and no more CPU. Game Loader's full-screen window takes 84 MB and 1.5% of one core while it is shown, and nothing measurable when minimized. The app is minimized during a series, so the design costs the game no CPU time.\n\n**Built:** on core's FullWindow, with six more measurements.\n\n**Where:** BC-250 Game Benchmark (main_window.py, run_page.py), wiki"
+    },
+    {
+     "id": 232,
+     "text": "Close the open portal before a series: the app asks the portal itself, since apps opened from the portal share its group.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Game Benchmark's question before a series has a row Close BC250 Bazzite Suite when the portal is open. It asks the portal over core's instance socket (`instance.ask`, `BUSY`, `QUIT`). The portal answers through `instance.serve(..., busy=, on_quit=)` and stays open while it installs or downloads. Measured on Bazzite on BC-250 on 20-12-2026: the open portal used 30 to 48% of a core in front and 6% of a core behind Cyberpunk 2077. Nothing is measured on Windows on BC-250 yet.\n\n**Where:** core, portal, Win Game Benchmark, wiki\n\n**Files:** `core/bc250_core/instance.py`, `core/tests/test_instance.py`, `portal/bc250_portal/__main__.py`, `portal/bc250_portal/main_window.py`, `apps/benchmark/game_benchmark/ready.py`, `runner.py`, `main_window.py`, `apps/benchmark/tests/test_baseline.py`, `test_main_window.py`, `fake_game.py`, `docs/apps/benchmark.md`, `docs/portal.md`, `docs/development/architecture.md`\n\nChanged on 20-12-2026."
     }
    ]
   },

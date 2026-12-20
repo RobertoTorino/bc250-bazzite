@@ -76,7 +76,19 @@ def test_what_the_board_runs_with(tmp_path):
 
 
 def test_the_question_pauses_what_runs():
-    rows = ready.rows(lambda unit: True)
+    rows = ready.rows(lambda unit: True, lambda: None)
     assert [(row.key, row.closes, row.units) for row in rows] == [(ready.RECORDER, True, []), (ready.UPDATES, True, [])]
     assert rows[1].note == "Asks for your password. Back after the series"
-    assert ready.rows(lambda unit: False) == []
+    assert ready.rows(lambda unit: False, lambda: None) == []
+
+
+def test_the_open_portal_is_asked_to_close_unless_it_is_busy():
+    idle, busy = ready.rows(lambda unit: False, lambda: False), ready.rows(lambda unit: False, lambda: True)
+    assert [(row.key, row.name, row.closes, row.units) for row in idle] == [
+        (ready.PORTAL, "Close BC250 Bazzite Suite", True, [])]
+    assert busy[0].closes is False and busy[0].note == "Busy with an install or a download"
+    asked = []
+    assert ready.portal_busy(lambda app, message: asked.append((app, message)) or "no") is False
+    assert ready.portal_busy(lambda app, message: "") is None and ready.portal_busy(lambda app, message: None) is None
+    assert ready.quit_portal(lambda app, message: "yes") and not ready.quit_portal(lambda app, message: "no")
+    assert asked == [("bc250-bazzite-suite", "busy")]

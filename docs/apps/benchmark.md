@@ -248,6 +248,7 @@ Then **Before the benchmark** asks what to close and to pause:
 - Steam, but not for a game that Steam starts
 - Nexus Flight Recorder, so it takes no CPU time from the game
 - the updates of Bazzite and Flatpak
+- BC250 Bazzite Suite, the portal, when it is open
 
 The app checks every row. It checks a row for a fair series again at the next series, also when you unchecked it.
 **Start benchmark** closes and pauses what is checked. **Cancel** starts nothing.
@@ -257,6 +258,10 @@ the timer `uupd.timer`, which updates Bazzite and the Flatpaks once a day. No up
 start again when the series ends, also when it stops early or the app closes. A restart of the board starts them too.
 To start the updates by hand, run `sudo systemctl start uupd.timer`. The bottom row shows the recorder as **Flight
 Recorder**.
+
+The app asks the portal itself to close. An app you open from the portal runs in the portal's group, so the app never
+stops that group. While the portal installs or downloads, its row is unchecked and the portal stays open. Start the
+portal again from the menu after the series.
 
 The app minimizes when the game starts, so it draws nothing. It does not read the controller while the game has the focus. Its window
 comes back when the series ends.

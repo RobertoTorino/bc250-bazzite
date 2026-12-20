@@ -70,7 +70,8 @@ def main() -> int:
                         local_build=local_build, installed=installed_copy())
     window.showFullScreen()                          # the portal's one view is fullscreen; the intro first
     window.start_up()
-    server = instance.serve(INFO.app_id, window)  # noqa: F841 (kept alive while the app runs)
+    server = instance.serve(INFO.app_id, window, busy=window.busy,  # noqa: F841 (kept alive while the app runs)
+                            on_quit=window.quit_when_asked)
     return exec_app(app)
 
 

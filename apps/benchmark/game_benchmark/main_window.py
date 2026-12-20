@@ -516,7 +516,9 @@ class MainWindow(FullWindow):
             return
         chosen = dialog.chosen()
         closing = [program for program in chosen if program.units]
-        pauses = {program.key for program in chosen if not program.units}
+        pauses = {program.key for program in chosen if not program.units and program.key != runner.ready.PORTAL}
+        if any(program.key == runner.ready.PORTAL for program in chosen) and not self.machine.quit_portal():
+            self.say(f"{runner.ready.PORTAL_NAME} is busy, so it stays open.")
         if not closing:
             self.begin_series(profile, pauses)
             return

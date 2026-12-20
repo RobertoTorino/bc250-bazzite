@@ -363,3 +363,21 @@ def test_the_question_before_a_series(qapp, tmp_path, monkeypatch):
     window.play_button.click()
     assert window.said == "Not started." and window.series is None
     window.close()
+
+
+def test_the_portal_closes_on_request_and_is_no_unit_to_pause(qapp, tmp_path, monkeypatch):
+    from bc250_core.programs import Program
+    machine = FakeMachine(tmp_path / "board")
+    machine.rows = [Program("bc250-bazzite-suite", "Close BC250 Bazzite Suite", True, note="Open it again after the series")]
+    window = MainWindow(home=tmp_path, windows=tmp_path / "windows", threaded=False, runs=tmp_path / "runs",
+                        machine=machine)
+    monkeypatch.setattr(main_window.popups, "ask", lambda _d: main_window.before.CLOSE)
+    monkeypatch.setattr(window, "showMinimized", lambda: None)
+    window.play_button.click()
+    assert machine.portal_quits == 1 and "bc250-bazzite-suite" not in str(machine.paused_units)
+    assert window.said == "4 runs count. Compare shows them."
+    machine.portal_stays = True
+    monkeypatch.setattr(main_window.MainWindow, "begin_series", lambda self, *_a: None)
+    window.play_button.click()
+    assert window.said == "BC250 Bazzite Suite is busy, so it stays open."
+    window.close()

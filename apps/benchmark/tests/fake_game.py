@@ -61,6 +61,8 @@ class FakeMachine:
         self.not_right: list[str] = []          # what settings_check() finds
         self.programs: list = []                # the open programs the question lists
         self.rows: list = []                    # its steps
+        self.portal_quits = 0                   # the portal asked to close
+        self.portal_stays = False               # the portal answers that it is busy
         self.pointer = 0
         self.freezes: list[float] = []          # clock times the game logs a freeze
         self.keys_at: list[tuple[str, float]] = []
@@ -138,6 +140,10 @@ class FakeMachine:
 
     def steps(self) -> list:
         return list(self.rows)
+
+    def quit_portal(self) -> bool:
+        self.portal_quits += 1
+        return not self.portal_stays
 
     def _recorder(self, on: bool) -> bool:
         self.recorder_calls.append(on)
