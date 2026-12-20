@@ -4,7 +4,7 @@ on PPSSPP's memory stick and adds them to Steam for Game Mode."""
 
 APP_NAME = "BC-250 PPSSPP Manager"
 APP_ID = "bc250-ppsspp-manager"
-__version__ = "8.11.0"
+__version__ = "8.12.0"
 
 from pathlib import Path
 

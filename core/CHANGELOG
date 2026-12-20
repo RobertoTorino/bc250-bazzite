@@ -1,3 +1,7 @@
+Changelog: 20-12-2026 23:04:19
+
+Version 7.10.0.
+
 Changelog: 20-12-2026 22:28:59
 
 Added. `programs` and `full.before` came from BC-250 Game Loader: the large programs that run, and the question what to

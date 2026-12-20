@@ -1,3 +1,7 @@
+Changelog: 20-12-2026 23:04:19
+
+Release 2.12.0.
+
 Changelog: 19-12-2026 07:34:51
 
 Fixed. Rescue ends a game whatever started it. Holding PS and Create for 5 seconds only ended Steam's games, so a game from Heroic or umu-run went on: "Ended 0 game processes" (owner's board, 19-12-2026). Rescue now also ends every Windows program, found by Wine's and Proton's own process names. The wiki, the window's text and the portal's question say so.
