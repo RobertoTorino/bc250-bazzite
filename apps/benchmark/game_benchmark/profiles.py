@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The games the Run tab can run: how each is started, how its own benchmark is reached with keys, where it writes its
+"""The games the Benchmark page can run: how each is started, how its own benchmark is reached with keys, where it writes its
 results, and the settings agreed for it (owner, 17-12-2026). The values were read from each game after the owner set
 1920 x 1080, the High preset, VSync off, ray tracing off and no upscaling, and DirectX 12 where the game asks.
 
-A key step's name is a key of keys.CODES, or POINTER: the pointer to the lower right corner, where it covers nothing
-and where a menu that follows the pointer starts from."""
+A key step's name is a key of keys.CODES, POINTER or LOADED. POINTER is the pointer to the lower right corner, where it
+covers nothing and where a menu that follows the pointer starts from. LOADED waits until the game has loaded, which the
+GPU's load shows; its seconds are the wait when the load does not show it."""
 
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from dataclasses import dataclass, field
 # A step to the benchmark: a key, and the seconds to wait after it
 Step = tuple[str, float]
 POINTER = "pointer"
+LOADED = "loaded"
 
 
 @dataclass(frozen=True)
@@ -20,13 +22,14 @@ class Profile:
     title: str                          # as names.py gives it
     steam_id: int                       # 0 for a game of Heroic's
     program: str                        # the game's own process
-    window: str                         # the title of its windows, the launcher's too
+    window: str                         # the title of its windows, the launcher's too; a pattern, as xdotool takes it
     documents: str                      # its folder in the Documents folder of its Proton prefix
     log: str                            # its log, in that folder; "" for a game without one
     registry: str                       # the key under HKEY_CURRENT_USER with its graphics settings, or ""
     values: dict[str, object] = field(repr=False)       # written there, or to settings, before a series
     checked: dict[str, str] = field(default_factory=dict, repr=False)    # the results file's, as values gives them
-    heroic: str = ""                    # the game's name in Heroic, which Steam's shortcut to it starts
+    heroic: str = ""                    # the number of a GOG game Heroic installed, which umu-run starts
+    arguments: tuple[str, ...] = ()     # what it starts with, beside Heroic's own arguments for it
     settings: str = ""                  # its settings file in the prefix, of "group/name": value; instead of registry
     results: str = ""                   # its folder in documents with a folder per run; instead of the log's lines
     desktop: str = ""                   # what the game's log says of the desktop
@@ -179,7 +182,7 @@ SOTTR = Profile(
     stopped="[Benchmark] Benchmark stopped.",
 )
 
-# Cyberpunk 2077 from GOG, through Heroic (17-12-2026). Its settings are the High preset with Resolution Scaling
+# Cyberpunk 2077 from GOG, installed with Heroic (17-12-2026). Its settings are the High preset with Resolution Scaling
 # Off, so the game calls them Custom. What the game finds out itself (its *_UNSUPPORTED) and the monitor are left out.
 CYBERPUNK_VALUES = {
     "/graphics/presets/QuickPresets": "Custom",
@@ -247,6 +250,10 @@ CYBERPUNK_VALUES = {
     "/graphics/basic/LensFlares": True,
     "/graphics/basic/MotionBlur": "High",
     "/graphics/basic/Vignette": True,
+    # English, as on the Windows board's first series (20-12-2026: its subtitles had become Turkish unseen)
+    "/language/VoiceOver": "en-us",
+    "/language/Subtitles": "en-us",
+    "/language/OnScreen": "en-us",
 }
 
 # What its summary.json says of the values that matter for the speed, as the owner's run said it on 17-12-2026
@@ -276,29 +283,34 @@ CYBERPUNK_CHECKED = {
 _TO_SETTINGS = ((POINTER, 0.8), ("left", 0.6), ("left", 0.6),
                 ("up", 0.6), ("up", 0.6), ("up", 0.6), ("up", 0.6), ("enter", 3.0))
 _RUN = (("b", 1.5), ("enter", 3.0))
+# Between two runs, from pictures of every second (19-12-2026): the results are on screen with summary.json, the title
+# comes back 16 s after Enter, the main menu 2 s after Space, and Settings opens within a second.
+_TO_TITLE = (("esc", 1.0), ("enter", 1.0), (LOADED, 20.0))      # the results, the question, the screen with the title
+_AGAIN = ((POINTER, 0.4), ("left", 0.4), ("left", 0.4),
+          ("up", 0.4), ("up", 0.4), ("up", 0.4), ("up", 0.4), ("enter", 1.5), ("b", 1.0), ("enter", 1.0))
 
 CYBERPUNK = Profile(
     title="Cyberpunk 2077",
     steam_id=0,
     program="Cyberpunk2077.exe",
-    window="Cyberpunk 2077",
+    window="^Cyberpunk 2077",                           # REDEngineErrorReporter's has it too, further on in its title
     documents="CD Projekt Red/Cyberpunk 2077",
     log="",
     registry="",
     values=CYBERPUNK_VALUES,
     checked=CYBERPUNK_CHECKED,
     heroic="1423049311",
+    arguments=("--launcher-skip",),
     settings="drive_c/users/steamuser/AppData/Local/CD Projekt Red/Cyberpunk 2077/UserSettings.json",
     results="benchmarkResults",
-    menu_wait=60,                                       # its own launcher is skipped: Heroic starts it with --launcher-skip
-    settle=8,                                           # the results screen comes with summary.json
+    menu_wait=60,                                       # its own launcher is skipped
+    settle=2,                                           # the results screen comes with summary.json
     to_benchmark=(("space", 5.0), ("space", 5.0),       # the intro, and the screen with the title
                   *_TO_SETTINGS, ("3", 0.7), ("3", 0.7), ("3", 0.7), *_RUN),
-    again=(("esc", 1.5), ("enter", 20.0), ("space", 5.0),       # the results, the question, the screen with the title
-           *_TO_SETTINGS, *_RUN),
+    again=(*_TO_TITLE, ("space", 3.5), *_AGAIN),
     by_hand="Click in the game first. Press Esc until you see the main menu. Choose Settings, then Graphics, and press "
             "B. The series goes on by itself once the benchmark runs.",
-    quit=(("esc", 1.5), ("enter", 20.0), ("space", 5.0),
+    quit=(*_TO_TITLE, ("space", 3.5),
           (POINTER, 0.8), ("left", 0.6), ("left", 0.6), ("up", 0.6), ("enter", 1.0)),     # Quit Game asks nothing
 )
 

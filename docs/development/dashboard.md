@@ -660,7 +660,6 @@ a file, however small:
 | **dnf's cache** | `~/.cache/libdnf5` | `find ~/.cache/libdnf5 -mindepth 1 -delete` |
 | **VS Code's extension downloads** | `~/.config/Code/CachedExtensionVSIXs` | `find ~/.config/Code/CachedExtensionVSIXs -mindepth 1 -delete` |
 | **The local CI's cache** | each `~/.cache/*-ci-local` folder | `find <that folder> -mindepth 1 -delete` |
-| **Claude Code's conversations** | `~/.claude/projects` | `find ~/.claude/projects -mindepth 2 -not -path '~/.claude/projects/*/memory' -not -path '~/.claude/projects/*/memory/*' -delete` |
 
 The size of Homebrew's row leaves out three folders, `api`, `bootsnap` and `tool-selection`. `brew cleanup` keeps
 them, because Homebrew needs them to run.
@@ -669,9 +668,8 @@ The local CI's cache has a row for each suite, such as `bc250-ci-local`. It hold
 local CI keeps between runs. `tools/clean_caches.py` only removes a venv that no run used for a week. This row
 removes all of it, and the next run builds it again. Leave the row unchecked while a run is going.
 
-Claude Code's conversations are the history of each conversation. Without it an old conversation cannot be
-continued. The `memory` folder of each project stays and is not counted. Leave the row unchecked while a
-conversation is open.
+Claude Code's conversations are not garbage, so the app never lists them. Without them an old conversation cannot be
+continued. Claude Code deletes old ones itself, after the days in its `cleanupPeriodDays` setting.
 
 Each row shows its size, and its tooltip says what the files are. Every row is checked at first. Uncheck a row to
 keep that place. **Can be removed** shows the total, and **Checked** shows what **Delete** would remove. **Delete**

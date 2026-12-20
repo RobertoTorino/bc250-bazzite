@@ -88,6 +88,7 @@ never acts in it. The same apps as above leave the controller to what they do.
 | ![](../assets/apps/datstation.webp){ .app-icon } [Bazzite DatStation](datstation.md) | PlayStation console history, system versions, region codes, user guides and news. |
 | ![](../assets/apps/kytyps5.webp){ .app-icon } [BC-250 KytyPS5 Manager](kytyps5.md) | PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam. |
 | ![](../assets/apps/quiz.webp){ .app-icon } [BC-250 PlayStation Quiz](quiz.md) | Play a PlayStation quiz against the clock, and keep your scores and trophies. |
+| ![](../assets/apps/loader.webp){ .app-icon } [BC-250 Game Loader](loader.md) | Starts your GOG and other Windows games directly, without Steam or Heroic open. |
 
 The tools for working on the suite run from a checkout of the repository and are not portal tiles. The portal's
 Development tab opens [Nexus Dashboard for BC-250](../development/dashboard.md). The dashboard opens them all:

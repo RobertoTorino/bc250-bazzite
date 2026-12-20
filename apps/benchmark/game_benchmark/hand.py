@@ -11,6 +11,7 @@ from pathlib import Path
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QApplication, QDialog, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
+from bc250_core.full import design, popups
 from bc250_core.widgets import ActionPill
 
 SOUNDS = (Path("/usr/share/sounds/ocean/stereo/dialog-warning.oga"),
@@ -27,13 +28,15 @@ class HandPopup(QDialog):
         self.setWindowFlag(Qt.WindowType.WindowDoesNotAcceptFocus)
         self.label = QLabel(text)
         self.label.setWordWrap(True)
-        self.label.setStyleSheet("font-size:20px; font-weight:600;")
-        self.label.setMinimumWidth(420)
+        self.label.setStyleSheet(f"font-size:{popups.px(design.POPUP_FONT)}px; font-weight:600;")
+        self.label.setMinimumWidth(popups.px(640))
         self.ok_pill = ActionPill("OK", "Close this")
         self.ok_pill.clicked.connect(self.close)
         self.stop_pill = ActionPill("Stop", "The series and the game")
         self.stop_pill.clicked.connect(lambda: (stop and stop(), self.close()))
         self.stop_pill.setVisible(stop is not None)
+        for pill in (self.ok_pill, self.stop_pill):
+            pill.set_fonts(popups.px(design.POPUP_FONT), popups.px(design.POPUP_CAPTION))
         row = QHBoxLayout()
         row.addStretch(1)
         row.addWidget(self.stop_pill)

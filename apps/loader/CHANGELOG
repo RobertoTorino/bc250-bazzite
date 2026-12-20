@@ -1,0 +1,43 @@
+Changelog: 20-12-2026 22:28:59
+
+Fixed. The list of programs and the question before a game come from core now. Nothing changes in how the app works.
+
+Changelog: 19-12-2026 18:38:02
+
+Added. A check before a game (owner, 19-12-2026): the app asks which browsers, launchers and other large programs to close
+first, and remembers the choice. Nexus Flight Recorder is in the list. It stops for the game and starts again when the game
+ends, also when the app is closed by then.
+
+Changelog: 19-12-2026 18:20:08
+
+Added. One click on a game, or A, starts it, pauses it or lets it go on, and a right-click or Y stops it (owner, 19-12-2026). The
+symbols stay. Stop and Exit ask first. The first game is chosen at once. Holding PS and Options on a controller for a second
+pauses the game without the window: session.py runs beside the game and gets only those two buttons from the kernel.
+MangoHud is off for every game, whatever Heroic has set.
+
+Changelog: 19-12-2026 17:31:54
+
+Added. The menu, the info text, the tooltips and the question for a game's name are large enough to read from the couch (owner,
+19-12-2026): 30 px instead of 12.
+
+Changelog: 19-12-2026 17:02:23
+
+Added. The window is built on core's FullWindow, which came from this app. It looks and works the same. Out of full
+screen, the window can be made smaller than before.
+
+Changelog: 19-12-2026 15:22:59
+
+Fixed. The start with umu-run moved to core's umu.py, so BC-250 Game Benchmark uses the same code. Nothing changes in how a
+game starts. The app's own bc250-loader-run is gone: core's umu_run.sh does its work.
+
+Changelog: 19-12-2026 14:48:50
+
+Added. A Pause symbol holds the chosen game where it is, and lets it go on when it is chosen again (owner, 19-12-2026). It is orange while the game is paused, and Play lets the game go on too. The window minimizes when a game starts or goes on, and comes back when the game ends. The symbols are as bold as the close symbol.
+
+Changelog: 19-12-2026 14:38:58
+
+Added. A new design, full screen and in the portal's look (owner, 19-12-2026: a first version to try). The title has the batteries, the settings, minimize and close beside it. Under it are a line with the board's load, temperatures and memory, a row of big symbols, the games in wide boxes and a line of keys. Text and symbols are silver, and what has the focus or is chosen is orange. No game is chosen at first, and the symbols that need one are gray until then. Exit ends the game that runs and closes the app; Close leaves the game running. A controller's Y stops the game and its menu button opens the settings. Nothing is animated, and the window reads nothing while another window has the focus.
+
+Changelog: 19-12-2026 07:43:54
+
+Added. BC-250 Game Loader, the first version. It lists the GOG games Heroic installed and the programs you add, and starts them with umu-run, without Steam or Heroic open. A game from Heroic keeps its prefix, Proton, launch arguments and variables. Stop ends a game at once. A line under the list gives the free memory and the open programs that use the most. The log is core's gamelog.sh.

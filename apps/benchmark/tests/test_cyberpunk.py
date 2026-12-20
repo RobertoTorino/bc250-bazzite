@@ -1,45 +1,66 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Cyberpunk 2077 from Heroic: Steam's shortcut to it, its prefix in Heroic's settings, its settings file, its folder
+"""Cyberpunk 2077 from GOG: its start with umu-run, its prefix in Heroic's settings, its settings file, its folder
 per run and its frames.csv, and a series with nobody at the keys."""
 
 from __future__ import annotations
 
 import json
-import struct
+import re
 
 import pytest
 from fake_game import FakeCyberpunk, cyberpunk_settings
 
 from game_benchmark import frames, games, runner
-from game_benchmark.profiles import CYBERPUNK, POINTER
+from game_benchmark.profiles import CYBERPUNK, LOADED, POINTER
 
 HEROIC_CONFIG = ".var/app/com.heroicgameslauncher.hgl/config/heroic/GamesConfig"
 
 
-def shortcuts(*entries: tuple[int, str, str]) -> bytes:
-    """Steam's binary shortcuts.vdf with an entry per (appid, Exe, LaunchOptions)."""
-    def text(name: str, value: str) -> bytes:
-        return b"\x01" + name.encode() + b"\0" + value.encode() + b"\0"
-    body = b""
-    for n, (appid, exe, options) in enumerate(entries):
-        body += (b"\x00" + str(n).encode() + b"\0" + b"\x02appid\0" + struct.pack("<I", appid)
-                 + text("AppName", "A game") + text("Exe", exe) + text("LaunchOptions", options)
-                 + b"\x00tags\0\x08" + b"\x08")
-    return b"\x00shortcuts\0" + body + b"\x08\x08"
+def install(home, arguments: str = "") -> None:
+    """Heroic's files with the game, as Heroic wrote them on a BC-250."""
+    heroic, folder = home / HEROIC_CONFIG.removesuffix("/GamesConfig"), home / "Games/Heroic/Cyberpunk 2077"
+    files = {
+        heroic / "store_cache/gog_library.json": {"games": [{"app_name": CYBERPUNK.heroic, "title": "Cyberpunk 2077"}]},
+        heroic / "store_cache/umu.json": {f"gog_{CYBERPUNK.heroic}": "umu-1091500"},
+        heroic / "gog_store/installed.json": {"installed": [
+            {"platform": "windows", "install_path": str(folder), "is_dlc": False, "appName": CYBERPUNK.heroic}]},
+        heroic / f"GamesConfig/{CYBERPUNK.heroic}.json": {CYBERPUNK.heroic: {
+            "launcherArgs": arguments, "winePrefix": str(home / "Games/Heroic/Prefixes/Cyberpunk 2077")}},
+        folder / f"goggame-{CYBERPUNK.heroic}.info": {"playTasks": [
+            {"category": "game", "path": "bin\\x64\\Cyberpunk2077.exe", "type": "FileTask"}]},
+        folder / "bin/x64/Cyberpunk2077.exe": {}}
+    for path, data in files.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data), encoding="utf-8")
 
 
-def test_steam_starts_it_through_heroic_s_shortcut(tmp_path):
-    config = tmp_path / ".local/share/Steam/userdata/1/config"
-    config.mkdir(parents=True)
-    config.joinpath("shortcuts.vdf").write_bytes(shortcuts(
-        (1, '"flatpak"', "run com.heroicgameslauncher.hgl --no-gui heroic://launch?appName=1207664663&runner=gog"),
-        (4052902241, '"flatpak"', "run com.heroicgameslauncher.hgl --no-gui --no-sandbox "
-                                  '"heroic://launch?appName=1423049311&runner=gog"')))
-    assert games.launch_address(tmp_path, CYBERPUNK) == "steam://rungameid/17407082579013664768"
+@pytest.mark.parametrize("arguments", ["", "--launcher-skip"])
+def test_umu_run_starts_it_without_steam_or_heroic(tmp_path, monkeypatch, arguments):
+    install(tmp_path, arguments)
+    started = []
+    monkeypatch.setattr(runner.umu, "available", lambda: True)
+    monkeypatch.setattr(runner.umu, "start", lambda game, app_id: started.append((game, app_id)))
+    monkeypatch.setattr(runner, "xdg_open", lambda address: pytest.fail(address))
+    assert runner.Machine(tmp_path).launch(CYBERPUNK) == ""
+    (game, app_id), = started
+    assert app_id == "bc250-game-benchmark" and game.program.name == "Cyberpunk2077.exe"
+    assert game.arguments == ["--launcher-skip"] and game.variables == {"MANGOHUD": "0"}
 
 
-def test_without_the_shortcut_there_is_no_way_to_start_it(tmp_path):
-    assert games.launch_address(tmp_path, CYBERPUNK) is None
+def test_why_it_cannot_start(tmp_path, monkeypatch):
+    machine = runner.Machine(tmp_path)
+    assert machine.launch(CYBERPUNK) == "Cyberpunk 2077 from GOG is not installed. Install it with Heroic first."
+    install(tmp_path)
+    monkeypatch.setattr(runner.umu, "available", lambda: False)
+    assert machine.launch(CYBERPUNK) == "Not installed: umu-run"
+    (tmp_path / "Games/Heroic/Cyberpunk 2077/bin/x64/Cyberpunk2077.exe").unlink()
+    assert machine.launch(CYBERPUNK) == "Cyberpunk 2077 cannot start. Its program is not there."
+
+
+def test_the_window_is_the_game_s_and_not_its_error_reporter_s():
+    """The two titles, read on the Bazzite board on 19-12-2026: the keys went to the reporter's hidden window."""
+    assert re.search(CYBERPUNK.window, "Cyberpunk 2077 (C) 2020 by CD Projekt RED")
+    assert not re.search(CYBERPUNK.window, r"X:\Games\Heroic\Cyberpunk 2077\bin\x64\REDEngineErrorReporter.exe")
 
 
 def test_the_prefix_is_where_heroic_keeps_it(tmp_path):
@@ -114,17 +135,14 @@ def test_a_run_with_upscaling_stops_the_series(tmp_path, qapp):
     assert done == [(False, "The run had other settings: FSR2Enabled.")] and not found.copied
 
 
-def test_heroic_without_mangohud_stops_before_the_first_run(tmp_path, qapp):
-    machine = FakeCyberpunk(tmp_path / "board")
-    machine.logged = False                      # 18-12-2026: Heroic started it without MangoHud
-    found = runner.Series(CYBERPUNK, machine, tmp_path / "runs")
-    done = []
-    found.done.connect(lambda *args: done.append(args))
-    found.start(threaded=False)
-    assert done == [(False, "MangoHud writes no log of Cyberpunk 2077. Turn MangoHud on with MANGOHUD=1 in the "
-                            "game's environment variables in Heroic.")]
-    assert machine.runs == 0
-
-
 def test_the_pointer_step_presses_no_key():
     assert POINTER in dict(CYBERPUNK.to_benchmark) and all(name != POINTER for name, _wait in CYBERPUNK.launcher)
+
+
+@pytest.mark.parametrize("loads, least, most", [(14.0, 14, 17), (45.0, 45, 48), (None, 20, 21), (2.0, 20, 21)])
+def test_the_way_back_waits_for_the_loading_screen(tmp_path, qapp, loads, least, most):
+    machine = FakeCyberpunk(tmp_path / "board")
+    machine.loads = loads                               # a short and a long one, no GPU load, and one nobody saw
+    found = runner.Series(CYBERPUNK, machine, tmp_path / "runs")
+    found._keys((("enter", 0), (LOADED, 20.0)))
+    assert least <= machine.clock - machine.keys_at[-1][1] <= most

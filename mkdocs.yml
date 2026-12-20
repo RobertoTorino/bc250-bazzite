@@ -95,6 +95,7 @@ nav:
           - BC-250 Webcam Manager: apps/webcam.md
       - Gaming:
           - Bazzite DatStation: apps/datstation.md
+          - BC-250 Game Loader: apps/loader.md
           - BC-250 KytyPS5 Manager: apps/kytyps5.md
           - BC-250 PCSX2 Manager: apps/pcsx2.md
           - BC-250 PlayStation Quiz: apps/quiz.md

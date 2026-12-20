@@ -1,3 +1,11 @@
+Changelog: 19-12-2026 17:02:23
+
+Added. tools/tests/test_layout.py knows an app that takes the controller of core's full-screen window.
+
+Changelog: 19-12-2026 07:43:54
+
+Added. A new app, BC-250 Game Loader (apps/loader), on the portal's Gaming tab (owner, 19-12-2026). It starts GOG and other Windows games with umu-run, without Steam or Heroic. It has its own wiki chapter, and the Privacy page names what umu-run downloads.
+
 Changelog: 19-12-2026 00:34:19
 
 Fixed. CLAUDE.md lost its rule on how an app window looks (owner, 19-12-2026), and its rules are numbered again.

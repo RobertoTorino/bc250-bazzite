@@ -22,6 +22,7 @@
 -r apps/gpu/requirements-dev.txt
 -r apps/kytyps5/requirements-dev.txt
 -r apps/led/requirements-dev.txt
+-r apps/loader/requirements-dev.txt
 -r apps/mesh/requirements-dev.txt
 -r apps/overlay/requirements-dev.txt
 -r apps/password/requirements-dev.txt

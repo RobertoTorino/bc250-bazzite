@@ -173,26 +173,39 @@ def test_no_password_no_series(machine, tmp_path, qapp):
     assert machine.recorder_calls == [False]
 
 
-def test_mangohud_shows_the_run_and_the_pointer_goes_away(machine, tmp_path, qapp):
+def test_the_updates_pause_with_the_recorder_and_come_back(machine, tmp_path, qapp):
+    machine.boards = [{**BOARD, "Flight Recorder": "On"}]
+    machine.timer = True
+    found = runner.Series(SOTTR, machine, tmp_path / "runs", None, {"nexus-flight-recorder.service", "uupd.timer"})
+    done = []
+    found.done.connect(lambda *args: done.append(args))
+    found.start(threaded=False)
+    assert machine.paused_units == [["nexus-flight-recorder.service", "uupd.timer"]] and machine.timer and done[0][0]
+
+
+def test_a_row_left_unchecked_is_not_paused(machine, tmp_path, qapp):
+    machine.boards = [{**BOARD, "Flight Recorder": "On"}]
+    machine.timer = True
+    found = runner.Series(SOTTR, machine, tmp_path / "runs", None, set())
+    found.start(threaded=False)
+    assert machine.paused_units == [] and machine.recorder_calls == []
+
+
+def test_the_gpu_and_the_drive_are_read_during_each_run(machine, tmp_path, qapp):
     found, seen = series(machine, tmp_path, qapp)
     measured = []
     found.measured.connect(lambda *args: measured.append(args))
+    ends = iter([False, False, True] * runner.RUNS)         # a run that lasts two looks at it
+    watch = found._watch
+    found._watch = lambda run, _ended: watch(run, lambda: next(ends))
     found.start(threaded=False)
-    assert machine.overlays[0] == "BC-250 Game Benchmark: starting"
-    assert "Run 1 of 5 (warm-up): running" in machine.overlays and "Run 5 of 5 (counts): running" in machine.overlays
-    assert machine.overlays[-1] is None and machine.pointer == 6          # after the launcher and before each run
-    assert [row for row, _values in measured] == [0, 1, 2, 3, 4]
-    assert measured[1][1]["GPU clock"] == "1573 MHz"
-
-
-def test_the_menu_and_quit_logs_of_a_series_are_hidden(machine, tmp_path, qapp):
-    from game_benchmark import logs
-    found, seen = series(machine, tmp_path, qapp)
-    original = machine.measure_log
-    machine.measure_log = lambda program, start: (machine.runs_logs.append(original(program, start)) or
-                                                  machine.runs_logs[-1])
-    found.start(threaded=False)
-    assert logs.hidden(tmp_path / "runs") == {"menu.csv", "quit.csv"}
+    assert [row for row, _values in measured] == [0, 1, 2, 3, 4] and machine.pointer == 6
+    assert measured[1][1] == {
+        "GPU load": "97 %", "GPU clock": "1850 MHz", "GPU temp": "58 °C", "GPU memory": "4.6 GB", "CPU load": "55 %",
+        "CPU temp": "70 °C", "GPU power": "26 W", "Chip power": "95 W", "RAM": "6.1 GB", "Swap": "—",
+        "SSD read": "12 MB/s", "SSD write": "0.2 MB/s", "SSD busy": "3.0 %", "SSD temp": "—", "1% low": measured[1][1]["1% low"]}
+    files = sorted((tmp_path / "runs").glob("SOTTR_*_readings_*.csv"))
+    assert len(files) == 4 and len(files[0].read_text(encoding="utf-8").splitlines()) == 4      # a title and three readings
 
 
 def test_a_waiting_system_update_stops_the_series_before_it_starts(machine, tmp_path, qapp):
@@ -222,19 +235,48 @@ def test_stop_in_the_hand_window_ends_the_game(machine, tmp_path, qapp):
     assert seen["done"] == [(False, "Stopped by hand. The game was ended.")] and machine.killed == 1
 
 
-def test_a_game_without_mangohud_stops_before_the_first_run(machine, tmp_path, qapp):
-    machine.logged = False
+def test_a_game_with_mangohud_stops_before_the_first_run(machine, tmp_path, qapp):
+    machine.hud = True
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "MangoHud writes no log of Shadow of the Tomb Raider. Turn MangoHud on with "
-                                    "MANGOHUD=1 %command% in the game's launch options in Steam.")]
+    assert seen["done"] == [(False, "MangoHud runs in Shadow of the Tomb Raider and costs frames. Remove it from the "
+                                    "game's launch options in Steam.")]
     assert machine.runs == 0 and not seen["ran"]
 
 
 def test_a_warm_up_without_gpu_values_stops_the_series(machine, tmp_path, qapp):
-    machine.gpu = False
+    machine.watts = None
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "MangoHud measured no GPU power, GPU clock, GPU temp in the warm-up. No run counts "
-                                    "without them.")]
+    assert seen["done"] == [(False, "The board gave no GPU power in the warm-up. No run counts without them.")]
     assert machine.runs == 1 and not found.copied
+
+
+def process(proc, pid: int, program: str, ticks: int, state: str = "S", maps: str = "") -> None:
+    folder = proc / str(pid)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "cmdline").write_text(program, encoding="utf-8")
+    (folder / "stat").write_text(f"{pid} ({program[:15]}) {state} " + "0 " * 10 + f"{ticks} 1 0", encoding="utf-8")
+    (folder / "maps").write_text(maps, encoding="utf-8")
+
+
+def test_the_game_s_cpu_time_and_its_end(tmp_path):
+    board = runner.Machine(tmp_path, tmp_path / "proc")
+    process(board.proc, 10, "Z:\\SOTTR.exe", 100)
+    process(board.proc, 11, "konsole", 500)
+    assert board.cpu_time("SOTTR.exe") == 101
+    process(board.proc, 10, "Z:\\SOTTR.exe", 150)
+    assert board.cpu_time("SOTTR.exe") == 151                   # read again without a search
+    process(board.proc, 10, "", 150, "Z")
+    assert board.cpu_time("SOTTR.exe") is None
+    process(board.proc, 12, "Z:\\SOTTR.exe", 7)
+    assert board.cpu_time("SOTTR.exe") == 8
+
+
+def test_mangohud_in_the_game_is_seen(tmp_path):
+    board = runner.Machine(tmp_path, tmp_path / "proc")
+    process(board.proc, 10, "Z:\\SOTTR.exe", 100)
+    process(board.proc, 11, "konsole", 1, maps="/usr/lib64/mangohud/libMangoHud.so")
+    assert not board.mangohud("SOTTR.exe")
+    process(board.proc, 12, "Z:\\SOTTR.exe", 1, maps="/usr/lib64/mangohud/libMangoHud.so")
+    assert board.mangohud("SOTTR.exe")

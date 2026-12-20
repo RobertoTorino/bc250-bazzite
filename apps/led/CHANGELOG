@@ -1,3 +1,9 @@
+Changelog: 19-12-2026 19:42:48
+
+Fixed. The saved LEDs are set again when the board starts. The service turned the LED's trigger on before the network port was
+up, so the LED had no link speeds and the service failed, 49 times in the log of the owner's board. It now turns the trigger
+off and on again until the speeds are there. Read and Apply in the app do the same.
+
 Changelog: 16-12-2026 20:35:14
 
 Release 0.8.0.

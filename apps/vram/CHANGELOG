@@ -1,3 +1,7 @@
+Changelog: 19-12-2026 07:34:51
+
+Fixed. The suite's memory guard can end a program on Fedora 45. Its SELinux policy kept systemd-oomd from writing cgroup.kill and hid that from the log, so systemd-oomd marked a program 652 times, ended nothing, and the board froze (owner's board, 19-12-2026, fedora-selinux/selinux-policy issue 3486). The guard now loads two SELinux rules that allow it, and Bazzite's own guard removes them. Tested with a small program: without the rules it still ran after 43 seconds, with them it was closed after 14. A guard written before this shows as Bazzite's own until it is applied again.
+
 Changelog: 18-12-2026 14:22:01
 
 Release 7.11.1.

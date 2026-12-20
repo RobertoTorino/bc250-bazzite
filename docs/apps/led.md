@@ -81,7 +81,7 @@ password.
 
 The network chip forgets what you set when the board restarts. So **Apply** also turns on a system service,
 `bc250-led.service`. The service sets the saved LEDs again each time the board starts. It waits up to 30 seconds
-for the network driver to show its LEDs.
+for the network driver to show its LEDs and their link speeds.
 
 After a restart the app shows the LEDs that the service set. An LED that is not saved says **Not read yet**.
 Press **Read** to see its setting. Without the service every LED says **Not read yet** after a restart.

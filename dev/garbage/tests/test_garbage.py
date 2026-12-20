@@ -91,20 +91,13 @@ def test_the_development_caches_are_places(tmp_path):
     assert (home / ".cache" / "bc250-ci-local").is_dir() and (home / ".config" / "Code").is_dir()
 
 
-def test_claudes_conversations_go_and_its_memory_stays(tmp_path):
-    """A project's memory folder is not garbage: it is not measured, and Delete leaves it with its files."""
-    home = tmp_path / "home"
-    projects = home / ".claude" / "projects"
-    fill(projects / "one" / "memory", 5 << 20, "MEMORY.md")
-    assert garbage.find(home, None, tmp_path / "dumps", which=lambda _name: None) == []
-    fill(projects / "one", 2 << 20, "session.jsonl")
-    fill(projects / "one" / "session" / "tool-results", 1 << 20)
-    fill(projects / "two", 1 << 20, "session.jsonl")
-    [place] = garbage.find(home, None, tmp_path / "dumps", which=lambda _name: None)
-    assert (place.key, place.size, place.files) == ("claude", 4 << 20, 3)
-    assert garbage.remove([place]) == []
-    assert sorted(str(path.relative_to(projects)) for path in projects.rglob("*")) == [
-        "one", "one/memory", "one/memory/MEMORY.md", "two"]
+def test_claudes_folder_is_never_a_place(tmp_path):
+    """Claude Code's conversations are not garbage: no place is in ~/.claude or holds it (owner, 19-12-2026)."""
+    claude = tmp_path / ".claude"
+    fill(claude / "projects" / "one", 2 << 20, "session.jsonl")
+    for place in garbage.places(tmp_path, None, tmp_path / "dumps", which=lambda name: "/bin/" + name):
+        assert not place.where.is_relative_to(claude) and not claude.is_relative_to(place.where), place.key
+    assert garbage.find(tmp_path, None, tmp_path / "dumps", which=lambda _name: None) == []
 
 
 def test_it_tells_from_a_gigabyte_once_a_day():

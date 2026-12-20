@@ -6,8 +6,9 @@ from __future__ import annotations
 import argparse
 import sys
 
-from bc250_core import __version__ as CORE_VERSION, exit_keys, instance
+from bc250_core import __version__ as CORE_VERSION, instance
 from bc250_core.app import create_app, exec_app
+from bc250_core.full.keys import Keys
 from bc250_core.theme import BLACK
 
 from . import APP_NAME, INFO, __version__
@@ -20,11 +21,12 @@ def main() -> int:
     _args, qt_args = parser.parse_known_args()
 
     app = create_app(INFO, qt_args, theme=BLACK)    # CU Unlock's black design, whatever the theme (owner, 16-12-2026)
-    exit_keys.install(app)                  # Escape and a controller's B close the window
+    keys = Keys(app)                        # Escape and a controller's B close the window
     if instance.already_running(INFO.app_id):       # a second launch brings the open window to the front
         return 0
     window = MainWindow()
-    window.show()
+    window.moved.connect(keys.move)         # the arrow keys move the focus as the d-pad does
+    window.open()
     server = instance.serve(INFO.app_id, window)  # noqa: F841 (kept alive while the app runs)
     return exec_app(app)
 

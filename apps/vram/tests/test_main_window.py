@@ -472,6 +472,7 @@ def test_the_guard_takes_effect_at_once(qapp, sys_root, proc_root, answer):
         "Write the memory guard \"The suite's guard: memory pressure 60% for 10 s, or swap 90% full\"?\n\n"
         "systemd-oomd ends the program that uses the most memory when memory pressure stays above 60% for 10 s.\n"
         "It does the same when the swap is 90% full.\n"
+        "Two SELinux rules allow systemd-oomd to end a program. Fedora blocks that.\n"
         "It takes effect at once, without a restart.\n\nYou will be asked for your password.")
     assert guarder.calls == [["--guard", "suite"]] and guard.read_guard(swapper.etc) == guard.SUITE
     assert guarder.systemctl == [["systemctl", "--user", "daemon-reload"]]

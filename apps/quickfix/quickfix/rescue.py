@@ -6,7 +6,7 @@ isolated mode (-I) and the standard library only.
 It reads every game controller's input device, on USB or Bluetooth. A controller is found by its buttons, never by
 a name: an input device with the Home button (the PS button) and Select (Create). Holding both:
 
-    5 s     ends the running Steam game by force; one rumble
+    5 s     ends the running game by force, from Steam, Heroic, umu-run or any other launcher; one rumble
     15 s    keeps the kernel's last lines in a file, then restarts the board (systemctl reboot); two rumbles first
 
 A controller that comes later is found within a few seconds.
@@ -84,9 +84,12 @@ def rumble(fd: int, times: int) -> None:
 
 
 def game_processes(proc: Path = Path("/proc")) -> list[int]:
-    """Steam's game processes: every process under one of Steam's reapers (SteamLaunch), the reapers last."""
+    """The running games' processes: every process under one of Steam's reapers (SteamLaunch), and every Windows
+    program, whatever started it (Heroic, Lutris, umu-run): Wine and Proton run those as wine-preloader,
+    wine64-preloader and wineserver. The reapers last."""
     parents: dict[int, int] = {}
     reapers: list[int] = []
+    wine: list[int] = []
     for path in proc.glob("[0-9]*"):
         try:
             stat = (path / "stat").read_text().rsplit(")", 1)[1].split()
@@ -96,8 +99,13 @@ def game_processes(proc: Path = Path("/proc")) -> list[int]:
         parents[int(path.name)] = int(stat[1])
         if any(part.endswith(b"/reaper") or part == b"reaper" for part in cmdline[:1]) and b"SteamLaunch" in cmdline:
             reapers.append(int(path.name))
+        try:
+            if os.path.basename(os.readlink(path / "exe")).startswith("wine"):
+                wine.append(int(path.name))
+        except OSError:                                         # a kernel thread, or another user's process
+            pass
     under = [pid for pid in parents if _under(pid, set(reapers), parents)]
-    return under + reapers
+    return under + [pid for pid in wine if pid not in under] + reapers
 
 
 def _under(pid: int, tops: set[int], parents: dict[int, int]) -> bool:

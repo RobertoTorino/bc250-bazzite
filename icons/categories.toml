@@ -184,3 +184,8 @@ tile = "portal/images/apps/led.webp"
 category = "graphics"
 icons = ["apps/benchmark/images/bc250-game-benchmark"]
 tile = "portal/images/apps/benchmark.webp"
+
+[loader]
+category = "gaming"
+icons = ["apps/loader/images/bc250-loader"]
+tile = "portal/images/apps/loader.webp"

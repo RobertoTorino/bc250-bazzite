@@ -26,18 +26,22 @@ from pathlib import Path
 
 from PyQt6.QtCore import QObject, pyqtSignal
 
+from bc250_core import programs, umu
 from bc250_core.platform import xdg_open
+from bc250_core.programs import Program
+from bc250_core.sensors import Sensors
 
-from . import APP_ID, board, games, keys, logs, measures, overlay
-from .profiles import POINTER, Profile
+from . import APP_ID, baseline, board, frames, games, keys, logs, measures, ready
+from .profiles import LOADED, POINTER, Profile
 
 RUNS, WARM_UP = 5, 1                    # owner, 17-12-2026: one warm-up and four that count, on every game
 COUNTED = RUNS - WARM_UP
 STATE = "series.json"                   # in the runs folder
 STALL = 60                              # s without CPU time for the game: it hung
-PASSWORD_WAIT = 120                     # s for the password that stops Nexus Flight Recorder
-# Run as root by pkexec: stops the recorder, waits while the flag file is there and the app runs, starts it again.
-_HELPER = 'systemctl stop "$1" || exit 1; while [ -e "$2" ] && kill -0 "$3" 2>/dev/null; do sleep 2; done; '           'systemctl start "$1"'
+PASSWORD_WAIT = 120                     # s for the password that stops Nexus Flight Recorder and the updates
+# Run as root by pkexec: stops the units, waits while the flag file is there and the app runs, starts them again.
+_HELPER = ('f="$1"; p="$2"; shift 2; systemctl stop "$@" || exit 1; '
+           'while [ -e "$f" ] && kill -0 "$p" 2>/dev/null; do sleep 2; done; systemctl start "$@"')
 POLL = 1.0                              # s between two looks at the game
 WINDOW_WAIT = 180                       # s for the launcher, the first start of a prefix is slow
 START_WAIT = 30                         # s for a run to start after its keys
@@ -51,7 +55,12 @@ CALM_WAIT = 240                         # s at most for that quiet
 RETRY = 15                              # s before the keys of a run that did not start are pressed once more
 QUIT_WAIT = 60                          # s for the game to end
 WINE_WAIT = 30                          # s for Wine to stop writing the registry
-LOG_WAIT = 30                           # s for MangoHud's log of the game, once it shows its main menu
+LOOK = 0.5                              # s between two looks at the GPU's load while the game loads
+LOOKS = 4                               # so many in a row tell that it loads, or that it is done
+LOADS, LOADED_BELOW = 60, 40            # % GPU load: Cyberpunk 2077's loading screen has 70-90, its title 10-20
+LOAD_WAIT = 60
+LOW = "1% low"                          # the frame rate beside the average, with a run's values
+READINGS = "_readings_"                 # in the name of a run's readings, where its frame times have FRAMETIMES
 
 
 class Stopped(Exception):
@@ -75,13 +84,41 @@ def _prefix_of(process: Path) -> Path | None:
     return Path(found.decode("utf-8", errors="replace")).resolve() if found else None
 
 
+def _times(frametimes: Path | None) -> list[float]:
+    """The game writes them as the benchmark ends, so its readings are those of their sum before that."""
+    try:
+        return frames.read(frametimes).times if frametimes else []
+    except (OSError, frames.LogError):
+        return []
+
+
 class Machine:
     """What a series does on the board. Tests use one of their own."""
 
     def __init__(self, home: Path, proc: Path = Path("/proc")) -> None:
         self.home, self.proc, self.keys = home, proc, keys.Keys()
-        self.flag = keys.runtime() / f"{APP_ID}.recorder"     # while it is there, Nexus Flight Recorder stays off
+        self.flag = keys.runtime() / f"{APP_ID}.recorder"     # while it is there, the paused units stay off
         self.helper: subprocess.Popen | None = None
+        self.sensors = Sensors(governor=lambda: None)
+        self.reader = measures.Reader(self.sensors, None)
+        self.game_processes: list[Path] = []            # those of the game, so a run does not search all of /proc
+        self.baseline = baseline.Baseline(logs.runs_folder(), home)
+
+    def settings_check(self, profile: Profile) -> list[str]:
+        """What is not right for a series (baseline.py). Slow after a restart: vkpeak runs."""
+        return self.baseline.check(profile, self.boot())
+
+    def remember_settings(self) -> None:
+        self.baseline.remember()
+
+    def open_programs(self) -> list[Program]:
+        return programs.programs()
+
+    def steps(self) -> list[Program]:
+        return ready.rows()
+
+    def active(self, unit: str) -> bool:
+        return ready.active(unit)
 
     def missing(self) -> list[str]:
         return keys.missing()
@@ -98,9 +135,21 @@ class Machine:
     def prefix(self, profile: Profile) -> Path | None:
         return games.prefix(self.home, profile)
 
-    def launch(self, profile: Profile) -> bool:
-        address = games.launch_address(self.home, profile)
-        return address is not None and xdg_open(address)
+    def launch(self, profile: Profile) -> str:
+        """Starts the game: a GOG game with umu-run (owner, 19-12-2026: no Steam or Heroic beside it, for the lowest load),
+        Steam's own through Steam. Why it cannot start, or ""."""
+        if not profile.heroic:
+            xdg_open(f"steam://rungameid/{profile.steam_id}")
+            return ""
+        game = games.umu_game(self.home, profile)
+        if game is None:
+            return f"{profile.title} from GOG is not installed. Install it with Heroic first."
+        if game.problem:
+            return f"{profile.title} cannot start. {game.problem}."
+        if not umu.available():
+            return "Not installed: umu-run"
+        umu.start(game, APP_ID)
+        return ""
 
     def window(self, title: str) -> tuple[int, int] | None:
         return keys.window(title)
@@ -118,17 +167,44 @@ class Machine:
         self.keys.stop()
 
     def cpu_time(self, program: str) -> float | None:
-        """The CPU time of the game's processes, in clock ticks; None when none runs."""
-        total, found = 0, False
-        for path in self.proc.glob("[0-9]*"):
-            if program in _commands(path / "cmdline"):
-                try:
-                    fields = (path / "stat").read_text().rsplit(")", 1)[1].split()
-                    total += int(fields[11]) + int(fields[12])          # utime and stime
-                    found = True
-                except (OSError, IndexError, ValueError):
-                    continue
-        return total if found else None
+        """The CPU time of the game's processes, in clock ticks; None when none runs. All of /proc is searched only when
+        one of them is gone."""
+        try:
+            return self._ticks() if self.game_processes else self._find_ticks(program)
+        except (OSError, IndexError, ValueError):
+            return self._find_ticks(program)
+
+    def _ticks(self) -> int:
+        total = 0
+        for path in self.game_processes:
+            fields = (path / "stat").read_text().rsplit(")", 1)[1].split()
+            if fields[0] in "ZX":                                   # ended, not collected yet
+                raise ValueError
+            total += int(fields[11]) + int(fields[12])              # utime and stime
+        return total
+
+    def _find_ticks(self, program: str) -> int | None:
+        self.game_processes = [path for path in self.proc.glob("[0-9]*") if program in _commands(path / "cmdline")]
+        try:
+            return self._ticks() if self.game_processes else None
+        except (OSError, IndexError, ValueError):                   # one ended just now
+            self.game_processes = []
+            return 0
+
+    def mangohud(self, program: str) -> bool:
+        """Whether MangoHud runs in the game."""
+        return any("MangoHud" in _commands(path / "maps") for path in self.proc.glob("[0-9]*")
+                   if program in _commands(path / "cmdline"))
+
+    def gpu_load(self) -> float | None:
+        return self.sensors.gpu_load()
+
+    def start_reading(self, profile: Profile) -> None:
+        place = games.place(self.home, profile)
+        self.reader = measures.Reader(self.sensors, measures.drive(place) if place else None)
+
+    def reading(self) -> measures.Sample:
+        return self.reader.read(time.time())
 
     def kill(self, profile: Profile, pfx: Path | None) -> None:
         """Ends the game by force, and the Wine server of its prefix."""
@@ -153,19 +229,19 @@ class Machine:
         except (OSError, subprocess.SubprocessError):
             return ""
 
-    def pause_recorder(self) -> bool:
-        """Stops Nexus Flight Recorder until resume_recorder(), or until the app ends. One helper does both, so
-        pkexec asks for the password once, at the start (17-12-2026: a question at the end was behind the game)."""
+    def pause(self, units: list[str]) -> bool:
+        """Stops the system's *units* until resume(), or until the app ends. One helper does both, so pkexec asks for the
+        password once, at the start (17-12-2026: a question at the end was behind the game)."""
         self.flag.touch()
         try:
-            self.helper = subprocess.Popen(["pkexec", "/bin/sh", "-c", _HELPER, "sh", board.RECORDER, str(self.flag),
-                                            str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            self.helper = subprocess.Popen(["pkexec", "/bin/sh", "-c", _HELPER, "sh", str(self.flag), str(os.getpid()),
+                                            *units], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError:
             self.flag.unlink(missing_ok=True)
             return False
         ends = time.monotonic() + PASSWORD_WAIT
         while time.monotonic() < ends:
-            if board.recorder() == "Off":
+            if not any(self.active(unit) for unit in units):
                 return True
             if self.helper.poll() is not None:
                 break
@@ -173,36 +249,17 @@ class Machine:
         self.flag.unlink(missing_ok=True)
         return False
 
-    def resume_recorder(self) -> bool:
+    def resume(self, units: list[str]) -> bool:
         self.flag.unlink(missing_ok=True)
         ends = time.monotonic() + 15
         while time.monotonic() < ends:
-            if board.recorder() == "On":
+            if all(self.active(unit) for unit in units):
                 return True
             time.sleep(POLL)
         return False
 
     def pointer_away(self) -> None:
         self.keys.pointer_away()
-
-    def overlay(self, profile: Profile, text: str | None) -> bool:
-        if text is None:
-            overlay.remove(profile)
-            return True
-        return overlay.show(profile, text)
-
-    def mangohud_logs(self, program: str, start: float, end: float) -> list[Path]:
-        return measures.between(logs.mangohud_folders(self.home), program, start, end)
-
-    def measure_log(self, program: str, start: float) -> Path | None:
-        return measures.find(logs.mangohud_folders(self.home), program, start)
-
-    def measure(self, program: str, start: float, end: float) -> dict[str, str]:
-        log = self.measure_log(program, start)
-        return measures.measure(log, start, end) if log else {name: board.NONE for name in measures.COLUMNS}
-
-    def wall(self) -> float:
-        return time.time()
 
     def sleep(self, seconds: float) -> None:
         time.sleep(seconds)
@@ -218,10 +275,12 @@ class Series(QObject):
     ran = pyqtSignal(int, str, str, str)        # run (0 is the first), state, average, note
     said = pyqtSignal(str)
     hand = pyqtSignal(str)                  # the series needs the owner's hand: what to do
-    measured = pyqtSignal(int, dict)        # a run's GPU power, clock and temperature, from MangoHud's log                      # what the series does now
+    measured = pyqtSignal(int, dict)        # what the GPU and the drive did in a run
+    starting = pyqtSignal()                 # the game starts: the window steps aside
     done = pyqtSignal(bool, str)                # all runs done, and what to say
 
-    def __init__(self, profile: Profile, machine: Machine, runs: Path, saved: dict | None = None) -> None:
+    def __init__(self, profile: Profile, machine: Machine, runs: Path, saved: dict | None = None,
+                 pauses: set[str] | None = None) -> None:
         super().__init__()
         self.profile, self.machine, self.runs = profile, machine, runs
         self.stopping = False                   # Stop: no run after this one
@@ -229,10 +288,10 @@ class Series(QObject):
         self.abandoned = False                  # Stop the series in the window that asks for a hand: end the game
         self.copied: list[Path] = []
         self.saved = saved                      # a series to resume
-        self.paused = False                     # Nexus Flight Recorder was stopped for the series
+        self.pauses = {board.RECORDER} if pauses is None else pauses    # the units the question let pause
+        self.paused: list[str] = []             # the units stopped for the series
         self.state: dict = dict(saved) if saved else {"game": profile.title, "runs": []}
         self.pfx: Path | None = None
-        self.launched = 0.0                     # when the game started, by the wall clock
 
     def start(self, threaded: bool = True) -> None:
         if threaded:
@@ -264,9 +323,8 @@ class Series(QObject):
             self.done.emit(True, f"{counted} {'run counts' if counted == 1 else 'runs count'}. Compare shows them.")
         finally:
             self.machine.stop_keys()
-            self.machine.overlay(self.profile, None)
-            if self.paused and not self.machine.resume_recorder():
-                self.said.emit("Nexus Flight Recorder did not start again. Start it in Nexus Dashboard.")
+            if self.paused and not self.machine.resume(self.paused):
+                self.said.emit("Nexus Flight Recorder or the updates did not start again. Restart the board.")
 
     def _save(self, busy: bool) -> None:
         self.state["busy"] = busy
@@ -290,11 +348,17 @@ class Series(QObject):
         if start.get("Update waiting") not in ("No", board.NONE, None):
             raise Stopped(f"A system update waits for a restart ({start['Update waiting']}). Restart the board first, "
                           "so the series runs on the system it keeps.")
-        if start.get("Flight Recorder") == "On":                # owner, 17-12-2026: off for the benchmarks
-            self.said.emit("Stopping Nexus Flight Recorder for the series")
-            if not m.pause_recorder():
-                raise Stopped("Nexus Flight Recorder still runs. Give the password to stop it for the series.")
-            self.paused = True
+        units = [board.RECORDER] if start.get("Flight Recorder") == "On" and board.RECORDER in self.pauses else []
+        if ready.UPDATES in self.pauses and m.active(ready.UPDATES):    # owner, 20-12-2026: no update during a series
+            units.append(ready.UPDATES)
+        if units:                                               # owner, 17-12-2026: the recorder is off for the benchmarks
+            self.said.emit("Stopping Nexus Flight Recorder for the series" if units == [board.RECORDER] else
+                           "Pausing Nexus Flight Recorder and the updates for the series" if len(units) > 1 else
+                           "Pausing the updates for the series")
+            if not m.pause(units):
+                raise Stopped("Nexus Flight Recorder still runs. Give the password to stop it for the series."
+                              if board.RECORDER in units else "The updates still run. Give the password to pause them.")
+            self.paused = units
             start = m.board()
         if self.saved:
             if changed := board.changed(self.saved["board"], start):
@@ -307,7 +371,7 @@ class Series(QObject):
         self.checked.emit(start, m.board() if self.saved else start)
         pfx = self.pfx = m.prefix(profile)
         if pfx is None:
-            raise Stopped(f"Start {profile.title} once from Steam first.")
+            raise Stopped(f"Start {profile.title} once from {'BC-250 Game Loader' if profile.heroic else 'Steam'} first.")
         self._wait(lambda: not m.wine_running(), WINE_WAIT, "Waiting for Wine to stop",
                    "Wine still runs. Close the other Windows games.", game=False)
         try:
@@ -319,12 +383,10 @@ class Series(QObject):
             raise Stopped(str(error)) from error
         if not m.start_keys():
             raise Stopped("ydotool's daemon did not start.")
-        if not m.overlay(profile, "BC-250 Game Benchmark: starting"):
-            self.said.emit(f"MangoHud keeps its own settings for {profile.title}: the run line is not shown.")
         self.said.emit(f"Starting {profile.title}")
-        self.launched = m.wall()
-        if not m.launch(profile) and profile.heroic:
-            raise Stopped(f"Steam has no shortcut to {profile.title}. Add it to Steam in Heroic first.")
+        self.starting.emit()
+        if problem := m.launch(profile):
+            raise Stopped(problem)
         self._wait(lambda: m.window(profile.window) is not None, WINDOW_WAIT, "Waiting for the game's launcher",
                    "The game's launcher did not open.", game=False)
         m.sleep(2)
@@ -338,7 +400,9 @@ class Series(QObject):
         text = _commands(log)
         if profile.desktop and profile.desktop not in text:
             raise Stopped(f"The game did not see a desktop of {profile.desktop.replace('Resolution: ', '')}.")
-        self._mangohud_logs()
+        if m.mangohud(profile.program):
+            raise Stopped(f"MangoHud runs in {profile.title} and costs frames. Remove it from the game's launch options in "
+                          "Steam.")
         counted = 0
         first = len(self.state["runs"])                         # the rows of the series so far
         need = COUNTED - sum(run["counts"] for run in self.state["runs"])
@@ -353,9 +417,6 @@ class Series(QObject):
             began = m.now()
             starts, stops = self._counts(folder, log)
             warm = "" if counts else "Warm-up, does not count"
-            total = first + len(plan)
-            what = "warm-up" if not counts else "counts"
-            m.overlay(profile, f"Run {run + 1} of {total} ({what}): running")
             m.pointer_away()
             self._record(run, "Running", "—", warm)
             self._calm(log)
@@ -368,10 +429,7 @@ class Series(QObject):
                            "Waiting for the benchmark", "The benchmark did not start.")
                 self._record(run, "Running", "—", warm)
             self.said.emit(f"Run {run + 1}")
-            span = [m.wall()]
-            self._watch(run, lambda: self._counts(folder, log)[1] > stops)
-            span.append(m.wall())
-            self.state["runs"][run]["span"] = span
+            samples = self._watch(run, lambda: self._counts(folder, log)[1] > stops)
             shown = len(_commands(log))
             result = self._result(folder, began)
             self._shown(log, shown)
@@ -380,57 +438,44 @@ class Series(QObject):
                 raise Stopped(f"The run had other settings: {', '.join(wrong)}.")
             if not counts:
                 self._record(run, "Done", f"{result.average:.1f}", warm)
-                self._measured(span)
+                self._measured(run, samples, result.frametimes)
             elif result.frametimes is None:
                 self._record(run, "Done", f"{result.average:.1f}", "No frame times")
+                self._measured(run, samples, result.frametimes)
             else:
                 copied = self._copy(result.frametimes)
                 self.copied.append(copied)
                 counted += 1
                 self._record(run, "Done", f"{result.average:.1f}", "", counts=True, file=copied.name)
-            m.overlay(profile, f"Run {run + 1} of {total}: done, {result.average:.1f} FPS")
+                self._measured(run, samples, result.frametimes)
+                measures.write(copied.with_name(copied.stem.replace(games.FRAMETIMES, READINGS) + ".csv"), samples)
             if self.stopping:
                 break
-        m.overlay(profile, "BC-250 Game Benchmark: quitting")
         self._quit()
-        self._measure(first)
         return counted
 
-    def _measure(self, first: int) -> None:
-        """The GPU of each run of this game session, from its MangoHud log; MangoHud has written it all by now."""
-        for row, run in enumerate(self.state["runs"][first:], first):
-            if "span" in run:
-                run["gpu"] = self.machine.measure(self.profile.program, *run["span"])
-                self.measured.emit(row, run["gpu"])
+    def _measured(self, run: int, samples: list[measures.Sample], frametimes: Path | None) -> None:
+        """The GPU and the drive in a run, without its loading. A series goes on only when the warm-up had the GPU's
+        values, so the runs that count have them too (18-12-2026: a whole series had no GPU columns)."""
+        times = _times(frametimes)
+        values = measures.means(measures.during(samples, frametimes.stat().st_mtime, sum(times) / 1000) if times else samples)
+        found = frames.stats(times)
+        values[LOW] = f"{found.low1:.1f}" if found else board.NONE
+        self.state["runs"][run]["gpu"] = values
         self._save(busy=True)
-        # Every change of the run line starts a new MangoHud log: those of the menu and the quitting hold no run.
-        m, program = self.machine, self.profile.program
-        used = {m.measure_log(program, run["span"][0]) for run in self.state["runs"][first:] if "span" in run}
-        extra = [log.name for log in m.mangohud_logs(program, self.launched, m.wall()) if log not in used]
-        if extra:
-            logs.hide(self.runs, extra)
+        self.measured.emit(run, values)
+        missing = [name for name in measures.NEEDED if values[name] == board.NONE]
+        if missing and not self.state["runs"][run]["counts"]:
+            raise Stopped(f"The board gave no {', '.join(missing)} in the warm-up. No run counts without them.")
 
-    def _mangohud_logs(self) -> None:
-        """MangoHud logs the game before a run starts (18-12-2026: Heroic started Cyberpunk 2077 without MangoHud, and a
-        whole series had no GPU columns)."""
-        m, profile = self.machine, self.profile
-        where = ("with MANGOHUD=1 in the game's environment variables in Heroic" if profile.heroic
-                 else "with MANGOHUD=1 %command% in the game's launch options in Steam")
-        self._wait(lambda: bool(m.mangohud_logs(profile.program, self.launched, m.wall())), LOG_WAIT,
-                   "Waiting for MangoHud's log", f"MangoHud writes no log of {profile.title}. "
-                   f"Turn MangoHud on {where}.")
-
-    def _measured(self, span: list[float]) -> None:
-        """MangoHud measured the GPU during the warm-up, so the runs that count get their GPU columns."""
-        values = self.machine.measure(self.profile.program, *span)
-        if missing := [name for name, value in values.items() if value == board.NONE]:
-            raise Stopped(f"MangoHud measured no {', '.join(missing)} in the warm-up. No run counts without them.")
-
-    def _watch(self, run: int, ended: Callable[[], bool]) -> None:
-        """Until the run ends. It hung when it takes too long, or when the game uses no CPU time for a while."""
+    def _watch(self, run: int, ended: Callable[[], bool]) -> list[measures.Sample]:
+        """Until the run ends; the readings of it. The run hung when it takes too long, or when the game uses no CPU time
+        for a while."""
         m = self.machine
         ends = m.now() + RUN_WAIT
         used, since = m.cpu_time(self.profile.program), m.now()
+        m.start_reading(self.profile)
+        samples = [m.reading()]
         while not ended():
             self._check()
             now, cpu = m.now(), m.cpu_time(self.profile.program)
@@ -444,6 +489,8 @@ class Series(QObject):
             if now >= ends:
                 self._hung(run, f"it did not end in {RUN_WAIT // 60} minutes")
             m.sleep(POLL)
+            samples.append(m.reading())
+        return samples
 
     def _hung(self, run: int, why: str) -> None:
         self.machine.kill(self.profile, self.pfx)
@@ -454,11 +501,28 @@ class Series(QObject):
         self.machine.focus(self.profile.window)
         for name, wait in steps:
             self._check()
+            if name == LOADED:
+                self._loaded(wait)
+                continue
             if name == POINTER:
                 self.machine.pointer_away()
             else:
                 self.machine.press(name)
             self.machine.sleep(wait)
+
+    def _loaded(self, unseen: float) -> None:
+        """Until the GPU was busy with the loading screen and is calm again. Without that, after *unseen* seconds."""
+        m = self.machine
+        began, loading, looks = m.now(), False, 0
+        while m.now() - began < (LOAD_WAIT if loading else unseen):
+            self._check()
+            load = m.gpu_load()
+            looks = looks + 1 if load is not None and (load < LOADED_BELOW if loading else load >= LOADS) else 0
+            if looks == LOOKS:
+                if loading:
+                    return
+                loading, looks = True, 0
+            m.sleep(LOOK)
 
     def _counts(self, folder: Path, log: Path) -> tuple[int, int]:
         """How many runs began and ended: by the game's folder per run, or by its log's lines."""

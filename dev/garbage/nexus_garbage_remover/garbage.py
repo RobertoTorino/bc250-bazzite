@@ -32,8 +32,7 @@ ALWAYS_SHOWN = ("trash",)               # but these show whenever they hold a fi
 @dataclass
 class Garbage:
     """One place that can be emptied. *command* empties it; *root*: it runs through pkexec, which asks for the
-    password. *kept*: the folders in it that the command leaves, not measured. *level*: how many folders below
-    *where* the kept ones are."""
+    password. *kept*: the folders in it that the command leaves, not measured."""
     key: str
     what: str
     where: Path
@@ -41,7 +40,6 @@ class Garbage:
     command: list[str]
     root: bool = False
     kept: tuple[str, ...] = ()
-    level: int = 0
     size: int = 0
     files: int = 0
     errors: list[str] = field(default_factory=list)
@@ -51,12 +49,12 @@ class Garbage:
         return shlex.join(["sudo", *self.command] if self.root else self.command)
 
 
-def measure(path: Path, kept: tuple[str, ...] = (), level: int = 0) -> tuple[int, int]:
-    """The bytes and files under *path*, without the folders named in *kept* that are *level* folders below it; what
-    cannot be read counts as nothing. Links are not followed."""
+def measure(path: Path, kept: tuple[str, ...] = ()) -> tuple[int, int]:
+    """The bytes and files under *path*, without the folders directly in it named in *kept*; what cannot be read
+    counts as nothing. Links are not followed."""
     size = files = 0
     for folder, dirs, names in os.walk(path, onerror=lambda _error: None):
-        if kept and folder[len(str(path)):].count(os.sep) == level:
+        if kept and folder == str(path):
             dirs[:] = [name for name in dirs if name not in kept]
         for name in names:
             try:
@@ -113,13 +111,6 @@ def places(home: Path | None = None, steam: Path | None = None, dumps: Path = DU
         found.append(Garbage(f"ci-{ci.name}", f"The local CI's cache ({ci.name})", ci, "The venvs and the downloads "
                              "the local CI keeps between runs. The next run builds them again, which takes a "
                              "while. Leave it while a run is going.", _empty(ci)))
-    claude = home / ".claude" / "projects"
-    found.append(Garbage("claude", "Claude Code's conversations", claude, "The history of the conversations with "
-                         "Claude Code. Without it an old conversation cannot be continued. Claude's memory stays. "
-                         "Leave it while a conversation is open.",
-                         ["find", str(claude), "-mindepth", "2", "-not", "-path", str(claude / "*" / "memory"),
-                          "-not", "-path", str(claude / "*" / "memory" / "*"), "-delete"],
-                         kept=("memory",), level=1))
     brew_cache = home / ".cache" / "Homebrew"
     if which("brew"):
         # brew cleanup keeps Homebrew's package index (api) and its compiled Ruby (bootsnap): they would come back
@@ -135,7 +126,7 @@ def find(home: Path | None = None, steam: Path | None = None, dumps: Path = DUMP
     """The places that hold garbage now, measured, the largest first."""
     found = []
     for place in places(home, steam, dumps, which):
-        place.size, place.files = measure(place.where, place.kept, place.level)
+        place.size, place.files = measure(place.where, place.kept)
         if place.size >= SHOWN_FROM or (place.key in ALWAYS_SHOWN and place.files):
             found.append(place)
     return sorted(found, key=lambda place: place.size, reverse=True)

@@ -1,3 +1,11 @@
+Changelog: 20-12-2026 22:34:23
+
+Added. The catalog names BC-250 Game Benchmark as a user of vkpeak.
+
+Changelog: 19-12-2026 07:43:54
+
+Added. The bc250-bazzite catalog lists BC-250 Game Loader and umu-run, which it needs to start a game.
+
 Changelog: 17-12-2026 11:40:41
 
 Added. The bc250-bazzite catalog lists ydotool and xdotool, which BC-250 Game Benchmark's Run tab needs for the

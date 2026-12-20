@@ -90,10 +90,14 @@ def triggers(folder: Path) -> tuple[str, list[str]]:
 
 def turn_on(folder: Path, modprobe=subprocess.run) -> None:
     """The netdev trigger on the LED. The chip keeps what the LED shows; the kernel then reads it from the chip."""
-    active, offered = triggers(folder)
+    active, names = triggers(folder)
     if active == TRIGGER:
-        return
-    if TRIGGER not in offered:
+        if offered(folder) != [TRAFFIC] or shown(folder):
+            return
+        # Turned on before the network port was up, the trigger has no link speeds, and it never gets them later
+        # (the owner's board, 19-12-2026). Off and on again, the kernel asks the port anew.
+        (folder / "trigger").write_text("none", encoding="utf-8")
+    if TRIGGER not in names:
         modprobe(["modprobe", MODULE], check=False)
         if TRIGGER not in triggers(folder)[1]:
             raise ValueError(f"The kernel has no {TRIGGER} trigger for {folder.name}.")
@@ -233,11 +237,18 @@ def uninstall(paths: Paths, run=run) -> None:
     run(["systemctl", "daemon-reload"])
 
 
+def _ready(folder: Path, conditions: set[str], modprobe) -> bool:
+    turn_on(folder, modprobe)
+    return conditions <= set(offered(folder))
+
+
 def boot(paths: Paths, leds: Path = LEDS, modprobe=subprocess.run, sleep=time.sleep) -> None:
-    """Sets the saved LEDs. The network driver may show its LEDs a moment after the service starts."""
+    """Sets the saved LEDs. The network driver may show its LEDs, and their link speeds, a moment after the service
+    starts."""
     wanted = saved(paths)
     for _second in range(WAIT_S):
-        if set(wanted) <= {folder.name for folder in network_leds(leds)}:
+        folders = {folder.name: folder for folder in network_leds(leds)}
+        if set(wanted) <= set(folders) and all(_ready(folders[name], wanted[name], modprobe) for name in wanted):
             break
         sleep(1)
     apply([f"{name}={','.join(sorted(c))}" for name, c in wanted.items()], leds, modprobe)

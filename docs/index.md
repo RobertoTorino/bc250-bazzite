@@ -77,6 +77,7 @@ They work beside the system Mesa.
 [BC-250 XB Remote Play](apps/clb.md) streams from an Xbox.
 [Bazzite DatStation](apps/datstation.md) is a PlayStation reference.
 [BC-250 PlayStation Quiz](apps/quiz.md) is a PlayStation quiz against the clock.
+[BC-250 Game Loader](apps/loader.md) starts GOG and other Windows games without Steam or Heroic open.
 </div>
 </div>
 

@@ -7,12 +7,15 @@ from __future__ import annotations
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QDoubleSpinBox, QHBoxLayout, QLabel, QVBoxLayout, QWidget)
 
+from bc250_core.full import design, popups
 from bc250_core.picture_dialog import PictureDialog, share_folder
 from bc250_core.symbols import RoundSymbol, camera
 from bc250_core.widgets import InfoButton, MetricBox, same_width
 
 from . import APP_ID, frames
 from .charts import NUMBERS, Lines, titled, without
+
+LINES_FONT = 12                                 # px of the chart's text at its own size
 
 
 class LogDialog(QDialog):
@@ -43,6 +46,7 @@ class LogDialog(QDialog):
             row.addWidget(symbol, 0, Qt.AlignmentFlag.AlignTop)
         graphs.addLayout(row)
         self.lines = Lines()
+        self.lines.set_size(popups.px(design.POPUP_CAPTION) / LINES_FONT)
         self.lines.show_times({log.system: log.times})
         graphs.addWidget(self.lines, 1)
         layout.addWidget(self.graphs, 1)
@@ -71,7 +75,8 @@ class LogDialog(QDialog):
 
     def print_graph(self) -> None:
         picture = titled(without(self.graphs, self.symbols), self.game, f"1 {self.log.system} run")
-        PictureDialog(picture, f"{self.game} on {self.log.system}", share_folder(APP_ID), self).exec()
+        popups.ask(PictureDialog(picture, f"{self.game} on {self.log.system}", share_folder(APP_ID), self,
+                                 preview=popups.picture_size()))
 
     def part(self) -> tuple[float, float]:
         """(start, end) in seconds; an end of 0 is the log's own end."""

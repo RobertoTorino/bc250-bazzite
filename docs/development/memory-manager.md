@@ -188,7 +188,7 @@ picked, and Apply is off while they are equal.
 - The `slice.d` drop-ins of the system and the user manager set `ManagedOOMMemoryPressure=kill` at 80%.
 - No unit has `ManagedOOMSwap`, so systemd-oomd does not watch the swap.
 
-The suite's guard is four files of the app's own:
+The suite's guard is five files of the app's own:
 
 | File | What it does |
 |---|---|
@@ -196,10 +196,16 @@ The suite's guard is four files of the app's own:
 | `/etc/systemd/system/-.slice.d/90-bc250-memory-manager.conf` | `ManagedOOMSwap=kill` for the whole board |
 | `/etc/systemd/system/user@.service.d/90-bc250-memory-manager.conf` | `ManagedOOMMemoryPressure=kill` at 60% for the session |
 | `/etc/systemd/user/slice.d/90-bc250-memory-manager.conf` | The same for the session's slices, in place of the image's 80% |
+| `/etc/bc250-memory-manager/bc250_oomd_kill.cil` | Two SELinux rules, loaded with `semodule -i` |
+
+systemd-oomd ends a program by writing to its `cgroup.kill` file. Fedora's SELinux policy blocks that and does not log
+it. The journal then says "Marked … for killing", and nothing ends. The two rules give `systemd_oomd_t` the
+`dac_override` capability and write access to `cgroup_t` files. Fedora's own report is
+[selinux-policy issue 3486](https://github.com/fedora-selinux/selinux-policy/issues/3486).
 
 The helper reloads systemd and restarts systemd-oomd. The window then reloads the user manager, which hands its
 slices' settings to systemd-oomd again. `oomctl` shows the limits systemd-oomd uses. `read_guard()` reads the written
-guard back without root. Only the four files exactly as the app writes them count as the suite's guard.
+guard back without root. Only the five files exactly as the app writes them count as the suite's guard.
 
 ## The sessions
 

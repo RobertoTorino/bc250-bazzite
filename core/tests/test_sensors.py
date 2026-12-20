@@ -23,11 +23,18 @@ def test_values_from_a_bc250(board):
     assert s.gpu_load() == 45.5                                   # 4550 hundredths of a percent
     assert s.gpu_mhz() == 2000
     assert s.chip_watts() == 95.25
+    assert s.gpu_watts() == 26.0
     assert s.gpu_mv() == 1056
     assert s.gpu_temp() == 61.0
     assert s.governor() == (1000, 1850)
     assert s.vram() == (900_000_000, 6_000_000_000)
     assert s.ram() == ((9882072 - 4963912) * 1024, 9882072 * 1024)
+    assert s.swap() is None                                       # the total alone says nothing
+    assert s.gpu_memory() == 900_000_000
+    write(board / "sys/class/hwmon/hwmon2/device/mem_info_gtt_used", "100000000")
+    write(board / "proc/meminfo", "SwapTotal: 3000 kB\nSwapFree: 1000 kB\n")
+    assert s.gpu_memory() == 1_000_000_000 and s.swap() == (2000 * 1024, 3000 * 1024)
+    assert sensors(board).ram() is None
     assert s.vrm_temp() == 58.0
     assert s.nvme_temp() == 39.85
     assert s.fans() == (Fan("Pump Fan", 1169),)                  # fans at 0 RPM are left out
@@ -51,7 +58,7 @@ def test_gpu_load_wrong_table_format(board):
     raw = bytearray(gpu_metrics(4550))
     raw[2] = 1                                                    # format revision 1: a dGPU table
     (board / "sys/class/hwmon/hwmon2/device/gpu_metrics").write_bytes(bytes(raw))
-    assert sensors(board).gpu_load() is None
+    assert sensors(board).gpu_load() is None and sensors(board).gpu_watts() is None
 
 
 def test_network_and_disk_rates(board):

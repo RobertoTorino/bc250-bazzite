@@ -68,11 +68,13 @@ def add_vrm(root: Path, number: int = 4) -> Path:
     return folder
 
 
-def gpu_metrics(gfx_activity: int) -> bytes:
-    """A 128-byte gpu_metrics v2.2 table with *gfx_activity* (hundredths of a percent) at byte 28."""
+def gpu_metrics(gfx_activity: int, gfx_power: int = 26_000) -> bytes:
+    """A 128-byte gpu_metrics v2.2 table with *gfx_activity* (hundredths of a percent) at byte 28 and *gfx_power* (mW) at
+    byte 46."""
     raw = bytearray(128)
     raw[0:4] = (128).to_bytes(2, "little") + bytes([2, 2])
     raw[0x1C:0x1E] = gfx_activity.to_bytes(2, "little")
+    raw[0x2E:0x30] = gfx_power.to_bytes(2, "little")
     return bytes(raw)
 
 

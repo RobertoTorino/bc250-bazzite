@@ -1,5 +1,5 @@
 {
- "next": 227,
+ "next": 232,
  "apps": [
   {
    "number": 0,
@@ -251,6 +251,11 @@
     {
      "id": 226,
      "text": "Simple very lightweight screen recorder see also d-hub for example logic."
+    },
+    {
+     "id": 229,
+     "text": "The bold symbols of the full-screen window in every app, the info symbol first.",
+     "note": "Owner, 19-12-2026: likes the new info symbol, a bold \"i\" without a circle, and wants it in all apps, and maybe more of these symbols.\n\nThe symbols are drawn in core's full/glyphs.py: info, refresh, menu, minimize, close, folder, log, save, edit, delete, view, camera, record and others. BC-250 Game Loader, BC-250 Game Benchmark and Win GPU Driver have them. The other windows have core's round symbols (RoundSymbol and InfoButton in widgets.py).\n\n**Open:** which other symbols, and whether a small window gets them at the size of its title row. A picture first.\n\n**Where:** core (widgets.py, symbols.py, full/glyphs.py), all apps, all suites"
     }
    ]
   },
@@ -911,6 +916,12 @@
     {
      "id": 211,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 231,
+     "text": "Rescue on the PS5: a controller service for a frozen game or board.",
+     "copy": true,
+     "note": "**For:** ps5-bazzite. PS5 Quickfix has no Rescue yet (checked 20-12-2026).\n\n**Copy from:** `apps/quickfix/quickfix/rescue.py`, with its window, its tests, its entry in `portal/apps.toml` and its part of the wiki.\n\n**To find out on the PS5 first:** whether it has a hardware watchdog that Linux can use. The warning about the memory split is for the BC-250's firmware.\n\nThree improvements from Windows come along. They stand under To copy of Win Quickfix: Rescue in bc250-windows."
     }
    ]
   },
@@ -1559,6 +1570,28 @@
     {
      "id": 181,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 228,
+     "text": "A full-screen window in the design of BC-250 Game Loader.",
+     "done": "19-12-2026",
+     "note": "Owner, 19-12-2026: first not for now, then approved the same day from a picture.\n\nMeasured 19-12-2026 on the board: the same window in full screen takes 80 MB instead of 64 MB, and no more CPU. Game Loader's full-screen window takes 84 MB and 1.5% of one core while it is shown, and nothing measurable when minimized. The app is minimized during a series, so the design costs the game no CPU time.\n\n**Built:** on core's FullWindow, with six more measurements.\n\n**Where:** BC-250 Game Benchmark (main_window.py, run_page.py), wiki"
+    }
+   ]
+  },
+  {
+   "number": 61,
+   "name": "BC-250 Game Loader",
+   "description": "Starts your GOG and other Windows games directly, without Steam or Heroic open.",
+   "issues": [
+    {
+     "id": 227,
+     "text": "Show the load of the game and of the app on the system, each with its percentage.",
+     "note": "Owner, 19-12-2026, with made-up values: | GPU : GAME: 4.3GB | 80% | APP: 0.02GB | 0.04%\n\nThe line under the title now shows the load of the whole board, not whose load it is.\n\nChecked 19-12-2026 on Cyberpunk 2077 with Proton: /proc/<pid>/fdinfo gives the game's video memory (drm-memory-vram, 2.5 GB at its start screen) and its GPU time (drm-engine-gfx). The reading must stay light, and the app reads nothing while the game has the focus.\n\n**Where:** BC-250 Game Loader (status.py, main_window.py), wiki\n\n**Answers (owner, 19-12-2026):** the percentage is the share of the board's total that the game uses, and the app's own share beside it. CPU and RAM get the same split between game and app as the GPU."
+    },
+    {
+     "id": 230,
+     "text": "Add a feature to be able to use custom icons for the Game"
     }
    ]
   }

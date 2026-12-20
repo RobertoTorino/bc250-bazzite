@@ -46,6 +46,11 @@ them whether newer versions or known vulnerabilities exist. The rest of its card
 
 Installing an app downloads its Python packages from PyPI.
 
+**Valve** (`repo.steampowered.com`): `umu-run` downloads the Linux runtime that Proton needs, and its updates, when you
+start a game in [BC-250 Game Loader](apps/loader.md) or a series of Cyberpunk 2077 in
+[BC-250 Game Benchmark](apps/benchmark.md). Without a Proton on the board, it also downloads one from GitHub.
+Some Protons download files of their own, such as Proton-CachyOS its FSR 4 file.
+
 **Only when you ask for it:**
 
 - [BC-250 PS Remote Play](apps/consoles.md#privacy) talks to your own consoles on your own network. It talks to

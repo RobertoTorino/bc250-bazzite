@@ -53,9 +53,10 @@ def share_folder(app_id: str) -> Path:
 
 class PictureDialog(QDialog):
     """*picture* at a readable size with its pills. *name* is its title and its file's name, *folder* where Share
-    writes it (share_folder())."""
+    writes it (share_folder()). *preview*: the size it fits in here."""
 
-    def __init__(self, picture: QPixmap, name: str, folder: Path, parent: QWidget | None = None, run_: Run = run):
+    def __init__(self, picture: QPixmap, name: str, folder: Path, parent: QWidget | None = None, run_: Run = run,
+                 preview: QSize = PREVIEW):
         super().__init__(parent)
         self.setWindowTitle("Print")
         self.picture, self.name, self.folder, self.run = picture, name, folder, run_
@@ -63,9 +64,9 @@ class PictureDialog(QDialog):
         layout = QVBoxLayout(self)
         shown = QLabel()
         shown.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        fits = picture.width() <= PREVIEW.width() and picture.height() <= PREVIEW.height()
+        fits = picture.width() <= preview.width() and picture.height() <= preview.height()
         shown.setPixmap(picture if fits else picture.scaled(
-            PREVIEW, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+            preview, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
         layout.addWidget(shown, 1)
         row = QHBoxLayout()
         self.save_pill = ActionPill("Save", "As a picture", "Save the picture as a PNG where you choose")

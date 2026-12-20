@@ -199,6 +199,37 @@ def test_boot_waits_for_the_driver_and_gives_up(tmp_path):
     assert len(naps) == helper.WAIT_S
 
 
+def test_boot_waits_for_the_link_speeds(tmp_path, monkeypatch):
+    """The trigger turned on before the port is up has no link speeds until it is turned off and on again."""
+    leds, _net = make(tmp_path)
+    folder, naps, writes = leds / "enp4s0-1::lan", [], []
+    plain = Path.write_text
+
+    def kernel(path: Path, text: str, **more) -> int:
+        if path == folder / "trigger" and text in ("none", "netdev"):
+            writes.append(text)
+            for name in helper.network_leds(leds)[1].glob("link_*"):
+                name.unlink()
+            if text == "none":
+                return plain(path, "[none] netdev\n")
+            plain(path, "none [netdev]\n")
+            for name in ("tx", "rx", "offloaded"):
+                plain(folder / name, "0\n")
+            if len(naps) >= 2:                      # the port is up after two seconds
+                for name in ("link_10", "link_100", "link_1000"):
+                    plain(folder / name, "0\n")
+                plain(folder / "offloaded", "1\n")
+            return len(text)
+        return plain(path, text, **more)
+
+    monkeypatch.setattr(Path, "write_text", kernel)
+    paths = helper.Paths(tmp_path / "etc")
+    helper.install(paths, {"enp4s0-1::lan": {"link_1000"}}, systemctl([]))
+    helper.boot(paths, leds, no_modprobe, naps.append)
+    assert naps == [1, 1] and helper.shown(folder) == {"link_1000"}
+    assert writes == ["netdev", "none", "netdev", "none", "netdev"]
+
+
 def test_boot_without_a_file_sets_nothing(tmp_path):
     leds, _net = make(tmp_path, read={0: {"link_1000"}})
     helper.boot(helper.Paths(tmp_path / "etc"), leds, no_modprobe, sleep=lambda _s: None)

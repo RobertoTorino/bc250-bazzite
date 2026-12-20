@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The memory guard's files in a temp /etc: the suite's four drop-ins written and read back, Bazzite's own removing
+"""The memory guard's files in a temp /etc: the suite's five files written and read back, Bazzite's own removing
 them, and systemd-oomd restarted with them."""
 
 import pytest
@@ -29,7 +29,34 @@ def test_the_suites_guard_is_written_and_read_back(tmp_path):
     assert (etc / guard.USER_SLICES).read_text().endswith("[Slice]\nManagedOOMMemoryPressure=kill\n"
                                                           "ManagedOOMMemoryPressureLimit=60%\n")
     assert (etc / guard.OOMD).stat().st_mode & 0o777 == 0o644
-    assert run.calls == [["systemctl", "daemon-reload"], ["systemctl", "restart", "systemd-oomd.service"]]
+    rules = etc / guard.KILL_RULES
+    assert rules.read_text().startswith("; Written by BC-250") and "(allow systemd_oomd_t cgroup_t (file (write)))" in \
+        rules.read_text()
+    assert run.calls == [["selinuxenabled"], ["systemctl", "daemon-reload"],
+                         ["systemctl", "restart", "systemd-oomd.service"], ["semodule", "-i", str(rules)]]
+
+
+def test_bazzites_own_takes_the_selinux_rules_out(tmp_path):
+    etc, run = tmp_path / "etc", Run()
+    guard.apply(guard.BAZZITE, etc, run)
+    assert not any(cmd[0] == "semodule" for cmd in run.calls)               # none of ours: nothing to take out
+    guard.apply(guard.SUITE, etc, Run())
+    guard.apply(guard.BAZZITE, etc, run)
+    assert run.calls[-1] == ["semodule", "-r", guard.KILL_MODULE]
+
+
+def test_a_board_without_selinux_needs_no_rules(tmp_path):
+    run = Run(fail="selinuxenabled")
+    assert guard.apply(guard.SUITE, tmp_path / "etc", run)["after"] == guard.SUITE
+    assert not any(cmd[0] == "semodule" for cmd in run.calls)
+
+
+def test_rules_that_selinux_refuses_are_an_error(tmp_path):
+    """Without the rules systemd-oomd ends nothing, so it does not count as the suite's guard."""
+    etc = tmp_path / "etc"
+    with pytest.raises(guard.GuardError, match="cannot end a program"):
+        guard.apply(guard.SUITE, etc, Run(fail="semodule"))
+    assert guard.read_guard(etc) == guard.BAZZITE
 
 
 def test_bazzites_own_removes_the_files_and_their_folders(tmp_path):

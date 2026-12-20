@@ -895,7 +895,8 @@ class MainWindow(QMainWindow):
             if key == guard.SUITE:
                 facts = [f"systemd-oomd ends the program that uses the most memory when memory pressure stays above "
                          f"{guard.PRESSURE_PERCENT}% for {guard.DURATION_S} s.",
-                         f"It does the same when the swap is {guard.SWAP_PERCENT}% full."]
+                         f"It does the same when the swap is {guard.SWAP_PERCENT}% full.",
+                         "Two SELinux rules allow systemd-oomd to end a program. Fedora blocks that."]
             else:
                 facts = ["It removes the app's own guard files from /etc.", "systemd-oomd then works as Bazzite sets it."]
             answer = QMessageBox.question(

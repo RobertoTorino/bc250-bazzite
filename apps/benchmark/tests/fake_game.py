@@ -54,14 +54,19 @@ class FakeMachine:
         self.boot_id = "boot-1"
         self.recorder_calls: list[bool] = []
         self.password = True                    # given at pkexec's question
+        self.paused_units: list[list[str]] = []
+        self.timer = False                      # uupd.timer, Bazzite's updates
+        self.checks = 0
+        self.remembered = 0
+        self.not_right: list[str] = []          # what settings_check() finds
+        self.programs: list = []                # the open programs the question lists
+        self.rows: list = []                    # its steps
         self.pointer = 0
         self.freezes: list[float] = []          # clock times the game logs a freeze
         self.keys_at: list[tuple[str, float]] = []
-        self.mangohud = Path("/mangohud")
-        self.runs_logs: list[Path] = []
-        self.overlays: list[str | None] = []
-        self.logged = True                      # MangoHud runs in the game and writes its log
-        self.gpu = True                         # its log has the GPU's columns
+        self.loads: float | None = 14.0         # s after Enter that the way back to the title ends; None: not seen
+        self.hud = False                        # MangoHud runs in the game
+        self.watts: float | None = 26.0         # the GPU's, as the board gives them
 
     def missing(self) -> list[str]:
         return []
@@ -78,11 +83,11 @@ class FakeMachine:
     def prefix(self, profile) -> Path:
         return self.pfx
 
-    def launch(self, profile) -> bool:
+    def launch(self, profile) -> str:
         self.on = True
         self.log.write_text(f"> [Validate Settings] Desktop settings ({self.desktop}, Multi-monitor: off)\r\n",
                             encoding="utf-8")
-        return True
+        return ""
 
     def window(self, title: str):
         return (790, 444) if self.on else None
@@ -107,11 +112,32 @@ class FakeMachine:
         self.killed += 1
         self.on = False
 
-    def pause_recorder(self) -> bool:
+    def pause(self, units: list[str]) -> bool:
+        self.paused_units.append(list(units))
+        if "uupd.timer" in units and self.password:
+            self.timer = False
         return self._recorder(False)
 
-    def resume_recorder(self) -> bool:
+    def resume(self, units: list[str]) -> bool:
+        if "uupd.timer" in units:
+            self.timer = True
         return self._recorder(True)
+
+    def active(self, unit: str) -> bool:
+        return self.timer if unit == "uupd.timer" else self.board().get("Flight Recorder") == "On"
+
+    def settings_check(self, profile) -> list[str]:
+        self.checks += 1
+        return list(self.not_right)
+
+    def remember_settings(self) -> None:
+        self.remembered += 1
+
+    def open_programs(self) -> list:
+        return list(self.programs)
+
+    def steps(self) -> list:
+        return list(self.rows)
 
     def _recorder(self, on: bool) -> bool:
         self.recorder_calls.append(on)
@@ -122,25 +148,21 @@ class FakeMachine:
     def pointer_away(self) -> None:
         self.pointer += 1
 
-    def overlay(self, profile, text) -> bool:
-        self.overlays.append(text)
-        return True
+    def mangohud(self, program: str) -> bool:
+        return self.hud
 
-    def measure(self, program: str, start: float, end: float) -> dict[str, str]:
-        if not self.gpu:
-            return {"GPU power": "—", "GPU clock": "—", "GPU temp": "—"}
-        return {"GPU power": f"{end - start:.0f} W", "GPU clock": "1573 MHz", "GPU temp": "57 °C"}
+    def start_reading(self, profile) -> None:
+        pass
 
-    def wall(self) -> float:
-        return self.clock
+    def reading(self):
+        return self.clock, 97.0, 1850, 58.0, 4.6, 55.0, 70.0, self.watts, 95.0, 6.1, None, 12.5, 0.25, 3.0, None
 
-    def measure_log(self, program: str, start: float):
-        return self.mangohud / f"run-{start:.0f}.csv"
-
-    def mangohud_logs(self, program: str, start: float, end: float):
-        if not self.logged:
-            return []
-        return [self.mangohud / "menu.csv", *self.runs_logs, self.mangohud / "quit.csv"]
+    def gpu_load(self) -> float | None:
+        """The loading screen of Cyberpunk 2077 lasts from 2 to 14 s after Enter."""
+        if self.loads is None:
+            return None
+        since = self.clock - self.keys_at[-1][1]
+        return 85.0 if 2 <= since < self.loads else 12.0
 
     def boot(self) -> str:
         return self.boot_id
@@ -220,9 +242,9 @@ class FakeCyberpunk(FakeMachine):
                                                                      "/graphics/advanced/LODPreset": "Low"})),
                                       encoding="utf-8")
 
-    def launch(self, profile) -> bool:
+    def launch(self, profile) -> str:
         self.on = True
-        return True
+        return ""
 
     def press(self, name: str) -> bool:
         self.pressed.append(name)

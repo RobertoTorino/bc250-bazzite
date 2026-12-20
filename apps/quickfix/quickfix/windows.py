@@ -663,7 +663,7 @@ class MitigationsWindow(KargWindow):
 
 
 RESCUE_INFO = ("<b>Rescue</b> gets the board back when a game or the whole system freezes, without the power button."
-               "<br><br>Hold <b>PS</b> and <b>Create</b> on the controller for 5 seconds to end the running Steam game "
+               "<br><br>Hold <b>PS</b> and <b>Create</b> on the controller for 5 seconds to end the running game "
                "by force. The controller rumbles once. Hold them for 15 seconds to restart the board. The controller "
                "rumbles twice, and the kernel's last lines go to <code>~/.local/share/bc250-quickfix-rescue</code> "
                "first. Letting go for less than a second does not start the count over. This works on USB and on "

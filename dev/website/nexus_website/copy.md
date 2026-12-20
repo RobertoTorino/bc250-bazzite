@@ -103,6 +103,7 @@ asks before it installs or opens them. Every change is software-only, and you ca
 | rpcs3 | PS3 classics in Steam. It sets up a tested RPCS3 build and the firmware, then finds your games. |
 | datstation | Know your PlayStation. Console history, system versions, region codes, user guides and news. |
 | quiz | Test your PlayStation knowledge. A quiz against the clock, where perfect rounds earn trophies. |
+| loader | Starts GOG and other Windows games without Steam or Heroic open, so the game has more memory. |
 | ppsspp | PSP games in Steam. It sets up a tested PPSSPP release and finds your games. |
 | pcsx2 | PS2 favorites in Steam. It sets up a tested PCSX2 nightly build and your PS2 BIOS, then finds your games. |
 | vita3k | PS Vita games in Steam. It sets up a tested Vita3K build, then installs the firmware and your games. |

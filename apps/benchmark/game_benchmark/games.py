@@ -2,18 +2,18 @@
 """A game's files in its Proton prefix: its graphics settings in the registry or in a settings file, its log, and the
 results its own benchmark writes. The registry of a prefix is the text file user.reg, which Wine reads at the start and
 writes when it stops, so it is changed only while no Wine program runs. A game of Heroic's has its prefix where Heroic's
-settings for it say, and Steam starts it through the shortcut that Heroic adds to Steam."""
+settings for it say, and umu-run starts it."""
 
 from __future__ import annotations
 
 import json
 import os
 import re
-import struct
 import tempfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
+from bc250_core import umu
 from bc250_core.steam import STEAM_DIRS
 
 from .names import HEROIC, _json, _pairs
@@ -76,60 +76,31 @@ def documents(pfx: Path, profile: Profile) -> Path:
     return pfx / DOCUMENTS / profile.documents
 
 
-def _shortcuts(data: bytes) -> list[dict[str, object]]:
-    """The entries of Steam's binary shortcuts.vdf: a 0 byte opens a map, 1 a text, 2 a number and 8 ends a map."""
-    entries: list[dict[str, object]] = []
-    at, depth, entry = 0, 0, None
-    try:
-        while at < len(data):
-            kind = data[at]
-            at += 1
-            if kind == 8:
-                depth -= 1
-                if depth == 1 and entry is not None:
-                    entries.append(entry)
-                    entry = None
-                continue
-            end = data.index(b"\0", at)
-            name, at = data[at:end].decode("utf-8", errors="replace").lower(), end + 1
-            if kind == 0:
-                depth += 1
-                if depth == 2:
-                    entry = {}
-            elif kind == 1:
-                end = data.index(b"\0", at)
-                if entry is not None and depth == 2:
-                    entry[name] = data[at:end].decode("utf-8", errors="replace")
-                at = end + 1
-            elif kind == 2:
-                if entry is not None and depth == 2:
-                    entry[name] = struct.unpack("<I", data[at:at + 4])[0]
-                at += 4
-            else:
-                break
-    except (ValueError, struct.error):
-        pass
-    return entries
+def umu_game(home: Path, profile: Profile) -> umu.Game | None:
+    """The game as umu-run starts it, without Steam or Heroic open. MangoHud is off and the game's own launcher stays away,
+    whatever Heroic's settings say. None when Heroic has not installed it."""
+    game = next((game for game in umu.gog(home) if game.key == f"gog:{profile.heroic}"), None)
+    if game is None:
+        return None
+    more = [argument for argument in profile.arguments if argument not in game.arguments]
+    return replace(game, arguments=game.arguments + more, variables={**game.variables, "MANGOHUD": "0"})
 
 
-def launch_address(home: Path, profile: Profile) -> str | None:
-    """What starts the game in Steam: its number, or for a game of Heroic's the number of the shortcut Heroic added,
-    found by the game's name in Heroic in its launch options. None when Steam has no such shortcut."""
-    if not profile.heroic:
-        return f"steam://rungameid/{profile.steam_id}"
-    wanted = f"appName={profile.heroic}&"
-    for folder in STEAM_DIRS:
-        steam = Path(folder.replace("~", str(home), 1))
-        for path in sorted(steam.glob("userdata/*/config/shortcuts.vdf")):
-            try:
-                data = path.read_bytes()
-            except OSError:
-                continue
-            for entry in _shortcuts(data):
-                options = f"{entry.get('exe', '')} {entry.get('launchoptions', '')}&"
-                if wanted in options and isinstance(entry.get("appid"), int):
-                    return f"steam://rungameid/{(entry['appid'] << 32) | 0x02000000}"
-    return None
+def place(home: Path, profile: Profile) -> Path | None:
+    """Where the game is installed, for the drive it is on."""
+    if profile.heroic:
+        game = umu_game(home, profile)
+        return game.program.resolve() if game and game.program else None
+    return next((apps for apps in libraries(home) if (apps / f"appmanifest_{profile.steam_id}.acf").is_file()), None)
+
+
+def picture(home: Path, profile: Profile) -> Path | None:
+    """The game's picture as Heroic or Steam keeps it."""
+    if profile.heroic:
+        game = umu_game(home, profile)
+        return game.icon if game else None
+    caches = [Path(folder.replace("~", str(home), 1)) / f"appcache/librarycache/{profile.steam_id}" for folder in STEAM_DIRS]
+    return next((found for cache in caches for found in sorted(cache.rglob("library_600x900.jpg"))), None)
 
 
 def write_settings(path: Path, profile: Profile) -> int:

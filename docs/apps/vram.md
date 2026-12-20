@@ -20,8 +20,8 @@
     in /etc. They are a zram-generator drop-in, a sysctl file, a tmpfiles line for zswap and a swap unit. The zswap
     layout also makes the swap file /var/swap/swapfile. They stay across reboots and power offs. Nothing is started or
     stopped before the next boot. Bazzite's own layout removes the files, and the Delete pill removes the swap file.
-    The memory guard is four systemd-oomd drop-ins of the app's own in /etc. They take effect at once, because
-    systemd-oomd restarts with them. They stay across reboots and power offs. Bazzite's own guard removes them.
+    The memory guard is four systemd-oomd drop-ins of the app's own in /etc, and two SELinux rules. The rules allow
+    systemd-oomd to end a program, and nothing else. All of it takes effect at once, because systemd-oomd restarts. They stay across reboots and power offs. Bazzite's own guard removes them.
     Recording is a user service that writes the sessions in the app's own folder. The app turns it on and off without a
     password. A learning step that needs a restart restarts the board after a countdown of 15 seconds. Until that
     restart, an autostart entry of the app's own opens the window after the login. The app removes it after the restart.
@@ -333,6 +333,13 @@ On the **Memory guard** card you pick when systemd-oomd acts:
 - **The suite's guard:** when memory pressure stays above 60% for 10 seconds, or when the swap is 90% full.
 - **Bazzite's own:** when memory pressure stays above 80% for 20 seconds. Bazzite does not watch the swap.
 
+Fedora's SELinux policy can block systemd-oomd from ending a program. It then picks a program and nothing happens,
+until the board freezes. The suite's guard adds two SELinux rules that allow it. They are for systemd-oomd only.
+Bazzite's own guard removes them.
+
+When an update of the app adds a part to the guard, the card shows **Bazzite's own**. Pick **The suite's guard** and
+apply it again.
+
 Memory pressure is the share of time the programs wait for memory. The suite's values are starting values. We test
 them on the suite's boards.
 
@@ -539,8 +546,9 @@ The swap layout:
 The memory guard:
 
 - **In the app:** pick **Bazzite's own** under Memory guard and apply it. This takes effect at once.
-- **Without the app:** remove the four guard files below with `sudo rm`. Then run `sudo systemctl daemon-reload`,
-  `sudo systemctl restart systemd-oomd` and `systemctl --user daemon-reload`.
+- **Without the app:** remove the five guard files below with `sudo rm`. Then run `sudo systemctl daemon-reload`,
+  `sudo systemctl restart systemd-oomd` and `systemctl --user daemon-reload`. Last, run
+  `sudo semodule -r bc250_oomd_kill` to remove the SELinux rules.
 
 The learning steps:
 
@@ -566,6 +574,7 @@ The learning steps:
 - `/etc/systemd/system/-.slice.d/90-bc250-memory-manager.conf`: the swap, watched for the whole board.
 - `/etc/systemd/system/user@.service.d/90-bc250-memory-manager.conf`: memory pressure, watched for your session.
 - `/etc/systemd/user/slice.d/90-bc250-memory-manager.conf`: the limit for the apps and games in your session.
+- `/etc/bc250-memory-manager/bc250_oomd_kill.cil`: the two SELinux rules that allow systemd-oomd to end a program.
 - `~/.config/systemd/user/bc250-memory-watch.service`: the service that records the sessions.
 - `~/.local/share/bc250-memory-manager/sessions.jsonl`: the last 200 games' sessions and the last 50 others, with the oldest first.
 - `~/.local/share/bc250-memory-manager/sessions-open.json`: the sessions of the programs that run now.

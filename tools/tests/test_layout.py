@@ -39,9 +39,16 @@ def test_every_app_has_a_package_and_images_at_its_root():
 
 def test_escape_and_the_controller_work_in_every_app():
     """Each app that opens a window installs core's exit_keys. Three apps that tools/new_app.py wrote had none, since
-    its template missed it (owner, 16-12-2026)."""
+    its template missed it (owner, 16-12-2026). An app with more buttons has a keys.py that builds on core's ExitKeys,
+    and an app on core's full-screen window has that one's."""
+    def installs(main: Path, text: str) -> bool:
+        own = main.with_name("keys.py")
+        return "exit_keys.install(app" in text or (
+            "Keys(app)" in text and ("from bc250_core.full.keys import Keys" in text or
+                                     own.is_file() and "(ExitKeys)" in own.read_text(encoding="utf-8")))
+
     missing = [str(main.relative_to(SUITE)) for main in sorted((SUITE / "apps").glob("*/*/__main__.py"))
-               if "create_app(" in (text := main.read_text(encoding="utf-8")) and "exit_keys.install(app" not in text]
+               if "create_app(" in (text := main.read_text(encoding="utf-8")) and not installs(main, text)]
     assert not missing, f"no exit_keys.install(app): {', '.join(missing)}"
 
 

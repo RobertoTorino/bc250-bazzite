@@ -1,3 +1,42 @@
+Changelog: 20-12-2026 22:28:59
+
+Added. `programs` and `full.before` came from BC-250 Game Loader: the large programs that run, and the question what to
+close before a game. The question before a benchmark has its own words, and a row can carry a note.
+
+Changelog: 19-12-2026 18:20:08
+
+Added. full/view.py's GameBox can be direct, so every click plays, and it has the signals focused and right_clicked.
+full/popups.py has confirm(), one question with Cancel in the focus.
+
+Changelog: 19-12-2026 17:31:54
+
+Added. What opens over the full-screen window can be read from the couch (owner, 19-12-2026): full/popups.py has the menu with
+symbols, and shows core's dialogs at 30 px with their title inside, over a darkened window. The info texts and the tooltips
+follow the same size through widgets.set_popups(). Every other app keeps its popups as they are. KeepDialog can scroll its
+rows, PictureDialog takes the size of its preview, and MetricBox has set_fonts().
+
+Changelog: 19-12-2026 17:06:08
+
+Added. FullWindow works without the batteries and without the line of keys.
+
+Changelog: 19-12-2026 17:02:23
+
+Added. The folder full has the full-screen window of BC-250 Game Loader, for every app (owner, 19-12-2026): FullWindow with the
+title, the batteries, the line on the board, the big symbols and the keys, its parts, its sizes and its controller. It
+moved here from the app without a change in what it shows. New are the page button, two smaller game boxes and six symbols.
+sensors.py has gpu_memory() and swap(), and remembers where it found a sensor instead of searching for it each time.
+
+Changelog: 19-12-2026 15:40:31
+
+Added. sensors.py has gpu_watts(), the power of the chip's graphics part from gpu_metrics (owner, 19-12-2026). It is the value
+MangoHud shows as the GPU's. BC-250 Game Benchmark uses it.
+
+Changelog: 19-12-2026 15:22:59
+
+Added. umu.py starts a GOG game that Heroic installed with umu-run, without Steam or Heroic open, and umu_run.sh writes its
+log (owner, 19-12-2026: the lowest load on the system). It comes from BC-250 Game Loader. BC-250 Game Benchmark uses it too.
+New test in tests/test_umu.py.
+
 Changelog: 16-12-2026 20:35:14
 
 Version 7.9.0.

@@ -68,6 +68,26 @@ def test_a_steam_game_is_every_process_under_its_reaper(tmp_path):
     assert sorted(found[:-1]) == [201, 202] and found[-1] == 200        # the reaper last
 
 
+def test_a_windows_game_is_found_whatever_started_it(tmp_path):
+    """Heroic's and umu-run's games have no Steam reaper: Rescue ended 0 processes (owner's board, 19-12-2026)."""
+    def process(pid, parent, exe, *argv):
+        folder = tmp_path / str(pid)
+        folder.mkdir()
+        (folder / "stat").write_text(f"{pid} (x) S {parent} 0 0")
+        (folder / "cmdline").write_bytes(b"\0".join(arg.encode() for arg in argv) + b"\0")
+        if exe:
+            (folder / "exe").symlink_to(exe)
+    process(1, 0, "", "/usr/lib/systemd/systemd")                       # another user's: its exe cannot be read
+    process(100, 1, "/usr/bin/konsole", "konsole")
+    process(101, 100, "/usr/bin/python3.15", "python3", "/usr/bin/umu-run", "game.exe")
+    process(102, 101, "/proton/files/bin/wineserver", "wineserver")
+    process(103, 1, "/proton/files/bin/wine64-preloader", "S:\\Cyberpunk2077.exe")
+    process(200, 1, "/steam/reaper", "/steam/reaper", "SteamLaunch", "AppId=750920")
+    process(201, 200, "/proton/files/bin/wine64-preloader", "S:\\SOTTR.exe")
+    found = rescue.game_processes(tmp_path)
+    assert sorted(found) == [102, 103, 200, 201] and found[-1] == 200       # each once, the desktop's never
+
+
 def test_the_service_runs_with_the_system_python(tmp_path):
     text = rescue.unit(tmp_path / "rescue.py")
     assert f"ExecStart=/usr/bin/python3 -I {tmp_path / 'rescue.py'}" in text and "WantedBy=default.target" in text

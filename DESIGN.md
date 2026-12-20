@@ -310,7 +310,7 @@ Background colors:
 
 ### Black (dark)
 
-BC-250 CU Unlock's black design for an app that stays black whatever theme is chosen (owner, 16-12-2026). It is no choice of the user's. BC-250 Game Benchmark has it. It is `BLACK` in `core/bc250_core/theme.py`.
+BC-250 CU Unlock's black design for an app that stays black whatever theme is chosen (owner, 16-12-2026). It is no choice of the user's. BC-250 Game Benchmark and BC-250 Game Loader have it, with orange for the focus. It is `BLACK` in `core/bc250_core/theme.py`.
 
 Text colors:
 
@@ -990,7 +990,7 @@ Every app has the icon of its category. `icons/categories.toml` assigns them, an
 
 | Icon | Category | Apps |
 | --- | --- | --- |
-| <img src="icons/gaming/gaming-128.png" width="64" alt=""> | Gaming | BC-250 KytyPS5 Manager (`kytyps5`)<br>BC-250 PCSX2 Manager (`pcsx2`)<br>BC-250 PPSSPP Manager (`ppsspp`)<br>BC-250 PS Remote Play (`consoles`)<br>BC-250 PlayStation Quiz (`quiz`)<br>BC-250 RPCS3 Manager (`rpcs3`)<br>BC-250 Vita3K Manager (`vita3k`)<br>BC-250 XB Remote Play (`clb`)<br>BC-250 Xenia Manager (`xenia`)<br>BC-250 shadPS4 Manager (`shadps4`)<br>Bazzite DatStation (`datstation`) |
+| <img src="icons/gaming/gaming-128.png" width="64" alt=""> | Gaming | BC-250 Game Loader (`loader`)<br>BC-250 KytyPS5 Manager (`kytyps5`)<br>BC-250 PCSX2 Manager (`pcsx2`)<br>BC-250 PPSSPP Manager (`ppsspp`)<br>BC-250 PS Remote Play (`consoles`)<br>BC-250 PlayStation Quiz (`quiz`)<br>BC-250 RPCS3 Manager (`rpcs3`)<br>BC-250 Vita3K Manager (`vita3k`)<br>BC-250 XB Remote Play (`clb`)<br>BC-250 Xenia Manager (`xenia`)<br>BC-250 shadPS4 Manager (`shadps4`)<br>Bazzite DatStation (`datstation`) |
 | <img src="icons/graphics/graphics-128.png" width="64" alt=""> | Graphics | BC-250 ACE Queues (`ace`)<br>BC-250 Game Benchmark (`benchmark`)<br>BC-250 Mesh Shaders (`mesh`)<br>BC-250 Upscaler Manager (`upscaler`) |
 | <img src="icons/management/management-128.png" width="64" alt=""> | Management | BC-250 Bluetooth Manager (`btpair`)<br>BC-250 CEC Manager (`cec`)<br>BC-250 Controller Manager (`controller`)<br>BC-250 Password Manager (`password`)<br>BC-250 SFTP Manager (`sftp`)<br>BC-250 Screen Manager (`turing`)<br>BC-250 Webcam Manager (`webcam`) |
 | <img src="icons/sustainable/sustainable-128.png" width="64" alt=""> | Sustainable | BC-250 Board Test (`check`)<br>BC-250 CU Unlock (`compute`)<br>BC-250 Core Unlock (`cores`)<br>BC-250 Fan Control (`fan`)<br>BC-250 GPU Manager (`gpu`)<br>BC-250 LED Manager (`led`)<br>BC-250 Memory Manager (`vram`)<br>BC-250 Persistent ACPI (`acpi`)<br>BC-250 SSD Check (`ssd`)<br>BC-250 System Overlay (`overlay`) |
@@ -1087,6 +1087,7 @@ Characters of the font that the apps use as icons in labels and buttons.
 | BC-250 Core Unlock | ✔ ✖ ▶ ■ |
 | BC-250 GPU Manager | ✔ ✖ ⚠ ▶ ● |
 | BC-250 Game Benchmark | ■ |
+| BC-250 Game Loader | ☰ |
 | BC-250 Memory Manager | ✔ ✖ ▶ ■ ● |
 | BC-250 PS Remote Play | ✓ ✗ |
 | BC-250 Persistent ACPI | ● |

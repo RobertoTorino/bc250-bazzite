@@ -1,3 +1,9 @@
+Changelog: 19-12-2026 04:56:34
+
+Fixed. Claude Code's conversations are not in the list anymore (owner, 19-12-2026). Every row is checked at first, so
+Delete took them along and no old conversation could be continued. A test keeps Claude's folder out of the list. The
+wiki says so.
+
 Changelog: 13-12-2026 06:41:43
 
 Fixed. install.sh makes the checkout's dev venv when there is none (tools/dev-venv.sh), so the installed app

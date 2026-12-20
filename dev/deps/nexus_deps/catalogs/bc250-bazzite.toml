@@ -172,6 +172,10 @@ launchers = ["~/.local/bin/bc250-led"]
 name = "BC-250 Game Benchmark"
 launchers = ["~/.local/bin/bc250-game-benchmark"]
 
+[app.loader]
+name = "BC-250 Game Loader"
+launchers = ["~/.local/bin/bc250-loader"]
+
 [[tool]]
 name = "flashrom"
 rpm = "flashrom"
@@ -364,6 +368,11 @@ need = "optional"
 usage = "GPU benchmark and fallback GPU load."
 
 [[tool.source]]
+owner = "benchmark"
+need = "optional"
+usage = "Measures the GPU's speed once after each start of the board, before a series."
+
+[[tool.source]]
 owner = "compute"
 need = "optional"
 usage = "Fallback GPU load during CU testing."
@@ -479,6 +488,17 @@ usage = "Vulkan information used by graphics diagnostics."
 owner = "benchmark"
 need = "optional"
 usage = "The Mesa version in the Run tab's board check."
+
+[[tool]]
+name = "umu-run"
+rpm = "umu-launcher"
+description = "Runs a Windows game with Proton and Steam's Linux runtime, without Steam (umu-launcher). It is part of Bazzite."
+executables = ["umu-run"]
+
+[[tool.source]]
+owner = "loader"
+need = "required"
+usage = "Starts every game."
 
 [[tool]]
 name = "ydotool"
@@ -1924,6 +1944,10 @@ specifier = ">=6.11,<7"
 
 [[dependency.source]]
 owner = "benchmark"
+specifier = ">=6.11,<7"
+
+[[dependency.source]]
+owner = "loader"
 specifier = ">=6.11,<7"
 
 [[dependency]]

@@ -1,3 +1,75 @@
+Changelog: 20-12-2026 22:28:59
+
+Added. Play first looks at the board's settings, as Win Game Benchmark does. It names each one that is not right or
+changed since the last series, and does not start unless you choose Start anyway. vkpeak measures the GPU's speed once
+after each start of the board.
+Added. Before a series, the app asks what to close and to pause: browsers, launchers, large programs, Nexus Flight Recorder
+and the updates of Bazzite and Flatpak. The updates come back after the series.
+Added. Cyberpunk 2077's voices, subtitles and screen texts are set to English before a series.
+
+Changelog: 19-12-2026 17:31:54
+
+Added. The menu, the info texts, the tooltips and the dialogs are large enough to read from the couch (owner, 19-12-2026): 30 px
+instead of 12. Many logs to delete scroll. The fields From and To of View have no buttons up and down: type the seconds or
+use the arrow keys.
+
+Changelog: 19-12-2026 17:31:54
+
+Fixed. A printed or saved comparison shows no info symbols again, and printing no longer brings the symbols of other pages
+into the row. The info text says that this app records the runs on Bazzite, not MangoHud.
+
+Changelog: 19-12-2026 17:23:11
+
+Fixed. The page Run is named Benchmark (owner, 19-12-2026): Run beside Play was confusing. After a series the focus is on the
+game's box again. It was on Minimize, so Enter hid the window.
+
+Changelog: 19-12-2026 17:06:08
+
+Fixed. The window has no batteries and no line of keys (owner, 19-12-2026): it measures, it is not played with. A controller still
+works it. The line at the bottom holds only what the app has to say.
+
+Changelog: 19-12-2026 17:02:23
+
+Added. The window fills the screen, in the design of BC-250 Game Loader (owner, 19-12-2026): big symbols, a box per game, and
+Run, Compare and Logs as buttons that LB and RB of a controller switch too. Run is the first page. Each run has a line in
+cards for frames per second, GPU, CPU, power, memory and SSD. New are the GPU's load and memory, the CPU's load and
+temperature, the power of the whole chip, RAM, swap and the 1% low. The board is a row of cards, orange for a value that
+changed. The line over the keys says what the speech bubble did. Full screen can be turned off with the menu symbol. Exit
+ends the game of a series and closes. message.py is gone. A reading of all values takes about 1 ms of CPU time.
+
+Changelog: 19-12-2026 16:21:46
+
+Added. The wait between two runs of Cyberpunk 2077 is 31 s instead of 45 (owner, 19-12-2026). The app sees in the GPU's load
+when the title screen has loaded, instead of always waiting 20 s, and the other key waits are shorter. Quitting the game uses
+it too. Tried on the game: three times the next run started on the first keys, with 62.3 to 62.4 FPS and the GPU at 64 °C as
+before, and the game quit by itself.
+
+Changelog: 19-12-2026 16:00:08
+
+Added. Runs shows the drive the game is on during each run: read, write, busy and temperature (owner, 19-12-2026). measures.py
+finds the drive by the folder of the game and reads the kernel's counters once a second. The GPU's and the drive's means are
+now of the benchmark itself: the loading before it counted too, which made the GPU clock 1787 instead of 1850 MHz. The file
+with a run's readings is named _readings_ and has the drive's values and the loading. A note that is cut off shows in full
+when you point at it. New tests in tests/test_measures.py.
+
+Changelog: 19-12-2026 15:40:31
+
+Added. A series runs without MangoHud (owner, 19-12-2026: it costs time on every frame, for three numbers). The app reads
+the GPU's power, clock and temperature itself, once a second, with core's sensors. Nothing runs in the game. The frame rate
+comes from the game's own file, as before. On one run of Cyberpunk 2077 the game and MangoHud both counted 3893 frames and
+60.61 FPS. Each run that counts gets a file with its GPU readings, and Runs shows the means after every run. The line on
+the run over the game is gone, with overlay.py. A series stops when MangoHud runs in the game. The window minimizes when the
+game starts and comes back at the end, and the controller is not read during a series. The watch on the game no longer
+searches every process each second.
+
+Changelog: 19-12-2026 15:22:59
+
+Added. The Run tab starts Cyberpunk 2077 from GOG with umu-run (owner, 19-12-2026: Steam and Heroic take memory from the
+game). It went through Steam's shortcut to Heroic before. The app now skips the game's launcher itself, whatever Heroic's
+settings say. The shortcut reader in games.py is gone. Fixed: the keys could go to the
+hidden window of the game's error reporter, which has the game's name in its title too. A profile's window is now a pattern,
+and Cyberpunk 2077's must start the title.
+
 Changelog: 18-12-2026 14:22:01
 
 Release 0.3.0.

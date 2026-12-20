@@ -11,13 +11,18 @@ drop-ins of the system and the user manager (kill at 80%). No unit there has Man
 and a board whose swap is full stalls until the kernel's own OOM killer acts. The suite's values are starting values
 to test on the board.
 
-The suite's guard is four files of the app's own, so the image's files stay as they are and removing ours brings
+The suite's guard is five files of the app's own, so the image's files stay as they are and removing ours brings
 Bazzite's guard back:
 
     /etc/systemd/oomd.conf.d/90-bc250-memory-manager.conf           the limits and the duration
     /etc/systemd/system/-.slice.d/90-bc250-memory-manager.conf      swap watched for the whole board
     /etc/systemd/system/user@.service.d/90-bc250-memory-manager.conf  memory pressure watched for the session
     /etc/systemd/user/slice.d/90-bc250-memory-manager.conf          the session's slices (apps, games) at the limit
+    /etc/bc250-memory-manager/bc250_oomd_kill.cil                   two SELinux rules, loaded with semodule
+
+Fedora 45's SELinux policy keeps systemd-oomd from writing cgroup.kill, and hides it from the log. systemd-oomd then
+says "Marked … for killing" and ends nothing, and the board freezes (the owner's board, 19-12-2026: 652 times in one
+freeze; https://github.com/fedora-selinux/selinux-policy/issues/3486). The two rules allow it, for systemd-oomd only.
 
 The guard takes effect at once: the helper reloads systemd and restarts systemd-oomd, and the app reloads the user
 manager, which hands its slices' settings to systemd-oomd again.
@@ -47,11 +52,13 @@ GUARDS = {
     BAZZITE: "Bazzite's own: memory pressure 80% for 20 s, swap not watched",
 }
 HEADER = "# Written by BC-250 Memory Manager (memory guard). Pick Bazzite's own guard in the app to remove it.\n"
-OOMD = "systemd/oomd.conf.d/90-bc250-memory-manager.conf"                  # these four under /etc
+OOMD = "systemd/oomd.conf.d/90-bc250-memory-manager.conf"                  # these five under /etc
 ROOT_SLICE = "systemd/system/-.slice.d/90-bc250-memory-manager.conf"
 SESSION = "systemd/system/user@.service.d/90-bc250-memory-manager.conf"
 USER_SLICES = "systemd/user/slice.d/90-bc250-memory-manager.conf"
-FILES = (OOMD, ROOT_SLICE, SESSION, USER_SLICES)
+KILL_MODULE = "bc250_oomd_kill"                                            # the SELinux module: its file's name
+KILL_RULES = f"bc250-memory-manager/{KILL_MODULE}.cil"
+FILES = (OOMD, ROOT_SLICE, SESSION, USER_SLICES, KILL_RULES)
 
 Run = Callable[[list[str]], int]
 
@@ -69,11 +76,13 @@ def texts() -> dict[str, str]:
         ROOT_SLICE: HEADER + "[Slice]\nManagedOOMSwap=kill\n",
         SESSION: HEADER + "[Service]\nManagedOOMMemoryPressure=kill\n" + limit,
         USER_SLICES: HEADER + "[Slice]\nManagedOOMMemoryPressure=kill\n" + limit,
+        KILL_RULES: HEADER.replace("#", ";", 1) + "(allow systemd_oomd_t self (capability (dac_override)))\n"
+                                                  "(allow systemd_oomd_t cgroup_t (file (write)))\n",
     }
 
 
 def read_guard(etc: Path = Path("/etc")) -> str:
-    """The guard the app's files hold: the suite's when all four are there as written, else Bazzite's own. Needs no
+    """The guard the app's files hold: the suite's when all five are there as written, else Bazzite's own. Needs no
     root."""
     wanted = texts()
     for name, text in wanted.items():
@@ -109,6 +118,8 @@ def apply(guard: str, etc: Path = Path("/etc"), run: Run = _run) -> dict:
     if guard not in GUARDS:
         raise GuardError(f"Unknown guard {guard!r}.")
     before = read_guard(etc)
+    selinux = run(["selinuxenabled"]) == 0
+    had_rules = (etc / KILL_RULES).is_file()
     if guard == SUITE:
         for name, text in texts().items():
             path = etc / name
@@ -121,6 +132,11 @@ def apply(guard: str, etc: Path = Path("/etc"), run: Run = _run) -> dict:
     run(["systemctl", "daemon-reload"])
     if run(["systemctl", "restart", "systemd-oomd.service"]) != 0:
         raise GuardError("The files are written, but systemd-oomd did not restart. It reads them at the next boot.")
+    if guard == SUITE and selinux and run(["semodule", "-i", str(etc / KILL_RULES)]) != 0:
+        _remove(etc / KILL_RULES)               # without the rules it is not the suite's guard: Apply stays on
+        raise GuardError("SELinux did not take the guard's rules, so systemd-oomd cannot end a program.")
+    if guard == BAZZITE and selinux and had_rules and run(["semodule", "-r", KILL_MODULE]) != 0:
+        raise GuardError(f"The files are removed, but SELinux kept the rules. Run sudo semodule -r {KILL_MODULE}.")
     return {"ok": True, "before": before, "after": read_guard(etc)}
 
 

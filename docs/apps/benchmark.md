@@ -8,9 +8,8 @@ BC-250 Game Benchmark compares how a game runs on **Bazzite** and on **Windows**
 that hold the time of every frame. Both systems' numbers come from the same math. It can also run a game's own benchmark
 five times, with nobody at the keys.
 
-The window has three tabs under the header: **Compare**, **Logs** and **Run**. The pills of the open tab follow the
-**Game** pill. The speech bubble at the top right holds what the app has to say. Click it to read the last message. It is
-orange when that message is a problem.
+The window fills the screen, as that of [BC-250 Game Loader](loader.md). The boxes hold the games. The three buttons at the
+right open the pages **Benchmark**, **Compare** and **Logs**.
 
 ## Install
 
@@ -57,10 +56,44 @@ Then click **Add** and choose it.
 - Run the GPU at the same clock on both. A different clock changes the result more than the system does.
 - Play the benchmark once before you record. The first run also builds shaders.
 
+## The window
+
+The line under the title shows the load, the temperatures, the memory and the time. The line at the bottom holds what the
+app has to say.
+
+| Symbol | What it does |
+|---|---|
+| Play | Runs the benchmark of the chosen game, or goes on with a saved series |
+| Stop | Ends the series after the run that goes on. Without a series it forgets the saved one. |
+| Add | Adds Windows runs |
+| Refresh | Reads the logs again |
+| Camera | Makes a picture of the graphs on **Compare** |
+| Info | Says what the app does |
+| Log | Opens the log of the last game that `umu-run` started |
+| Exit | Closes the app. During a series it ends the game first, without saving. |
+| ☰ | Opens the settings: full screen or a window, and the wiki |
+| Minimize | Hides the window |
+| Close | Closes the app. A game that runs goes on. |
+
+**Compare** and **Logs** add symbols of their own at the end of the row. A symbol that can do nothing now is gray.
+
+A controller and the arrow keys work the window too:
+
+| Controller | Keyboard | What it does |
+|---|---|---|
+| D-pad or left stick | Arrow keys | Moves to another game or symbol |
+| A | Enter | Chooses the game. On **Benchmark**, press it again to start. |
+| Y | | Stops the series after this run |
+| LB and RB | | Opens the page before or after |
+| ☰ | | Opens the settings |
+| B | Esc | Closes the app, but not during a series |
+
+The window reads nothing while another window has the focus, so it takes almost nothing from a game.
+
 ## Choose the game
 
-The app makes the list of games from the logs and from the games the **Run** tab knows. Click the wide **Game** pill to
-open the list. It shows the chosen game, which counts for every tab.
+The app makes the list of games from the logs and from the games it can run. Click a game's box to choose it. It turns
+orange. The chosen game counts for every page. A game with **Only compared** in its box has no benchmark the app can run.
 
 A game's program can have another name on each system. Shadow of the Tomb Raider is `ShadowOfTheTombRaider` on Linux
 and `SOTTR.exe` on Windows. The app finds the game's title in three ways:
@@ -69,7 +102,7 @@ and `SOTTR.exe` on Windows. The app finds the game's title in three ways:
 - by a title that is spelled the same
 - by the title's initials, from three words on
 
-Runs with the same title are compared. When two games fit, the app joins nothing. Point at the pill to see the names
+Runs with the same title are compared. When two games fit, the app joins nothing. Point at the box to see the names
 in the logs.
 
 A game's Linux version and its Windows version through Proton get the same title. Uncheck the runs of the one you don't
@@ -97,7 +130,7 @@ stutter.
 
 ## Print the graphs
 
-The camera symbol at the top right makes a picture of the graphs. The window that **View** opens has one too. You see
+The camera symbol makes a picture of the graphs. The window that **View** opens has one too. You see
 the picture first, with three pills under it:
 
 | Pill | What it does |
@@ -109,9 +142,9 @@ the picture first, with three pills under it:
 ## Logs
 
 **Logs** lists the logs of the chosen game. Only checked logs count. Uncheck a run that went wrong. A log that cannot be
-used is listed with every game, and its note says why. Click a row to choose the log for the pills:
+used is listed with every game, and its note says why. Click a row to choose the log for the symbols:
 
-| Pill | What it does |
+| Symbol | What it does |
 |---|---|
 | View | Shows the log on its own, where you choose the part that counts |
 | Edit | Opens the file in your text editor |
@@ -124,34 +157,37 @@ A log starts when the game starts, so it also holds the menus and loading screen
 **Only some of the frames are in it** means that MangoHud wrote a line now and then. Choose **Every frame** in
 [MangoHud Config](quickfix.md#mangohud-config) and record the run again.
 
-## Run
+## Benchmark
 
-**Run** starts a game's own benchmark five times and records every run. Nobody needs to be at the keys. The app knows
+**Benchmark** starts a game's own benchmark five times and records every run. Nobody needs to be at the keys. The app knows
 two games, both through Proton:
 
 - **Shadow of the Tomb Raider** from Steam
-- **Cyberpunk 2077** from GOG, through Heroic
+- **Cyberpunk 2077** from GOG, installed with Heroic
 
 Set it up once:
 
-1. Start the game once from Steam, so that it writes its settings.
+1. Start the game once, so that it writes its settings. Start Shadow of the Tomb Raider from Steam and Cyberpunk 2077
+   from [BC-250 Game Loader](loader.md).
 2. Set the desktop to 1920 x 1080 at 60 Hz with 100% scaling.
-3. Choose the game with the **Game** pill.
+3. Choose the game's box.
 
-Cyberpunk 2077 needs two steps in Heroic first:
+The app starts Cyberpunk 2077 with `umu-run`, as BC-250 Game Loader does. Steam and Heroic can stay closed, so the game
+has more memory. The app skips the CD Projekt launcher by itself. Shadow of the Tomb Raider from Steam still needs Steam.
 
-1. Add the game to Steam with Heroic's **Add to Steam**. The app starts it through that shortcut.
-2. In the game's settings in Heroic, put `--launcher-skip` in the game's arguments. The game then starts without the
-   CD Projekt launcher, which the keys can't pass.
+A series runs without MangoHud, which costs time on every frame. The app turns it off for Cyberpunk 2077. For Shadow of
+the Tomb Raider, remove `MANGOHUD=1` or `mangohud` from the game's launch options in Steam.
 
-Then open **Run** and click **Start**. Keep your hands off the keyboard and the mouse while it runs. One run of Shadow of
+Then open **Benchmark** and choose **Play**. The app first looks at the board's settings, then asks what to close and
+pause. Keep your hands off the keyboard and the mouse while it runs. One run of Shadow of
 the Tomb Raider takes about four minutes. One run of Cyberpunk 2077 takes about two and a half minutes.
 
 What a series does:
 
-1. It reads the board and shows it under **Board**.
-2. It writes the agreed settings into the game's registry or settings file in its Proton folder.
-3. It starts the game through Steam and passes its launcher or start screens with the keys.
+1. It reads the board and shows it in the bottom row of cards.
+2. It writes the agreed settings into the game's registry or settings file in its Proton folder. For Cyberpunk 2077 they
+   include English voices, subtitles and screen texts.
+3. It starts the game and passes its launcher or start screens with the keys.
 4. It opens the game's graphics settings and starts the benchmark.
 5. It reads the game's own results after every run.
 6. It quits the game after the fifth run.
@@ -169,49 +205,94 @@ to the app's runs folder, and **Compare** and **Logs** show them.
 **Stop** ends the series after the run that goes on. The game quits as at the end.
 
 A series does not start while a system update waits for a restart. Bazzite downloads updates in the background, and
-the next restart switches to them. Restart the board first, so all runs of a series use the same system. **Board**
+the next restart switches to them. Restart the board first, so all runs of a series use the same system. The bottom row
 shows the running system as **System**, and a waiting one as **Update waiting**.
 
 A series stops by itself in these cases:
 
-- The board differs from the start of the series. A changed value is orange under **Now**.
-- A run had other settings than the agreed ones. The note names them.
+- The board differs from the start of the series. A changed value is orange. Point at it to see
+  what it was.
+- A run had other settings than the agreed ones. The line at the bottom names them.
 - The game saw another desktop than 1920 x 1080 at 60 Hz.
-- MangoHud wrote no log of the game by its main menu. The message says where to turn MangoHud on.
-- MangoHud's log of the warm-up has no GPU power, clock or temperature.
+- MangoHud runs in the game.
+- The board gave no GPU power, clock or temperature during the warm-up.
 - The game closed.
 - A run hung.
 
-Nexus Flight Recorder stops for the series, so it takes no CPU time from the game. You give your password for that once,
-at the start. It starts again when the series ends, also when it stops early or the app closes. The **Board** table
-shows it as **Flight Recorder**.
+### Before a series
 
-During a series, MangoHud sits at the top center, so it does not cover the game's own numbers. Its first line says
-which run is going and whether it is still running, for example `Run 3 of 5 (counts): running`. For this the app
-writes MangoHud's settings file for the game, `~/.config/MangoHud/wine-SOTTR.conf`, with the lines of your
-`MangoHud.conf`. It removes the file after the series. A file of your own with that name stays as it is, and then
-MangoHud shows no run line.
+**Play** first looks at the board's settings. It takes about 10 seconds after a restart, because vkpeak measures the GPU's
+speed once after each start of the board.
+
+These must always be right:
+
+- No update of Bazzite waits for a restart.
+- No update of Bazzite runs now.
+- Cyberpunk 2077's voices, subtitles and screen texts are English.
+
+These must be the same as at the last series:
+
+- the values of the bottom row, but **Update waiting** and **Flight Recorder**
+- the CPU's governor and the tuned profile
+- the processor's security mitigations, as the kernel started
+- the screen's mode and its scale
+- the Proton that starts the game
+- the GPU's speed, within 3%
+
+When one is not right, **Not ready for a benchmark** names each one. **Cancel** starts nothing. **Start anyway** starts the
+series with it, such as for a test of that setting. The app changes none of these settings itself.
+
+Then **Before the benchmark** asks what to close and to pause:
+
+- browsers, launchers and other programs that use more than 200 MB
+- Steam, but not for a game that Steam starts
+- Nexus Flight Recorder, so it takes no CPU time from the game
+- the updates of Bazzite and Flatpak
+
+The app checks every row. It checks a row for a fair series again at the next series, also when you unchecked it.
+**Start benchmark** closes and pauses what is checked. **Cancel** starts nothing.
+
+Nexus Flight Recorder and the updates need your password, once, at the start. The app stops the recorder's service and
+the timer `uupd.timer`, which updates Bazzite and the Flatpaks once a day. No update starts while the series runs. Both
+start again when the series ends, also when it stops early or the app closes. A restart of the board starts them too.
+To start the updates by hand, run `sudo systemctl start uupd.timer`. The bottom row shows the recorder as **Flight
+Recorder**.
+
+The app minimizes when the game starts, so it draws nothing. It does not read the controller while the game has the focus. Its window
+comes back when the series ends.
 
 The app moves the mouse pointer to the lower right corner, so it does not stand in the game's picture.
 
-**Runs** also shows the GPU's power, clock and temperature of each run. They are MangoHud's means over the run,
-from the game's MangoHud log. They show once the game has quit. A series runs only with MangoHud. Steam
-starts it with `MANGOHUD=1 %command%` in the game's launch options. Heroic starts it with `MANGOHUD=1` in the game's
-environment variables.
+The frame rate comes from the game itself, which saves the time of every frame. The app does not measure it.
 
-Each change of the run line makes MangoHud start a new log, so a series leaves one MangoHud log per run. It also
-leaves a short log of the menu and one of quitting. **Logs** leaves those two out. The files stay in MangoHud's folder,
-and `hidden.json` in `~/.local/share/bc250-game-benchmark-runs` names them.
+**Benchmark** also shows what the board did in each run. The app reads it once a second, outside the game:
+
+| Group | Value | What it is |
+|---|---|---|
+| Frames per second | Average, 1% low | From the game's own frame times |
+| GPU | Load, Clock, Temp | How busy the GPU was, its clock and its temperature |
+| GPU | Memory | What the GPU used, of its own memory and of the RAM |
+| CPU | Load, Temp | How busy all cores together were, and the CPU's temperature |
+| Power | GPU | The power of the chip's graphics part |
+| Power | Chip | The power of the whole chip |
+| Memory | RAM, Swap | What the whole board used, not only the game |
+| SSD | Read, Write | The data read from and written to the drive the game is on, in MB a second |
+| SSD | Busy | The share of the time that drive had work |
+| SSD | Temp | The drive's temperature, when it gives one, read every 10 seconds |
+
+Each value is the mean over the benchmark itself, without the loading before it. The drive's values count every program
+that uses it, not only the game. A `_readings_` file beside the frame times of each run that counts holds every reading,
+the loading too.
 
 The app watches every run. A run hung when the game uses no CPU time for 60 seconds, or when the run takes longer than
 15 minutes. The app then ends the game by force, and the run's state says **Hung**.
 
 The app keeps the series after every step. When a run hung, or the whole board froze and had to be restarted, you
-don't start over. **Start** then says **Resume** with the runs that are left. Resume starts the game again, with a new
+don't start over. The game's box then says how many runs are left, and **Play** goes on with the series. It starts the game again, with a new
 warm-up that does not count, and goes on with the runs that are left. The board must be the same as at the start of the
-series. **Discard** forgets the saved series. Its runs that count stay on **Logs**.
+series. **Stop** forgets the saved series. Its runs that count stay on **Logs**.
 
-When the board restarted during a series, the speech bubble says so at the next start of the app. The kernel's last
+When the board restarted during a series, the line at the bottom says so at the next start of the app. The kernel's last
 lines before the restart go to `restart-<date>.txt` in `~/.local/share/bc250-game-benchmark-runs`.
 
 After each run, the app waits until the game shows its results, then presses **R** for the next run. When a run does
@@ -219,7 +300,9 @@ not start, the app presses **R** once more.
 
 Cyberpunk 2077 writes a folder per run in `benchmarkResults` in its Documents folder. The folder comes when the run
 starts, and `summary.json` and `frames.csv` when it ends. After each run, the app goes back to the main menu and
-opens the benchmark again. Its main menu starts from the mouse pointer, so the app moves the pointer to the corner
+opens the benchmark again. The GPU is busy while the game loads its title screen. The app watches that load and goes on
+once it drops. When the board gives no GPU load, it waits 20 seconds. The next run starts about 31 seconds after the last
+one ends. The main menu starts from the mouse pointer, so the app moves the pointer to the corner
 before the menu keys.
 
 The menu keys of Shadow of the Tomb Raider count from the bottom of the main menu, so a save game doesn't change the path. A save adds
@@ -240,7 +323,7 @@ For Cyberpunk 2077, choose **Settings**, then **Graphics**, and press **B**.
 
 The series goes on from there, and the window closes. **Stop** in that window ends the series and the game.
 
-**Board** shows each value now and at the start of the series:
+The bottom row shows the board as it is now:
 
 | Value | Where it comes from |
 |---|---|
@@ -261,8 +344,12 @@ front. Bazzite has both.
 |---|---|
 | `~/mangohud-logs` | MangoHud's logs, or the folder its settings name |
 | `~/.local/share/bc250-game-benchmark-windows-logs` | The Windows logs you added |
-| `~/.local/share/bc250-game-benchmark-runs` | The frame times of the runs that count, from **Run**, the saved series `series.json` and the kernel's lines of a restart |
+| `~/.local/share/bc250-game-benchmark-runs` | The frame times and the readings of the runs that count, from **Benchmark**, the saved series `series.json` and the kernel's lines of a restart |
+| `~/.local/share/bc250-game-benchmark-runs/last-settings.json` | The board's settings at the start of the last series |
+| `~/.local/share/bc250-game-benchmark-runs/gpu-speed.json` | The GPU's speed, measured once after each start of the board |
+| `~/.local/share/bc250-game-benchmark/emulator.log` | What `umu-run` and the game printed in a series |
 | `~/.config/bc250-game-benchmark` | Which logs count, and which part of each |
 | `~/.cache/bc250-game-benchmark` | The last picture you shared |
 
-The app itself does not use the network. **Share** hands the picture to KDE Connect or to your mail app.
+The app itself does not use the network. `umu-run` may download the Linux runtime that Proton needs when a series starts
+Cyberpunk 2077. **Share** hands the picture to KDE Connect or to your mail app.

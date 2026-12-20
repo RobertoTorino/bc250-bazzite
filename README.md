@@ -98,6 +98,7 @@ This list follows the portal's categories.
 - <img src="portal/images/apps/vita3k.webp" width="20" height="20" alt=""/> **[BC-250 Vita3K Manager](apps/vita3k)**: PS Vita games with the Vita3K emulator. It gets a tested Vita3K build. You install the firmware and your games through it, and it adds the games to Steam.
 - <img src="portal/images/apps/xenia.webp" width="20" height="20" alt=""/> **[BC-250 Xenia Manager](apps/xenia)**: XBOX 360 games with the Xenia emulator, which is experimental on Linux. It gets a tested Xenia build. It finds your games and adds them to Steam.
 - <img src="portal/images/apps/kytyps5.webp" width="20" height="20" alt=""/> **[BC-250 KytyPS5 Manager](apps/kytyps5)**: PS5 games with the KytyPS5-Native emulator. It sets up a tested KytyPS5-Native release, checks what the emulator needs from the board, finds your games and adds them to Steam.
+- <img src="portal/images/apps/loader.webp" width="20" height="20" alt=""/> **[BC-250 Game Loader](apps/loader)**: Starts your GOG and other Windows games directly, without Steam or Heroic open.
 
 The tools for working on the suite are not portal tiles. They run from a checkout of the repository.
 The portal's Development tab opens **[Nexus Dashboard for BC-250](dev/dash)**, which opens them all:

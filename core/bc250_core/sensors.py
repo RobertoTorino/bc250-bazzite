@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 GPU_LOAD_OFFSET = 0x1C          # gpu_metrics v2.x: average_gfx_activity, the field the governor's fix-metrics patches
+GPU_POWER_OFFSET = 0x2E         # gpu_metrics v2.x: average_gfx_power, in mW
 SECTOR = 512                    # /proc/diskstats counts 512-byte sectors, whatever the disk's own sector size
 _NOT_A_DISK = ("loop", "ram", "zram", "dm-", "md", "sr", "fd")
 VRM_DRIVER = "bc250_vrm"        # the hwmon of the VRM module (Hexxeh/bc250-vrm-dkms): one set of channels per rail
@@ -124,6 +125,7 @@ class Sensors:
                  clock: Callable[[], float] = time.monotonic):
         self.root = Path(root)
         self._governor = governor
+        self._folders: dict[str, Path] = {}                 # where each hwmon was found: the search costs the most
         self._last_cpu: tuple[int, int] | None = None      # (busy, total) jiffies of the previous reading
         self._clock = clock
         self._net_rates: dict[str | None, _Rate] = {}       # per interface; None: all of them
@@ -135,7 +137,13 @@ class Sensors:
         return sorted((self.root / "sys/class/hwmon").glob("hwmon*"))
 
     def _hwmon(self, name: str) -> Path | None:
-        return next((folder for folder in self._hwmons() if _read(folder / "name") == name), None)
+        known = self._folders.get(name)
+        if known and _read(known / "name") == name:          # the numbers move when a driver loads again
+            return known
+        found = next((folder for folder in self._hwmons() if _read(folder / "name") == name), None)
+        if found:
+            self._folders[name] = found
+        return found
 
     def _temp(self, name: str) -> float | None:
         folder = self._hwmon(name)
@@ -216,6 +224,19 @@ class Sensors:
                 return microwatts / 1_000_000
         return None
 
+    def gpu_watts(self) -> float | None:
+        """The power of the chip's graphics part, from gpu_metrics: the value MangoHud shows as the GPU's (checked side by
+        side, 19-12-2026). It needs no VRM module, unlike the GPU rail's Rail.watts."""
+        device = self._gpu_device()
+        try:
+            raw = (device / "gpu_metrics").read_bytes() if device else b""
+        except OSError:
+            return None
+        if len(raw) < GPU_POWER_OFFSET + 2 or raw[2] != 2:
+            return None
+        (power,) = struct.unpack_from("<H", raw, GPU_POWER_OFFSET)
+        return power / 1000 if power != 0xFFFF else None
+
     def gpu_mv(self) -> int | None:
         folder = self._hwmon("amdgpu")
         return _read_int(folder / "in0_input") or None if folder else None
@@ -237,7 +258,24 @@ class Sensors:
         used, total = _read_int(device / "mem_info_vram_used"), _read_int(device / "mem_info_vram_total")
         return (used, total) if used is not None and total else None
 
+    def gpu_memory(self) -> int | None:
+        """What the GPU uses: its own memory and what it takes of the RAM, which is most of it with a small split."""
+        device = self._gpu_device()
+        if device is None:
+            return None
+        used = [_read_int(device / f"mem_info_{kind}_used") for kind in ("vram", "gtt")]
+        return sum(value or 0 for value in used) if used[0] is not None else None
+
     def ram(self) -> tuple[int, int] | None:
+        total, available = (self._meminfo().get(key) for key in ("MemTotal", "MemAvailable"))
+        return (total - available, total) if total and available is not None else None
+
+    def swap(self) -> tuple[int, int] | None:
+        """In use and in all; None without swap."""
+        total, free = (self._meminfo().get(key) for key in ("SwapTotal", "SwapFree"))
+        return (total - free, total) if total and free is not None else None
+
+    def _meminfo(self) -> dict[str, int]:
         info = {}
         for line in (_read(self.root / "proc/meminfo") or "").splitlines():
             key, _, rest = line.partition(":")
@@ -246,8 +284,7 @@ class Sensors:
                     info[key] = int(rest.split()[0]) * 1024
                 except ValueError:
                     pass
-        total, available = info.get("MemTotal"), info.get("MemAvailable")
-        return (total - available, total) if total and available is not None else None
+        return info
 
     # ------------------------------------------------------------ temperatures
     def vrm_temp(self) -> float | None:

@@ -309,15 +309,16 @@ Bluetooth controllers, keyboard and mouse.
 !!! warning "Changes the board"
     Turn on writes /etc/systemd/system.conf.d/90-bc250-quickfix-rescue.conf, so systemd keeps the board's hardware
     watchdog going, now and at every boot. When the kernel stops, the watchdog restarts the board after 30 seconds. Turn on
-    also starts a service as your own user that reads the game controllers. Holding PS and Create ends the running Steam
+    also starts a service as your own user that reads the game controllers. Holding PS and Create ends the running
     game after 5 seconds and restarts the board after 15 seconds. Both stay across reboots and power offs. Nothing is
     written to the BIOS or the firmware. After a watchdog restart, the firmware itself can set another memory split. The
     service then shows a notification. Turn off removes the file and the service and stops the watchdog.
 
 Rescue gets the board back when a game or the whole system freezes, so you don't need the power button.
 
-- Hold **PS** and **Create** on the controller for 5 seconds to end the running Steam game. The controller rumbles
-  once. The desktop comes back.
+- Hold **PS** and **Create** on the controller for 5 seconds to end the running game. The controller rumbles
+  once. The desktop comes back. It ends a game from Steam, and a Windows game from any other launcher, such as Heroic.
+  It ends every Windows program that runs, not only the game.
 - Hold them for 15 seconds to restart the board. The controller rumbles twice. First the kernel's last lines go to
   `~/.local/share/bc250-quickfix-rescue/`.
 - When the kernel itself stops, nothing can read the controller. Then the board's hardware watchdog restarts the board

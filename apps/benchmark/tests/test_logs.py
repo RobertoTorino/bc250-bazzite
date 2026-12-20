@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Where the logs are found, also a Flatpak's and the Run tab's, and copying the Windows ones."""
+"""Where the logs are found, also a Flatpak's and the Benchmark page's, and copying the Windows ones."""
 
 from __future__ import annotations
 
@@ -65,6 +65,7 @@ def test_logs_a_series_hid_are_left_off(tmp_path):
     for name in ("SOTTR_2026-12-17_13-22-08.csv", "SOTTR_2026-12-17_13-22-52.csv"):
         mangohud(folder / name, [13.0] * 100)
     runs = tmp_path / "runs"
-    logs.hide(runs, ["SOTTR_2026-12-17_13-22-08.csv"])
+    runs.mkdir()
+    (runs / logs.HIDDEN).write_text('["SOTTR_2026-12-17_13-22-08.csv"]', encoding="utf-8")
     assert [path.name for path in logs.files(tmp_path, tmp_path / "windows", runs)] == ["SOTTR_2026-12-17_13-22-52.csv"]
     assert (folder / "SOTTR_2026-12-17_13-22-08.csv").exists()
