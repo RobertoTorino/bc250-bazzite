@@ -3,7 +3,7 @@
 
 APP_NAME = "BC-250 Upscaler Manager"
 APP_ID = "bc250-upscaler"
-__version__ = "7.10.0"
+__version__ = "7.11.0"
 
 import os
 from pathlib import Path

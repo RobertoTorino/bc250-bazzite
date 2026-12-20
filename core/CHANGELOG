@@ -1,3 +1,7 @@
+Changelog: 21-12-2026 00:27:08
+
+Version 7.11.0.
+
 Changelog: 20-12-2026 23:58:30
 
 Added. instance.ask() lets another app ask an open app whether it is busy, and ask it to close. An app that gives serve() its busy and on_quit answers, and stays open while it is busy.

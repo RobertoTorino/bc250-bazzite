@@ -1,3 +1,7 @@
+Changelog: 21-12-2026 00:27:07
+
+Release 0.5.0.
+
 Changelog: 20-12-2026 23:58:30
 
 Added. The question before a series has a row to close BC250 Bazzite Suite when it is open. The app asks the portal itself, so an app started from the portal stays open. While the portal installs or downloads, the row is unchecked and the portal stays open.
