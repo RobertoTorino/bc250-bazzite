@@ -172,7 +172,8 @@ def test_two_games_never_share_a_name(window, tmp_path, monkeypatch):
     assert len(window.games) == 1 and "Another game has this name" in window.message.text()
 
 
-def test_without_games_the_window_says_how_to_get_one(qapp, tmp_path):
+def test_without_games_the_window_says_how_to_get_one(qapp, tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "available", lambda: True)     # CI's container has no umu-run
     window = MainWindow(tmp_path, tmp_path)
     assert window.message.text() == "No games yet. Install a GOG game in Heroic, or choose Add."
     assert not window.play_button.isEnabled()

@@ -1,6 +1,7 @@
 Changelog: 20-12-2026 22:28:59
 
 Fixed. The list of programs and the question before a game come from core now. Nothing changes in how the app works.
+Fixed. A test of the window without games failed where umu-run is not installed, such as in CI's container.
 
 Changelog: 19-12-2026 18:38:02
 
