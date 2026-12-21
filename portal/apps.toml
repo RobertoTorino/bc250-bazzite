@@ -449,8 +449,8 @@ launch = [["Open", "~/.local/bin/bc250-ppsspp-manager"]]
 [apps.pcsx2]
 name = "BC-250 PCSX2 Manager"
 summary = "PS2 games with the PCSX2 emulator. It sets up a tested PCSX2 release and your PS2 BIOS, finds your games and adds them to Steam."
-tag = "bc250-pcsx2-v10.17.0"
-sha256 = "42289cfc8727fa75681334a6196d01d63f30a0239c893702b542f1ad58d1358e"
+tag = "bc250-pcsx2-v10.18.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -462,8 +462,8 @@ launch = [["Open", "~/.local/bin/bc250-pcsx2-manager"]]
 [apps.vita3k]
 name = "BC-250 Vita3K Manager"
 summary = "PS Vita games with the Vita3K emulator. It sets up a tested Vita3K build and the firmware, installs your games through it and adds them to Steam."
-tag = "bc250-vita3k-v8.18.0"
-sha256 = "1f3636059f1ffe884768f5ee1d00cc76fa1f692a4a66121deaa2a49f8154cc5d"
+tag = "bc250-vita3k-v8.19.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -475,8 +475,8 @@ launch = [["Open", "~/.local/bin/bc250-vita3k-manager"]]
 [apps.xenia]
 name = "BC-250 Xenia Manager"
 summary = "XBOX 360 games with the Xenia emulator, which is experimental on Linux. It sets up a tested Xenia build, finds your games and adds them to Steam."
-tag = "bc250-xenia-v8.15.0"
-sha256 = "86f1e09e849f664db17475fc1b1e382da405864c510e0eaa4b1ced720b628c0e"
+tag = "bc250-xenia-v8.16.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
