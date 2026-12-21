@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4360 test functions (4885 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4364 test functions (4889 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/benchmark](#appsbenchmark) | 11 | 124 |  |
+| [apps/benchmark](#appsbenchmark) | 11 | 128 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -60,7 +60,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 33 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4360** | **182 s** |
+| **All** | | **4364** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -190,7 +190,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/benchmark
 
-124 tests in 11 files.
+128 tests in 11 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -310,6 +310,10 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_run.py` | `test_a_waiting_system_update_stops_the_series_before_it_starts` |  |  | A waiting system update stops the series before it starts. |
 | `test_run.py` | `test_keys_lost_while_the_game_stands_still_do_no_harm` |  |  | Keys lost while the game stands still do no harm. |
 | `test_run.py` | `test_the_thanks_of_a_first_start_are_closed` |  |  | The thanks of a first start are closed. |
+| `test_run.py` | `test_the_menu_is_seen_whichever_row_is_chosen` |  |  | The menu is seen whichever row is chosen. |
+| `test_run.py` | `test_the_log_says_which_keys_and_screens_came` |  |  | The log says which keys and screens came. |
+| `test_run.py` | `test_a_series_waits_for_a_hand_as_long_as_it_takes` |  |  | A series waits for a hand as long as it takes. |
+| `test_run.py` | `test_the_steps_for_a_hand_fit_the_screen_the_game_shows` |  |  | The steps for a hand fit the screen the game shows. |
 | `test_run.py` | `test_the_next_run_starts_as_soon_as_the_results_show` |  |  | The next run starts as soon as the results show. |
 | `test_run.py` | `test_stop_in_the_hand_window_ends_the_game` |  |  | Stop in the hand window ends the game. |
 | `test_run.py` | `test_a_game_with_mangohud_stops_before_the_first_run` |  |  | A game with mangohud stops before the first run. |

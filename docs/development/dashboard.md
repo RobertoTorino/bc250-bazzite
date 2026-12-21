@@ -689,7 +689,7 @@ user timer, `nexus-garbage-remover-reminder.timer`, that `install.sh` adds and `
 The article is a web page to share, in the suite's own design. It covers the portal and its apps only, never the
 development apps. It has these parts:
 
-- a hero with the headline and the buttons
+- a hero with the headline, the buttons and a pill to the newest benchmark report in `dev/website/results/`
 - the board's numbers, when `copy.md` has them
 - the number of apps, categories and quickfixes
 - the portal, with a picture of its Settings page

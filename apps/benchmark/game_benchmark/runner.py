@@ -3,7 +3,7 @@
 written first. The board is read before every run and must stay as it was at the start. The first run builds the
 shaders and warms the board, so it does not count. The game's results file must show the agreed settings, or the
 series stops. The frame times of the runs that count are copied to the app's runs folder, where Compare finds them.
-When the keys do not reach the benchmark, the series waits for it to be started by hand.
+When the keys do not reach the benchmark, the series waits for it to be started by hand, as long as it takes.
 
 The series watches every run (owner, 17-12-2026: a frozen board meant starting all over again). A run that does not
 end in time, or whose game stops using the CPU, hung: the game is ended by force. The series keeps its state in
@@ -31,12 +31,13 @@ from bc250_core.platform import xdg_open
 from bc250_core.programs import Program
 from bc250_core.sensors import Sensors
 
-from . import APP_ID, baseline, board, frames, games, history, keys, logs, measures, ready, screen
+from . import APP_ID, baseline, board, frames, games, hand, history, keys, logs, measures, ready, screen
 from .profiles import POINTER, Profile, See
 
 RUNS, WARM_UP = 5, 1                    # owner, 17-12-2026: one warm-up and four that count, on every game
 COUNTED = RUNS - WARM_UP                # as history.COUNTED
 STATE = "series.json"                   # in the runs folder
+STEPS = "steps.log"                     # there too: every step of the series, with its time (owner, 21-12-2026)
 STALL = 60                              # s without CPU time for the game: it hung
 PASSWORD_WAIT = 120                     # s for the password that stops Nexus Flight Recorder and the updates
 # Run as root by pkexec: stops the units, waits while the flag file is there and the app runs, starts them again.
@@ -45,7 +46,6 @@ _HELPER = ('f="$1"; p="$2"; shift 2; systemctl stop "$@" || exit 1; '
 POLL = 1.0                              # s between two looks at the game
 WINDOW_WAIT = 180                       # s for the launcher, the first start of a prefix is slow
 START_WAIT = 30                         # s for a run to start after its keys
-BY_HAND = 600                           # s to start it by hand after that
 RUN_WAIT = 900                          # s for a run to end
 RESULTS_WAIT = 30                       # s for its results file
 SHOWN_WAIT = 60                         # s for the results screen
@@ -151,8 +151,8 @@ class Machine:
     def window(self, title: str) -> tuple[int, int] | None:
         return keys.window(title)
 
-    def focus(self, title: str) -> None:
-        keys.focus(title)
+    def focus(self, title: str) -> bool:
+        return keys.focus(title)
 
     def start_keys(self) -> bool:
         return self.keys.start()
@@ -160,8 +160,9 @@ class Machine:
     def press(self, name: str) -> bool:
         return self.keys.press(name)
 
-    def seen(self, marks: list[screen.Mark]) -> list[screen.Mark]:
-        return screen.seen(screen.capture(), marks)
+    def look(self, marks: list[screen.Mark]) -> dict[screen.Mark, float]:
+        """How much each of the marks is on the screen now."""
+        return screen.scores(screen.capture(), marks)
 
     def stop_keys(self) -> None:
         self.keys.stop()
@@ -290,6 +291,7 @@ class Series(QObject):
         self.state: dict = dict(saved) if saved else {"game": profile.title, "runs": []}
         self.pfx: Path | None = None
         self.kept = True                        # the history has the series
+        self.found = (-1, -1)                   # the runs begun and ended, as the log has them last
 
     def start(self, threaded: bool = True) -> None:
         if threaded:
@@ -305,10 +307,22 @@ class Series(QObject):
 
     # --- The series ----------------------------------------------------------------------------------------------
 
+    def _log(self, text: str) -> None:
+        """A line in the runs folder's steps.log: what the series does or sees, and when."""
+        stamp = datetime.datetime.now().strftime("%d-%m-%Y %H:%M:%S.%f")[:-3]
+        try:
+            self.runs.mkdir(parents=True, exist_ok=True)
+            with (self.runs / STEPS).open("a", encoding="utf-8") as fh:
+                fh.write(f"{stamp}  {text}\n")
+        except OSError:
+            pass
+
     def work(self) -> None:
+        self._log(f"{'Resume' if self.saved else 'Start'}: {self.profile.title}")
         try:
             counted = self._series()
         except Stopped as error:
+            self._log(f"Stopped: {error}")
             if "board" in self.state:               # a series that began: Resume goes on with it
                 self._end(str(error))
             self.done.emit(False, str(error) + self._unkept())
@@ -317,6 +331,7 @@ class Series(QObject):
             self._end("All runs done" if finished else "Stopped after a run")
             if finished:
                 forget(self.runs)
+            self._log(f"Done: {counted} counted")
             self.done.emit(True, f"{counted} {'run counts' if counted == 1 else 'runs count'}. Compare shows them."
                            + self._unkept())
         finally:
@@ -341,6 +356,7 @@ class Series(QObject):
             runs.append({"state": "Waiting", "average": "—", "note": "", "counts": False, "file": ""})
         runs[row] = {**runs[row], "state": state, "average": average, "note": note, "counts": counts, "file": file}
         self._save(busy=True)
+        self._log(f"Row {row + 1}: {state}, {average.replace('—', '-')}, {note or '-'}")
         self.ran.emit(row, state, average, note)
 
     def _series(self) -> int:
@@ -392,6 +408,7 @@ class Series(QObject):
         if not m.start_keys():
             raise Stopped("ydotool's daemon did not start.")
         self.said.emit(f"Starting {profile.title}")
+        self._log(f"Starting {profile.title}")
         self.starting.emit()
         if problem := m.launch(profile):
             raise Stopped(problem)
@@ -430,9 +447,8 @@ class Series(QObject):
             if not (self._keys(steps) and self._started(folder, log, starts, steps)):
                 self._record(run, "Waiting", "—", "Start the benchmark by hand")
                 self.said.emit("The keys did not start it. Start the benchmark in the game by hand.")
-                self.hand.emit(f"The keys did not start the benchmark. {profile.by_hand or 'Start it in the game by hand.'}")
-                self._wait(lambda: self._counts(folder, log)[0] > starts, BY_HAND,
-                           "Waiting for the benchmark", "The benchmark did not start.")
+                self.hand.emit(hand.todo(run + 1, first + len(plan), profile.by_hand_again if step else profile.by_hand))
+                self._wait(lambda: self._counts(folder, log)[0] > starts, None, "Waiting for the benchmark", "")
                 self._record(run, "Running", "—", warm)
             self.said.emit(f"Run {run + 1}")
             samples = self._watch(run, lambda: self._counts(folder, log)[1] > stops)
@@ -505,7 +521,7 @@ class Series(QObject):
 
     def _keys(self, steps) -> bool:
         """Presses the keys of *steps*. False when a screen they wait for did not come: the keys after it would be lost."""
-        self.machine.focus(self.profile.window)
+        self._log(f"Game window: {'brought to the front' if self.machine.focus(self.profile.window) else 'NOT found'}")
         for step in steps:
             self._check()
             if isinstance(step, See):
@@ -515,34 +531,46 @@ class Series(QObject):
             name, wait = step
             if name == POINTER:
                 self.machine.pointer_away()
+                self._log("Pointer to the corner")
             else:
-                self.machine.press(name)
+                self._press(name, f", then {wait:g} s")
             self.machine.sleep(wait)
         return True
 
+    def _press(self, name: str, then: str = "") -> None:
+        self._log(f"Key {name}: {'sent' if self.machine.press(name) else 'NOT sent'}{then}")
+
     def _see(self, see: See) -> bool:
-        """Until the screen shows the mark, see.wait seconds at most."""
-        m = self.machine
-        ends = m.now() + see.wait
-        while m.now() < ends:
+        """Until the screen shows the mark, see.wait seconds at most. The log keeps how sure it was."""
+        m, began, best, looks = self.machine, self.machine.now(), 0.0, 0
+        while (waited := m.now() - began) < see.wait:
             self._alive()
-            shown = m.seen([see.mark, see.skip] if see.skip else [see.mark])
-            if see.skip and see.skip in shown:
-                m.press(see.skip_key)
-            elif see.mark in shown:
+            found = m.look([mark for mark in (see.mark, see.other, see.skip) if mark])
+            there = max(found[see.mark], found[see.other] if see.other else 0.0)
+            best, looks = max(best, there), looks + 1
+            if see.skip and found[see.skip] >= screen.SEEN:
+                self._press(see.skip_key, f", on {see.skip.name}, {found[see.skip]:.2f}")
+            elif there >= screen.SEEN:
+                self._log(f"Screen {see.mark.name}: seen after {waited:.1f} s, {there:.2f}")
                 m.sleep(see.then)
                 return True
             elif see.press:
-                m.press(see.press)
+                self._press(see.press, f", until {see.mark.name}")
             m.sleep(SEE_EVERY)
+        self._log(f"Screen {see.mark.name}: NOT seen in {see.wait:g} s, {best:.2f} at most, {looks} looks")
         return False
 
     def _counts(self, folder: Path, log: Path) -> tuple[int, int]:
         """How many runs began and ended: by the game's folder per run, or by its log's lines."""
         if self.profile.results:
-            return games.run_folders(folder / self.profile.results)
-        text = _commands(log)
-        return text.count(self.profile.started), text.count(self.profile.stopped)
+            found = games.run_folders(folder / self.profile.results)
+        else:
+            text = _commands(log)
+            found = text.count(self.profile.started), text.count(self.profile.stopped)
+        if found != self.found:
+            self._log(f"Runs begun {found[0]}, ended {found[1]}")
+            self.found = found
+        return found
 
     def _started(self, folder: Path, log: Path, starts: int, keys) -> bool:
         """Whether the run started. Keys that do not look at the screen are pressed once more when it did not start
@@ -599,6 +627,7 @@ class Series(QObject):
 
     def _quit(self) -> None:
         self.said.emit(f"Quitting {self.profile.title}")
+        self._log(f"Quitting {self.profile.title}")
         self._keys(self.profile.quit)
         ends = self.machine.now() + QUIT_WAIT
         while self.machine.running(self.profile.program) and self.machine.now() < ends:
@@ -614,6 +643,7 @@ class Series(QObject):
             raise Stopped("Canceled.")
 
     def _pause(self, seconds: float) -> None:
+        self._log(f"Wait {seconds:.1f} s")
         ends = self.machine.now() + seconds
         while self.machine.now() < ends:
             self._alive()
@@ -624,12 +654,13 @@ class Series(QObject):
         if not self.machine.running(self.profile.program):
             raise Stopped(f"{self.profile.title} closed.")
 
-    def _wait(self, ready: Callable[[], bool], seconds: float, doing: str, failed: str, game: bool = True) -> None:
-        """Until *ready*; with *game* the game must run all the while."""
+    def _wait(self, ready: Callable[[], bool], seconds: float | None, doing: str, failed: str, game: bool = True) -> None:
+        """Until *ready*, without an end when *seconds* is None; with *game* the game must run all the while."""
         self.said.emit(doing)
-        ends = self.machine.now() + seconds
+        self._log(doing)
+        ends = None if seconds is None else self.machine.now() + seconds
         while not ready():
-            if self.machine.now() >= ends:
+            if ends is not None and self.machine.now() >= ends:
                 raise Stopped(failed)
             if game:
                 self._alive()

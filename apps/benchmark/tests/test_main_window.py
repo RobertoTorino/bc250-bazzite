@@ -18,6 +18,7 @@ from game_benchmark import APP_ID, APP_NAME, INFO, LOGO_PATH, ROOT, __version__,
 from game_benchmark.charts import verdict
 from game_benchmark.log_dialog import LogDialog
 from game_benchmark.main_window import MainWindow
+from game_benchmark.profiles import SOTTR
 
 
 @pytest.fixture(autouse=True)
@@ -313,8 +314,7 @@ def test_a_series_that_needs_a_hand_says_so_on_top(qapp, tmp_path, monkeypatch):
                                                                               hand.ring()))
     machine.by_hand_after = 200
     window.play_button.click()
-    assert shown == ["The keys did not start the benchmark. Click in the game first. Press Esc until you see the main menu. Choose Options, "
-                     "then Display and Graphics, and press R. The series goes on by itself once the benchmark runs."]
+    assert shown == [hand.todo(1, 5, SOTTR.by_hand)] and "<li>" in shown[0]
     assert rings == [1]
     assert window.hand_popup is None                # the run started by hand: it closed
     window.close()

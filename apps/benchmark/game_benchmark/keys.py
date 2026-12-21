@@ -95,7 +95,9 @@ def window(title: str) -> tuple[int, int] | None:
         return None
 
 
-def focus(title: str) -> None:
+def focus(title: str) -> bool:
+    """Whether the game has a window to bring to the front."""
     ids = _xdotool("search", "--name", title).split()
     if ids:
         _xdotool("windowactivate", ids[-1])
+    return bool(ids)

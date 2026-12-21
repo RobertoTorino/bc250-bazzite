@@ -359,16 +359,18 @@ The main menu of Shadow of the Tomb Raider sways a little, so the app also looks
 until **Options** is chosen, so a save game doesn't change the path. A key that the game loses does no harm there. While a series runs, Esc doesn't close the app, and the window that asks for a
 hand leaves the keys with the game.
 
-When the keys still do not start a run, a window opens on top of the game with a warning sound. Do this:
+When the keys still do not start a run, a window opens on top of the game with a warning sound. It names the run and
+says what to press, step by step. After a run, the game usually stands on its results:
 
-1. Click in the game.
-2. Press **Esc** until you see the main menu.
-3. Choose **Options**, then **Display and Graphics**.
-4. Press **R**.
+- In Shadow of the Tomb Raider, press **R** on the results.
+- In Cyberpunk 2077, press **Esc** and **Enter** on the results, and **Space** on the title screen. Choose
+  **Settings**, then **Graphics**, and press **B** and **Enter**.
 
-For Cyberpunk 2077, choose **Settings**, then **Graphics**, and press **B**.
+Click on an empty spot in the game first, so no row of a menu is chosen. The app waits as long as you need. The series
+goes on from there, and the window closes. **Stop** in that window ends the series and the game.
 
-The series goes on from there, and the window closes. **Stop** in that window ends the series and the game.
+The app writes every step of a series to `steps.log`, with its time. It holds each key, each wait and each screen it
+saw or missed. **Files** below says where it is.
 
 The bottom row shows the board as it is now:
 
@@ -393,6 +395,7 @@ has all three.
 | `~/mangohud-logs` | MangoHud's logs, or the folder its settings name |
 | `~/.local/share/bc250-game-benchmark-windows-logs` | The Windows logs you added, with their readings |
 | `~/.local/share/bc250-game-benchmark-runs` | The frame times and the readings of the runs that count, from **Benchmark**, the saved series `series.json` and the kernel's lines of a restart |
+| `~/.local/share/bc250-game-benchmark-runs/steps.log` | Every step of every series, with its time |
 | `~/.local/share/bc250-game-benchmark-runs/history.db` | Every series, with its board and its runs |
 | `~/.local/share/bc250-game-benchmark-runs/last-settings.json` | The board's settings at the start of the last series |
 | `~/.local/share/bc250-game-benchmark-runs/gpu-speed.json` | The GPU's speed, measured once after each start of the board |

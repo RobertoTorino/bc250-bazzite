@@ -67,6 +67,7 @@ class FakeMachine:
         self.pointer = 0
         self.page = "off"                       # the screen Shadow of the Tomb Raider shows
         self.row = 0                            # the chosen row of its main menu: Options is 2, Quit Game 4
+        self.first_row = 0                      # the row that is chosen when the main menu comes
         self.thanks = False                     # the thanks of a first start lie over the menu
         self.lost_until = 0.0                   # the game stands still until then, and loses its keys
         self.keys_at: list[tuple[str, float]] = []
@@ -166,17 +167,19 @@ class FakeMachine:
     def reading(self):
         return self.clock, 97.0, 1850, 58.0, 4.6, 55.0, 70.0, self.watts, 95.0, 6.1, None, 12.5, 0.25, 3.0, None
 
-    def seen(self, marks) -> list:
-        there = {"menu": {screen.SOTTR_MENU} | ({screen.SOTTR_THANKS} if self.thanks else set())
+    def look(self, marks) -> dict[screen.Mark, float]:
+        rows = {screen.SOTTR_CREDITS: 3, screen.SOTTR_QUIT: 4}      # a chosen row looks different
+        there = {"menu": {mark for mark, row in rows.items() if row != self.row}
+                 | ({screen.SOTTR_THANKS} if self.thanks else set())
                  | ({screen.SOTTR_OPTIONS} if self.row == 2 else set()),
                  "options": {screen.SOTTR_LIST}, "display": {screen.SOTTR_BENCHMARK},
                  "results": {screen.SOTTR_BENCHMARK, screen.SOTTR_RESULTS}}.get(self.page, set())
-        return [mark for mark in marks if mark in there]
+        return {mark: 1.0 if mark in there else 0.3 for mark in marks}
 
     def _menu_key(self, name: str) -> None:
         """What a key does on the game's own screens, before the benchmark."""
         if self.page == "launcher" and name == "enter":
-            self.page, self.row = "menu", 0
+            self.page, self.row = "menu", self.first_row
         elif self.page == "menu" and self.thanks:
             self.thanks = name != "enter"
         elif self.page == "menu" and name in ("up", "down"):
@@ -295,10 +298,10 @@ class FakeCyberpunk(FakeMachine):
             self._show("title", self.late)
         return self.screen if self.clock >= self.since else "building"
 
-    def seen(self, marks) -> list:
+    def look(self, marks) -> dict[screen.Mark, float]:
         self.looks += 1
         shown = self._now()
-        return [] if self.hidden else [mark for mark in marks if shown in SHOWS[mark]]
+        return {mark: 1.0 if not self.hidden and shown in SHOWS[mark] else 0.3 for mark in marks}
 
     def press(self, name: str) -> bool:
         self.pressed.append(name)

@@ -18,6 +18,17 @@ SOUNDS = (Path("/usr/share/sounds/ocean/stereo/dialog-warning.oga"),
           Path("/usr/share/sounds/freedesktop/stereo/dialog-warning.oga"))
 
 
+WIDE = 820                              # px at full size: a step fits on two or three lines
+
+
+def todo(run: int, runs: int, steps: tuple[str, ...]) -> str:
+    """What to do for *run*, in numbered steps (owner, 21-12-2026: a text that did not fit the screen of the game left
+    the owner guessing)."""
+    listed = "".join(f"<li>{step}</li>" for step in steps or ("Start the benchmark in the game.",))
+    return (f"<b>Run {run} of {runs} did not start. Start it yourself:</b><ol>{listed}</ol>"
+            "When the run starts, this window closes by itself. Then leave the keyboard and the mouse alone.")
+
+
 class HandPopup(QDialog):
     def __init__(self, text: str, parent: QWidget | None = None, stop=None) -> None:
         super().__init__(parent, Qt.WindowType.Dialog | Qt.WindowType.WindowStaysOnTopHint)
@@ -29,7 +40,9 @@ class HandPopup(QDialog):
         self.label = QLabel(text)
         self.label.setWordWrap(True)
         self.label.setStyleSheet(f"font-size:{popups.px(design.POPUP_FONT)}px; font-weight:600;")
-        self.label.setMinimumWidth(popups.px(640))
+        self.label.setMinimumWidth(popups.px(WIDE))
+        self.label.ensurePolished()
+        self.label.setMinimumHeight(self.label.heightForWidth(popups.px(WIDE)))     # a list was cut off at its end
         self.ok_pill = ActionPill("OK", "Close this")
         self.ok_pill.clicked.connect(self.close)
         self.stop_pill = ActionPill("Stop", "The series and the game")

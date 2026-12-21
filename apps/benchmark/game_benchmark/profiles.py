@@ -12,8 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .screen import (CYBERPUNK_GRAPHICS, CYBERPUNK_INTRO, CYBERPUNK_MENU, CYBERPUNK_QUESTION, CYBERPUNK_SETTINGS,
-                     CYBERPUNK_TITLE, SOTTR_BENCHMARK, SOTTR_LIST, SOTTR_MENU, SOTTR_OPTIONS, SOTTR_RESULTS,
-                     SOTTR_THANKS, Mark)
+                     CYBERPUNK_TITLE, SOTTR_BENCHMARK, SOTTR_CREDITS, SOTTR_LIST, SOTTR_OPTIONS, SOTTR_QUIT,
+                     SOTTR_RESULTS, SOTTR_THANKS, Mark)
 
 POINTER = "pointer"
 
@@ -22,13 +22,15 @@ POINTER = "pointer"
 class See:
     """Until *mark* is on screen, *wait* s at most, and *then* s more before the next key: a screen that has just come
     can let a key pass. While it is not there, *press* is pressed after each look, and a screen with *skip* gets
-    *skip_key*, also when that screen lies over the mark's."""
+    *skip_key*, also when that screen lies over the mark's. *other* counts as the mark too: a chosen row of a menu looks
+    different, so a menu has a mark on two rows (21-12-2026: it came up with Quit Game chosen, and was not seen)."""
     mark: Mark
     wait: float
     then: float = 1.0
     press: str = ""
     skip: Mark | None = None
     skip_key: str = "space"
+    other: Mark | None = None
 
 
 # A step to the benchmark: a key and the seconds to wait after it, or a See
@@ -59,9 +61,12 @@ class Profile:
     started: str = ""                   # the log's line when a run starts
     stopped: str = ""                   # and when it ends
     shown: str = ""                     # its first line once the results are on screen: keys before it are lost
-    by_hand: str = ""                   # how to start the benchmark by hand, for the window that asks for it
+    by_hand: tuple[str, ...] = ()       # how to start the first run by hand, a step each; <b> on what to press or choose
+    by_hand_again: tuple[str, ...] = () # and a later run: the game stands on the results of the one before
     settle: float = 0                   # s on the results screen before a key; 0 is the series' own
 
+
+_CLICK = "Click once on an empty spot in the game."       # the keys go to it, and no row of a menu is chosen
 
 SOTTR_VALUES = {
     "AA": 2,
@@ -186,14 +191,18 @@ SOTTR = Profile(
     # Every screen is waited for (21-12-2026: on timers the first key came 50 s after the menu could take it). Up goes on
     # until Options is the chosen row, so a key that is lost while the game stands still does no harm: after a Mesa
     # update it did so for 23 s at the main menu (17-12-2026). The menu wraps, and a save adds rows at its top.
-    to_benchmark=(See(SOTTR_MENU, 180, skip=SOTTR_THANKS, skip_key="enter"), See(SOTTR_OPTIONS, 60, press="up"),
+    to_benchmark=(See(SOTTR_CREDITS, 180, skip=SOTTR_THANKS, skip_key="enter", other=SOTTR_QUIT),
+                  See(SOTTR_OPTIONS, 60, press="up"),
                   ("enter", 0.5), See(SOTTR_LIST, 15),
                   ("down", 0.6), ("down", 0.6), ("down", 0.6), ("enter", 0.5),  # Display and Graphics
                   See(SOTTR_BENCHMARK, 30, then=2.0), ("r", 1.0)),
     again=(See(SOTTR_RESULTS, 30), ("r", 1.0)),         # the results screen has Run benchmark too
     shown="[Validate Settings]",                        # 14 s after the stop on the Bazzite board, 17-12-2026
-    by_hand="Click in the game first. Press Esc until you see the main menu. Choose Options, then Display and Graphics, and press R. The "
-            "series goes on by itself once the benchmark runs.",
+    by_hand=(_CLICK, "Press <b>Esc</b> until the main menu shows.",
+             "Choose <b>Options</b>, then <b>Display and Graphics</b>, and press <b>R</b>."),
+    by_hand_again=(_CLICK, "Do you see <b>Results</b> at the top right? Press <b>R</b>. You are done.",
+                   "Something else? Press <b>Esc</b> until the main menu shows. Choose <b>Options</b>, then "
+                   "<b>Display and Graphics</b>, and press <b>R</b>."),
     quit=(("esc", 2.5), ("esc", 2.5), ("esc", 2.5),     # the results, Display and Graphics, Options
           ("down", 0.6), ("down", 0.6), ("enter", 2.5),  # Options stays chosen, Quit Game is two down
           ("enter", 1.0)),                              # Yes
@@ -326,8 +335,11 @@ CYBERPUNK = Profile(
     settle=2,                                           # the results screen comes with summary.json
     to_benchmark=(*_TO_MENU, *_TO_SETTINGS, *_RUN),
     again=(*_BACK, *_TO_SETTINGS, *_RUN),
-    by_hand="Click in the game first. Press Esc until you see the main menu. Choose Settings, then Graphics, and press "
-            "B. The series goes on by itself once the benchmark runs.",
+    by_hand=(_CLICK, "Do you see the title screen? Press <b>Space</b>.",
+             "In the main menu, choose <b>Settings</b>, then <b>Graphics</b>. Press <b>B</b>, then <b>Enter</b>."),
+    by_hand_again=(_CLICK, "Do you see the results of a run? Press <b>Esc</b>, then <b>Enter</b>.",
+                   "Do you see the title screen? Press <b>Space</b>.",
+                   "In the main menu, choose <b>Settings</b>, then <b>Graphics</b>. Press <b>B</b>, then <b>Enter</b>."),
     quit=(*_BACK, (POINTER, 0.4), ("left", 0.4), ("left", 0.4), ("up", 0.4), ("enter", 1.0)),  # Quit Game asks nothing
 )
 

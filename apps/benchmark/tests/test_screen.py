@@ -21,7 +21,7 @@ def shot(mark: screen.Mark, right: int = 0, down: int = 0) -> QImage:
 
 def marks() -> list[screen.Mark]:
     found = [step for profile in PROFILES for step in (*profile.to_benchmark, *profile.again) if isinstance(step, See)]
-    return sorted({mark for step in found for mark in (step.mark, step.skip) if mark}, key=lambda mark: mark.name)
+    return sorted({mark for step in found for mark in (step.mark, step.skip, step.other) if mark}, key=lambda mark: mark.name)
 
 
 @pytest.mark.parametrize("mark", marks(), ids=lambda mark: mark.name)

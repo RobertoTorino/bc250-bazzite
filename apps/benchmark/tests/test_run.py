@@ -7,7 +7,7 @@ from __future__ import annotations
 import pytest
 from fake_game import BOARD, FakeMachine
 
-from game_benchmark import frames, games, runner
+from game_benchmark import frames, games, hand, runner
 from game_benchmark.profiles import SOTTR
 
 
@@ -234,6 +234,41 @@ def test_the_thanks_of_a_first_start_are_closed(machine, tmp_path, qapp):
     assert seen["done"][0][0] is True and machine.pressed[:3] == ["enter", "enter", "up"]
 
 
+@pytest.mark.parametrize("row", range(5))
+def test_the_menu_is_seen_whichever_row_is_chosen(machine, tmp_path, qapp, row):
+    machine.first_row = row                     # 21-12-2026: Quit Game was, and the app waited for a menu that was there
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"][0][0] is True and machine.runs == 5
+
+
+def test_the_log_says_which_keys_and_screens_came(machine, tmp_path, qapp):
+    found, _seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    steps = (tmp_path / "runs" / runner.STEPS).read_text(encoding="utf-8")
+    assert "Screen sottr-credits: seen after" in steps and "Key up: sent, until sottr-options" in steps
+    assert steps.count("Screen sottr-results: seen after") == 4 and "Done: 4 counted" in steps
+
+
+def test_a_series_waits_for_a_hand_as_long_as_it_takes(machine, tmp_path, qapp):
+    machine.by_hand_after = 3000                # some 50 minutes: Win Game Benchmark waits so since 18-12-2026
+    found, seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    assert seen["done"][0][0] is True
+
+
+def test_the_steps_for_a_hand_fit_the_screen_the_game_shows(machine, tmp_path, qapp):
+    found, seen = series(machine, tmp_path, qapp)
+    asked = []
+    found.hand.connect(lambda text: (asked.append(text), setattr(machine, "by_hand_after", machine.waits + 5)))
+    found.ran.connect(lambda run, state, average, _note: setattr(machine, "by_hand_after", 10**9)
+                      if run == 3 and state == "Done" else None)
+    machine.by_hand_after = 10**9
+    found.start(threaded=False)                 # 21-12-2026: round 5 stood on its results, the text began at the menu
+    assert asked == [hand.todo(1, 5, SOTTR.by_hand), hand.todo(5, 5, SOTTR.by_hand_again)]
+    assert "Results" not in asked[0] and "Results" in asked[1] and seen["done"][0][0] is True
+
+
 def test_the_next_run_starts_as_soon_as_the_results_show(machine, tmp_path, qapp):
     found, _seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
@@ -247,7 +282,7 @@ def test_stop_in_the_hand_window_ends_the_game(machine, tmp_path, qapp):
     asked = []
     found.hand.connect(lambda text: (asked.append(text), found.abandon()))
     found.start(threaded=False)
-    assert asked == [f"The keys did not start the benchmark. {SOTTR.by_hand}"]
+    assert asked == [hand.todo(1, 5, SOTTR.by_hand)]
     assert seen["done"] == [(False, "Stopped by hand. The game was ended.")] and machine.killed == 1
 
 

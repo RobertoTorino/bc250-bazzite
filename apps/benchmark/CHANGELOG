@@ -1,3 +1,13 @@
+Changelog: 21-12-2026 16:33:15
+
+Added. The app writes every step of a series to steps.log in the runs folder, as Win Game Benchmark does: each key, each wait and each screen it saw or missed (owner, 21-12-2026). Round 5 of a series did not start by itself, and nothing said why.
+
+Fixed. The window that asks for a hand names the run and says what to press on each screen, in numbered steps (owner, 21-12-2026). It only told the way from the main menu, also when the game stood on the results of a run.
+
+Fixed. The window that asks for a hand waits as long as it takes, as in Win Game Benchmark. The series stopped after 10 minutes.
+
+Fixed. The main menu of Shadow of the Tomb Raider is known whichever row is chosen. With Quit Game chosen, the app waited for a menu that was there.
+
 Changelog: 21-12-2026 14:25:56
 
 Release 0.6.0.

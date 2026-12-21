@@ -51,7 +51,8 @@ CYBERPUNK_QUESTION = Mark("cyberpunk-question", 650, 310)      # the question "R
 
 # Cut from the screenshots of the series of 21-12-2026 on the Bazzite board, 1920 x 1080
 SOTTR_THANKS = Mark("sottr-thanks", 845, 850)                  # CONTINUE, on the thanks over the menu of a first start
-SOTTR_MENU = Mark("sottr-menu", 170, 480, sway=16)             # Credits and Quit Game, in the main menu
+SOTTR_CREDITS = Mark("sottr-credits", 170, 480, sway=16)       # Credits in the main menu, not chosen
+SOTTR_QUIT = Mark("sottr-quit", 170, 540, sway=16)             # Quit Game, not chosen. One of the two always is not
 SOTTR_OPTIONS = Mark("sottr-options", 160, 404, sway=16)       # Options in the main menu, chosen
 SOTTR_LIST = Mark("sottr-list", 175, 285, sway=16)             # Gameplay, Display and Graphics, in Options
 SOTTR_BENCHMARK = Mark("sottr-benchmark", 1035, 983)           # R RUN BENCHMARK, on Display and Graphics
@@ -112,6 +113,11 @@ def score(screen: QImage, mark: Mark, picture: QImage | None = None) -> float:
     return _alike(screen, x, y, picture, STEP)
 
 
+def scores(screen: QImage | None, marks) -> dict[Mark, float]:
+    """How much each of the marks is on the screen; 0 without a screenshot."""
+    return {mark: score(screen, mark) if screen is not None else 0.0 for mark in marks}
+
+
 def seen(screen: QImage | None, marks) -> list[Mark]:
     """The marks that are on the screen."""
-    return [mark for mark in marks if screen is not None and score(screen, mark) >= SEEN]
+    return [mark for mark, found in scores(screen, marks).items() if found >= SEEN]

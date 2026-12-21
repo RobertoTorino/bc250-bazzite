@@ -1,5 +1,5 @@
 {
- "next": 237,
+ "next": 243,
  "apps": [
   {
    "number": 0,
@@ -202,7 +202,7 @@
     {
      "id": 120,
      "text": "UI Test, a new app that does the device tests",
-     "note": "An app like Cypress: it starts the draft portal and its apps, works them as a user would (clicks, keys, the controller), checks what the windows show, and reports each test as passed or failed. Nexus Release Tool calls it in step 7, **Device test**, where a person tests the draft by hand today.\n\nOwner, 29-11-2026: a development app (`dev/`, with Nexus's name and design). It is used during a release and replaces the manual test on the board step. The first version tests a portal install. A failed test presses Not OK by itself (owner, 29-11-2026). The tests are written in Python, as in the other development apps (owner, 29-11-2026).\n\nSuite: Both."
+     "note": "An app like Cypress: it starts the draft portal and its apps, works them as a user would (clicks, keys, the controller), checks what the windows show, and reports each test as passed or failed. Nexus Release Tool calls it in step 7, **Device test**, where a person tests the draft by hand today.\n\nOwner, 29-11-2026: a development app (`dev/`, with Nexus's name and design). It is used during a release and replaces the manual test on the board step. The first version tests a portal install. A failed test presses Not OK by itself (owner, 29-11-2026). The tests are written in Python, as in the other development apps (owner, 29-11-2026).\n\nSuite: Both.\n\nOwner, 21-12-2026: a development app that tests the interface as a user would use it. Priority 5 of the list."
     },
     {
      "id": 121,
@@ -256,6 +256,21 @@
      "id": 229,
      "text": "The bold symbols of the full-screen window in every app, the info symbol first.",
      "note": "Owner, 19-12-2026: likes the new info symbol, a bold \"i\" without a circle, and wants it in all apps, and maybe more of these symbols.\n\nThe symbols are drawn in core's full/glyphs.py: info, refresh, menu, minimize, close, folder, log, save, edit, delete, view, camera, record and others. BC-250 Game Loader, BC-250 Game Benchmark and Win GPU Driver have them. The other windows have core's round symbols (RoundSymbol and InfoButton in widgets.py).\n\n**Open:** which other symbols, and whether a small window gets them at the size of its title row. A picture first.\n\n**Where:** core (widgets.py, symbols.py, full/glyphs.py), all apps, all suites"
+    },
+    {
+     "id": 238,
+     "text": "Investigate if the suite can do without Steam completely.",
+     "note": "Owner, 21-12-2026, for later. Priority 3 of the list, after the game managers add their games to Game Loader. An investigation first, no change yet."
+    },
+    {
+     "id": 241,
+     "text": "Trial: Windows on PlayStation 5.",
+     "note": "Owner, 21-12-2026, for later. Priority 8 of the list. A proof of concept. ps5-bazzite is the reference: see which of its logic can be used again.\n\nA lead, not tried by us: https://github.com/mr-Native/nagi-ps5-patches has patches for the PS5 on the driver of https://github.com/D-Ogi/amdgpu-wddm. On 21-12-2026 they stood on release 39v8."
+    },
+    {
+     "id": 242,
+     "text": "Every app gets the new design framework.",
+     "note": "Owner, 21-12-2026: from now on the new design framework is used for the apps. Game Loader and Game Benchmark are the examples. The framework may not be complete yet and may need improvements itself. Tickets 93 and 121 are about the same design."
     }
    ]
   },
@@ -1216,6 +1231,11 @@
     {
      "id": 167,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 240,
+     "text": "A short compilation video of the tested games on the results page of the website.",
+     "note": "Owner, 21-12-2026, for later. Priority 7 of the list. The Portal video tour app makes the recording. The app may get a new name then."
     }
    ]
   },
@@ -1545,8 +1565,9 @@
     },
     {
      "id": 153,
-     "text": "Run tab: Cyberpunk 2077 and Red Dead Redemption 2 in Win Game Benchmark, and Red Dead Redemption 2 in BC-250 Game Benchmark.",
-     "note": "Owner, 17-12-2026: after Shadow of the Tomb Raider, the other games on both systems. Win Game Benchmark has only Shadow of the Tomb Raider. BC-250 Game Benchmark has it and Cyberpunk 2077."
+     "text": "Run tab: Cyberpunk 2077 in Win Game Benchmark.",
+     "done": "21-12-2026",
+     "note": "Owner, 17-12-2026: after Shadow of the Tomb Raider, the other games on both systems. Win Game Benchmark had only Shadow of the Tomb Raider. BC-250 Game Benchmark has it and Cyberpunk 2077.\n\n**Built:** Win Game Benchmark runs Cyberpunk 2077. Its series of 20-12-2026 is on the results page."
     },
     {
      "id": 154,
@@ -1564,11 +1585,6 @@
      "note": "Measured 17-12-2026, app 1091500, Proton Experimental and Proton-CachyOS. The engine watchdog fires after 120 s. In PROTON_LOG the last calls of the main thread were netprofm GetConnectivity, a lead toward an online wait that is not tested yet. The GOG version through Heroic runs on the same board. Owner, 17-12-2026: it starts from Steam on the Windows board with 8 GB."
     },
     {
-     "id": 157,
-     "text": "Red Dead Redemption 2 from Steam runs out of memory on Bazzite.",
-     "note": "Measured 17-12-2026 with the 6 GB split. Four kernel kills. The game took about 5.5 to 5.8 GB, the Rockstar SocialClubHelper about 1.4 GB, and RAM and zram were both full. The owner reinstalls it through Heroic. Owner, 17-12-2026: it starts from Steam on the Windows board with 8 GB."
-    },
-    {
      "id": 181,
      "text": "Symbols transform to Pills."
     },
@@ -1583,35 +1599,45 @@
      "text": "Close the open portal before a series: the app asks the portal itself, since apps opened from the portal share its group.",
      "copy": true,
      "tag": "bc250-windows",
-     "note": "Game Benchmark's question before a series has a row Close BC250 Bazzite Suite when the portal is open. It asks the portal over core's instance socket (`instance.ask`, `BUSY`, `QUIT`). The portal answers through `instance.serve(..., busy=, on_quit=)` and stays open while it installs or downloads. Measured on Bazzite on BC-250 on 20-12-2026: the open portal used 30 to 48% of a core in front and 6% of a core behind Cyberpunk 2077. Nothing is measured on Windows on BC-250 yet.\n\n**Where:** core, portal, Win Game Benchmark, wiki\n\n**Files:** `core/bc250_core/instance.py`, `core/tests/test_instance.py`, `portal/bc250_portal/__main__.py`, `portal/bc250_portal/main_window.py`, `apps/benchmark/game_benchmark/ready.py`, `runner.py`, `main_window.py`, `apps/benchmark/tests/test_baseline.py`, `test_main_window.py`, `fake_game.py`, `docs/apps/benchmark.md`, `docs/portal.md`, `docs/development/architecture.md`\n\nChanged on 20-12-2026."
+     "note": "Game Benchmark's question before a series has a row Close BC250 Bazzite Suite when the portal is open. It asks the portal over core's instance socket (`instance.ask`, `BUSY`, `QUIT`). The portal answers through `instance.serve(..., busy=, on_quit=)` and stays open while it installs or downloads. Measured on Bazzite on BC-250 on 20-12-2026: the open portal used 30 to 48% of a core in front and 6% of a core behind Cyberpunk 2077. Nothing is measured on Windows on BC-250 yet.\n\n**Where:** core, portal, Win Game Benchmark, wiki\n\n**Files:** `core/bc250_core/instance.py`, `core/tests/test_instance.py`, `portal/bc250_portal/__main__.py`, `portal/bc250_portal/main_window.py`, `apps/benchmark/game_benchmark/ready.py`, `runner.py`, `main_window.py`, `apps/benchmark/tests/test_baseline.py`, `test_main_window.py`, `fake_game.py`, `docs/apps/benchmark.md`, `docs/portal.md`, `docs/development/architecture.md`\n\nChanged on 20-12-2026.\n\nBuilt in Win Game Benchmark on 21-12-2026, uncommitted. The installed portal on Windows on BC-250 is older and does not answer yet, so closing a real portal is not tried there.",
+     "done": "21-12-2026"
     },
     {
      "id": 233,
      "text": "Press each key of a game's way to its benchmark once its screen has come, instead of after a fixed time.",
      "copy": true,
      "tag": "bc250-windows",
-     "note": "Seen on Bazzite on BC-250 on 21-12-2026: on timers, the first Space came 40 s after Cyberpunk 2077's title screen could take it, and the keys for Settings came while the main menu was still building. The second round of keys then started the run, but the app took it for none and opened the window that asks for a hand. Now the app takes a screenshot about once a second between runs and waits for a mark: a spot that looks the same every time, such as a menu or a button. On 170 screenshots of a series a mark on screen scored 0.98 to 1.00 and other screens at most 0.30. The second round of blind keys, for Shadow of the Tomb Raider, now gets its full wait. Windows on BC-250 had the same first round of keys that did not start the benchmark (20-12-2026). It needs its own screenshot tool, and its marks must be checked on its own screenshots.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/screen.py`, `marks/`, `profiles.py`, `runner.py`, `apps/benchmark/tests/fake_game.py`, `test_cyberpunk.py`, `test_run.py`, `test_main_window.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
+     "note": "Seen on Bazzite on BC-250 on 21-12-2026: on timers, the first Space came 40 s after Cyberpunk 2077's title screen could take it, and the keys for Settings came while the main menu was still building. The second round of keys then started the run, but the app took it for none and opened the window that asks for a hand. Now the app takes a screenshot about once a second between runs and waits for a mark: a spot that looks the same every time, such as a menu or a button. On 170 screenshots of a series a mark on screen scored 0.98 to 1.00 and other screens at most 0.30. The second round of blind keys, for Shadow of the Tomb Raider, now gets its full wait. Windows on BC-250 had the same first round of keys that did not start the benchmark (20-12-2026). It needs its own screenshot tool, and its marks must be checked on its own screenshots.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/screen.py`, `marks/`, `profiles.py`, `runner.py`, `apps/benchmark/tests/fake_game.py`, `test_cyberpunk.py`, `test_run.py`, `test_main_window.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026.\n\nBuilt in Win Game Benchmark on 21-12-2026, uncommitted. Tried with Cyberpunk 2077 on Windows on BC-250: every screen seen, 0.97 to 1.00, in two runs and the way out.",
+     "done": "21-12-2026"
     },
     {
      "id": 234,
      "text": "Before a series, the desktop must be 1920 x 1080 at 100%, also at a first series.",
      "copy": true,
      "tag": "bc250-windows",
-     "note": "Game Benchmark only compared the screen's mode and its scale with the last series, so a first series could start on any desktop. Now the size and the scale have one right value, and only the refresh rate is compared. It names each one that is wrong, once. Win Game Benchmark compares them with the last series in the same way (`keep` in `baseline.py`).\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/baseline.py` (`desktop`), `apps/benchmark/tests/test_baseline.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
+     "note": "Game Benchmark only compared the screen's mode and its scale with the last series, so a first series could start on any desktop. Now the size and the scale have one right value, and only the refresh rate is compared. It names each one that is wrong, once. Win Game Benchmark compares them with the last series in the same way (`keep` in `baseline.py`).\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/baseline.py` (`desktop`), `apps/benchmark/tests/test_baseline.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026.\n\nBuilt in Win Game Benchmark on 21-12-2026, uncommitted. Its tests pass on Windows on BC-250.",
+     "done": "21-12-2026"
     },
     {
      "id": 235,
      "text": "Pages Previous and Runs, and every series kept with its kernel, driver and board.",
      "copy": true,
      "tag": "bc250-windows",
-     "note": "A finished series lost its board, so nobody could see later which driver or build it ran on. Now history.db in the runs folder keeps every series with its board and runs. Previous shows a series again, and Runs sorts every run on a column. Win Game Benchmark needs the same history, stored with the system Windows (the last argument of `history.store`). Add on Bazzite then copies those series, so its tables show the Windows build and GPU driver.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/history.py`, `tables.py`, `measures.py` (`read`, `beside`), `logs.py` (`add_history`), `run_page.py` (`set_system`), `runner.py`, `main_window.py`, `report.py`, `apps/benchmark/tests/test_history.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
+     "note": "A finished series lost its board, so nobody could see later which driver or build it ran on. Now history.db in the runs folder keeps every series with its board and runs. Previous shows a series again, and Runs sorts every run on a column. Win Game Benchmark needs the same history, stored with the system Windows (the last argument of `history.store`). Add on Bazzite then copies those series, so its tables show the Windows build and GPU driver.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/history.py`, `tables.py`, `measures.py` (`read`, `beside`), `logs.py` (`add_history`), `run_page.py` (`set_system`), `runner.py`, `main_window.py`, `report.py`, `apps/benchmark/tests/test_history.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026.\n\nBuilt in Win Game Benchmark on 21-12-2026, uncommitted. Seen on Windows on BC-250 with 19 series and 62 runs of Cyberpunk 2077.",
+     "done": "21-12-2026"
     },
     {
      "id": 236,
      "text": "Shadow of the Tomb Raider: each key waits for its screen.",
      "copy": true,
      "tag": "bc250-windows",
-     "note": "On timers the first key came 50 seconds after the main menu could take it, and each next run waited 17 seconds on the results screen. Now the app waits for five screens, presses Up until Options is chosen, and closes the thanks for the purchase. The main menu sways up to 10 pixels, so a mark can be looked for around its spot (`sway`). The marks come from GOG's version at 1920 x 1080 on Bazzite. Check them on Windows screenshots first, as those of Cyberpunk 2077. It needs the screens of ticket 233 there.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/screen.py`, `profiles.py`, `runner.py` (`_see`), `marks/sottr-*.webp`, `apps/benchmark/tests/test_screen.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
+     "note": "On timers the first key came 50 seconds after the main menu could take it, and each next run waited 17 seconds on the results screen. Now the app waits for five screens, presses Up until Options is chosen, and closes the thanks for the purchase. The main menu sways up to 10 pixels, so a mark can be looked for around its spot (`sway`). The marks come from GOG's version at 1920 x 1080 on Bazzite. Check them on Windows screenshots first, as those of Cyberpunk 2077. It needs the screens of ticket 233 there.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/screen.py`, `profiles.py`, `runner.py` (`_see`), `marks/sottr-*.webp`, `apps/benchmark/tests/test_screen.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026.\n\nBuilt in Win Game Benchmark on 21-12-2026, uncommitted. Tried on Windows on BC-250: every screen seen, 0.97 to 1.00, in two runs and the way out.",
+     "done": "21-12-2026"
+    },
+    {
+     "id": 239,
+     "text": "Trial: an automated benchmark that records actual gameplay in a game.",
+     "note": "Owner, 21-12-2026, for later. Priority 6 of the list. A proof of concept, beside the benchmarks the games have themselves."
     }
    ]
   },
@@ -1628,6 +1654,11 @@
     {
      "id": 230,
      "text": "Add a feature to be able to use custom icons for the Game"
+    },
+    {
+     "id": 237,
+     "text": "Game managers: add a game to Game Loader instead of Steam.",
+     "note": "Owner, 21-12-2026, for later. Priority 2 of the list. The game managers write their shortcuts into Steam now."
     }
    ]
   }
