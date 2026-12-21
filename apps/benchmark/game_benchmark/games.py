@@ -16,11 +16,11 @@ from pathlib import Path
 from bc250_core import umu
 from bc250_core.steam import STEAM_DIRS
 
+from .measures import FRAMETIMES            # in the name of the results file's twin with every frame
 from .names import HEROIC, _json, _pairs
 from .profiles import Profile
 
 DOCUMENTS = "drive_c/users/steamuser/Documents"
-FRAMETIMES = "_frametimes_"                 # the results file's twin with every frame
 SUMMARY, FRAMES = "summary.json", "frames.csv"     # in a folder per run
 _AVERAGE = re.compile(r"^\s*Average FPS:\s*([\d.]+)", re.M)
 _FRAMES = re.compile(r"^\s*Num Frames:\s*(\d+)", re.M)
@@ -86,6 +86,13 @@ def umu_game(home: Path, profile: Profile) -> umu.Game | None:
     return replace(game, arguments=game.arguments + more, variables={**game.variables, "MANGOHUD": "0"})
 
 
+def installed(home: Path, profile: Profile) -> Profile:
+    """*profile* for the game as it is installed: from GOG, as on the Windows board, or else from Steam (owner, 21-12-2026)."""
+    if profile.heroic and profile.steam_id and umu_game(home, profile) is None:
+        return replace(profile, heroic="")
+    return profile
+
+
 def place(home: Path, profile: Profile) -> Path | None:
     """Where the game is installed, for the drive it is on."""
     if profile.heroic:
@@ -98,7 +105,8 @@ def picture(home: Path, profile: Profile) -> Path | None:
     """The game's picture as Heroic or Steam keeps it."""
     if profile.heroic:
         game = umu_game(home, profile)
-        return game.icon if game else None
+        if game and game.icon or not profile.steam_id:
+            return game.icon if game else None
     caches = [Path(folder.replace("~", str(home), 1)) / f"appcache/librarycache/{profile.steam_id}" for folder in STEAM_DIRS]
     return next((found for cache in caches for found in sorted(cache.rglob("library_600x900.jpg"))), None)
 
@@ -149,7 +157,7 @@ def write_values(reg: Path, profile: Profile) -> int:
     head = _section(profile)
     start = next((n for n, line in enumerate(lines) if line.startswith(head + " ") or line == head), None)
     if start is None:
-        raise GameError("Start the game once from Steam first: its settings are not there yet")
+        raise GameError("Start the game once first: its settings are not there yet")
     end = next((n for n in range(start + 1, len(lines)) if not lines[n].strip()), len(lines))
     wanted = {name: f'"{name}"=dword:{value:08x}' for name, value in profile.values.items()}
     changed = 0

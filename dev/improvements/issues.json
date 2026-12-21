@@ -1,5 +1,5 @@
 {
- "next": 234,
+ "next": 237,
  "apps": [
   {
    "number": 0,
@@ -1535,12 +1535,13 @@
     {
      "id": 150,
      "text": "Run tab: a history of every series, with a series selector.",
-     "note": "Owner, 17-12-2026: keep the history in SQLite, with a selector in the app. Now a finished series deletes series.json, so a reopened window shows an empty Run tab, and the board table of a series is lost. Proposal: history.db in the runs folder, a row per series (game, start and end, the board table at the start, how it ended) and a row per run (state, average, GPU power, clock and temperature, note, its frame-time file). The series writes it after every run; series.json stays for resuming. The Run tab shows a picked past series read only; Start begins a new one.\n\n**Open:** Compare all runs of a game or only the picked series; add the series of 17-12-2026 without their board tables; a picture of the Run tab first.\n\n**Where:** BC-250 Game Benchmark (runner.py, run_page.py, main_window.py), wiki Sync between the two boards, owner, 17-12-2026: through GitHub, in BC-250 Game Benchmark and Win Game Benchmark. Each series is a text file of its own: the frame times, the averages and the Board table. Its name holds the board, the game and the date, so Git never merges. The SQLite database is not synced. Each app builds it from those files, as the index for the series selector and Compare. A private repository of its own, not a suite repository: the files hold board names, paths and Steam folder names. Each board has its own access, such as a GitHub token. The app pulls before Compare and pushes after a series."
+     "done": "21-12-2026",
+     "note": "Built 21-12-2026: history.db, the page Previous with the chosen series, and the page Runs. Series without a history are put together from their files. The sync through GitHub below is not built.\n\nOwner, 17-12-2026: keep the history in SQLite, with a selector in the app. Now a finished series deletes series.json, so a reopened window shows an empty Run tab, and the board table of a series is lost. Proposal: history.db in the runs folder, a row per series (game, start and end, the board table at the start, how it ended) and a row per run (state, average, GPU power, clock and temperature, note, its frame-time file). The series writes it after every run; series.json stays for resuming. The Run tab shows a picked past series read only; Start begins a new one.\n\n**Open:** Compare all runs of a game or only the picked series; add the series of 17-12-2026 without their board tables; a picture of the Run tab first.\n\n**Where:** BC-250 Game Benchmark (runner.py, run_page.py, main_window.py), wiki Sync between the two boards, owner, 17-12-2026: through GitHub, in BC-250 Game Benchmark and Win Game Benchmark. Each series is a text file of its own: the frame times, the averages and the Board table. Its name holds the board, the game and the date, so Git never merges. The SQLite database is not synced. Each app builds it from those files, as the index for the series selector and Compare. A private repository of its own, not a suite repository: the files hold board names, paths and Steam folder names. Each board has its own access, such as a GitHub token. The app pulls before Compare and pushes after a series."
     },
     {
      "id": 152,
      "text": "Compare: show the board of each system beside its runs, also on the saved page.",
-     "note": "Owner, 17-12-2026. GPU memory, CUs, CPU clock limit, graphics driver and Windows or kernel version, from the Run tab Board table of each series. The runs then carry their board with them."
+     "note": "Owner, 17-12-2026. GPU memory, CUs, CPU clock limit, graphics driver and Windows or kernel version, from the Run tab Board table of each series. The runs then carry their board with them.\n\n21-12-2026: Runs and the saved page have the kernel and the driver, and Previous has a series' whole board. Compare itself does not show them yet."
     },
     {
      "id": 153,
@@ -1590,6 +1591,27 @@
      "copy": true,
      "tag": "bc250-windows",
      "note": "Seen on Bazzite on BC-250 on 21-12-2026: on timers, the first Space came 40 s after Cyberpunk 2077's title screen could take it, and the keys for Settings came while the main menu was still building. The second round of keys then started the run, but the app took it for none and opened the window that asks for a hand. Now the app takes a screenshot about once a second between runs and waits for a mark: a spot that looks the same every time, such as a menu or a button. On 170 screenshots of a series a mark on screen scored 0.98 to 1.00 and other screens at most 0.30. The second round of blind keys, for Shadow of the Tomb Raider, now gets its full wait. Windows on BC-250 had the same first round of keys that did not start the benchmark (20-12-2026). It needs its own screenshot tool, and its marks must be checked on its own screenshots.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/screen.py`, `marks/`, `profiles.py`, `runner.py`, `apps/benchmark/tests/fake_game.py`, `test_cyberpunk.py`, `test_run.py`, `test_main_window.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
+    },
+    {
+     "id": 234,
+     "text": "Before a series, the desktop must be 1920 x 1080 at 100%, also at a first series.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Game Benchmark only compared the screen's mode and its scale with the last series, so a first series could start on any desktop. Now the size and the scale have one right value, and only the refresh rate is compared. It names each one that is wrong, once. Win Game Benchmark compares them with the last series in the same way (`keep` in `baseline.py`).\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/baseline.py` (`desktop`), `apps/benchmark/tests/test_baseline.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
+    },
+    {
+     "id": 235,
+     "text": "Pages Previous and Runs, and every series kept with its kernel, driver and board.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "A finished series lost its board, so nobody could see later which driver or build it ran on. Now history.db in the runs folder keeps every series with its board and runs. Previous shows a series again, and Runs sorts every run on a column. Win Game Benchmark needs the same history, stored with the system Windows (the last argument of `history.store`). Add on Bazzite then copies those series, so its tables show the Windows build and GPU driver.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/history.py`, `tables.py`, `measures.py` (`read`, `beside`), `logs.py` (`add_history`), `run_page.py` (`set_system`), `runner.py`, `main_window.py`, `report.py`, `apps/benchmark/tests/test_history.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
+    },
+    {
+     "id": 236,
+     "text": "Shadow of the Tomb Raider: each key waits for its screen.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "On timers the first key came 50 seconds after the main menu could take it, and each next run waited 17 seconds on the results screen. Now the app waits for five screens, presses Up until Options is chosen, and closes the thanks for the purchase. The main menu sways up to 10 pixels, so a mark can be looked for around its spot (`sway`). The marks come from GOG's version at 1920 x 1080 on Bazzite. Check them on Windows screenshots first, as those of Cyberpunk 2077. It needs the screens of ticket 233 there.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/screen.py`, `profiles.py`, `runner.py` (`_see`), `marks/sottr-*.webp`, `apps/benchmark/tests/test_screen.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
     }
    ]
   },

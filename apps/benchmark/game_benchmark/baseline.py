@@ -18,6 +18,7 @@ from . import board, games, ready
 from .profiles import Profile
 
 STATE = "last-settings.json"                            # in the runs folder: what the last series ran with
+DESKTOP, SCALE = "1920x1080", "100%"                   # every screen that is on (owner, 21-12-2026)
 SPEED, SPEED_STATE = "GPU speed", "gpu-speed.json"      # GFLOPS, and the start of the board it was measured in
 SPEED_OFF = 0.03                                        # two CUs are 5%, and two runs of vkpeak differ by 0.1%
 NO_VKPEAK = "vkpeak did not measure the GPU's speed."
@@ -49,6 +50,17 @@ def screen(run=_run) -> tuple[str, str]:
             modes.append(f"{size.get('width')}x{size.get('height')} at {round(float(mode.get('refreshRate', 0)))} Hz")
         scales.append(f"{round(float(output.get('scale', 1)) * 100)}%")
     return ", ".join(modes) or board.NONE, ", ".join(scales) or board.NONE
+
+
+def desktop(mode: str, scale: str) -> dict[str, str]:
+    """A line for the screen's size and one for its scale, by their names, when they are not the ones of a series. What
+    KDE does not say is left to the comparison with the last series."""
+    wrong = {}
+    if mode != board.NONE and any(one.partition(" at ")[0] != DESKTOP for one in mode.split(", ")):
+        wrong["Screen"] = f"Screen is {mode}. It must be {DESKTOP}."
+    if scale != board.NONE and any(one != SCALE for one in scale.split(", ")):
+        wrong["Display scale"] = f"Display scale is {scale}. It must be {SCALE}."
+    return wrong
 
 
 def cpu_policy(sys_root: Path = Path("/sys"), run=_run) -> str:
@@ -124,9 +136,11 @@ class Baseline:
         game = games.umu_game(self.home, profile) if profile.heroic else None
         if game is not None:
             self.now["Proton"] = game.proton.name if game.proton else "umu-run's own"
+        fixed = desktop(self.now.get("Screen", board.NONE), self.now.get("Display scale", board.NONE))
+        wrong += fixed.values()
         last = _read(self.file)
         for name, now in self.now.items():
-            if name in last and last[name] != now:
+            if name in last and last[name] != now and name not in fixed:
                 wrong.append(f"{name} is {now}. In the last series: {last[name]}.")
         return wrong + self._speed(boot, last.get(SPEED, ""))
 

@@ -16,19 +16,19 @@ from game_benchmark.profiles import CYBERPUNK, POINTER, SOTTR, See
 HEROIC_CONFIG = ".var/app/com.heroicgameslauncher.hgl/config/heroic/GamesConfig"
 
 
-def install(home, arguments: str = "") -> None:
+def install(home, arguments: str = "", profile=CYBERPUNK, program: str = "bin\\x64\\Cyberpunk2077.exe") -> None:
     """Heroic's files with the game, as Heroic wrote them on a BC-250."""
-    heroic, folder = home / HEROIC_CONFIG.removesuffix("/GamesConfig"), home / "Games/Heroic/Cyberpunk 2077"
+    heroic, folder = home / HEROIC_CONFIG.removesuffix("/GamesConfig"), home / "Games/Heroic" / profile.title
     files = {
-        heroic / "store_cache/gog_library.json": {"games": [{"app_name": CYBERPUNK.heroic, "title": "Cyberpunk 2077"}]},
-        heroic / "store_cache/umu.json": {f"gog_{CYBERPUNK.heroic}": "umu-1091500"},
+        heroic / "store_cache/gog_library.json": {"games": [{"app_name": profile.heroic, "title": profile.title}]},
+        heroic / "store_cache/umu.json": {f"gog_{profile.heroic}": "umu-test"},
         heroic / "gog_store/installed.json": {"installed": [
-            {"platform": "windows", "install_path": str(folder), "is_dlc": False, "appName": CYBERPUNK.heroic}]},
-        heroic / f"GamesConfig/{CYBERPUNK.heroic}.json": {CYBERPUNK.heroic: {
-            "launcherArgs": arguments, "winePrefix": str(home / "Games/Heroic/Prefixes/Cyberpunk 2077")}},
-        folder / f"goggame-{CYBERPUNK.heroic}.info": {"playTasks": [
-            {"category": "game", "path": "bin\\x64\\Cyberpunk2077.exe", "type": "FileTask"}]},
-        folder / "bin/x64/Cyberpunk2077.exe": {}}
+            {"platform": "windows", "install_path": str(folder), "is_dlc": False, "appName": profile.heroic}]},
+        heroic / f"GamesConfig/{profile.heroic}.json": {profile.heroic: {
+            "launcherArgs": arguments, "winePrefix": str(home / "Games/Heroic/Prefixes" / profile.title)}},
+        folder / f"goggame-{profile.heroic}.info": {"playTasks": [
+            {"category": "game", "path": program, "type": "FileTask"}]},
+        folder / program.replace("\\", "/"): {}}
     for path, data in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data), encoding="utf-8")
@@ -45,6 +45,21 @@ def test_umu_run_starts_it_without_steam_or_heroic(tmp_path, monkeypatch, argume
     (game, app_id), = started
     assert app_id == "bc250-game-benchmark" and game.program.name == "Cyberpunk2077.exe"
     assert game.arguments == ["--launcher-skip"] and game.variables == {"MANGOHUD": "0"}
+
+
+def test_shadow_of_the_tomb_raider_runs_from_gog_or_else_from_steam(tmp_path, monkeypatch):
+    opened, started = [], []
+    monkeypatch.setattr(runner.umu, "available", lambda: True)
+    monkeypatch.setattr(runner.umu, "start", lambda game, app_id: started.append(game))
+    monkeypatch.setattr(runner, "xdg_open", opened.append)
+    steam = games.installed(tmp_path, SOTTR)
+    assert steam.heroic == "" and runner.Machine(tmp_path).launch(steam) == ""
+    assert opened == ["steam://rungameid/750920"] and started == []
+    install(tmp_path, profile=SOTTR, program="SOTTR.exe")
+    gog = games.installed(tmp_path, SOTTR)
+    assert gog is SOTTR and runner.Machine(tmp_path).launch(gog) == "" and len(opened) == 1
+    assert started[0].program.name == "SOTTR.exe" and started[0].variables == {"MANGOHUD": "0"}
+    assert games.installed(tmp_path, CYBERPUNK) is CYBERPUNK            # Steam's does not run here
 
 
 def test_why_it_cannot_start(tmp_path, monkeypatch):
@@ -172,7 +187,7 @@ def test_the_keys_stop_where_a_screen_does_not_come(tmp_path, qapp):
 def test_a_run_that_starts_by_the_last_of_the_keys_pressed_again_counts(tmp_path, qapp):
     """21-12-2026: the keys pressed once more took 39 s, and the 30 s for the start ended while they were pressed."""
     machine = FakeMachine(tmp_path / "board")
-    machine.on = True
+    machine.on, machine.page = True, "display"
     found = runner.Series(SOTTR, machine, tmp_path / "runs")
     keys = (("enter", 20.0), ("r", 3.0))                # enter starts nothing in the fake game, R starts a run
     assert found._started(machine.folder, machine.log, 0, keys)

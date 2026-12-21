@@ -9,7 +9,7 @@ that hold the time of every frame. Both systems' numbers come from the same math
 five times, with nobody at the keys.
 
 The window fills the screen, as that of [BC-250 Game Loader](loader.md). The boxes hold the games. The three buttons at the
-right open the pages **Benchmark**, **Compare** and **Logs**.
+right open the pages **Benchmark**, **Previous**, **Runs**, **Compare** and **Logs**.
 
 ## Install
 
@@ -108,6 +108,30 @@ in the logs.
 A game's Linux version and its Windows version through Proton get the same title. Uncheck the runs of the one you don't
 want to compare.
 
+## Previous
+
+**Previous** lists every series of the chosen game, of both systems. Choose a series to see its runs and its board below,
+as **Benchmark** showed them.
+
+| Column | What it means |
+|---|---|
+| Runs that count | The runs of the series whose logs are checked on **Logs** |
+| Average, 1% low | The median of those runs |
+| GPU limit | The GPU's highest clock at the start of the series |
+| Kernel or build | The kernel on Bazzite, or the build on Windows |
+| Driver | Mesa on Bazzite, or the GPU driver on Windows |
+
+The app saves the board's settings with every series. A dash means that a value was not saved. The app puts older series
+together from the times of their runs.
+
+## Runs
+
+**Runs** lists every run that counts, of both systems. Each run has its frame rates, what the board did, the kernel and the
+driver.
+
+Click a column to sort on it. Click it again to turn the order around. A dash always comes last. **Previous** sorts the
+same way.
+
 ## Compare
 
 **Compare** shows a game's runs on both systems side by side. The **i** beside each chart says what it shows.
@@ -126,7 +150,7 @@ The second chart shows the slowest frame of every half second, in the middle run
 stutter.
 
 **Save** writes the comparison as one page for a browser. It has the numbers, the charts and the share of frames that
-stutter.
+stutter. It also names the kernels and the drivers of the runs.
 
 ## Print the graphs
 
@@ -162,17 +186,17 @@ A log starts when the game starts, so it also holds the menus and loading screen
 **Benchmark** starts a game's own benchmark five times and records every run. Nobody needs to be at the keys. The app knows
 two games, both through Proton:
 
-- **Shadow of the Tomb Raider** from Steam
+- **Shadow of the Tomb Raider** from GOG, installed with Heroic, or else from Steam
 - **Cyberpunk 2077** from GOG, installed with Heroic
 
 Set it up once:
 
-1. Start the game once, so that it writes its settings. Start Shadow of the Tomb Raider from Steam and Cyberpunk 2077
-   from [BC-250 Game Loader](loader.md).
+1. Start the game once, so that it writes its settings. For a game from GOG, use
+   [BC-250 Game Loader](loader.md). For a game from Steam, use Steam.
 2. Set the desktop to 1920 x 1080 at 60 Hz with 100% scaling.
 3. Choose the game's box.
 
-The app starts Cyberpunk 2077 with `umu-run`, as BC-250 Game Loader does. Steam and Heroic can stay closed, so the game
+The app starts a game from GOG with `umu-run`, as BC-250 Game Loader does. Steam and Heroic can stay closed, so the game
 has more memory. The app skips the CD Projekt launcher by itself. Shadow of the Tomb Raider from Steam still needs Steam.
 
 A series runs without MangoHud, which costs time on every frame. The app turns it off for Cyberpunk 2077. For Shadow of
@@ -229,13 +253,14 @@ These must always be right:
 - No update of Bazzite waits for a restart.
 - No update of Bazzite runs now.
 - Cyberpunk 2077's voices, subtitles and screen texts are English.
+- The desktop is 1920 x 1080 with 100% scaling, on every screen that is on.
 
 These must be the same as at the last series:
 
 - the values of the bottom row, but **Update waiting** and **Flight Recorder**
 - the CPU's governor and the tuned profile
 - the processor's security mitigations, as the kernel started
-- the screen's mode and its scale
+- the screen's refresh rate
 - the Proton that starts the game
 - the GPU's speed, within 3%
 
@@ -295,21 +320,30 @@ The app watches every run. A run hung when the game uses no CPU time for 60 seco
 The app keeps the series after every step. When a run hung, or the whole board froze and had to be restarted, you
 don't start over. The game's box then says how many runs are left, and **Play** goes on with the series. It starts the game again, with a new
 warm-up that does not count, and goes on with the runs that are left. The board must be the same as at the start of the
-series. **Stop** forgets the saved series. Its runs that count stay on **Logs**.
+series. **Stop** forgets the saved series. Its runs that count stay on **Logs**, and the series stays on **Previous**.
 
 When the board restarted during a series, the line at the bottom says so at the next start of the app. The kernel's last
 lines before the restart go to `restart-<date>.txt` in `~/.local/share/bc250-game-benchmark-runs`.
 
-After each run, the app waits until the game shows its results, then presses **R** for the next run. When a run does
-not start, the app presses **R** once more.
+After each run of Shadow of the Tomb Raider, the app waits until the game shows its results, then presses **R** for the
+next run.
 
 Cyberpunk 2077 writes a folder per run in `benchmarkResults` in its Documents folder. The folder comes when the run
 starts, and `summary.json` and `frames.csv` when it ends. After each run, the app goes back to the main menu and
 opens the benchmark again. The main menu starts from the mouse pointer, so the app moves the pointer to the corner
 before the menu keys.
 
-For Cyberpunk 2077 the app presses each key once its screen has come. It looks at the screen about once a second
-and waits for these screens:
+The app presses each key once its screen has come. It looks at the screen about once a second.
+
+For Shadow of the Tomb Raider it waits for these screens:
+
+- the main menu, where **Enter** closes the thanks of a first start
+- the main menu with **Options** chosen, which **Up** reaches
+- the list of **Options**
+- **Display and Graphics** with **Run benchmark**
+- the results of a run
+
+For Cyberpunk 2077 it waits for these screens:
 
 - the intro video, which **Space** skips
 - the title screen with **PRESS TO CONTINUE**
@@ -321,12 +355,9 @@ The app knows each screen by a spot that looks the same every time, such as a me
 spots come from a screen of 1920 x 1080. The app looks only between runs, never during one. When a screen doesn't come
 in time, the window that asks for your hand opens.
 
-The menu keys of Shadow of the Tomb Raider count from the bottom of the main menu, so a save game doesn't change the path. A save adds
-**Continue** and **Load Game** at the top. While a series runs, Esc doesn't close the app, and the window that asks for a
+The main menu of Shadow of the Tomb Raider sways a little, so the app also looks around each spot. It presses **Up**
+until **Options** is chosen, so a save game doesn't change the path. A key that the game loses does no harm there. While a series runs, Esc doesn't close the app, and the window that asks for a
 hand leaves the keys with the game.
-
-Before it presses the menu keys, the app waits until the game has not frozen for 15 seconds. The game notes each freeze
-in its own log. Keys pressed while the game stands still are lost.
 
 When the keys still do not start a run, a window opens on top of the game with a warning sound. Do this:
 
@@ -360,8 +391,9 @@ has all three.
 | Path | What it holds |
 |---|---|
 | `~/mangohud-logs` | MangoHud's logs, or the folder its settings name |
-| `~/.local/share/bc250-game-benchmark-windows-logs` | The Windows logs you added |
+| `~/.local/share/bc250-game-benchmark-windows-logs` | The Windows logs you added, with their readings |
 | `~/.local/share/bc250-game-benchmark-runs` | The frame times and the readings of the runs that count, from **Benchmark**, the saved series `series.json` and the kernel's lines of a restart |
+| `~/.local/share/bc250-game-benchmark-runs/history.db` | Every series, with its board and its runs |
 | `~/.local/share/bc250-game-benchmark-runs/last-settings.json` | The board's settings at the start of the last series |
 | `~/.local/share/bc250-game-benchmark-runs/gpu-speed.json` | The GPU's speed, measured once after each start of the board |
 | `~/.local/share/bc250-game-benchmark/emulator.log` | What `umu-run` and the game printed in a series |

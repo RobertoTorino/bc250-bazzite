@@ -95,7 +95,7 @@ def test_a_running_game_or_one_never_started_is_refused(machine, tmp_path, qapp)
     machine.pfx = None
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "Start Shadow of the Tomb Raider once from Steam first.")]
+    assert seen["done"] == [(False, "Start Shadow of the Tomb Raider once from BC-250 Game Loader first.")]
 
 
 def test_a_game_that_closes_stops_the_series(machine, tmp_path, qapp):
@@ -217,12 +217,28 @@ def test_a_waiting_system_update_stops_the_series_before_it_starts(machine, tmp_
     assert not machine.on
 
 
-def test_keys_wait_until_the_game_stops_freezing(machine, tmp_path, qapp):
-    machine.freezes = [50, 58]                  # clock times the game logs a freeze, during the menu's wait and after
+def test_keys_lost_while_the_game_stands_still_do_no_harm(machine, tmp_path, qapp):
+    found, seen = series(machine, tmp_path, qapp)
+    found.starting.connect(lambda: setattr(machine, "lost_until", machine.clock + 45))
+    launch = machine.launch
+    machine.launch = lambda profile: (launch(profile), setattr(machine, "page", "menu"))[0]     # the launcher's key came in
+    found.start(threaded=False)
+    assert seen["done"][0][0] is True and "Waiting" not in [args[1] for args in seen["ran"]]
+    assert machine.pressed.count("up") > 3 and machine.runs == 5
+
+
+def test_the_thanks_of_a_first_start_are_closed(machine, tmp_path, qapp):
+    machine.thanks = True
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"][0][0] is True
-    assert machine.first_key_at("down") >= 58 + runner.QUIET
+    assert seen["done"][0][0] is True and machine.pressed[:3] == ["enter", "enter", "up"]
+
+
+def test_the_next_run_starts_as_soon_as_the_results_show(machine, tmp_path, qapp):
+    found, _seen = series(machine, tmp_path, qapp)
+    found.start(threaded=False)
+    times = [at for key, at in machine.keys_at if key == "r"]       # the fake game logs its results before the wait for them
+    assert len(times) == 5 and all(later - at < runner.SHOWN_WAIT + 10 for at, later in zip(times, times[1:]))
 
 
 def test_stop_in_the_hand_window_ends_the_game(machine, tmp_path, qapp):

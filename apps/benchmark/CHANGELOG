@@ -1,3 +1,23 @@
+Changelog: 21-12-2026 13:25:29
+
+Added. The keys for Shadow of the Tomb Raider wait for the game's screens, as those for Cyberpunk 2077 do (owner, 21-12-2026). On timers the first key came 50 seconds after the main menu could take it, and the next run started 17 seconds after the results showed. Up is pressed until Options is chosen, so a key that the game loses does no harm. The thanks for the purchase over a first start's menu are closed with Enter.
+
+Changelog: 21-12-2026 12:49:26
+
+Added. The page Previous: every series of the chosen game, and the chosen one with its runs and its board (owner, 21-12-2026).
+
+Added. The page Runs: every run that counts, of both systems, in a table that a click on a column sorts (owner, 21-12-2026).
+
+Added. The kernel and the driver are saved with every series, in history.db in the runs folder, with the board's other settings and every run. Previous, Runs and the saved comparison show them. Add also copies the Windows runs' readings, and the series of a Windows history.
+
+Changelog: 21-12-2026 12:36:51
+
+Added. Shadow of the Tomb Raider runs from GOG when Heroic installed it, without Steam open, as on the Windows board. Without it, the app starts Steam's as before (owner, 21-12-2026).
+
+Changelog: 21-12-2026 12:32:04
+
+Added. The look at the board's settings before a series also wants a desktop of 1920 x 1080 at 100% on every screen that is on. Before, it only compared them with the last series, so a first series could start on any desktop (owner, 21-12-2026).
+
 Changelog: 21-12-2026 10:56:25
 
 Release 0.5.1.

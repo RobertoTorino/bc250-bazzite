@@ -8,12 +8,12 @@ from __future__ import annotations
 import json
 import re
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from bc250_core.platform import data_home
 
-from . import APP_ID, frames, names, profiles
+from . import APP_ID, frames, history, measures, names, profiles
 
 CONFIGS = (".config/MangoHud/MangoHud.conf", ".config/bc250-board-test/MangoHud.conf")
 DEFAULT_FOLDER = "mangohud-logs"                    # BC-250 Quickfix's MangoHud Config sets it
@@ -29,6 +29,7 @@ class Entry:
     log: frames.Log | None
     problem: str = ""
     game: str = ""
+    values: dict[str, str] = field(default_factory=dict)    # what the board did, from the readings beside it
 
 
 def windows_folder() -> Path:
@@ -74,7 +75,8 @@ def files(home: Path, windows: Path, runs: Path | None = None) -> list[Path]:
     """Every log file, the newest first; MangoHud's summaries and the logs a series hid left out."""
     gone = hidden(runs)
     found = [path for folder in [*mangohud_folders(home), windows] if folder.is_dir()
-             for path in folder.glob("*.csv") if not path.name.endswith("_summary.csv") and path.name not in gone]
+             for path in folder.glob("*.csv") if not path.name.endswith("_summary.csv") and path.name not in gone
+             and measures.READINGS not in path.name]
     found += [path for path in windows.glob(GAME_LOGS)] if windows.is_dir() else []
     found += [path for pattern in COPIED_LOGS for path in runs.glob(pattern)] if runs and runs.is_dir() else []
     return sorted(found, key=lambda path: path.stat().st_mtime, reverse=True)
@@ -87,7 +89,8 @@ def read(paths: list[Path], known: names.Titles | None = None, windows: Path | N
     for path in paths:
         system = frames.WINDOWS if windows and path.parent == windows else frames.BAZZITE
         try:
-            entries.append(Entry(path, frames.read(path, system)))
+            log = frames.read(path, system)
+            entries.append(Entry(path, log, values=_values(path, log.times)))
         except frames.LogError as error:
             entries.append(Entry(path, None, str(error)))
     known = known or names.Titles()
@@ -101,9 +104,20 @@ def read(paths: list[Path], known: names.Titles | None = None, windows: Path | N
     return entries
 
 
+def _values(path: Path, times: list[float]) -> dict[str, str]:
+    """The means of the readings beside a game's own log, over the benchmark itself."""
+    samples = measures.read(measures.beside(path)) if measures.FRAMETIMES in path.name else []
+    return measures.means(measures.during(samples, path.stat().st_mtime, frames.seconds(times))) if samples else {}
+
+
+def add_history(source: Path, runs: Path) -> int:
+    """The series of Windows in the histories in *source* and the folders in it; returns how many are new."""
+    return sum(history.merge(path, runs, frames.WINDOWS) for path in sorted(source.rglob(history.NAME)))
+
+
 def add_windows(source: Path, windows: Path) -> int:
-    """Copies the PresentMon logs and a game's own logs in *source* and the folders in it, and returns how many. One
-    that is there already stays as it is."""
+    """Copies the PresentMon logs and a game's own logs in *source* and the folders in it, with the readings beside
+    them, and returns how many logs. One that is there already stays as it is."""
     added = 0
     for path in sorted([*source.rglob("*.csv"), *source.rglob(GAME_LOGS)]):
         target = windows / path.name
@@ -117,4 +131,8 @@ def add_windows(source: Path, windows: Path) -> int:
         windows.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
         added += 1
+    for path in source.rglob(f"*{measures.READINGS}*.csv"):
+        log = path.stem.replace(measures.READINGS, measures.FRAMETIMES)
+        if not (windows / path.name).exists() and any((windows / f"{log}{end}").is_file() for end in (".csv", ".txt")):
+            shutil.copy2(path, windows / path.name)
     return added

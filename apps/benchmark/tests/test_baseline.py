@@ -13,9 +13,9 @@ EXTRA = {"CPU policy": "schedutil, tuned balanced-bazzite", "Mitigations": "off"
          "Display scale": "100%"}
 
 
-def made(tmp_path, read=None, on=None, speed=8270.0):
+def made(tmp_path, read=None, on=None, speed=8270.0, extra=None):
     return baseline.Baseline(tmp_path / "runs", tmp_path, read=read or (lambda: dict(BOARD)),
-                             on=on or (lambda unit: False), speed=lambda: speed, extra=lambda: dict(EXTRA))
+                             on=on or (lambda unit: False), speed=lambda: speed, extra=lambda: {**EXTRA, **(extra or {})})
 
 
 def test_a_first_series_has_nothing_to_compare(tmp_path):
@@ -59,6 +59,21 @@ def test_the_games_language_must_be_english(tmp_path):
     settings.write_text(json.dumps({"data": [{"group_name": "/language", "options": options}]}), encoding="utf-8")
     assert baseline.languages(CYBERPUNK, settings) == ["Cyberpunk 2077's subtitles are tr-tr. They must be English."]
     assert baseline.languages(SOTTR, settings) == [] and baseline.languages(CYBERPUNK, tmp_path / "none") == []
+
+
+def test_the_desktop_must_be_1920_x_1080_at_100(tmp_path):
+    wrong = {"Screen": "3840x2160 at 120 Hz", "Display scale": "200%"}
+    lines = ["Screen is 3840x2160 at 120 Hz. It must be 1920x1080.", "Display scale is 200%. It must be 100%."]
+    assert made(tmp_path, extra=wrong).check(SOTTR, "boot-1") == lines             # a first series too
+    good = made(tmp_path)
+    good.check(SOTTR, "boot-1")
+    good.remember()
+    assert made(tmp_path, extra=wrong).check(SOTTR, "boot-1") == lines             # one line each, not two
+    assert made(tmp_path, extra={"Screen": "1920x1080 at 120 Hz"}).check(SOTTR, "boot-1") == [
+        "Screen is 1920x1080 at 120 Hz. In the last series: 1920x1080 at 60 Hz."]
+    assert baseline.desktop("1920x1080 at 60 Hz, 2560x1440 at 60 Hz", "100%, 100%") == {
+        "Screen": "Screen is 1920x1080 at 60 Hz, 2560x1440 at 60 Hz. It must be 1920x1080."}
+    assert baseline.desktop("—", "—") == {}
 
 
 def test_what_the_board_runs_with(tmp_path):

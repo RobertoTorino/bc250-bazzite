@@ -14,13 +14,14 @@ from game_benchmark.profiles import SOTTR, for_title
 
 
 def test_the_prefix_is_in_the_library_of_the_game(tmp_path):
+    steam = games.installed(tmp_path, SOTTR)
     apps = tmp_path / ".local/share/Steam/steamapps"
     (apps / "compatdata/750920/pfx").mkdir(parents=True)
-    assert games.prefix(tmp_path, SOTTR) is None                    # not installed
+    assert games.prefix(tmp_path, steam) is None                    # not installed
     (apps / "appmanifest_750920.acf").write_text('"AppState"\n{\n}\n', encoding="utf-8")
-    assert games.prefix(tmp_path, SOTTR) is None                    # never started: no registry yet
+    assert games.prefix(tmp_path, steam) is None                    # never started: no registry yet
     (apps / "compatdata/750920/pfx/user.reg").write_text("", encoding="utf-8")
-    assert games.prefix(tmp_path, SOTTR) == (apps / "compatdata/750920/pfx").resolve()
+    assert games.prefix(tmp_path, steam) == (apps / "compatdata/750920/pfx").resolve()
 
 
 def test_values_are_written_once(tmp_path):

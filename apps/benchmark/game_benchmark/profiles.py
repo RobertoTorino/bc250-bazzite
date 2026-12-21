@@ -12,7 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .screen import (CYBERPUNK_GRAPHICS, CYBERPUNK_INTRO, CYBERPUNK_MENU, CYBERPUNK_QUESTION, CYBERPUNK_SETTINGS,
-                     CYBERPUNK_TITLE, Mark)
+                     CYBERPUNK_TITLE, SOTTR_BENCHMARK, SOTTR_LIST, SOTTR_MENU, SOTTR_OPTIONS, SOTTR_RESULTS,
+                     SOTTR_THANKS, Mark)
 
 POINTER = "pointer"
 
@@ -21,12 +22,13 @@ POINTER = "pointer"
 class See:
     """Until *mark* is on screen, *wait* s at most, and *then* s more before the next key: a screen that has just come
     can let a key pass. While it is not there, *press* is pressed after each look, and a screen with *skip* gets
-    Space."""
+    *skip_key*, also when that screen lies over the mark's."""
     mark: Mark
     wait: float
     then: float = 1.0
     press: str = ""
     skip: Mark | None = None
+    skip_key: str = "space"
 
 
 # A step to the benchmark: a key and the seconds to wait after it, or a See
@@ -57,7 +59,6 @@ class Profile:
     started: str = ""                   # the log's line when a run starts
     stopped: str = ""                   # and when it ends
     shown: str = ""                     # its first line once the results are on screen: keys before it are lost
-    frozen: str = ""                    # the log's line after the game stood still: keys in that time are lost
     by_hand: str = ""                   # how to start the benchmark by hand, for the window that asks for it
     settle: float = 0                   # s on the results screen before a key; 0 is the series' own
 
@@ -173,6 +174,7 @@ SOTTR = Profile(
     steam_id=750920,
     program="SOTTR.exe",
     window="Shadow of the Tomb Raider",
+    heroic="1356518037",                                # from GOG when Heroic installed it, or else from Steam: games.installed()
     documents="Shadow of the Tomb Raider",
     log="Shadow of the Tomb Raider.log",
     registry=r"Software\Eidos Montreal\Shadow of the Tomb Raider\Graphics",
@@ -180,15 +182,16 @@ SOTTR = Profile(
     checked=SOTTR_CHECKED,
     desktop="Resolution: 1920 x 1080, Refresh rate: 60hz",
     launcher=(("enter", 1.0),),                         # Play is chosen when the launcher opens
-    menu_wait=45,
-    # The main menu wraps and starts on its top item. A save adds Continue and Load Game at the top
-    # (17-12-2026), so the keys count from the bottom: Quit Game, Credits, Options.
-    to_benchmark=(("up", 0.6), ("up", 0.6), ("up", 0.6), ("enter", 3.0),        # Options
-                  ("down", 0.6), ("down", 0.6), ("down", 0.6), ("enter", 3.0),  # Display and Graphics
-                  ("r", 1.0)),                                                  # Run benchmark
-    again=(("r", 1.0),),                                # the results screen has Run benchmark too
+    menu_wait=20,                                       # its intro; the menu came 25 s after the launcher, 21-12-2026
+    # Every screen is waited for (21-12-2026: on timers the first key came 50 s after the menu could take it). Up goes on
+    # until Options is the chosen row, so a key that is lost while the game stands still does no harm: after a Mesa
+    # update it did so for 23 s at the main menu (17-12-2026). The menu wraps, and a save adds rows at its top.
+    to_benchmark=(See(SOTTR_MENU, 180, skip=SOTTR_THANKS, skip_key="enter"), See(SOTTR_OPTIONS, 60, press="up"),
+                  ("enter", 0.5), See(SOTTR_LIST, 15),
+                  ("down", 0.6), ("down", 0.6), ("down", 0.6), ("enter", 0.5),  # Display and Graphics
+                  See(SOTTR_BENCHMARK, 30, then=2.0), ("r", 1.0)),
+    again=(See(SOTTR_RESULTS, 30), ("r", 1.0)),         # the results screen has Run benchmark too
     shown="[Validate Settings]",                        # 14 s after the stop on the Bazzite board, 17-12-2026
-    frozen="Large tick time detected",                  # 23 s at the main menu after a Mesa update, 17-12-2026
     by_hand="Click in the game first. Press Esc until you see the main menu. Choose Options, then Display and Graphics, and press R. The "
             "series goes on by itself once the benchmark runs.",
     quit=(("esc", 2.5), ("esc", 2.5), ("esc", 2.5),     # the results, Display and Graphics, Options

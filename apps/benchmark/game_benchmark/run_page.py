@@ -13,13 +13,14 @@ from PyQt6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QVBoxLayou
 from bc250_core.theme import ORANGE, muted, ring
 from bc250_core.widgets import InfoButton, current_theme
 
-from . import board, measures, runner
+from . import board, frames, measures, runner
 
 FPS = ("Average", runner.LOW)
 GROUPS = (("", ("Run", "State")), ("Frames per second", FPS), *measures.GROUPS)
 BOARD = {"Cores": "Cores", "CUs": "CUs", "GPU clock limit": "GPU limit", "CPU clock limit": "CPU limit",
          "Memory split": "Memory split", "Kernel": "Kernel", "Mesa": "Mesa", "System": "System",
          "Flight Recorder": "Flight Recorder", "Update waiting": "Update waiting"}       # as the card names each
+WINDOWS = {"Kernel": "Windows", "Mesa": "GPU driver"}       # what a card holds for a series on Windows
 GAP, EDGE, RADIUS = 12, 12, 16                  # px at full size, as the fonts
 GROUP_FONT, NAME_FONT, VALUE_FONT = 20, 18, 21
 
@@ -34,6 +35,10 @@ def short(name: str, value: str) -> str:
     """A value as it fits a card; the tooltip has all of it."""
     if name == "Cores" and (found := re.fullmatch(r"(\d+) cores, (\d+) threads", value)):
         return f"{found[1]} / {found[2]}"
+    if found := re.fullmatch(r"\w+ build ([\d.]+)", value):                      # Windows' version
+        return found[1]
+    if name == "CPU clock limit" and (found := re.match(r"\d+%", value)):       # Windows' power plan
+        return found[0]
     return re.sub(r"\.fc\d+.*", "", value.removeprefix("Mesa ").partition(" (")[0])          # Fedora's part of the kernel
 
 
@@ -82,11 +87,14 @@ class RunPage(QWidget):
         self.whole.addLayout(self.cards)
         self.settings_row = QHBoxLayout()
         self.board: dict[str, QLabel] = {}
+        self.board_names: dict[str, QLabel] = {}
+        self.system = frames.BAZZITE
         self.board_boxes: list[QVBoxLayout] = []
         for name, title in BOARD.items():
             card, box = Card(), QVBoxLayout()
             card.setLayout(box)
-            box.addWidget(_label(title, "name"))
+            self.board_names[name] = _label(title, "name")
+            box.addWidget(self.board_names[name])
             self.board[name] = _label(board.NONE, "setting")
             box.addWidget(self.board[name])
             self.board_boxes.append(box)
@@ -150,9 +158,16 @@ class RunPage(QWidget):
         if saved and saved.get("board"):
             self.show_board(saved["board"], saved["board"])
 
+    def set_system(self, system: str) -> None:
+        """The system of the series that is shown: Windows has a build and a driver of its own."""
+        self.system = system
+        for name, label in self.board_names.items():
+            label.setText(WINDOWS.get(name, BOARD[name]) if system == frames.WINDOWS else BOARD[name])
+
     def show_board(self, start: dict[str, str], now: dict[str, str]) -> None:
         for name, label in self.board.items():
-            value, first = now.get(name, board.NONE), start.get(name, board.NONE)
+            key = WINDOWS.get(name, name) if self.system == frames.WINDOWS else name
+            value, first = now.get(key, board.NONE), start.get(key, board.NONE)
             _show(label, short(name, value), "setting" if value == first else "changed")
             label.setToolTip(value if value == first else f"{value}. At the start of the series: {first}")
 

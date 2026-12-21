@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A board with Shadow of the Tomb Raider on it, for the series: the game answers the keys as the real one did on
-17-12-2026. R starts a run that ends at once and writes the results, as the game does at its results screen. Cyberpunk
+17-12-2026, from the screens it showed on 21-12-2026. R starts a run that ends at once and writes the results, as the game does at its results screen. Cyberpunk
 2077 is the other game: it shows its screens as the real one did on 21-12-2026, B and Enter run its benchmark, which
 writes a folder per run."""
 
@@ -65,7 +65,10 @@ class FakeMachine:
         self.portal_quits = 0                   # the portal asked to close
         self.portal_stays = False               # the portal answers that it is busy
         self.pointer = 0
-        self.freezes: list[float] = []          # clock times the game logs a freeze
+        self.page = "off"                       # the screen Shadow of the Tomb Raider shows
+        self.row = 0                            # the chosen row of its main menu: Options is 2, Quit Game 4
+        self.thanks = False                     # the thanks of a first start lie over the menu
+        self.lost_until = 0.0                   # the game stands still until then, and loses its keys
         self.keys_at: list[tuple[str, float]] = []
         self.hud = False                        # MangoHud runs in the game
         self.watts: float | None = 26.0         # the GPU's, as the board gives them
@@ -86,7 +89,7 @@ class FakeMachine:
         return self.pfx
 
     def launch(self, profile) -> str:
-        self.on = True
+        self.on, self.page = True, "launcher"
         self.log.write_text(f"> [Validate Settings] Desktop settings ({self.desktop}, Multi-monitor: off)\r\n",
                             encoding="utf-8")
         return ""
@@ -164,7 +167,26 @@ class FakeMachine:
         return self.clock, 97.0, 1850, 58.0, 4.6, 55.0, 70.0, self.watts, 95.0, 6.1, None, 12.5, 0.25, 3.0, None
 
     def seen(self, marks) -> list:
-        return []
+        there = {"menu": {screen.SOTTR_MENU} | ({screen.SOTTR_THANKS} if self.thanks else set())
+                 | ({screen.SOTTR_OPTIONS} if self.row == 2 else set()),
+                 "options": {screen.SOTTR_LIST}, "display": {screen.SOTTR_BENCHMARK},
+                 "results": {screen.SOTTR_BENCHMARK, screen.SOTTR_RESULTS}}.get(self.page, set())
+        return [mark for mark in marks if mark in there]
+
+    def _menu_key(self, name: str) -> None:
+        """What a key does on the game's own screens, before the benchmark."""
+        if self.page == "launcher" and name == "enter":
+            self.page, self.row = "menu", 0
+        elif self.page == "menu" and self.thanks:
+            self.thanks = name != "enter"
+        elif self.page == "menu" and name in ("up", "down"):
+            self.row = (self.row + (1 if name == "down" else -1)) % 5
+        elif self.page == "menu" and name == "enter" and self.row == 2:
+            self.page, self.row = "options", 0
+        elif self.page == "options" and name == "down":
+            self.row += 1
+        elif self.page == "options" and name == "enter" and self.row == 3:
+            self.page = "display"
 
     def boot(self) -> str:
         return self.boot_id
@@ -178,7 +200,10 @@ class FakeMachine:
     def press(self, name: str) -> bool:
         self.pressed.append(name)
         self.keys_at.append((name, self.clock))
-        if name == "r" and self.by_hand_after is None:
+        if self.clock < self.lost_until:
+            return True
+        self._menu_key(name)
+        if name == "r" and self.page in ("display", "results") and self.by_hand_after is None:
             if self.frozen_run == self.runs + 1:
                 self.runs += 1                  # it starts, and never ends
                 with self.log.open("a", encoding="utf-8") as fh:
@@ -191,6 +216,7 @@ class FakeMachine:
 
     def run(self) -> None:
         self.runs += 1
+        self.page = "results"
         stamp = f"2026-12-17_11.{20 + self.runs:02d}.00"
         with self.log.open("a", encoding="utf-8") as fh:
             fh.write(f"> {SOTTR.started}\r\n> {SOTTR.stopped}\r\n> {SOTTR.shown} Monitor #0\r\n")
@@ -207,10 +233,6 @@ class FakeMachine:
     def sleep(self, seconds: float) -> None:
         self.clock += seconds
         self.waits += 1
-        while self.freezes and self.freezes[0] <= self.clock:
-            self.freezes.pop(0)
-            with self.log.open("a", encoding="utf-8") as fh:
-                fh.write(f"> [Epic] LogEOS: {SOTTR.frozen} 23.2671\r\n")
         if self.by_hand_after is not None and self.waits >= self.by_hand_after:
             self.by_hand_after = None
             self.run()                          # started by hand

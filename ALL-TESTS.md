@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4343 test functions (4868 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4360 test functions (4885 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/benchmark](#appsbenchmark) | 9 | 107 |  |
+| [apps/benchmark](#appsbenchmark) | 11 | 124 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -60,7 +60,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 33 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4343** | **182 s** |
+| **All** | | **4360** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -190,7 +190,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/benchmark
 
-107 tests in 9 files.
+124 tests in 11 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -199,10 +199,12 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_baseline.py` | `test_the_speed_is_measured_once_a_start_and_small_steps_never_add_up` |  |  | The speed is measured once a start and small steps never add up. |
 | `test_baseline.py` | `test_an_update_waiting_or_running_stops_it` |  |  | An update waiting or running stops it. |
 | `test_baseline.py` | `test_the_games_language_must_be_english` |  |  | The games language must be english. |
+| `test_baseline.py` | `test_the_desktop_must_be_1920_x_1080_at_100` |  |  | The desktop must be 1920 x 1080 at 100. |
 | `test_baseline.py` | `test_what_the_board_runs_with` |  |  | What the board runs with. |
 | `test_baseline.py` | `test_the_question_pauses_what_runs` |  |  | The question pauses what runs. |
 | `test_baseline.py` | `test_the_open_portal_is_asked_to_close_unless_it_is_busy` |  |  | The open portal is asked to close unless it is busy. |
 | `test_cyberpunk.py` | `test_umu_run_starts_it_without_steam_or_heroic` |  |  | Umu run starts it without steam or heroic. |
+| `test_cyberpunk.py` | `test_shadow_of_the_tomb_raider_runs_from_gog_or_else_from_steam` |  |  | Shadow of the tomb raider runs from gog or else from steam. |
 | `test_cyberpunk.py` | `test_why_it_cannot_start` |  |  | Why it cannot start. |
 | `test_cyberpunk.py` | `test_the_window_is_the_game_s_and_not_its_error_reporter_s` |  |  | The two titles, read on the Bazzite board on 19-12-2026: the keys went to the reporter's hidden window. |
 | `test_cyberpunk.py` | `test_the_prefix_is_where_heroic_keeps_it` |  |  | The prefix is where heroic keeps it. |
@@ -229,6 +231,17 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_games.py` | `test_the_profile_is_found_by_its_title` |  |  | The profile is found by its title. |
 | `test_games.py` | `test_the_board_is_read_without_admin_rights` |  |  | The board is read without admin rights. |
 | `test_games.py` | `test_an_update_that_waits_for_a_restart` |  |  | An update that waits for a restart. |
+| `test_history.py` | `test_a_series_is_kept_with_its_board_and_every_run` |  |  | A series is kept with its board and every run. |
+| `test_history.py` | `test_a_resumed_series_stays_one` |  |  | A resumed series stays one. |
+| `test_history.py` | `test_a_history_that_cannot_be_saved_stops_no_series` |  |  | A history that cannot be saved stops no series. |
+| `test_history.py` | `test_only_windows_series_are_added_and_only_once` |  |  | Only windows series are added and only once. |
+| `test_history.py` | `test_runs_without_a_history_are_put_together` |  |  | Runs without a history are put together. |
+| `test_history.py` | `test_the_readings_come_with_a_windows_run` |  |  | The readings come with a windows run. |
+| `test_history.py` | `test_previous_shows_the_chosen_series` |  |  | Previous shows the chosen series. |
+| `test_history.py` | `test_a_click_on_a_column_sorts_the_runs` |  |  | A click on a column sorts the runs. |
+| `test_history.py` | `test_a_mangohud_log_brings_its_own_kernel` |  |  | A mangohud log brings its own kernel. |
+| `test_history.py` | `test_a_run_of_the_warm_up_count_is_the_same_everywhere` |  |  | A run of the warm up count is the same everywhere. |
+| `test_history.py` | `test_a_board_that_is_no_table_is_no_error` |  |  | A board that is no table is no error. |
 | `test_logs.py` | `test_folders_of_the_settings_and_of_every_flatpak` |  |  | Folders of the settings and of every flatpak. |
 | `test_logs.py` | `test_files_leave_out_the_summaries` |  |  | Files leave out the summaries. |
 | `test_logs.py` | `test_a_games_own_logs_are_of_the_folder_they_are_in` |  |  | A games own logs are of the folder they are in. |
@@ -295,12 +308,16 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_run.py` | `test_a_row_left_unchecked_is_not_paused` |  |  | A row left unchecked is not paused. |
 | `test_run.py` | `test_the_gpu_and_the_drive_are_read_during_each_run` |  |  | The gpu and the drive are read during each run. |
 | `test_run.py` | `test_a_waiting_system_update_stops_the_series_before_it_starts` |  |  | A waiting system update stops the series before it starts. |
-| `test_run.py` | `test_keys_wait_until_the_game_stops_freezing` |  |  | Keys wait until the game stops freezing. |
+| `test_run.py` | `test_keys_lost_while_the_game_stands_still_do_no_harm` |  |  | Keys lost while the game stands still do no harm. |
+| `test_run.py` | `test_the_thanks_of_a_first_start_are_closed` |  |  | The thanks of a first start are closed. |
+| `test_run.py` | `test_the_next_run_starts_as_soon_as_the_results_show` |  |  | The next run starts as soon as the results show. |
 | `test_run.py` | `test_stop_in_the_hand_window_ends_the_game` |  |  | Stop in the hand window ends the game. |
 | `test_run.py` | `test_a_game_with_mangohud_stops_before_the_first_run` |  |  | A game with mangohud stops before the first run. |
 | `test_run.py` | `test_a_warm_up_without_gpu_values_stops_the_series` |  |  | A warm up without gpu values stops the series. |
 | `test_run.py` | `test_the_game_s_cpu_time_and_its_end` |  |  | The game s cpu time and its end. |
 | `test_run.py` | `test_mangohud_in_the_game_is_seen` |  |  | Mangohud in the game is seen. |
+| `test_screen.py` | `test_every_mark_has_its_picture_and_is_only_seen_where_it_is` |  |  | Every mark has its picture and is only seen where it is. |
+| `test_screen.py` | `test_a_menu_that_sways_is_seen_too` |  |  | A menu that sways is seen too. |
 
 ## apps/bios
 

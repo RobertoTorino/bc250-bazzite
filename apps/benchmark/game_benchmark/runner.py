@@ -31,11 +31,11 @@ from bc250_core.platform import xdg_open
 from bc250_core.programs import Program
 from bc250_core.sensors import Sensors
 
-from . import APP_ID, baseline, board, frames, games, keys, logs, measures, ready, screen
+from . import APP_ID, baseline, board, frames, games, history, keys, logs, measures, ready, screen
 from .profiles import POINTER, Profile, See
 
 RUNS, WARM_UP = 5, 1                    # owner, 17-12-2026: one warm-up and four that count, on every game
-COUNTED = RUNS - WARM_UP
+COUNTED = RUNS - WARM_UP                # as history.COUNTED
 STATE = "series.json"                   # in the runs folder
 STALL = 60                              # s without CPU time for the game: it hung
 PASSWORD_WAIT = 120                     # s for the password that stops Nexus Flight Recorder and the updates
@@ -50,14 +50,11 @@ RUN_WAIT = 900                          # s for a run to end
 RESULTS_WAIT = 30                       # s for its results file
 SHOWN_WAIT = 60                         # s for the results screen
 SETTLE = 3                              # s after it shows, before a key
-QUIET = 15                              # s without a freeze in the game's log before keys go in
-CALM_WAIT = 240                         # s at most for that quiet
 RETRY = 15                              # s before the keys of a run that did not start are pressed once more
 SEE_EVERY = 0.5                         # s between two screenshots while a screen is waited for; each takes 0.7 s
 QUIT_WAIT = 60                          # s for the game to end
 WINE_WAIT = 30                          # s for Wine to stop writing the registry
-LOW = "1% low"                          # the frame rate beside the average, with a run's values
-READINGS = "_readings_"                 # in the name of a run's readings, where its frame times have FRAMETIMES
+LOW = history.LOW
 
 
 class Stopped(Exception):
@@ -292,6 +289,7 @@ class Series(QObject):
         self.paused: list[str] = []             # the units stopped for the series
         self.state: dict = dict(saved) if saved else {"game": profile.title, "runs": []}
         self.pfx: Path | None = None
+        self.kept = True                        # the history has the series
 
     def start(self, threaded: bool = True) -> None:
         if threaded:
@@ -312,15 +310,15 @@ class Series(QObject):
             counted = self._series()
         except Stopped as error:
             if "board" in self.state:               # a series that began: Resume goes on with it
-                self._save(busy=False)
-            self.done.emit(False, str(error))
+                self._end(str(error))
+            self.done.emit(False, str(error) + self._unkept())
         else:
             finished = sum(run["counts"] for run in self.state["runs"]) >= COUNTED
+            self._end("All runs done" if finished else "Stopped after a run")
             if finished:
                 forget(self.runs)
-            else:
-                self._save(busy=False)
-            self.done.emit(True, f"{counted} {'run counts' if counted == 1 else 'runs count'}. Compare shows them.")
+            self.done.emit(True, f"{counted} {'run counts' if counted == 1 else 'runs count'}. Compare shows them."
+                           + self._unkept())
         finally:
             self.machine.stop_keys()
             if self.paused and not self.machine.resume(self.paused):
@@ -328,7 +326,14 @@ class Series(QObject):
 
     def _save(self, busy: bool) -> None:
         self.state["busy"] = busy
-        save(self.runs, self.state)
+        self.kept = save(self.runs, self.state)
+
+    def _end(self, outcome: str) -> None:
+        self.state.update(ended=self.machine.now(), outcome=outcome)
+        self._save(busy=False)
+
+    def _unkept(self) -> str:
+        return "" if self.kept else " Previous does not have all of it: its history could not be saved."
 
     def _record(self, row: int, state: str, average: str, note: str, counts: bool = False, file: str = "") -> None:
         runs = self.state["runs"]
@@ -366,7 +371,10 @@ class Series(QObject):
                 raise Stopped(f"The board differs from the start of the series: {', '.join(changed)}. "
                               "Discard it and start a new one.")
             start = self.saved["board"]
-        self.state.update(board=start, boot=m.boot())
+        if not self.state.get("id"):                            # a series to resume keeps its own
+            began = m.now()
+            self.state.update(id=f"{socket.gethostname()} {began:.0f}", started=began)
+        self.state.update(board=start, boot=m.boot(), ended=None, outcome="")
         self._save(busy=True)
         self.checked.emit(start, m.board() if self.saved else start)
         pfx = self.pfx = m.prefix(profile)
@@ -396,7 +404,6 @@ class Series(QObject):
         self._pause(profile.menu_wait)
         folder = games.documents(pfx, profile)
         log = folder / profile.log if profile.log else folder / ".no-log"
-        self._calm(log)
         text = _commands(log)
         if profile.desktop and profile.desktop not in text:
             raise Stopped(f"The game did not see a desktop of {profile.desktop.replace('Resolution: ', '')}.")
@@ -419,7 +426,6 @@ class Series(QObject):
             warm = "" if counts else "Warm-up, does not count"
             m.pointer_away()
             self._record(run, "Running", "—", warm)
-            self._calm(log)
             steps = profile.again if step else profile.to_benchmark
             if not (self._keys(steps) and self._started(folder, log, starts, steps)):
                 self._record(run, "Waiting", "—", "Start the benchmark by hand")
@@ -448,7 +454,7 @@ class Series(QObject):
                 counted += 1
                 self._record(run, "Done", f"{result.average:.1f}", "", counts=True, file=copied.name)
                 self._measured(run, samples, result.frametimes)
-                measures.write(copied.with_name(copied.stem.replace(games.FRAMETIMES, READINGS) + ".csv"), samples)
+                measures.write(measures.beside(copied), samples)
             if self.stopping:
                 break
         self._quit()
@@ -521,11 +527,11 @@ class Series(QObject):
         while m.now() < ends:
             self._alive()
             shown = m.seen([see.mark, see.skip] if see.skip else [see.mark])
-            if see.mark in shown:
+            if see.skip and see.skip in shown:
+                m.press(see.skip_key)
+            elif see.mark in shown:
                 m.sleep(see.then)
                 return True
-            if see.skip and see.skip in shown:
-                m.press("space")
             elif see.press:
                 m.press(see.press)
             m.sleep(SEE_EVERY)
@@ -600,21 +606,6 @@ class Series(QObject):
         if self.machine.running(self.profile.program):
             self.said.emit(f"Quit {self.profile.title} yourself.")
 
-    def _calm(self, log: Path) -> None:
-        """Until the game's log shows no freeze for QUIET seconds (17-12-2026: keys pressed while the game stood
-        still were lost), CALM_WAIT at most."""
-        if not self.profile.frozen:
-            return
-        m = self.machine
-        count, since, ends = _commands(log).count(self.profile.frozen), m.now(), m.now() + CALM_WAIT
-        while m.now() - since < QUIET and m.now() < ends:
-            self._alive()
-            now = _commands(log).count(self.profile.frozen)
-            if now != count:
-                count, since = now, m.now()
-                self.said.emit("Waiting for the game to stop freezing")
-            m.sleep(POLL)
-
     def _check(self) -> None:
         if self.abandoned:
             self.machine.kill(self.profile, self.pfx)
@@ -657,11 +648,13 @@ def load(runs: Path) -> dict | None:
     return state if isinstance(state, dict) and isinstance(state.get("runs"), list) else None
 
 
-def save(runs: Path, state: dict) -> None:
+def save(runs: Path, state: dict) -> bool:
+    """For Resume, and in the history; False when the history did not take it."""
     runs.mkdir(parents=True, exist_ok=True)
     temporary = runs / f".{STATE}"
     temporary.write_text(json.dumps(state, indent=1), encoding="utf-8")
     os.replace(temporary, runs / STATE)
+    return history.store(runs, state)
 
 
 def forget(runs: Path) -> None:
