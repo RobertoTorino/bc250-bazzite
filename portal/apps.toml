@@ -725,8 +725,8 @@ launch = [["Open", "~/.local/bin/bc250-led"]]
 [apps.benchmark]
 name = "BC-250 Game Benchmark"
 summary = "Compares a game's frame rate on Bazzite and Windows, from a log of every frame."
-tag = "bc250-benchmark-v0.5.1"
-sha256 = "d9730d3e5c6b83b0f07e40802b3903acfbc446f49360d5411a2ec37508bc0142"
+tag = "bc250-benchmark-v0.6.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "graphics"
