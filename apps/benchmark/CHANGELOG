@@ -1,3 +1,7 @@
+Changelog: 21-12-2026 17:39:59
+
+Release 0.7.0.
+
 Changelog: 21-12-2026 16:33:15
 
 Added. The app writes every step of a series to steps.log in the runs folder, as Win Game Benchmark does: each key, each wait and each screen it saw or missed (owner, 21-12-2026). Round 5 of a series did not start by itself, and nothing said why.
