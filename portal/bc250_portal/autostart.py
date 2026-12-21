@@ -12,6 +12,8 @@ from bc250_core.platform import data_home
 
 from . import APP_ID, APP_NAME
 
+LOGIN = "--login"               # the entry's argument: the portal started by itself, its sound may not be ready yet
+
 
 def entry_path(config_home: Path | None = None) -> Path:
     config_home = config_home or Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
@@ -33,6 +35,19 @@ def enabled(config_home: Path | None = None) -> bool:
     return "Hidden=true" not in (line.strip() for line in lines)
 
 
+def refresh(config_home: Path | None = None, home: Path | None = None) -> None:
+    """Give an entry an earlier portal wrote the LOGIN argument. An entry that is off stays off, and an Exec line
+    that is not the portal's own stays as it is."""
+    path, old = entry_path(config_home), f"Exec={launcher(home)}"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        if old in lines:
+            path.write_text("\n".join(f"{old} {LOGIN}" if line == old else line for line in lines) + "\n",
+                            encoding="utf-8")
+    except OSError:
+        pass                                        # the portal starts as before
+
+
 def set_enabled(on: bool, config_home: Path | None = None, home: Path | None = None) -> None:
     path = entry_path(config_home)
     if not on:
@@ -42,7 +57,7 @@ def set_enabled(on: bool, config_home: Path | None = None, home: Path | None = N
     path.write_text("[Desktop Entry]\n"
                     "Type=Application\n"
                     f"Name={APP_NAME}\n"
-                    f"Exec={launcher(home)}\n"
+                    f"Exec={launcher(home)} {LOGIN}\n"
                     f"Icon={data_home() / APP_ID / 'portal' / 'images' / f'{APP_ID}-128.png'}\n"
                     "Terminal=false\n"
                     "X-GNOME-Autostart-enabled=true\n"

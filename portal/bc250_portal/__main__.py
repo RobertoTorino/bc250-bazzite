@@ -16,7 +16,7 @@ from bc250_core.theme import PORTAL_THEMES, theme_name
 from bc250_core.updates import repo_slug
 
 from . import APP_NAME, INFO, MANIFEST, ROOT, __version__, installed_copy, state_dir, suite_checkout
-from . import portal_update, wallpaper
+from . import autostart, portal_update, wallpaper
 from .main_window import MainWindow
 from .manifest import ManifestError, load
 from .sources import Records, Sources, http_download
@@ -34,6 +34,8 @@ def main() -> int:
     parser.add_argument("--source", choices=("auto", "release", "checkout"), default="auto",
                         help="where apps install from: the pinned GitHub releases, or the local suite checkout "
                              "(auto: the checkout when the portal runs from one)")
+    parser.add_argument(autostart.LOGIN, action="store_true", dest="login",
+                        help="started by itself at login: the intro waits until the desktop's sound is ready")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__} (core {CORE_VERSION})")
     args, qt_args = parser.parse_known_args()
 
@@ -60,6 +62,7 @@ def main() -> int:
     def portal_check():
         return portal_update.check(repo_slug(INFO.repo_url), INFO.tag_prefix, entries, INFO.user_agent)
 
+    autostart.refresh()
     try:
         wallpaper.prepare()                         # the Wallpapers folder, with the shipped pictures in it
     except OSError:
@@ -69,7 +72,7 @@ def main() -> int:
                         build=build,
                         local_build=local_build, installed=installed_copy())
     window.showFullScreen()                          # the portal's one view is fullscreen; the intro first
-    window.start_up()
+    window.start_up(login=args.login)
     server = instance.serve(INFO.app_id, window, busy=window.busy,  # noqa: F841 (kept alive while the app runs)
                             on_quit=window.quit_when_asked)
     return exec_app(app)

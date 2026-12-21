@@ -1,3 +1,7 @@
+Changelog: 21-12-2026 17:48:32
+
+Fixed. The intro has its sound again when the portal starts at login. The desktop's sound starts at the same moment, so the intro now waits a few seconds for it on its dark first frame. A portal opened by hand starts as before (owner, 21-12-2026).
+
 Changelog: 21-12-2026 17:39:59
 
 Release 36.21.0. Pins bc250-benchmark-v0.7.0.

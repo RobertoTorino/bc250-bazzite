@@ -1,5 +1,5 @@
 {
- "next": 243,
+ "next": 244,
  "apps": [
   {
    "number": 0,
@@ -271,6 +271,12 @@
      "id": 242,
      "text": "Every app gets the new design framework.",
      "note": "Owner, 21-12-2026: from now on the new design framework is used for the apps. Game Loader and Game Benchmark are the examples. The framework may not be complete yet and may need improvements itself. Tickets 93 and 121 are about the same design."
+    },
+    {
+     "id": 243,
+     "text": "At login the portal's intro waits for the desktop's sound.",
+     "copy": true,
+     "note": "**For:** bc250-windows and ps5-bazzite. Find out first whether the intro is silent there when the portal starts at login. The PS5 also has starts by hand without the sound, which is another problem.\n\n**Where:** portal, tools, wiki\n\n**Files:** `portal/bc250_portal/audio.py`, `autostart.py`, `bigpicture.py`, `main_window.py`, `__main__.py`, `sounds/silence.wav`, `tools/make_portal_sounds.py`, `docs/portal.md`"
     }
    ]
   },

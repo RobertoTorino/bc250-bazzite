@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4364 test functions (4889 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4370 test functions (4895 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -58,9 +58,9 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 33 |  |
-| [portal](#portal) | 20 | 261 | 29.0 s |
+| [portal](#portal) | 20 | 267 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4364** | **182 s** |
+| **All** | | **4370** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -4281,11 +4281,12 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## portal
 
-261 tests in 20 files, 29.0 s in a local run.
+267 tests in 20 files, 29.0 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
 | `test_autostart.py` | `test_on_and_off` |  |  | On and off. |
+| `test_autostart.py` | `test_an_earlier_portals_entry_gets_the_login_argument` |  |  | An earlier portals entry gets the login argument. |
 | `test_autostart.py` | `test_an_entry_the_desktop_hid_is_off` |  |  | The desktop's own autostart settings may keep the file and mark it Hidden=true, as Steam's entry is. |
 | `test_autostart.py` | `test_the_pill_writes_and_removes_the_entry` |  |  | The pill writes and removes the entry. |
 | `test_batteries.py` | `test_read_gives_each_device_with_a_battery_and_leaves_out_the_supply_and_line_power` |  |  | Read gives each device with a battery and leaves out the supply and line power. |
@@ -4309,6 +4310,11 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_bigpicture.py` | `test_the_play_symbol_plays_the_portal_tour_and_the_book_opens_the_wiki` |  |  | Owner, 14-11-2026: the play symbol beside the book (owner, 04-12-2026: in place of the icon) plays the Portal Tour in the portal (the wiki's video), the book opens the wiki (owner, 29-11-2026: the name itself no longer does); a tour that cannot be played opens the wiki's Portal Tour page in the browser. |
 | `test_bigpicture.py` | `test_the_portal_opens_with_the_intro_and_its_sound` |  | 0.3 s | The intro plays before the portal shows itself (owner, 01-11-2026): dark from its first frame, the suite's name in capitals; its sound plays; when it ends the focus is on the first tile and the controller listens. |
 | `test_bigpicture.py` | `test_a_skipped_intro_gets_no_welcome_and_sound_off_none_either` |  |  | The welcome follows only an intro that played to its end (owner, 20-11-2026): a skip stops the intro's sound and goes straight to the portal. |
+| `test_bigpicture.py` | `test_at_login_the_intro_waits_for_the_output_and_starts_with_its_sound` |  |  | The desktop's sound starts at the same time as the portal (owner, 21-12-2026): the intro waits on its dark first frame, the silence loops once an output is there, and picture and sound start together. |
+| `test_bigpicture.py` | `test_at_login_the_intro_starts_without_an_output_too` |  |  | At login the intro starts without an output too. |
+| `test_bigpicture.py` | `test_a_skip_while_the_intro_waits_opens_the_portal_silent` |  |  | A skip while the intro waits opens the portal silent. |
+| `test_bigpicture.py` | `test_with_sound_off_the_intro_does_not_wait_at_login` |  |  | With sound off the intro does not wait at login. |
+| `test_bigpicture.py` | `test_the_silence_is_shipped_and_wake_needs_its_file` |  |  | The silence is shipped and wake needs its file. |
 | `test_bigpicture.py` | `test_the_intro_draws_the_suites_name_in_capitals_and_the_1024_px_icon` |  | 0.2 s | The intro draws the suites name in capitals and the 1024 px icon. |
 | `test_bigpicture.py` | `test_any_key_skips_the_intro_and_stops_its_sound` |  | 0.2 s | Any key skips the intro and stops its sound. |
 | `test_bigpicture.py` | `test_the_controller_skips_the_intro` |  | 0.2 s | The controller skips the intro. |

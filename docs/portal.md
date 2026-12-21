@@ -493,7 +493,8 @@ since that tab holds no apps.
   moves the mouse pointer. Click it for the next speed. The steps are 50, 75, 100, 125 and 150 %, then 50 again. At
   first, it is 100 %, the normal speed. The new speed applies at once, and the portal remembers it.
 - **Start at login**, on the Settings page, says Yes or No. Click it to switch. When it is on, the portal opens
-  fullscreen with its intro each time you log in to the desktop. The setting is an autostart entry,
+  fullscreen with its intro each time you log in to the desktop. At login, the intro first waits a few seconds on
+  a dark screen, so the desktop's sound is ready for it. The setting is an autostart entry,
   `~/.config/autostart/bc250-bazzite-suite.desktop`. Turning it off removes that entry. When the portal already
   runs, a second start brings it to the front.
 - **Sys info**, a symbol at the top, opens a small window with what the system reports about the board. It lists

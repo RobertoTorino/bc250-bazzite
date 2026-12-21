@@ -64,7 +64,8 @@ can take a stronger one, so the icons on it stand out. A pill that is not active
 
 Sound (owner, 21-10-2026): the intro plays with its sound, the welcome follows when the intro has ended (owner,
 20-11-2026; not after a skip), and the Sound pill turns them off (the choice is kept; without an audio output the
-pill is disabled and the portal silent). Every action plays a short sound (owner,
+pill is disabled and the portal silent). At login the intro waits a moment for the desktop's sound (owner,
+21-12-2026, _await_sound). Every action plays a short sound (owner,
 05-11-2026), whatever it comes from: a controller SDL reads, a key (a controller Steam turns into keys too) or a
 click on something that acts (_input_sound, the window's filter over the whole application).
 
@@ -81,6 +82,7 @@ from __future__ import annotations
 import os
 import shlex
 import subprocess
+import sys
 import time
 from html import escape
 import tempfile
@@ -89,7 +91,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path, PurePath
 
-from PyQt6.QtCore import QCoreApplication, QEvent, QProcess, QSize, QTimer, Qt, QUrl, pyqtSignal
+from PyQt6.QtCore import QCoreApplication, QElapsedTimer, QEvent, QProcess, QSize, QTimer, Qt, QUrl, pyqtSignal
 from PyQt6.QtGui import (
     QActionGroup, QColor, QDesktopServices, QIcon, QImageReader, QKeyEvent, QKeySequence, QPainter, QPalette, QPixmap,
     QShortcut,
@@ -1983,9 +1985,10 @@ class MainWindow(QMainWindow):
         self._show_music()
         self._sync_music()
 
-    def start_up(self) -> None:
+    def start_up(self, login: bool = False) -> None:
         """Once the window is shown: the intro over it, with its sound, and the controller; when the intro ends,
-        the focus is on the first tile, the welcome plays (not after a skip), and the music starts."""
+        the focus is on the first tile, the welcome plays (not after a skip), and the music starts. At *login* the
+        intro waits on its dark first frame until the desktop's sound had time to start (_await_sound)."""
         self._show_sound()
         self._show_music()
         self.gamepad.start()
@@ -1993,14 +1996,43 @@ class MainWindow(QMainWindow):
         self.intro = Intro(self.big)
         self.intro.finished.connect(self._intro_done)
         self.intro.skipped.connect(self.sounds.stop)
-        self.intro.begin()
-        self.sounds.play(audio.INTRO)
+        self.intro.started.connect(lambda: self.sounds.play(audio.INTRO))
+        wait = login and self.sounds.enabled
+        self.intro.begin(wait)
+        if wait:
+            self._await_sound(self.intro)
         self.sounds.prepare(audio.WELCOME)
+
+    def _await_sound(self, intro: Intro) -> None:
+        """Start the intro once the audio output has played silence for LOGIN_WAIT_MS, or after LOGIN_MAX_MS when no
+        output came. The timer is the intro's, so it ends with it."""
+        clock = QElapsedTimer()
+        clock.start()
+        awake: list[int] = []                           # when the output was there, in ms
+        timer = QTimer(intro)
+        timer.setInterval(audio.LOGIN_LOOK_MS)
+
+        def look() -> None:
+            now = clock.elapsed()
+            if not awake and self.sounds.wake():
+                awake.append(now)
+                self._show_sound()                      # the pills said there was no output
+                self._show_music()
+                self.sounds.prepare(audio.WELCOME)
+            if (awake and now - awake[0] >= audio.LOGIN_WAIT_MS) or now >= audio.LOGIN_MAX_MS:
+                timer.stop()
+                found = f"the audio output was there after {awake[0]} ms" if awake else "no audio output"
+                print(f"Started at login: {found}, the intro starts after {now} ms.", file=sys.stderr)
+                intro.start()
+        timer.timeout.connect(look)
+        timer.start()
+        look()
 
     def _intro_done(self) -> None:
         intro, self.intro = self.intro, None
         if intro is not None and not intro.was_skipped:
             self.sounds.play(audio.WELCOME)
+        self.sounds.sleep()
         self._sync_music()
         self.big.focus_first()
 

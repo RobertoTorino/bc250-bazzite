@@ -25,6 +25,7 @@ class FakeSounds(audio.Sounds):
         self.output = available
         self.played: list[str] = []
         self.stopped = 0
+        self.awake = False
 
     def available(self) -> bool:
         return self.output
@@ -37,6 +38,13 @@ class FakeSounds(audio.Sounds):
 
     def stop(self) -> None:
         self.stopped += 1
+
+    def wake(self) -> bool:
+        self.awake = self.enabled and self.output
+        return self.awake
+
+    def sleep(self) -> None:
+        self.awake = False
 
 
 class FakePad:
@@ -379,6 +387,71 @@ def test_a_skipped_intro_gets_no_welcome_and_sound_off_none_either(made):
     again.start_up()
     again.intro.animation.setCurrentTime(again.intro.animation.duration())
     assert again.intro is None and silent.played == []
+
+
+def test_at_login_the_intro_waits_for_the_output_and_starts_with_its_sound(made, monkeypatch, capsys):
+    """The desktop's sound starts at the same time as the portal (owner, 21-12-2026): the intro waits on its dark
+    first frame, the silence loops once an output is there, and picture and sound start together."""
+    from PyQt6.QtTest import QTest
+    monkeypatch.setattr(audio, "LOGIN_LOOK_MS", 5)
+    monkeypatch.setattr(audio, "LOGIN_WAIT_MS", 80)
+    sounds = FakeSounds(available=False)
+    window, _ = made(sounds=sounds)
+    window.show()
+    window.start_up(login=True)
+    intro = window.intro
+    QTest.qWait(40)
+    assert intro.isVisible() and intro.progress == 0.0 and sounds.played == [] and not sounds.awake
+    assert not window.sound_box.isEnabled()
+    sounds.output = True
+    QTest.qWait(40)
+    assert sounds.awake and sounds.played == [] and window.sound_box.isEnabled()    # the pill follows the output
+    QTest.qWait(120)
+    assert sounds.played == [audio.INTRO] and intro.progress > 0.0
+    assert "Started at login: the audio output was there after" in capsys.readouterr().err
+    intro.animation.setCurrentTime(intro.animation.duration())
+    assert sounds.played == [audio.INTRO, audio.WELCOME] and not sounds.awake       # the silence ends with the intro
+
+
+def test_at_login_the_intro_starts_without_an_output_too(made, monkeypatch):
+    from PyQt6.QtTest import QTest
+    monkeypatch.setattr(audio, "LOGIN_LOOK_MS", 5)
+    monkeypatch.setattr(audio, "LOGIN_MAX_MS", 40)
+    window, _ = made(sounds=FakeSounds(available=False))
+    window.show()
+    window.start_up(login=True)
+    QTest.qWait(150)
+    assert window.intro.progress > 0.0
+
+
+def test_a_skip_while_the_intro_waits_opens_the_portal_silent(made, monkeypatch):
+    from PyQt6.QtTest import QTest
+    monkeypatch.setattr(audio, "LOGIN_LOOK_MS", 5)
+    monkeypatch.setattr(audio, "LOGIN_WAIT_MS", 40)
+    sounds = FakeSounds()
+    window, _ = made(sounds=sounds)
+    window.show()
+    window.start_up(login=True)
+    window.intro.skip()
+    QTest.qWait(100)
+    assert window.intro is None and sounds.played == [] and not sounds.awake
+
+
+def test_with_sound_off_the_intro_does_not_wait_at_login(made):
+    window, _ = made()
+    window.sounds.enabled = False
+    window.show()
+    window.start_up(login=True)
+    assert window.intro.animation.state() == window.intro.animation.State.Running
+
+
+def test_the_silence_is_shipped_and_wake_needs_its_file(tmp_path):
+    with wave.open(str(audio.SOUNDS / f"{audio.WAKE}.wav"), "rb") as sound:
+        assert not any(sound.readframes(sound.getnframes()))
+    sounds = audio.Sounds(tmp_path)                 # no files here
+    sounds.available = lambda: True
+    assert not sounds.wake()
+    sounds.sleep()
 
 
 def test_the_intro_draws_the_suites_name_in_capitals_and_the_1024_px_icon(made):
