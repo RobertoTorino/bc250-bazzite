@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4341 test functions (4866 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4343 test functions (4868 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 |---|---|---|---|
 | [apps/ace](#appsace) | 3 | 31 | 2.7 s |
 | [apps/acpi](#appsacpi) | 2 | 21 | 0.9 s |
-| [apps/benchmark](#appsbenchmark) | 9 | 105 |  |
+| [apps/benchmark](#appsbenchmark) | 9 | 107 |  |
 | [apps/bios](#appsbios) | 6 | 53 | 0.8 s |
 | [apps/btpair](#appsbtpair) | 3 | 35 | 0.5 s |
 | [apps/cec](#appscec) | 8 | 98 | 1.6 s |
@@ -60,7 +60,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/website](#devwebsite) | 2 | 33 |  |
 | [portal](#portal) | 20 | 261 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4341** | **182 s** |
+| **All** | | **4343** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -190,7 +190,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## apps/benchmark
 
-105 tests in 9 files.
+107 tests in 9 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -212,7 +212,9 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_cyberpunk.py` | `test_a_series_runs_five_times_and_four_count` |  |  | A series runs five times and four count. |
 | `test_cyberpunk.py` | `test_a_run_with_upscaling_stops_the_series` |  |  | A run with upscaling stops the series. |
 | `test_cyberpunk.py` | `test_the_pointer_step_presses_no_key` |  |  | The pointer step presses no key. |
-| `test_cyberpunk.py` | `test_the_way_back_waits_for_the_loading_screen` |  |  | The way back waits for the loading screen. |
+| `test_cyberpunk.py` | `test_each_key_waits_for_its_screen_and_none_is_lost` |  |  | 21-12-2026: on timers the first Space came 40 s after the title screen could take it, and the keys for Settings came while the main menu was still building. |
+| `test_cyberpunk.py` | `test_the_keys_stop_where_a_screen_does_not_come` |  |  | The keys stop where a screen does not come. |
+| `test_cyberpunk.py` | `test_a_run_that_starts_by_the_last_of_the_keys_pressed_again_counts` |  |  | 21-12-2026: the keys pressed once more took 39 s, and the 30 s for the start ended while they were pressed. |
 | `test_frames.py` | `test_both_kinds_of_log_give_the_same_numbers` |  |  | Both kinds of log give the same numbers. |
 | `test_frames.py` | `test_a_games_own_log_is_of_the_system_it_is_read_for` |  |  | A games own log is of the system it is read for. |
 | `test_frames.py` | `test_a_log_without_every_frame_is_refused` |  |  | A log without every frame is refused. |

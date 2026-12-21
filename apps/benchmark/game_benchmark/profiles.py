@@ -3,18 +3,34 @@
 results, and the settings agreed for it (owner, 17-12-2026). The values were read from each game after the owner set
 1920 x 1080, the High preset, VSync off, ray tracing off and no upscaling, and DirectX 12 where the game asks.
 
-A key step's name is a key of keys.CODES, POINTER or LOADED. POINTER is the pointer to the lower right corner, where it
-covers nothing and where a menu that follows the pointer starts from. LOADED waits until the game has loaded, which the
-GPU's load shows; its seconds are the wait when the load does not show it."""
+A key step's name is a key of keys.CODES or POINTER. POINTER is the pointer to the lower right corner, where it covers
+nothing and where a menu that follows the pointer starts from. A See step waits until a mark of screen.py
+is on screen, so the next key goes in when the game takes it (owner, 21-12-2026)."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-# A step to the benchmark: a key, and the seconds to wait after it
-Step = tuple[str, float]
+from .screen import (CYBERPUNK_GRAPHICS, CYBERPUNK_INTRO, CYBERPUNK_MENU, CYBERPUNK_QUESTION, CYBERPUNK_SETTINGS,
+                     CYBERPUNK_TITLE, Mark)
+
 POINTER = "pointer"
-LOADED = "loaded"
+
+
+@dataclass(frozen=True)
+class See:
+    """Until *mark* is on screen, *wait* s at most, and *then* s more before the next key: a screen that has just come
+    can let a key pass. While it is not there, *press* is pressed after each look, and a screen with *skip* gets
+    Space."""
+    mark: Mark
+    wait: float
+    then: float = 1.0
+    press: str = ""
+    skip: Mark | None = None
+
+
+# A step to the benchmark: a key and the seconds to wait after it, or a See
+Step = tuple[str, float] | See
 
 
 @dataclass(frozen=True)
@@ -279,15 +295,16 @@ CYBERPUNK_CHECKED = {
 # The main menu has no item chosen and starts from the pointer: from the corner, left twice is the Phantom Liberty
 # banner and up from there Quit Game, Credits, Mods and Settings. Settings opens on Sound after a start and on the
 # tab of the last time after that; 3 is the next tab. B on Graphics runs the benchmark, Enter confirms. Tested on the
-# Bazzite board, 17-12-2026.
-_TO_SETTINGS = ((POINTER, 0.8), ("left", 0.6), ("left", 0.6),
-                ("up", 0.6), ("up", 0.6), ("up", 0.6), ("up", 0.6), ("enter", 3.0))
-_RUN = (("b", 1.5), ("enter", 3.0))
-# Between two runs, from pictures of every second (19-12-2026): the results are on screen with summary.json, the title
-# comes back 16 s after Enter, the main menu 2 s after Space, and Settings opens within a second.
-_TO_TITLE = (("esc", 1.0), ("enter", 1.0), (LOADED, 20.0))      # the results, the question, the screen with the title
-_AGAIN = ((POINTER, 0.4), ("left", 0.4), ("left", 0.4),
-          ("up", 0.4), ("up", 0.4), ("up", 0.4), ("up", 0.4), ("enter", 1.5), ("b", 1.0), ("enter", 1.0))
+# Bazzite board, 17-12-2026. Every screen on the way is waited for (21-12-2026: on timers the first keys came 40 s
+# after the title screen could take them, and the keys for Settings came while the main menu was still building).
+_MENU = See(CYBERPUNK_MENU, 30)
+_TO_SETTINGS = ((POINTER, 0.4), ("left", 0.4), ("left", 0.4), ("up", 0.4), ("up", 0.4), ("up", 0.4), ("up", 0.4),
+                ("enter", 0.5), See(CYBERPUNK_SETTINGS, 15), See(CYBERPUNK_GRAPHICS, 15, press="3"))
+_RUN = (("b", 0.5), See(CYBERPUNK_QUESTION, 10), ("enter", 3.0))
+# The intro video plays by itself up to the title screen, about 40 s; Space skips it
+_TO_MENU = (See(CYBERPUNK_TITLE, 180, skip=CYBERPUNK_INTRO), ("space", 0.5), _MENU)
+# Between two runs: the results are on screen with summary.json; Esc asks whether to leave, Enter leaves for the title
+_BACK = (("esc", 1.0), ("enter", 1.0), See(CYBERPUNK_TITLE, 90), ("space", 0.5), _MENU)
 
 CYBERPUNK = Profile(
     title="Cyberpunk 2077",
@@ -303,15 +320,12 @@ CYBERPUNK = Profile(
     arguments=("--launcher-skip",),
     settings="drive_c/users/steamuser/AppData/Local/CD Projekt Red/Cyberpunk 2077/UserSettings.json",
     results="benchmarkResults",
-    menu_wait=60,                                       # its own launcher is skipped
     settle=2,                                           # the results screen comes with summary.json
-    to_benchmark=(("space", 5.0), ("space", 5.0),       # the intro, and the screen with the title
-                  *_TO_SETTINGS, ("3", 0.7), ("3", 0.7), ("3", 0.7), *_RUN),
-    again=(*_TO_TITLE, ("space", 3.5), *_AGAIN),
+    to_benchmark=(*_TO_MENU, *_TO_SETTINGS, *_RUN),
+    again=(*_BACK, *_TO_SETTINGS, *_RUN),
     by_hand="Click in the game first. Press Esc until you see the main menu. Choose Settings, then Graphics, and press "
             "B. The series goes on by itself once the benchmark runs.",
-    quit=(*_TO_TITLE, ("space", 3.5),
-          (POINTER, 0.8), ("left", 0.6), ("left", 0.6), ("up", 0.6), ("enter", 1.0)),     # Quit Game asks nothing
+    quit=(*_BACK, (POINTER, 0.4), ("left", 0.4), ("left", 0.4), ("up", 0.4), ("enter", 1.0)),  # Quit Game asks nothing
 )
 
 PROFILES = (SOTTR, CYBERPUNK)

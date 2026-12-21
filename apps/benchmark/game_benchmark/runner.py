@@ -31,8 +31,8 @@ from bc250_core.platform import xdg_open
 from bc250_core.programs import Program
 from bc250_core.sensors import Sensors
 
-from . import APP_ID, baseline, board, frames, games, keys, logs, measures, ready
-from .profiles import LOADED, POINTER, Profile
+from . import APP_ID, baseline, board, frames, games, keys, logs, measures, ready, screen
+from .profiles import POINTER, Profile, See
 
 RUNS, WARM_UP = 5, 1                    # owner, 17-12-2026: one warm-up and four that count, on every game
 COUNTED = RUNS - WARM_UP
@@ -53,12 +53,9 @@ SETTLE = 3                              # s after it shows, before a key
 QUIET = 15                              # s without a freeze in the game's log before keys go in
 CALM_WAIT = 240                         # s at most for that quiet
 RETRY = 15                              # s before the keys of a run that did not start are pressed once more
+SEE_EVERY = 0.5                         # s between two screenshots while a screen is waited for; each takes 0.7 s
 QUIT_WAIT = 60                          # s for the game to end
 WINE_WAIT = 30                          # s for Wine to stop writing the registry
-LOOK = 0.5                              # s between two looks at the GPU's load while the game loads
-LOOKS = 4                               # so many in a row tell that it loads, or that it is done
-LOADS, LOADED_BELOW = 60, 40            # % GPU load: Cyberpunk 2077's loading screen has 70-90, its title 10-20
-LOAD_WAIT = 60
 LOW = "1% low"                          # the frame rate beside the average, with a run's values
 READINGS = "_readings_"                 # in the name of a run's readings, where its frame times have FRAMETIMES
 
@@ -124,7 +121,7 @@ class Machine:
         return ready.active(unit)
 
     def missing(self) -> list[str]:
-        return keys.missing()
+        return keys.missing() + screen.missing()
 
     def board(self) -> dict[str, str]:
         return board.read()
@@ -166,6 +163,9 @@ class Machine:
     def press(self, name: str) -> bool:
         return self.keys.press(name)
 
+    def seen(self, marks: list[screen.Mark]) -> list[screen.Mark]:
+        return screen.seen(screen.capture(), marks)
+
     def stop_keys(self) -> None:
         self.keys.stop()
 
@@ -198,9 +198,6 @@ class Machine:
         """Whether MangoHud runs in the game."""
         return any("MangoHud" in _commands(path / "maps") for path in self.proc.glob("[0-9]*")
                    if program in _commands(path / "cmdline"))
-
-    def gpu_load(self) -> float | None:
-        return self.sensors.gpu_load()
 
     def start_reading(self, profile: Profile) -> None:
         place = games.place(self.home, profile)
@@ -423,8 +420,8 @@ class Series(QObject):
             m.pointer_away()
             self._record(run, "Running", "—", warm)
             self._calm(log)
-            self._keys(profile.again if step else profile.to_benchmark)
-            if not self._started(folder, log, starts, profile.again if step else profile.to_benchmark):
+            steps = profile.again if step else profile.to_benchmark
+            if not (self._keys(steps) and self._started(folder, log, starts, steps)):
                 self._record(run, "Waiting", "—", "Start the benchmark by hand")
                 self.said.emit("The keys did not start it. Start the benchmark in the game by hand.")
                 self.hand.emit(f"The keys did not start the benchmark. {profile.by_hand or 'Start it in the game by hand.'}")
@@ -500,32 +497,39 @@ class Series(QObject):
         self._record(run, "Hung", "—", why[0].upper() + why[1:])
         raise Stopped(f"Run {run + 1} hung: {why}. The game was ended. Resume goes on from here.")
 
-    def _keys(self, steps) -> None:
+    def _keys(self, steps) -> bool:
+        """Presses the keys of *steps*. False when a screen they wait for did not come: the keys after it would be lost."""
         self.machine.focus(self.profile.window)
-        for name, wait in steps:
+        for step in steps:
             self._check()
-            if name == LOADED:
-                self._loaded(wait)
+            if isinstance(step, See):
+                if not self._see(step):
+                    return False
                 continue
+            name, wait = step
             if name == POINTER:
                 self.machine.pointer_away()
             else:
                 self.machine.press(name)
             self.machine.sleep(wait)
+        return True
 
-    def _loaded(self, unseen: float) -> None:
-        """Until the GPU was busy with the loading screen and is calm again. Without that, after *unseen* seconds."""
+    def _see(self, see: See) -> bool:
+        """Until the screen shows the mark, see.wait seconds at most."""
         m = self.machine
-        began, loading, looks = m.now(), False, 0
-        while m.now() - began < (LOAD_WAIT if loading else unseen):
-            self._check()
-            load = m.gpu_load()
-            looks = looks + 1 if load is not None and (load < LOADED_BELOW if loading else load >= LOADS) else 0
-            if looks == LOOKS:
-                if loading:
-                    return
-                loading, looks = True, 0
-            m.sleep(LOOK)
+        ends = m.now() + see.wait
+        while m.now() < ends:
+            self._alive()
+            shown = m.seen([see.mark, see.skip] if see.skip else [see.mark])
+            if see.mark in shown:
+                m.sleep(see.then)
+                return True
+            if see.skip and see.skip in shown:
+                m.press("space")
+            elif see.press:
+                m.press(see.press)
+            m.sleep(SEE_EVERY)
+        return False
 
     def _counts(self, folder: Path, log: Path) -> tuple[int, int]:
         """How many runs began and ended: by the game's folder per run, or by its log's lines."""
@@ -535,8 +539,11 @@ class Series(QObject):
         return text.count(self.profile.started), text.count(self.profile.stopped)
 
     def _started(self, folder: Path, log: Path, starts: int, keys) -> bool:
-        """Whether the run started; its keys are pressed once more when it did not start soon."""
-        again = self.machine.now() + RETRY
+        """Whether the run started. Keys that do not look at the screen are pressed once more when it did not start
+        soon, and the wait counts again from their end (21-12-2026: it ended while they were still pressed, and the run
+        they started was taken for none). Keys that look at the screen were not lost, so they are not pressed again."""
+        blind = not any(isinstance(step, See) for step in keys)
+        again = self.machine.now() + RETRY if blind else None
         ends = self.machine.now() + START_WAIT
         while self.machine.now() < ends:
             if self._counts(folder, log)[0] > starts:
@@ -545,8 +552,9 @@ class Series(QObject):
             if again is not None and self.machine.now() >= again:
                 again = None
                 self._keys(keys)
+                ends = max(ends, self.machine.now() + START_WAIT)
             self.machine.sleep(POLL)
-        return False
+        return self._counts(folder, log)[0] > starts
 
     def _shown(self, log: Path, mark: int) -> None:
         """Until the results are on screen (17-12-2026: an R pressed before them was lost), and a moment more."""

@@ -311,7 +311,7 @@ def test_a_series_that_needs_a_hand_says_so_on_top(qapp, tmp_path, monkeypatch):
     shown = []
     monkeypatch.setattr(main_window.HandPopup, "show_on_top", lambda popup: (shown.append(popup.label.text()),
                                                                               hand.ring()))
-    machine.by_hand_after = 120
+    machine.by_hand_after = 200
     window.play_button.click()
     assert shown == ["The keys did not start the benchmark. Click in the game first. Press Esc until you see the main menu. Choose Options, "
                      "then Display and Graphics, and press R. The series goes on by itself once the benchmark runs."]

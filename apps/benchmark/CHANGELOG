@@ -1,3 +1,9 @@
+Changelog: 21-12-2026 03:20:15
+
+Fixed. Cyberpunk 2077's keys wait for their screen instead of a fixed time. The app takes a screenshot about once a second between runs and knows the intro video, the title screen, the main menu, Settings, the Graphics page and the question Run Benchmark by a spot of each. On timers the first Space came 40 s after the title screen could take it, and the keys for Settings came while the main menu was still building (owner, 21-12-2026).
+Fixed. When keys pressed a second time started the run at their end, the app took it for none and opened the window that asks for a hand. The wait for the start now counts again from the end of those keys.
+Fixed. The wait for Cyberpunk 2077's loading screen by the GPU's load is gone. The title screen's spot replaces it.
+
 Changelog: 21-12-2026 00:27:07
 
 Release 0.5.0.

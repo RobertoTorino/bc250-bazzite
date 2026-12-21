@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A board with Shadow of the Tomb Raider on it, for the series: the game answers the keys as the real one did on
 17-12-2026. R starts a run that ends at once and writes the results, as the game does at its results screen. Cyberpunk
-2077 is the other game: B and Enter run its benchmark, which writes a folder per run."""
+2077 is the other game: it shows its screens as the real one did on 21-12-2026, B and Enter run its benchmark, which
+writes a folder per run."""
 
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ import os
 import time
 from pathlib import Path
 
-from game_benchmark import games
+from game_benchmark import games, screen
 from game_benchmark.profiles import CYBERPUNK, SOTTR
 
 BOARD = {"Cores": "8 cores, 16 threads", "CUs": "38 (0x1f,0x1f,0x1f,0x1b)", "GPU clock limit": "1850 MHz",
@@ -66,7 +67,6 @@ class FakeMachine:
         self.pointer = 0
         self.freezes: list[float] = []          # clock times the game logs a freeze
         self.keys_at: list[tuple[str, float]] = []
-        self.loads: float | None = 14.0         # s after Enter that the way back to the title ends; None: not seen
         self.hud = False                        # MangoHud runs in the game
         self.watts: float | None = 26.0         # the GPU's, as the board gives them
 
@@ -163,12 +163,8 @@ class FakeMachine:
     def reading(self):
         return self.clock, 97.0, 1850, 58.0, 4.6, 55.0, 70.0, self.watts, 95.0, 6.1, None, 12.5, 0.25, 3.0, None
 
-    def gpu_load(self) -> float | None:
-        """The loading screen of Cyberpunk 2077 lasts from 2 to 14 s after Enter."""
-        if self.loads is None:
-            return None
-        since = self.clock - self.keys_at[-1][1]
-        return 85.0 if 2 <= since < self.loads else 12.0
+    def seen(self, marks) -> list:
+        return []
 
     def boot(self) -> str:
         return self.boot_id
@@ -235,11 +231,26 @@ def cyberpunk_settings(**changed: object) -> dict:
     return {"version": 154, "data": [{"group_name": group, "options": options} for group, options in groups.items()]}
 
 
+# The screens on which each mark shows
+SHOWS = {screen.CYBERPUNK_INTRO: {"intro"}, screen.CYBERPUNK_TITLE: {"title"}, screen.CYBERPUNK_MENU: {"menu"},
+         screen.CYBERPUNK_SETTINGS: {"settings", "graphics"}, screen.CYBERPUNK_GRAPHICS: {"graphics"},
+         screen.CYBERPUNK_QUESTION: {"question"}}
+
+
 class FakeCyberpunk(FakeMachine):
-    """Cyberpunk 2077 from Heroic: no log, its settings in a JSON file, a folder per run in benchmarkResults."""
+    """Cyberpunk 2077 from Heroic: no log, its settings in a JSON file, a folder per run in benchmarkResults. Its intro
+    video ends by itself after *intro* s, and a key comes in only once its screen is fully there: the title screen
+    builds for *late* s, the main menu for 5 s after Space, the title comes back 16 s after Enter on the results."""
 
     def __init__(self, root: Path) -> None:
         FakeMachine.__init__(self, root)
+        self.screen = "off"
+        self.since = 0.0                        # when the screen came
+        self.intro = 40.0
+        self.late = 0.0
+        self.tab = 0                            # Settings opens on Sound, and on the last page after that; 3 is Graphics
+        self.looks = 0
+        self.hidden = False                     # the screenshots show none of the marks
         self.folder = games.documents(self.pfx, CYBERPUNK) / CYBERPUNK.results
         self.folder.mkdir(parents=True)
         self.settings_file = self.pfx / CYBERPUNK.settings
@@ -250,15 +261,46 @@ class FakeCyberpunk(FakeMachine):
 
     def launch(self, profile) -> str:
         self.on = True
+        self._show("intro")
         return ""
+
+    def _show(self, name: str, building: float = 0.0) -> None:
+        self.screen, self.since = name, self.clock + building
+
+    def _now(self) -> str:
+        """The screen, after what changes by itself."""
+        if self.screen == "intro" and self.clock - self.since >= self.intro:
+            self._show("title", self.late)
+        return self.screen if self.clock >= self.since else "building"
+
+    def seen(self, marks) -> list:
+        self.looks += 1
+        shown = self._now()
+        return [] if self.hidden else [mark for mark in marks if shown in SHOWS[mark]]
 
     def press(self, name: str) -> bool:
         self.pressed.append(name)
         self.keys_at.append((name, self.clock))
-        if self.pressed[-2:] == ["b", "enter"] and self.by_hand_after is None:
-            self.run()
-        if self.pressed[-4:] == ["left", "left", "up", "enter"]:
+        shown = self._now()
+        if shown == "intro" and name == "space":
+            self._show("title", self.late)
+        elif shown == "title" and name == "space":
+            self._show("menu", 5.0)
+        elif shown == "menu" and name == "enter" and self.pressed[-7:-1] == ["left", "left", "up", "up", "up", "up"]:
+            self._show("graphics" if self.tab == 3 else "settings", 1.0)
+        elif shown == "menu" and name == "enter" and self.pressed[-4:-1] == ["left", "left", "up"]:
             self.on = False                     # Quit Game
+        elif shown == "settings" and name == "3":
+            self.tab += 1
+            self.screen = "graphics" if self.tab == 3 else "settings"
+        elif shown == "graphics" and name == "b":
+            self._show("question")
+        elif shown == "question" and name == "enter" and self.by_hand_after is None:
+            self.run()
+        elif shown == "results" and name == "esc":
+            self._show("leave")
+        elif shown == "leave" and name == "enter":
+            self._show("title", 16.0)
         return True
 
     def run(self) -> None:
@@ -280,3 +322,4 @@ class FakeCyberpunk(FakeMachine):
                                          encoding="utf-8")
         for path in (run / games.FRAMES, run / games.SUMMARY):
             os.utime(path, (self.clock, self.clock))
+        self._show("results")

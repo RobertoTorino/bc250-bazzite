@@ -1,5 +1,5 @@
 {
- "next": 233,
+ "next": 234,
  "apps": [
   {
    "number": 0,
@@ -1583,6 +1583,13 @@
      "copy": true,
      "tag": "bc250-windows",
      "note": "Game Benchmark's question before a series has a row Close BC250 Bazzite Suite when the portal is open. It asks the portal over core's instance socket (`instance.ask`, `BUSY`, `QUIT`). The portal answers through `instance.serve(..., busy=, on_quit=)` and stays open while it installs or downloads. Measured on Bazzite on BC-250 on 20-12-2026: the open portal used 30 to 48% of a core in front and 6% of a core behind Cyberpunk 2077. Nothing is measured on Windows on BC-250 yet.\n\n**Where:** core, portal, Win Game Benchmark, wiki\n\n**Files:** `core/bc250_core/instance.py`, `core/tests/test_instance.py`, `portal/bc250_portal/__main__.py`, `portal/bc250_portal/main_window.py`, `apps/benchmark/game_benchmark/ready.py`, `runner.py`, `main_window.py`, `apps/benchmark/tests/test_baseline.py`, `test_main_window.py`, `fake_game.py`, `docs/apps/benchmark.md`, `docs/portal.md`, `docs/development/architecture.md`\n\nChanged on 20-12-2026."
+    },
+    {
+     "id": 233,
+     "text": "Press each key of a game's way to its benchmark once its screen has come, instead of after a fixed time.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "Seen on Bazzite on BC-250 on 21-12-2026: on timers, the first Space came 40 s after Cyberpunk 2077's title screen could take it, and the keys for Settings came while the main menu was still building. The second round of keys then started the run, but the app took it for none and opened the window that asks for a hand. Now the app takes a screenshot about once a second between runs and waits for a mark: a spot that looks the same every time, such as a menu or a button. On 170 screenshots of a series a mark on screen scored 0.98 to 1.00 and other screens at most 0.30. The second round of blind keys, for Shadow of the Tomb Raider, now gets its full wait. Windows on BC-250 had the same first round of keys that did not start the benchmark (20-12-2026). It needs its own screenshot tool, and its marks must be checked on its own screenshots.\n\n**Where:** Win Game Benchmark, wiki\n\n**Files:** `apps/benchmark/game_benchmark/screen.py`, `marks/`, `profiles.py`, `runner.py`, `apps/benchmark/tests/fake_game.py`, `test_cyberpunk.py`, `test_run.py`, `test_main_window.py`, `docs/apps/benchmark.md`\n\nChanged on 21-12-2026."
     }
    ]
   },

@@ -8,10 +8,10 @@ import json
 import re
 
 import pytest
-from fake_game import FakeCyberpunk, cyberpunk_settings
+from fake_game import FakeCyberpunk, FakeMachine, cyberpunk_settings
 
 from game_benchmark import frames, games, runner
-from game_benchmark.profiles import CYBERPUNK, LOADED, POINTER
+from game_benchmark.profiles import CYBERPUNK, POINTER, SOTTR, See
 
 HEROIC_CONFIG = ".var/app/com.heroicgameslauncher.hgl/config/heroic/GamesConfig"
 
@@ -136,13 +136,44 @@ def test_a_run_with_upscaling_stops_the_series(tmp_path, qapp):
 
 
 def test_the_pointer_step_presses_no_key():
-    assert POINTER in dict(CYBERPUNK.to_benchmark) and all(name != POINTER for name, _wait in CYBERPUNK.launcher)
+    names = [step[0] for step in CYBERPUNK.to_benchmark if not isinstance(step, See)]
+    assert POINTER in names and all(name != POINTER for name, _wait in CYBERPUNK.launcher)
 
 
-@pytest.mark.parametrize("loads, least, most", [(14.0, 14, 17), (45.0, 45, 48), (None, 20, 21), (2.0, 20, 21)])
-def test_the_way_back_waits_for_the_loading_screen(tmp_path, qapp, loads, least, most):
+@pytest.mark.parametrize("intro, late", [(40.0, 0.0), (0.0, 12.0), (90.0, 3.0)])
+def test_each_key_waits_for_its_screen_and_none_is_lost(tmp_path, qapp, intro, late):
+    """21-12-2026: on timers the first Space came 40 s after the title screen could take it, and the keys for Settings
+    came while the main menu was still building. The video skipped, a video that is over with a slow title screen, a
+    long video skipped."""
     machine = FakeCyberpunk(tmp_path / "board")
-    machine.loads = loads                               # a short and a long one, no GPU load, and one nobody saw
+    machine.intro, machine.late = intro, late
     found = runner.Series(CYBERPUNK, machine, tmp_path / "runs")
-    found._keys((("enter", 0), (LOADED, 20.0)))
-    assert least <= machine.clock - machine.keys_at[-1][1] <= most
+    machine.launch(CYBERPUNK)
+    started = machine.clock
+    assert found._keys(CYBERPUNK.to_benchmark) and machine.runs == 1
+    first = ["space", "space", "left", "left", "up", "up", "up", "up", "enter", "3", "3", "3", "b", "enter"]
+    skipped = intro > 0                                 # Space skips the video; without one there is nothing to skip
+    assert machine.pressed == (first if skipped else first[1:])
+    title_key = machine.keys_at[1 if skipped else 0][1]
+    assert 0 <= title_key - (started + late) <= 2.0     # Space as soon as the title screen takes it
+    assert machine.first_key_at("left") - title_key >= 5.0      # the menu's keys only once it is built
+
+
+def test_the_keys_stop_where_a_screen_does_not_come(tmp_path, qapp):
+    machine = FakeCyberpunk(tmp_path / "board")
+    machine.hidden = True
+    found = runner.Series(CYBERPUNK, machine, tmp_path / "runs")
+    machine.launch(CYBERPUNK)
+    started = machine.clock
+    assert not found._keys(CYBERPUNK.to_benchmark)
+    assert machine.pressed == [] and machine.clock - started >= 180
+
+
+def test_a_run_that_starts_by_the_last_of_the_keys_pressed_again_counts(tmp_path, qapp):
+    """21-12-2026: the keys pressed once more took 39 s, and the 30 s for the start ended while they were pressed."""
+    machine = FakeMachine(tmp_path / "board")
+    machine.on = True
+    found = runner.Series(SOTTR, machine, tmp_path / "runs")
+    keys = (("enter", 20.0), ("r", 3.0))                # enter starts nothing in the fake game, R starts a run
+    assert found._started(machine.folder, machine.log, 0, keys)
+    assert machine.pressed == ["enter", "r"]

@@ -305,10 +305,21 @@ not start, the app presses **R** once more.
 
 Cyberpunk 2077 writes a folder per run in `benchmarkResults` in its Documents folder. The folder comes when the run
 starts, and `summary.json` and `frames.csv` when it ends. After each run, the app goes back to the main menu and
-opens the benchmark again. The GPU is busy while the game loads its title screen. The app watches that load and goes on
-once it drops. When the board gives no GPU load, it waits 20 seconds. The next run starts about 31 seconds after the last
-one ends. The main menu starts from the mouse pointer, so the app moves the pointer to the corner
+opens the benchmark again. The main menu starts from the mouse pointer, so the app moves the pointer to the corner
 before the menu keys.
+
+For Cyberpunk 2077 the app presses each key once its screen has come. It looks at the screen about once a second
+and waits for these screens:
+
+- the intro video, which **Space** skips
+- the title screen with **PRESS TO CONTINUE**
+- the main menu
+- a page of **Settings**, and then the **Graphics** page
+- the question **Run Benchmark**
+
+The app knows each screen by a spot that looks the same every time, such as a menu or a button. The pictures of these
+spots come from a screen of 1920 x 1080. The app looks only between runs, never during one. When a screen doesn't come
+in time, the window that asks for your hand opens.
 
 The menu keys of Shadow of the Tomb Raider count from the bottom of the main menu, so a save game doesn't change the path. A save adds
 **Continue** and **Load Game** at the top. While a series runs, Esc doesn't close the app, and the window that asks for a
@@ -341,7 +352,8 @@ The bottom row shows the board as it is now:
 | Mesa | The Vulkan driver |
 
 The keys come from `ydotool`. Its service runs only while a series runs. `xdotool` brings the game's window to the
-front. Bazzite has both.
+front. Spectacle takes the screenshots, in about 0.7 seconds each, and the app deletes each one after it looked. Bazzite
+has all three.
 
 ## Files
 

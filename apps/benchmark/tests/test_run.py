@@ -65,7 +65,7 @@ def test_a_board_that_changes_stops_the_series(machine, tmp_path, qapp):
 
 
 def test_a_run_the_keys_do_not_start_is_started_by_hand(machine, tmp_path, qapp):
-    machine.by_hand_after = 120                 # the menu's wait, the keys' half minute, and then a while
+    machine.by_hand_after = 200                 # the menu's wait, the keys, their half minute twice, and then a while
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
     assert ("Waiting", "—", "Start the benchmark by hand") in [args[1:] for args in seen["ran"]]
