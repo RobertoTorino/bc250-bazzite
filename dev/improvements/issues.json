@@ -1,5 +1,5 @@
 {
- "next": 245,
+ "next": 291,
  "apps": [
   {
    "number": 0,
@@ -277,6 +277,151 @@
      "text": "At login the portal's intro waits for the desktop's sound.",
      "copy": true,
      "note": "**For:** bc250-windows and ps5-bazzite. Find out first whether the intro is silent there when the portal starts at login. The PS5 also has starts by hand without the sound, which is another problem.\n\n**Where:** portal, tools, wiki\n\n**Files:** `portal/bc250_portal/audio.py`, `autostart.py`, `bigpicture.py`, `main_window.py`, `__main__.py`, `sounds/silence.wav`, `tools/make_portal_sounds.py`, `docs/portal.md`"
+    },
+    {
+     "id": 254,
+     "text": "Remove BENCHMARK-NOTES.md once everything works as intended, without doubt.",
+     "note": "From the page itself: \"Remove it once everything works as intended, without doubt.\"\n\nSource: BENCHMARK-NOTES.md line 4.\n\nWhy it is still there: the page is read before every test. It holds the decisions, what is measured on each board and what is still open.\n\nRead on 22-12-2026: the page is `/var/home/admin/Projects/BENCHMARK-NOTES.md`, outside the suites, 826 lines. It still names open work for Bazzite on BC-250. Its part Improvements lists the tickets of bc250-bazzite that came from this work, as read on 18-12-2026.\n\nFrom the code of bc250-bazzite, 22-12-2026: no Python, shell, Markdown, JSON or TOML file of the suite names the page. The open benchmark work of the suite stands in `dev/improvements/issues.json`, under BC-250 Game Benchmark.\n\nThe page can go only when its open work for Bazzite on BC-250 stands in tickets of bc250-bazzite.\n\nTwin of issue 98 of bc250-windows."
+    },
+    {
+     "id": 258,
+     "text": "List the Saira font of the website and the results page in the Deps catalog and the license lists.",
+     "note": "From BENCHMARK-NOTES.md, 21-12-2026: when the new results page goes in, the font goes in the Deps catalog and the license lists.\n\nSource: BENCHMARK-NOTES.md line 760.\n\nWhy: the results page and the website use the font Saira, under the SIL Open Font License.\n\nFrom the code of bc250-bazzite, 22-12-2026: the font and its license are in `dev/website/nexus_website/fonts` (`Saira.woff2`, `Saira-LICENSE.txt`). `article.py` sends both to the website. The results page `dev/website/results/benchmark-2026-12.html` holds the font inside the page. `dev/deps/nexus_deps/catalogs/bc250-bazzite.toml` does not name Saira. It names no font at all, and its head says it lists only what the portal and its apps use. The License part of the README names no font. `tools/build_release.py` names no font.\n\nTo decide first: whether a font of the website belongs in that catalog.\n\nTwin of issue 154 of bc250-windows."
+    },
+    {
+     "id": 260,
+     "text": "Keep the number after 12 out of everything, as far as possible.",
+     "note": "Asked for by the owner, 21-12-2026, on the list for later.\n\nWhy: the owner says it brings bad luck.\n\nFrom the code of bc250-bazzite, 22-12-2026: one place does it already. Nexus Release Tool skips that number for its pills (`dev/nrt/nexus_release_tool/release_page.py`, owner 11-12-2026). No test looks for it anywhere else. `CLAUDE.md` of bc250-bazzite has a rule with that number. `dev/improvements/issues.json` has an issue with that number.\n\nTo decide first: where it counts. Lists, steps and numbered rules that we write, or also versions, counts and measured values.\n\nA code rule becomes a test that fails per app, not a rule in `CLAUDE.md`.\n\nTwin of issue 173 of bc250-windows."
+    },
+    {
+     "id": 261,
+     "text": "Move the code and design rules that are left in CLAUDE.md into tests and DESIGN.md, and number it again.",
+     "note": "Asked for by the owner, 19-12-2026: a code or design rule never goes into `CLAUDE.md`. It becomes a test that fails per app, or a part of `DESIGN.md`. Rules can be lifted when the use case needs it.\n\nFrom the code of bc250-bazzite, 22-12-2026: a first round is done. The root CHANGELOG of 19-12-2026 says that `CLAUDE.md` lost its rule on how an app window looks, and was numbered again. `CLAUDE.md` of bc250-bazzite still has 63 numbered rules. Among them are rules on code and design, such as the icons, the suite's design, American English, WebP pictures and the page before a delete. Rules 16, 31, 33, 35, 36 and 58 name Windows things, such as `.venv-windows`, the `win-` tags and the Windows registry. Its rule 1 says that new rules go into the `CLAUDE.md` in the root of the Projects folder.\n\nTo decide first, by the owner: which of the rules left are code or design rules.\n\nTwin of issue 174 of bc250-windows."
+    },
+    {
+     "id": 263,
+     "text": "Core's builds.py refuses an archive that cannot be unpacked or holds no program, as bc250-windows' does.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `install()` in `core/bc250_core/builds.py` lets an error of the unpack step through as it is raised. `add_custom()` copies any file as the program. BC-250 KytyPS5 Manager carries its own `add_custom` for a build that is a folder.\n\nbc250-windows: `install()` and `add_custom()` turn an error of the unpack step into a `BuildError` that says the archive could not be unpacked. Both refuse an archive without the program, and nothing is installed. `add_custom()` takes an unpack step of its own.\n\nTake the two functions into bc250-bazzite, with the test `test_an_archive_without_the_program_changes_nothing`.\n\n**Copy from:** `core/bc250_core/builds.py`, `core/tests/test_builds.py` in bc250-windows.\n\nTwin of issue 179 of bc250-windows."
+    },
+    {
+     "id": 264,
+     "text": "Take the card's state symbol, StateInfo and eight drawings from bc250-windows' core, after a comparison with issue 140.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `CardWindow` in `core/bc250_core/card.py` has only the state text beside the title. `symbols.py` has the drawings install, gamepad, globe, camera and steam, and no `StateInfo`. Issue 140 of bc250-bazzite asks for a symbol in place of the state text.\n\nbc250-windows: `CardWindow` takes `state`, a symbol that goes at the right end of the title row. `symbols.py` has eight more drawings: monitor, drive, clipboard, chip, gear, console, check and board. Its `StateInfo` is a state symbol that opens the words of the state on a click.\n\nTake the `state` argument, `StateInfo` and the eight drawings into bc250-bazzite, with their tests. First compare `StateInfo` with the look that issue 140 of bc250-bazzite approved.\n\nChanges what a person sees: show a picture first.\n\n**Copy from:** `core/bc250_core/card.py`, `core/bc250_core/symbols.py`, `core/tests/test_card.py`, `core/tests/test_symbols.py` in bc250-windows.\n\nTwin of issue 180 of bc250-windows."
+    },
+    {
+     "id": 265,
+     "text": "Take pages.py, the template of an app's full-screen window, from bc250-windows' core, and let new_app.py write a new app from it.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `core/bc250_core/full` has no `pages.py`. `tools/new_app.py` writes a new app as a `CardWindow` with a `MetricBox` and a `hint_label`. Issue 242 of bc250-bazzite says every app gets the new design framework.\n\nbc250-windows: `core/bc250_core/full/pages.py` has `Page`, `PagedWindow`, `ValueBox`, `ActionButton`, `Output`, `rows()` and `Logo`. Its sizes are in `full/design.py`. It uses `widgets.fixed_family()` and `view.surface()`, which bc250-bazzite lacks. `ActionButton` draws the marks of issue 17. `tools/new_app.py` writes a new app as a `PagedWindow` with one `Page` and a `ValueBox`.\n\nTake `pages.py`, its sizes, `fixed_family()` and its tests into bc250-bazzite. Then let `tools/new_app.py` write a new app from it. `view.surface()` is the sheen, and a decision of the owner is open on it.\n\nChanges what a person sees: show a picture first.\n\n**Copy from:** `core/bc250_core/full/pages.py`, `core/bc250_core/full/design.py`, `core/bc250_core/full/view.py`, `core/bc250_core/widgets.py`, `core/tests/test_full.py`, `tools/new_app.py`, `tools/tests/test_new_app.py` in bc250-windows.\n\nTwin of issue 181 of bc250-windows."
+    },
+    {
+     "id": 266,
+     "text": "Take fill_menu(), the guard in start_looking() and the symbols record and ask from bc250-windows' full-screen window.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `FullWindow` in `core/bc250_core/full/window.py` has no `fill_menu()`. Its `start_looking()` has no guard against a second call. `full/glyphs.py` has no `record()` and no `ask()`.\n\nbc250-windows: An app overrides `FullWindow.fill_menu(menu)` to add its own settings. `open_menu()` calls it between Full screen and The wiki. `start_looking()` does nothing at a second call. `full/glyphs.py` has `record()`, a ring with a filled dot, and `ask()`, a bold question mark. Win Game Loader and Win Game Benchmark add their Ask setting this way.\n\nTake `fill_menu()`, the guard and the two symbols into bc250-bazzite.\n\nChanges what a person sees: show a picture first.\n\n**Copy from:** `core/bc250_core/full/window.py`, `core/bc250_core/full/glyphs.py`, `core/tests/test_full.py` in bc250-windows.\n\nTwin of issue 182 of bc250-windows."
+    },
+    {
+     "id": 267,
+     "text": "Move found(), worth_asking() and the wait for closing programs from Game Loader and Game Benchmark into core, as in bc250-windows.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `found()` and `worth_asking()` are in `apps/loader/game_loader/check.py`. Each app waits itself. `CLOSING` and `_closing()` are in the `main_window.py` of BC-250 Game Loader and of BC-250 Game Benchmark.\n\nbc250-windows: `core/bc250_core/full/before.py` has `found()`, `worth_asking()` and `close(window, chosen, then)` with `_wait()`. It waits up to 15 s, ends launchers after 5 s and looks every 300 ms. `end_launchers()` is in `programs.py`.\n\nMove the two functions and the wait from the apps into the core of bc250-bazzite, in the form of bc250-windows. Another issue of this check gives the wait in bc250-windows a new name first.\n\n**Copy from:** `core/bc250_core/full/before.py`, `core/bc250_core/programs.py`, `core/tests/test_programs.py` in bc250-windows.\n\nTwin of issue 183 of bc250-windows."
+    },
+    {
+     "id": 268,
+     "text": "The question before a game scrolls past eight rows, and a dialog is as wide as its row of buttons.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `CheckDialog` in `core/bc250_core/full/before.py` always adds its rows as they are. A dialog that its app did not size is as wide as `POPUP_WIDTH` or its layout, in `full/popups.py`.\n\nbc250-windows: `CheckDialog` scrolls when there are more than 8 rows, and keeps the row with the focus in sight. A dialog is also as wide as its widest row of buttons, so no words in them are cut off.\n\nTake both into bc250-bazzite, with the tests `test_many_rows_scroll_and_the_one_with_the_focus_is_in_sight` and `test_no_button_is_too_narrow_for_its_words`.\n\nChanges what a person sees: show a picture first.\n\n**Copy from:** `core/bc250_core/full/before.py`, `core/bc250_core/full/popups.py`, `core/tests/test_programs.py` in bc250-windows.\n\nTwin of issue 185 of bc250-windows."
+    },
+    {
+     "id": 269,
+     "text": "Core gets sharing.py from bc250-windows: masked copies of logs to share, with Linux forms of its patterns.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: core has nothing like it.\n\nbc250-windows: `core/bc250_core/sharing.py` has `mask()` and `pack()`. `mask()` puts a word in place of the user's name, the PC's name, account numbers, e-mail addresses, network cards, addresses and serial numbers. `pack()` writes masked copies into a zip. Issue 12 of bc250-windows is the use of it in Rescue, and issue 168 the tool.\n\nTake the module into the core of bc250-bazzite. Its patterns are Windows', such as `USERNAME`, `COMPUTERNAME` and `\\Users\\`, so the copy needs Linux forms.\n\n**Copy from:** `core/bc250_core/sharing.py`, `core/tests/test_sharing.py` in bc250-windows.\n\nTwin of issue 192 of bc250-windows."
+    },
+    {
+     "id": 270,
+     "text": "Add core tests for every symbol, the box of a running game, tree() and programs.py, as bc250-windows has.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `core/tests/test_full.py` has no test that every symbol draws, and none of the box of a running game. `tree()` is tested only through `end()`. There is no `core/tests/test_programs.py`. Its three tests stayed in `apps/loader/tests/test_check.py` when the module moved to core.\n\nbc250-windows: `core/tests/test_full.py` has `test_every_symbol_draws` and `test_the_box_of_a_running_game_draws_its_state`. `core/tests/test_processes.py` has `test_tree_lists_children_before_their_parents`. `core/tests/test_programs.py` tests `programs.py` in core.\n\nWrite the same tests in bc250-bazzite. `test_every_symbol_draws` names the symbol record, which only bc250-windows has. The test of `tree()` needs a fake `/proc`. Move the three tests of `test_check.py` to a new `core/tests/test_programs.py`.\n\n**Copy from:** `core/tests/test_full.py`, `core/tests/test_processes.py`, `core/tests/test_programs.py` in bc250-windows.\n\nTwin of issue 195 of bc250-windows."
+    },
+    {
+     "id": 271,
+     "text": "Core's processes.py gets hold(pids, on) with SIGSTOP and SIGCONT, and command_line() moves there from recorder.py.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the pause of a game is `SIGSTOP` and `SIGCONT` in `apps/loader/game_loader/run.py`. The command line is `recorder.command_line()` in core. `core/bc250_core/processes.py` has neither.\n\nbc250-windows: `core/bc250_core/processes.py` has `Detail`, `details()`, `program()`, `command_line()` and `hold(pids, on)`. The calls are Windows'. A `hold()` and a list of details in core are not tied to Windows.\n\nAdd `processes.hold(pids, on)` with `SIGSTOP` and `SIGCONT` to bc250-bazzite. Move `command_line()` from `recorder.py` to `processes.py`.\n\n**Copy from:** `core/bc250_core/processes.py`, `core/tests/test_processes.py` in bc250-windows.\n\nTwin of issue 198 of bc250-windows."
+    },
+    {
+     "id": 273,
+     "text": "The game log counts Xenia's and shadPS4's own marks, and names what Steam passes on about controllers, after a look on the board.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `core/bc250_core/gamelog.sh` knows only lines that start with error, fatal, critical or warning, and the words of a crash or a failure. It has no line on Steam.\n\nbc250-windows: `level()` in `core/bc250_core/gamelog.py` also counts Xenia's `!>` and `w>`, and shadPS4's `<Error>`, `<Critical>` and `<Warning>`. `steam_line()` says whether Steam started the game and which controller variables it passed on.\n\nFirst read on Bazzite on BC-250 what Xenia and shadPS4 print, and the environment of a game started from Steam. Then add the same marks to the awk of `private_lines()`. Add the Steam line if Steam sets these variables there too.\n\n**Copy from:** `core/bc250_core/gamelog.py`, `core/tests/test_gamelog.py` in bc250-windows.\n\nTwin of issue 208 of bc250-windows."
+    },
+    {
+     "id": 274,
+     "text": "Core gets a DualSense module with the report layouts of bc250-windows' dualsense.py, and find() over /sys.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `apps/controller/controller/controller.py` finds the controllers in `/sys` and reads the battery from the kernel. It also has `player_lights()` and `player_number()`.\n\nbc250-windows: `core/bc250_core/dualsense.py` finds the DualSense and the DualSense Edge. It has the battery, the firmware, and the input and output reports. Win Controller Manager and Rescue of Win Quickfix read it. It has no player lights.\n\nMove the report layouts into a core module of bc250-bazzite: `battery_from()`, `parse()`, `output_report()`, `rumble_report()` and `vibration_v2()`. `find()` goes over `/sys` there.\n\n**Copy from:** `core/bc250_core/dualsense.py`, `core/tests/test_dualsense.py` in bc250-windows.\n\nTwin of issue 210 of bc250-windows."
+    },
+    {
+     "id": 275,
+     "text": "The Start at login pill goes back and warns when the autostart entry cannot be written.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the pill is wired straight to `autostart.set_enabled`, in `portal/bc250_portal/main_window.py`. An `OSError` from writing the entry is not caught, and no test covers it.\n\nbc250-windows: `_set_login()` catches `OSError` and `RuntimeError`, sets the pill back to what is there and shows a warning. The `RuntimeError` is Windows' own.\n\nWrite a `_set_login()` in bc250-bazzite that catches `OSError`, sets the pill back and warns, with the test.\n\n**Copy from:** `portal/bc250_portal/main_window.py`, `portal/tests/test_autostart.py` in bc250-windows.\n\nTwin of issue 212 of bc250-windows."
+    },
+    {
+     "id": 276,
+     "text": "Take three small corrections from bc250-windows' portal: the Settings tooltip, PCI ID in Sys info and the placeholder unknown.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\n- The tooltip of the menu symbol names the particles in bc250-windows, in `portal/bc250_portal/main_window.py`. The one in bc250-bazzite leaves them out, though both Settings pages have the pills. The module docstring of bc250-windows lists the pills in their real order.\n- Sys info: the row is `PCI ID` with the value in lower case in bc250-windows. It is `PCI id` with the value in capitals in bc250-bazzite. The docstring says symbol where bc250-bazzite says pill, and both suites make it a symbol.\n- Sys info: `PLACEHOLDERS` in `portal/bc250_portal/sysinfo.py` has `unknown` in bc250-windows, so a value that reads Unknown is left out. bc250-bazzite shows it.\n\nTake the tooltip, the docstrings and `PCI ID` into bc250-bazzite. Add `unknown` if a DMI field on Bazzite on BC-250 can read Unknown. The first row of the GPU is Name in bc250-bazzite and Model in bc250-windows. Pick one with the owner and use it in both suites.\n\n**Copy from:** `portal/bc250_portal/main_window.py`, `portal/bc250_portal/sysinfo.py` in bc250-windows.\n\nTwin of issue 213 of bc250-windows."
+    },
+    {
+     "id": 277,
+     "text": "Add three portal tests from bc250-windows, rename the tests named after Bazzite Test, and check the wiki picture against NOT_INSTALLED.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: no portal test calls `quit_when_asked()`, `portal_downloaded()` or the error message of `open_dashboard()`. Four tests are still named after Bazzite Test. `portal/tests/test_wiki_picture.py` writes two keys into the test.\n\nbc250-windows: `portal/tests/test_window.py` has `test_another_app_can_ask_the_portal_to_close`, `test_the_portal_downloads_progress_reads_the_zip_coming_in` and `test_the_dashboard_that_cannot_be_opened_says_so`. The tests are named after Board Test. `test_wiki_picture.py` checks every app against `NOT_INSTALLED` of the screenshot tool.\n\nWrite the three tests in bc250-bazzite and rename the four tests. Compare with `NOT_INSTALLED` in `test_wiki_picture.py`.\n\n**Copy from:** `portal/tests/test_window.py`, `portal/tests/test_manifest.py`, `portal/tests/test_wiki_picture.py` in bc250-windows.\n\nTwin of issue 214 of bc250-windows."
+    },
+    {
+     "id": 278,
+     "text": "Left and right on a controller or the keyboard stay in the row past a grayed-out pill.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `next_in_direction()` in `portal/bc250_portal/bigpicture.py` can go up to the row above when the pill beside is grayed out. Particles is grayed out there with a wallpaper, or in another theme than Gunmetal.\n\nbc250-windows: left and right stay in the row while the row has a pill that way, since 16-12-2026.\n\nTake the docstring sentence, the `row` list and its two lines into bc250-bazzite, with the test `test_left_and_right_stay_in_the_row_past_a_pill_that_is_grayed_out`.\n\n**Copy from:** `portal/bc250_portal/bigpicture.py`, `portal/tests/test_bigpicture.py` in bc250-windows.\n\nTwin of issue 217 of bc250-windows."
+    },
+    {
+     "id": 279,
+     "text": "CI runs Nexus Release Tool's test_flow.py in a job of its own, and a test checks that no test is left out.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `.github/workflows/ci.yml` has no job `pytest-nrt-flow`, and `tools/tests/test_ci_matrix.py` has no test of the split.\n\nbc250-windows: the pytest job leaves `tests/test_flow.py` of `dev/nrt` out, and the job `pytest-nrt-flow` runs it. The owner asked for it on 15-12-2026, when the tests took five minutes in one job. `test_every_test_of_nrt_runs_in_one_of_its_two_jobs` checks the split.\n\nAdd the job and the test to bc250-bazzite.\n\n**Copy from:** `.github/workflows/ci.yml`, `tools/tests/test_ci_matrix.py` in bc250-windows.\n\nTwin of issue 224 of bc250-windows."
+    },
+    {
+     "id": 280,
+     "text": "Add the tools' tests and checks that bc250-windows has for shared code, such as test_app_tour.py and the test of prune_images().",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-windows has these in `tools/tests`, and bc250-bazzite lacks them:\n\n- `test_ci_matrix.py`: the planned installer tests are exactly every script in `tools/installer-tests`.\n- `test_clean_caches.py`: a test of `prune_images()`. Its WSL part is Windows' own.\n- `test_installer_tests.py`: three more tests. Every dev app with a menu entry has an installer, every installer is checked with nothing installed, and the release chain is tested. The list in bc250-bazzite names six dev apps and predates its newer ones.\n- `test_app_tour.py`: tests of `find_app()`, `find_package()`, `plain()` and the chapter of the wiki. bc250-bazzite has no test of `tools/app_tour.py`.\n- `test_move_pin.py`: the asset names the tool asks for match the `ASSET` of each `emulator.py`.\n- `test_hang_limit.py`: a command that goes on after a backslash is read as one line.\n- `test_readme_badges.py`: a README deleted before its commit is skipped.\n- `test_tour_sync.py`: the timeline test skips on a computer without ffprobe.\n- `tools/ci_local.py`: the docstring of `selected()` stands after its first lines in bc250-bazzite, so it is a loose string. Move it to the top.\n\nWrite the same in bc250-bazzite, with `.sh` names and its own dev apps.\n\n**Copy from:** `tools/tests/test_ci_matrix.py`, `tools/tests/test_clean_caches.py`, `tools/tests/test_installer_tests.py`, `tools/tests/test_app_tour.py`, `tools/tests/test_move_pin.py`, `tools/tests/test_hang_limit.py`, `tools/tests/test_readme_badges.py`, `tools/tests/test_tour_sync.py`, `tools/ci_local.py` in bc250-windows.\n\nTwin of issue 225 of bc250-windows."
+    },
+    {
+     "id": 281,
+     "text": "The .sh installer tests check --help, the refusals, a failing bundled installer and a wrong SHA256SUMS, as the .ps1 tests do.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nThe `.ps1` tests of bc250-windows check what the `.sh` tests of bc250-bazzite leave out, and none of it is tied to Windows:\n\n- `--help` shows the usage: in every `.ps1` test and in no `.sh` test, though every `install.sh` has `--help`.\n- An unknown option is refused, and `--purge` alone is refused: missing in several `.sh` tests. `check.sh` and `portal.sh` have no root refusal either.\n- `acpi.sh` has no plain `--uninstall` that keeps the settings.\n- `portal.sh`: a bundled app whose installer fails stops the install. An uninstall with nothing installed says so. `--purge` goes to Board Test and Quickfix. The chosen apps keep their settings.\n- `release.sh`: a release that does not match its `SHA256SUMS` is not installed.\n- `quickfix.sh`: an update keeps the unit of Rescue and an uninstall removes it. `datstation.sh` and `quiz.sh`: the Steam line. `clb.sh`: no Steam hint.\n\nAdd the checks to the `.sh` tests of bc250-bazzite.\n\n**Copy from:** `tools/installer-tests/acpi.ps1`, `tools/installer-tests/portal.ps1`, `tools/installer-tests/quickfix.ps1`, `tools/installer-tests/datstation.ps1`, `tools/installer-tests/quiz.ps1`, `tools/installer-tests/clb.ps1`, `tools/tests/test_check_release_ps1.py` in bc250-windows.\n\nTwin of issue 228 of bc250-windows."
+    },
+    {
+     "id": 282,
+     "text": "Every dev app's install.sh says not installed when nothing is there to remove, and not-installed.sh checks the dev installers too.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: no `dev/*/install.sh` prints \"is not installed: nothing to remove.\" `tools/installer-tests/not-installed.sh` runs the installers of the apps and of the portal only. `--uninstall --purge` of `dev/nrt/install.sh` removes the settings and leaves the log and the command logs.\n\nbc250-windows: every `dev\\*\\install.ps1` says so and ends with 0. `not-installed.ps1` runs the dev installers too. `--uninstall --purge` of `dev/nrt/install.ps1` also removes the data folder of the app, with the log and the command logs.\n\nAdd the line to every `dev/*/install.sh`, and the dev installers to the loop of `not-installed.sh`. Decide with the owner whether `--purge` removes the logs there too. In bc250-windows the purge message of `dev/nrt/install.ps1` says only \"Removing the settings\". It could say \"Removing the settings and the logs\", as `dev/dash/install.ps1` does.\n\n**Copy from:** `dev/nrt/install.ps1`, `tools/installer-tests/not-installed.ps1` in bc250-windows.\n\nTwin of issue 230 of bc250-windows."
+    },
+    {
+     "id": 283,
+     "text": "After an install by hand from a download, each app's install.sh asks to remove the tarball, its SHA256SUMS and the unpacked folder.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: no `install.sh` of an app asks. Only the installer of the portal removes its tarball and `SHA256SUMS`.\n\nbc250-windows: the `install.ps1` of an app asks to remove the zip, its `SHA256SUMS` and the unpacked folder. `BC250_REMOVE_DOWNLOAD` answers for the tests. Part 6 of 28 installer tests checks that a no keeps the download and a yes removes it.\n\nAdd the question to the `install.sh` of each app, for a tarball unpacked beside its `SHA256SUMS`. Add the two checks to each `.sh` test.\n\n**Copy from:** `apps/acpi/install.ps1`, `tools/installer-tests/acpi.ps1` in bc250-windows.\n\nTwin of issue 231 of bc250-windows."
+    },
+    {
+     "id": 284,
+     "text": "text_check.py lists a hint_label text over 160 characters as a long hint, and DESIGN.md gets the rule.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the rule is rule 24 of its `CLAUDE.md` only. `DESIGN.md` does not have it, and `tools/text_check.py` does not check it.\n\nbc250-windows: `check_hints()` in `tools/text_check.py` lists every `hint_label` text of more than 160 characters as a long hint. `RULES` in `tools/make_design.py` has the rule \"No long text in a window\". `tools/tests/test_text_check.py` tests the check.\n\nTake the check, its test and the rule into bc250-bazzite. Then write `DESIGN.md` again.\n\n**Copy from:** `tools/text_check.py`, `tools/tests/test_text_check.py`, `tools/make_design.py` in bc250-windows.\n\nTwin of issue 236 of bc250-windows."
+    },
+    {
+     "id": 285,
+     "text": "The disclaimer ends with \"All other product and company names belong to their owners.\", in disclaimer.py, the README and the wiki.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the disclaimer in `tools/mkdocs/disclaimer.py` ends with \"The suite uses them only to say what its apps work with.\"\n\nbc250-windows: since 10-12-2026 it ends with \"All other product and company names belong to their owners.\" It changed in `disclaimer.py`, the README and every chapter that writes it out.\n\nAdd the sentence in bc250-bazzite at the same places. `tools/tests/test_disclaimer.py` checks it.\n\n**Copy from:** `tools/mkdocs/disclaimer.py`, `tools/tests/test_disclaimer.py`, `README.md` in bc250-windows.\n\nTwin of issue 237 of bc250-windows."
+    },
+    {
+     "id": 286,
+     "text": "move_pin.py's CHANGELOG sentence names the old Xenia build as a build, also when it starts with a letter.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the CHANGELOG sentence of `move()` in `tools/move_pin.py` leaves \"build\" out when the old build starts with a letter.\n\nbc250-windows: since 15-12-2026 it says \"build\" whenever the new label starts with it.\n\nTake the line and the case of the test into bc250-bazzite.\n\n**Copy from:** `tools/move_pin.py`, `tools/tests/test_move_pin.py` in bc250-windows.\n\nTwin of issue 240 of bc250-windows."
+    },
+    {
+     "id": 287,
+     "text": "suite_release.py's plan also lists the released apps without a pin, so a run started again pins them.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `plan` of `tools/suite_release.py` prints three lines, and the run pins only what it built.\n\nbc250-windows: `plan` gives a fourth line, `pin=`, with every app tag of `apps.toml` that has no sha256 yet. `release.yml` passes the list on as `PIN`. It is there since 15-12-2026.\n\nTake `unpinned_tags()`, the `pin` key and the part of the workflow into bc250-bazzite, with the tests.\n\n**Copy from:** `tools/suite_release.py`, `tools/tests/test_suite_release.py`, `.github/workflows/release.yml` in bc250-windows.\n\nTwin of issue 241 of bc250-windows."
+    },
+    {
+     "id": 288,
+     "text": "A tools test checks that every path a window shows goes through private(), and that every applog.setup() has private=True.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the rule is rule 51 of its `CLAUDE.md`. core has `platform.private()` and its tests, but no check over the apps.\n\nbc250-windows: `tools/tests/test_private.py` reads the Python files of core, apps, portal and dev. No window may show a path that did not go through `platform.private()`, and every `applog.setup()` has `private=True`.\n\nTake the test into bc250-bazzite. Its `LEFT_OUT` names files of the Windows suite and is made anew.\n\n**Copy from:** `tools/tests/test_private.py` in bc250-windows.\n\nTwin of issue 243 of bc250-windows."
     }
    ]
   },
@@ -434,6 +579,11 @@
     {
      "id": 187,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 257,
+     "text": "Use bc250acpi.efi on Bazzite on BC-250 as well, in place of the GRUB ACPI override and the unlock service.",
+     "note": "A suggestion from row 15 of `ACTIONS.md` of bc250-windows, a list that retired on 22-12-2026. It is for the Bazzite suite to take or leave.\n\nWhy: one mechanism before any operating system starts. That row said that it already ran on Bazzite with 6 and with 8 cores. Nothing in bc250-bazzite confirms that. The program would be copied, not shared.\n\nFrom the code of bc250-bazzite, 22-12-2026: BC-250 Persistent ACPI installs its tables as a GRUB early initrd (`apps/acpi/bc250-acpi-override.sh`). BC-250 Core Unlock installs `bc250-cores-unlock.service`, which applies the core mask at every boot (`apps/cores/bc250-cores-unlock.sh`). No Python, shell, Markdown, JSON or TOML file of bc250-bazzite names `bc250acpi.efi`. bc250-windows carries the program in `apps/acpi/persistent_acpi/board`.\n\nNeeds the board: a start of Bazzite on BC-250 with the program. No record in bc250-bazzite shows one.\n\nTwin of issue 142 of bc250-windows."
     }
    ]
   },
@@ -461,6 +611,11 @@
     {
      "id": 189,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 259,
+     "text": "Compare all BIOS settings of both BC-250 boards.",
+     "note": "Asked for by the owner, 18-12-2026, for the benchmark.\n\nSource: BENCHMARK-NOTES.md line 538.\n\nWhy: the two boards are compared in the benchmark, so their BIOS settings should be known to be equal. BC-250 BIOS Reader reads them on Bazzite on BC-250, Win BIOS Reader on Windows on BC-250.\n\nFrom the code of bc250-bazzite, 22-12-2026: BC-250 BIOS Reader shows the settings of the running board, or of a dump, in the layout of the BIOS setup (`apps/bios/bios_reader/main_window.py`). It compares a dump with the stock release of the BIOS (`bios.py`). Nothing in it writes the settings of a board to a file, or puts two boards side by side.\n\nNeeds the board: a reading on each of the two boards.\n\nTwin of issue 172 of bc250-windows."
     }
    ]
   },
@@ -892,6 +1047,11 @@
     {
      "id": 209,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 262,
+     "text": "Run the SSD speed test on both BC-250 boards with no game running, and compare the results.",
+     "note": "Asked for by the owner, 18-12-2026, for the benchmark.\n\nWhy: the two boards have different SSDs, by the notes of 18-12-2026: a Samsung 970 EVO Plus 2 TB in the board of Bazzite on BC-250 and a Samsung PM9A1 1 TB in the board of Windows on BC-250. The makers' figures differ, so a measurement on each board has to say what the drives do there.\n\nSource: BENCHMARK-NOTES.md line 545.\n\nFrom the code of bc250-bazzite, 22-12-2026: the test is there. BC-250 SSD Check measures a drive's read and write speed in MB/s with **Test** (`apps/ssd/ssd_check/speedtest.py`, `main_window.py`). The window shows the result until the app closes. Screenshot saves the window as a picture. The app writes the result to no other file. The test does not look whether a game runs. No result of such a run is in the notes.\n\nNeeds the board: one run on Bazzite on BC-250 with no game running. The comparison needs the run on Windows on BC-250 too.\n\nTwin of issue 175 of bc250-windows."
     }
    ]
   },
@@ -1418,6 +1578,16 @@
     {
      "id": 175,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 289,
+     "text": "Ask the owner whether Push drops the local CI run and the build pill looks every 5 s, as in bc250-windows.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `push_command()` in `dev/nrt/nexus_release_tool/plan.py` runs `tools/ci-local.sh` before `git push`. `flow.py`, `release_page.py` and `main_window.py` show the local CI. `BUILD_BUSY_MS` is 15 s.\n\nbc250-windows: since 15-12-2026 Push is the pull and `git push` only. The owner changed it after a release took 25 minutes. All that showed the local CI went with it. `BUILD_BUSY_MS` is 5 s. The root CHANGELOG names both among the changes of the owner that stay. `tools/ci-local.sh` itself is still there.\n\nAsk the owner first whether bc250-bazzite follows. No entry there says why it kept the local CI. A look every 5 s falls under the rule on CPU load. Then make the same removal in the four files and set the value.\n\nChanges what a person sees: show a picture first.\n\n**Copy from:** `dev/nrt/nexus_release_tool/plan.py`, `dev/nrt/nexus_release_tool/flow.py`, `dev/nrt/nexus_release_tool/release_page.py`, `dev/nrt/nexus_release_tool/main_window.py`, `dev/nrt/tests/test_flow.py`, `dev/nrt/tests/test_plan.py` in bc250-windows.\n\nTwin of issue 245 of bc250-windows."
+    },
+    {
+     "id": 290,
+     "text": "flow.py's docstrings of starts_clock(), clock_step() and publish_command() take the fuller text of bc250-windows.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the docstrings of `starts_clock()` and `publish_command()` in `dev/nrt/nexus_release_tool/flow.py` end with \"(owner, 15-12-2026)\".\n\nbc250-windows: they also say what the owner saw: 8 min 35 s too much, and a Pull that waited eight minutes for a press. The lines of `clock_step()` are broken more cleanly. The code is the same.\n\nCarry the two details and the line breaks to bc250-bazzite.\n\n**Copy from:** `dev/nrt/nexus_release_tool/flow.py` in bc250-windows.\n\nTwin of issue 248 of bc250-windows."
     }
    ]
   },
@@ -1574,7 +1744,7 @@
     {
      "id": 152,
      "text": "Compare: show the board of each system beside its runs, also on the saved page.",
-     "note": "Owner, 17-12-2026. GPU memory, CUs, CPU clock limit, graphics driver and Windows or kernel version, from the Run tab Board table of each series. The runs then carry their board with them.\n\n21-12-2026: Runs and the saved page have the kernel and the driver, and Previous has a series' whole board. Compare itself does not show them yet."
+     "note": "Owner, 17-12-2026. GPU memory, CUs, CPU clock limit, graphics driver and Windows or kernel version, from the Run tab Board table of each series. The runs then carry their board with them.\n\n21-12-2026: Runs and the saved page have the kernel and the driver, and Previous has a series' whole board. Compare itself does not show them yet.\n\n22-12-2026: the owner also asked for the resolution, Hz, display scale and bits per color, on 18-12-2026. From the code of bc250-bazzite, 22-12-2026: `baseline.py` reads the screen's size, refresh rate and scale before a series, only for its own check. Bits per color is not read. Twin of issue 91 of bc250-windows."
     },
     {
      "id": 153,
@@ -1651,6 +1821,66 @@
      "id": 239,
      "text": "Trial: an automated benchmark that records actual gameplay in a game.",
      "note": "Owner, 21-12-2026, for later. Priority 6 of the list. A proof of concept, beside the benchmarks the games have themselves."
+    },
+    {
+     "id": 245,
+     "text": "Add a third benchmark game: try METRO Last Light Redux first, and confirm that it saves the time of every frame.",
+     "note": "Asked for by the owner, 17-12-2026: a comparison of three games on both boards. On 21-12-2026: three games is the minimum, four preferred. The owner, 21-12-2026: try METRO Last Light Redux on Windows on BC-250 first.\n\nWhy: Red Dead Redemption 2, Horizon Zero Dawn, Detroit and Forza Horizon 5 are rejected. The owner prefers a different kind of game than a second Tomb Raider.\n\nCandidates from the notes of 21-12-2026, by GOG's own pages: first choice METRO Last Light Redux, second Shadow of Mordor. A game must be light enough for about 7.6 GB of RAM beside the 8 GB for the GPU. None is tried on the boards. For none is it confirmed that it saves the time of every frame.\n\nSource: BENCHMARK-NOTES.md lines 18, 757, 763, 764, 767 and 786.\n\nFrom the code of bc250-bazzite, 22-12-2026: `apps/benchmark/game_benchmark/profiles.py` knows two games, Shadow of the Tomb Raider and Cyberpunk 2077. A new game needs a profile: its settings, the keys to its benchmark and the place of its results. It also needs the marks of its screens in `screen.py`. `frames.py` reads the frame times that those two games write themselves, and a MangoHud log.\n\nNeeds the board: the notes of 21-12-2026 say that METRO Last Light Redux is on Bazzite on BC-250, installed with Heroic from GOG. Read on Bazzite on BC-250 whether it is there, run it once and look at what it writes.\n\nTwin of issue 88 of bc250-windows."
+    },
+    {
+     "id": 246,
+     "text": "Compare the GPU's power, clock and temperature of both boards, maybe as a bar chart.",
+     "note": "Asked for by the owner, 18-12-2026.\n\nWhy: the three columns were empty for one system then, and the owner wants to see them in a comparison too.\n\nSource: BENCHMARK-NOTES.md line 530.\n\nFrom the code of bc250-bazzite, 22-12-2026: the app reads the GPU's power, clock and temperature once a second during every run (`apps/benchmark/game_benchmark/measures.py`). The Runs page lists GPU clock, GPU temp and Chip power per run for both systems, as a table (`tables.py`). GPU power is read but not in that table. Compare's bars show only the average, the 1% low and the 0.1% low (`charts.py`). The saved page shows those three and the stutter (`report.py`).\n\nA design change: show a picture first.\n\nTwin of issue 89 of bc250-windows."
+    },
+    {
+     "id": 247,
+     "text": "Play a clear, louder blob sound each time the app sends a key.",
+     "note": "Asked for by the owner, 20-12-2026.\n\nFrom the notes of 20-12-2026: the app plays no sound for a key on either system, so what the owner hears is the game's own menu. Let the owner hear a few sounds first. Play none during a run.\n\nSource: BENCHMARK-NOTES.md line 532.\n\nFrom the code of bc250-bazzite, 22-12-2026: still so. `apps/benchmark/game_benchmark/keys.py` sends a key with ydotool and plays nothing. The only sound of the app is the warning in `hand.py`, when a series needs a hand.\n\nNot tried on the board.\n\nTwin of issue 90 of bc250-windows."
+    },
+    {
+     "id": 248,
+     "text": "Keep the test specs, the hardware and the settings used with each series.",
+     "note": "Asked for by the owner, 18-12-2026. The hardware to add: the TV, the controller, the fan and the power supply.\n\nSource: BENCHMARK-NOTES.md line 537.\n\nFrom the code of bc250-bazzite, 22-12-2026: `apps/benchmark/game_benchmark/history.py` keeps ten values of the board with every series in `history.db`, and the readings of each run. `board.py` reads them: cores, CUs, GPU clock limit, memory split, CPU clock limit, kernel, Mesa, Flight Recorder, system and a waiting update. `baseline.py` checks more settings before a series: the CPU policy, the mitigations, the screen, the display scale, the Proton and the GPU's speed. Those go only into `last-settings.json`, which the next series writes over. So an older series cannot show them anymore. Nothing keeps the hardware. The TV, the controller, the fan and the power supply were told by the owner and stand only in BENCHMARK-NOTES.md.\n\nIssue 235 of BC-250 Game Benchmark, done on 21-12-2026, keeps every series with its kernel, driver and board.\n\nTwin of issue 92 of bc250-windows."
+    },
+    {
+     "id": 249,
+     "text": "Find a fourth benchmark game: a racing game, not from Steam.",
+     "note": "Asked for by the owner, 21-12-2026.\n\nWhy: tearing shows well in a racing game. Three games is the minimum, four preferred. No Steam games in the benchmark.\n\nLooked up on 21-12-2026, none tried on the boards: of GOG's racing games, a benchmark of its own is confirmed for none. The best fit was Wreckfest from GOG. It would need a benchmark of real gameplay, where the same race is driven and the frames are recorded from outside the game. That is not decided. GRID Legends is rejected by the owner as too heavy. DiRT Rally 2.0 and Assetto Corsa are off, because they are on Steam only.\n\nSource: BENCHMARK-NOTES.md lines 782, 783 and 787.\n\nFrom the code of bc250-bazzite, 22-12-2026: `apps/benchmark/game_benchmark/profiles.py` knows two games. Each one runs the game's own benchmark and reads the game's own results. A profile describes only a game's own benchmark. A series runs only a game with a profile (`main_window.py`). Compare also reads a MangoHud log of every frame (`frames.py`).\n\nIssue 239 of BC-250 Game Benchmark is the trial of a benchmark that records actual gameplay. It is open.\n\nTwin of issue 93 of bc250-windows."
+    },
+    {
+     "id": 250,
+     "text": "Make the keys of Cyberpunk 2077 the same in BC-250 Game Benchmark and Win Game Benchmark, or write down why they differ.",
+     "note": "Asked for by the owner, 18-12-2026: the table of keys should be identical on Bazzite.\n\nWhy they differ, from the CHANGELOG of Win Game Benchmark, 18-12-2026: the way from the pointer in a corner landed on the version box on Windows on BC-250.\n\nFrom the code of bc250-bazzite, 22-12-2026: the keys of Cyberpunk 2077 in `apps/benchmark/game_benchmark/profiles.py` differ from those in the `profiles.py` of bc250-windows. From the main menu to Settings, BC-250 Game Benchmark moves the pointer to the corner and presses Left twice, Up four times and Enter. Win Game Benchmark presses Down, Up and Enter. The way to Quit Game differs in the same manner. The wait after Esc is 1 s in BC-250 Game Benchmark and 2 s in Win Game Benchmark. The wait on the results is 2 s against 8 s. The comment in `profiles.py` says its way was tested on Bazzite on BC-250 on 17-12-2026. It does not say why the two apps differ. The wiki chapter `docs/apps/benchmark.md` does not say it either. The keys of Shadow of the Tomb Raider are the same in both files.\n\nNot tried on the board: the keys of Win Game Benchmark on Bazzite on BC-250.\n\nTwin of issue 94 of bc250-windows."
+    },
+    {
+     "id": 251,
+     "text": "Draw all runs of both systems on top of each other in Compare, by second of the benchmark.",
+     "note": "Asked for by the owner, 20-12-2026: put the runs on top of each other, Bazzite's too.\n\nWhy: the FPS drops at a fixed spot of the Cyberpunk 2077 flight. From the notes: a drop at the same second in every run comes from that part of the game, and a freeze in only some runs comes from something else.\n\nSource: BENCHMARK-NOTES.md lines 150 and 557.\n\nFrom the code of bc250-bazzite, 22-12-2026: Compare's line chart draws one line per system. It is the run with the middle average, as the slowest frame of every half second (`apps/benchmark/game_benchmark/main_window.py`, `frames.py`, `charts.py`). The other runs are not drawn.\n\nA design change: show a picture first.\n\nTwin of issue 95 of bc250-windows."
+    },
+    {
+     "id": 252,
+     "text": "Show the FPS of a game's hard spot beside the average and the 1% low.",
+     "note": "Asked for by the owner, 20-12-2026: seconds 42 to 55 of the Cyberpunk 2077 flight are the spot to judge every change by.\n\nWhy: an average hides it. The notes also ask for the worst frame and the FPS of the rest of the run. The notes of 20-12-2026 give 56 to 63 FPS in that spot for Bazzite on BC-250, and 48 to 55 FPS for Windows on BC-250.\n\nSource: BENCHMARK-NOTES.md lines 152, 154 and 556.\n\nFrom the code of bc250-bazzite, 22-12-2026: a run has four numbers: the average, the 1% low, the 0.1% low and the share of stutter (`apps/benchmark/game_benchmark/frames.py`). `frames.cut()` can take a part of a run by its seconds. The window uses it for the part of a log that is chosen by hand (`main_window.py`). No profile says where a game's hard spot is. Runs, Compare and the saved page show no hard spot and no worst frame.\n\nTwin of issue 96 of bc250-windows."
+    },
+    {
+     "id": 253,
+     "text": "Measure in a series what the processor's security mitigations cost; they differ between the two BC-250 boards.",
+     "note": "From the notes, 20-12-2026, when both boards were read side by side.\n\nWhy: Bazzite on BC-250 boots with mitigations=off. Windows on BC-250 has no override, so it runs Windows' default. It is one of the differences between the two boards. The effect is not measured.\n\nSource: BENCHMARK-NOTES.md line 713.\n\nFrom the code of bc250-bazzite, 22-12-2026: `apps/benchmark/game_benchmark/baseline.py` reads the mitigations from the kernel's command line before a series. It compares them with the last series. A changed value gives a line in Not ready for a benchmark, and Start anyway starts the series (`main_window.py`). BC-250 Quickfix has CPU Mitigations Off, which turns the kernel argument on and off with rpm-ostree (`apps/quickfix/quickfix/system.py`, `catalog.py`). BC-250 Board Test's test 24 says that mitigations=off is worth roughly 18 FPS on this board (`apps/check/board_test/catalog.py`). The code names no series as the source of that figure.\n\nA change of this setting is made by our own program, with an undo, and documented.\n\nNeeds the board: on Bazzite on BC-250, one series with the mitigations off and one with the kernel's default, nothing else changed.\n\nTwin of issue 97 of bc250-windows."
+    },
+    {
+     "id": 255,
+     "text": "Measure in a game what the GPU's lowest clock of 500 MHz does.",
+     "note": "Decided by the owner on 19-12-2026: the lowest GPU clock is 500 MHz on both boards. The notes' open work says that the effect in a game is not measured.\n\nWhy: earlier series on Bazzite on BC-250 ran with a lowest clock of 1000 MHz.\n\nSource: BENCHMARK-NOTES.md lines 49, 250 and 439.\n\nFrom the code of bc250-bazzite, 22-12-2026: BC-250 Game Benchmark records the GPU's clock once a second during a run (`apps/benchmark/game_benchmark/measures.py`). Its board values hold the clock limit, which is the governor's `max` (`board.py`). The governor's `min`, the lowest clock, is not read and not kept with a series. `baseline.py` does not compare it with the last series. BC-250 GPU Manager sets the governor's range (`apps/gpu/gpu_governor`). No series compares two lowest clocks.\n\nNeeds the board: on Bazzite on BC-250, a series at each lowest clock.\n\nTwin of issue 124 of bc250-windows."
+    },
+    {
+     "id": 256,
+     "text": "Check before a series that both boards have the same GPU clock limit.",
+     "note": "In the notes' list of work for the app, 18-12-2026.\n\nWhy: on 18-12-2026 the two boards ran different limits: 1850 MHz on Bazzite on BC-250, and first 2000 MHz, then 1800 MHz on Windows on BC-250. Since 19-12-2026 the limit is 1800 MHz on both (owner).\n\nSource: BENCHMARK-NOTES.md lines 48, 49, 250 and 539.\n\nFrom the code of bc250-bazzite, 22-12-2026: the app reads the limit from the governor's `config.toml`, or else from the driver's range (`apps/benchmark/game_benchmark/board.py`). Previous shows it per series as GPU limit (`tables.py`). Before a series, `baseline.py` compares it with the last series on the same board. Add copies the series of a Windows history into `history.db`, with their board values (`history.py`, `merge`). Nothing compares the limit with the other board's before a series starts.\n\nTwin of issue 125 of bc250-windows."
+    },
+    {
+     "id": 272,
+     "text": "Write every running program with its memory, and the running user units, in the log before a run.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: BC-250 Game Benchmark uses `programs.programs()` only, in `apps/benchmark/game_benchmark/runner.py`.\n\nbc250-windows: `core/bc250_core/programs.py` has `sizes()` and `services()`. `sizes()` gives every running program with the MB of all its processes. `services()` gives the running Windows services. Win Game Benchmark writes both in its log before a run.\n\nWrite a `sizes()` for bc250-bazzite that adds up the memory per systemd group or per process name. The running user units take the place of `services()`.\n\n**Copy from:** `core/bc250_core/programs.py`, `core/tests/test_programs.py`, `apps/benchmark/game_benchmark/runner.py` in bc250-windows.\n\nTwin of issue 199 of bc250-windows."
     }
    ]
   },
