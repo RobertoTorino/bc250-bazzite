@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4370 test functions (4895 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4374 test functions (4899 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -57,10 +57,10 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/studio](#devstudio) | 6 | 65 |  |
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
-| [dev/website](#devwebsite) | 2 | 33 |  |
+| [dev/website](#devwebsite) | 2 | 37 |  |
 | [portal](#portal) | 20 | 267 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4370** | **182 s** |
+| **All** | | **4374** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -4241,7 +4241,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/website
 
-33 tests in 2 files.
+37 tests in 2 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4266,7 +4266,11 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_article.py` | `test_unsent_is_empty_without_git` |  |  | Unsent is empty without git. |
 | `test_article.py` | `test_each_headline_line_in_the_copy_is_a_line_on_the_page` |  |  | copy.md sets where the headline breaks: a line there is a line on the page (owner, 25-11-2026). |
 | `test_article.py` | `test_the_specs_row_has_its_numbers_and_their_notes` |  |  | The board's numbers sit under the hero, a label with asterisks has its note at the bottom (owner, 26-11-2026), and a copy.md without the "Specs" part has no row. |
-| `test_article.py` | `test_the_newest_report_is_linked_from_a_pill_beside_the_suites_name` |  |  | The benchmark reports in results/: the newest goes along and a pill beside the suite's name links it (owner, 18-12-2026). |
+| `test_article.py` | `test_the_newest_report_is_the_third_page_with_the_menu_bar` |  |  | The benchmark reports in results/: the newest is the site's third page, with the menu bar on top, and the article links it (owner, 22-12-2026). |
+| `test_article.py` | `test_every_page_has_the_same_menu_bar` |  |  | Every page has the same menu bar. |
+| `test_article.py` | `test_the_trend_shows_each_game_against_its_baseline_and_the_average_when_all_are_measured` |  |  | One line per game, each against its own baseline, and the average of all games only for a version measured in every game (owner, 22-12-2026). |
+| `test_article.py` | `test_the_trend_keeps_the_baseline_and_the_ten_newest` |  |  | The trend keeps the baseline and the ten newest. |
+| `test_article.py` | `test_without_versions_the_trend_says_the_baseline_is_still_to_be_measured` |  |  | Without versions the trend says the baseline is still to be measured. |
 | `test_main_window.py` | `test_a_row_for_every_app` |  |  | A row for every app. |
 | `test_main_window.py` | `test_current_stills_cannot_be_taken_again` |  |  | Current stills cannot be taken again. |
 | `test_main_window.py` | `test_export_never_takes_a_folder_that_is_there` |  |  | Export never takes a folder that is there. |

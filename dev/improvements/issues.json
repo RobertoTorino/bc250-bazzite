@@ -1,5 +1,5 @@
 {
- "next": 244,
+ "next": 245,
  "apps": [
   {
    "number": 0,
@@ -1521,6 +1521,13 @@
     {
      "id": 180,
      "text": "Symbols transform to Pills."
+    },
+    {
+     "id": 244,
+     "text": "Three pages with one menu bar: Home, the OS trend and Bazzite vs Windows, all in the benchmark report's look.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "The owner approved the three pages on 22-12-2026. The trend page reads results/trend.json: one line per game against its baseline at 100%, the average of all games, the baseline and the 10 newest versions. Nexus Website for Windows needs the same, with the title Driver trend, the system Windows and the data of Windows on BC-250. The Powered by Nagi logo stays on the Windows site only.\n\n**Where:** Nexus Website for Windows, wiki\n\n**Files:** `dev/website/nexus_website/article.py`, `trend.py`, `article.css`, `copy.md` (Slogan, Headline), `fonts/Saira.woff2`, `fonts/Saira-LICENSE.txt`, `dev/website/results/trend.json`, `dev/website/tests/test_article.py`, `docs/development/dashboard.md#website`\n\nChanged on 22-12-2026.\n\nBuilt in Nexus Website for BC-250 and in Nexus Website for Windows on 22-12-2026, uncommitted. Both test sets pass."
     }
    ]
   },
