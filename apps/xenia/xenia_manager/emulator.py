@@ -34,13 +34,13 @@ from bc250_core.updates import Fetch, ReleaseInfo, github_fetch
 
 from . import APP_ID, __version__
 
-BUILD = "dad0401"                       # the build's tag: the commit it was built from
-COMMIT = "dad0401839a4f533ccc3297db30c00069193f3e8"
-PUBLISHED = "2026-12-20T21:43:15Z"      # when GitHub published it: a later release is a newer build
+BUILD = "1f42b6c"                       # the build's tag: the commit it was built from
+COMMIT = "1f42b6c3ab9934a531813c8eec8ed690e269206b"
+PUBLISHED = "2026-12-22T01:32:47Z"      # when GitHub published it: a later release is a newer build
 VERSION = BUILD                         # how the app names it; also the folder it is installed in
 ASSET = "xenia_canary_linux.AppImage"   # the same name in every build's release
-SHA256 = "2d01ccd922f85835ed0c4dbf66afd9731cafad48bf9fbb396547234a69a9a6f0"
-SIZE = 17082872                         # bytes of the AppImage
+SHA256 = "ddd9ae8bd043a13dc95268f9c9b18cafa211973f30efff6029c217eb543b3641"
+SIZE = 17091064                         # bytes of the AppImage
 SIZE_MB = round(SIZE / (1 << 20))       # for the question before downloading
 MEMBER = "xenia.AppImage"               # the name it is installed under, the same for every build
 CONFIG = "xenia-canary.config.toml"     # Xenia's settings file, in xenia_home()
