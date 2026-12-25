@@ -353,6 +353,7 @@ also says where each color is used:
 
 - the apps' themes and state colors
 - the wiki
+- the website, with its rules and font sizes
 - the development apps
 - the apps' own colors
 
@@ -367,7 +368,8 @@ python3 tools/make_design.py            # write DESIGN.md and its samples
 python3 tools/make_design.py --check    # only say what is out of date (tools/tests runs it)
 ```
 
-The check also compares the wiki's stylesheet, `docs/stylesheets/suite.css`, with its listing. A color added to the
+The check also compares two stylesheets with their listings. They are the wiki's `docs/stylesheets/suite.css` and
+the website's `dev/website/nexus_website/article.css`. A color added to the
 stylesheet goes into the listing too, with what it is for.
 
 ## The wiki's pictures and tours

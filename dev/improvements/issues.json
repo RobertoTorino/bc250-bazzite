@@ -1,5 +1,5 @@
 {
- "next": 293,
+ "next": 294,
  "apps": [
   {
    "number": 0,
@@ -1708,6 +1708,11 @@
      "id": 292,
      "text": "Show the license and the disclaimer on the website in a smaller font, in the color Silver.",
      "note": "Owner, 25-12-2026.\n\nThe footer of Home shows both at 15 px in #8791a8 now (`footer` in `dev/website/nexus_website/article.css`). Silver is #c0c0c0. The size is still to be chosen.\n\nA design change: show a picture first.\n\n**Where:** the websites of bc250-bazzite and bc250-windows\n\n**Files:** `dev/website/nexus_website/article.css`"
+    },
+    {
+     "id": 293,
+     "text": "The website: a template and design rules of its own, maybe as a separate project.",
+     "note": "Owner, 25-12-2026.\n\nTo decide by the owner: whether the website becomes a separate project.\n\nNow, 25-12-2026: `DESIGN.md` of bc250-bazzite and of bc250-windows has a part on the website since 25-12-2026: its rules, colors and font sizes, with a test. The website's design is in `article.css`, which each suite has its own copy of. The benchmark report has its own styles inside its file. In bc250-windows the page Driver trends is a template: everything on it comes from `dev/website/results/trend.json`.\n\nLeft: one template for both websites, and the owner's decision above.\n\n**Where:** the websites of bc250-bazzite and bc250-windows\n\n**Files:** `dev/website/nexus_website/article.css`, `article.py`, `trend.py` (bc250-windows), `dev/website/results/`, `DESIGN.md`, `tools/make_design.py`"
     }
    ]
   },

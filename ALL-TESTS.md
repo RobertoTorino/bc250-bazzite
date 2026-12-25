@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4375 test functions (4900 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4376 test functions (4901 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -59,8 +59,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 38 |  |
 | [portal](#portal) | 20 | 267 | 29.0 s |
-| [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4375** | **182 s** |
+| [tools](#tools) | 48 | 283 | 11.1 s |
+| **All** | | **4376** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -4560,7 +4560,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-282 tests in 48 files, 11.1 s in a local run.
+283 tests in 48 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4696,8 +4696,9 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_make_design.py` | `test_design_is_up_to_date` |  |  | Design is up to date. |
 | `test_make_design.py` | `test_a_text_sample_sits_on_the_backdrop_it_reads_on` |  |  | A text sample sits on the backdrop it reads on. |
 | `test_make_design.py` | `test_a_translucent_colour_shows_over_a_checkerboard` |  |  | A translucent colour shows over a checkerboard. |
-| `test_make_design.py` | `test_every_colour_of_the_wikis_is_listed` |  |  | Every colour of the wikis is listed. |
+| `test_make_design.py` | `test_every_colour_of_the_wiki_and_the_website_is_listed` |  |  | Every colour of the wiki and the website is listed. |
 | `test_make_design.py` | `test_unlisted_reports_both_directions` |  |  | Unlisted reports both directions. |
+| `test_make_design.py` | `test_the_websites_part_has_its_rules_and_the_sizes_its_stylesheet_has` |  |  | The website's design is in DESIGN.md too (owner, 25-12-2026). |
 | `test_make_design.py` | `test_check_lists_changed_and_unused_samples` |  |  | Check lists changed and unused samples. |
 | `test_mkdocs_hooks.py` | `test_webp_copy_keeps_the_picture` |  |  | Webp copy keeps the picture. |
 | `test_mkdocs_hooks.py` | `test_pages_point_at_the_copies_only` |  |  | Pages point at the copies only. |

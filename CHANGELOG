@@ -1,3 +1,7 @@
+Changelog: 25-12-2026 21:52:09
+
+Added. DESIGN.md has a part on the website: its rules, every color of its stylesheet and its font sizes (owner, 25-12-2026). A test fails when the stylesheet has a color that DESIGN.md does not name.
+
 Changelog: 19-12-2026 17:02:23
 
 Added. tools/tests/test_layout.py knows an app that takes the controller of core's full-screen window.

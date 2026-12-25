@@ -441,10 +441,12 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
 <p class="lead" style="color:#fff">{inline(text("Closing"))}</p>
 <div class="links"><a href="{RELEASE_URL}">Latest release</a><a href="{SUITE_MANUAL_URL}">Wiki</a>
 <a href="{TOUR_URL}">Portal Tour</a><a href="{SUITE_REPO_URL}">GitHub</a></div>
+<div class="legal">
 <h4>License</h4>
 {"".join(f"<p>{inline(p)}</p>" for p in readme_section("License", root)[:1])}
 <h4>Disclaimer</h4>
 {"".join(f"<p>{inline(p)}</p>" for p in readme_section("Disclaimer", root))}
+</div>
 {notes_html}
 </div></footer>""")
 

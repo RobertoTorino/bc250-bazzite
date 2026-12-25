@@ -74,6 +74,10 @@ def test_the_license_and_the_disclaimer_are_the_readmes():
         assert paragraphs
         assert article.inline(paragraphs[0]) in page
     assert "not affiliated with or endorsed by AMD" in page
+    # Silver and 13 px (owner, 25-12-2026)
+    legal = page[page.index('<div class="legal">'):]
+    assert legal.index("<h4>License</h4>") < legal.index("<h4>Disclaimer</h4>") < legal.index("</div>")
+    assert ".legal, .legal h4 { color: silver; font-size: 13px; }" in article.STYLE.read_text(encoding="utf-8")
 
 
 def test_a_readme_link_points_at_the_repository():
