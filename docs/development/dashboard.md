@@ -685,21 +685,21 @@ user timer, `nexus-garbage-remover-reminder.timer`, that `install.sh` adds and `
 
 ## Website
 
-**Nexus Website for BC-250** (`dev/website/`) writes the suite's website. It has three pages with one menu bar:
+**Nexus Website for BC-250** (`dev/website/`) writes the suite's website. Its pages have one menu bar:
 
 - **Home**, `index.html`: the article that presents the portal and every app in it
-- **Kernel & Mesa trend**, `trend.html`: how the benchmark games run on each newer kernel and Mesa
-- **Bazzite vs Windows**: the newest benchmark report in `dev/website/results/`, with the menu bar on top
+- **h-12/21/2026**: the newest benchmark report in `dev/website/results/`, with the menu bar on top. The report names
+  its own tab, in the `tab` line of its head. This one compares Bazzite with Windows, once.
 
-The menu bar also links the wiki and GitHub. All three pages have the look of the benchmark report. That is
+The menu bar also links the wiki and GitHub. The pages have the look of the benchmark report. That is
 near-black with the font Saira, Bazzite's orange and Windows' blue. The article covers the portal and its apps only, never the
 development apps. It has these parts:
 
 - a hero with the short lines of **Slogan**, the headline and the buttons
 - the run lines of the newest benchmark report under the buttons, with its caption and a link to it
-- a card with the newest report's frame rates and a card with the trend, each linking its page
+- a card with the newest report's frame rates, linking its page
 - the board's numbers, when `copy.md` has them
-- the number of apps, categories and quickfixes
+- the lines of **Ecosystem**, with the note of the asterisk
 - the portal, with a picture of its Settings page
 - each category with a picture of its tab and a card per app
 - **And more...**, the small touches of the portal and the apps
@@ -707,8 +707,7 @@ development apps. It has these parts:
 - the license and the disclaimer from the suite's README, then the notes on the board's numbers
 
 In **Headline**, each line in `copy.md` is a line on the page. Words between `**` show in Bazzite's
-orange, words between single `*` in Windows' blue. In **Slogan**, `{apps}` becomes the number of apps.
-
+orange, words between single `*` in Windows' blue.
 The board's numbers come from the **Specs** part of `copy.md`. Each line is a number, a space and its label.
 A label that ends in `*` or `**` gets a small mark. Its note under **Spec notes** starts with the same mark.
 The notes show at the bottom of the page.
@@ -729,7 +728,8 @@ are **Current**. It says **Out of date** when the portal changed since. Then the
 again. For the hero's background, put a picture named `hero.webp` in the app's `images` folder. Without one, the
 hero has the report's blue glow.
 
-The trend page reads `dev/website/results/trend.json`. The oldest version comes first in `versions`. The first is the
+The app can also write a trend page, `trend.html`. It does so only when `dev/website/results/trend.json` exists.
+Then the menu bar and Home link it too. The oldest version comes first in `versions`. The first is the
 baseline, at 100% in each game. Each version has a name, a date and per game its `fps` and `low`, the 1% low.
 
 - a line per game shows its frame rate as a percentage of its own baseline
@@ -744,7 +744,7 @@ The pills:
 
 - **Preview** opens the article in the browser. It is one file with the pictures and fonts inside, so a browser
   in a Flatpak shows it whole. Its menu bar opens the report from inside the file.
-- **Export** writes the website to a new folder in the folder you choose. The folder holds the three pages with
+- **Export** writes the website to a new folder in the folder you choose. The folder holds the pages with
   their pictures and fonts. An export never writes over a folder that is there already.
   A git checkout, such as the website's folder, is the exception. There, Export writes the files straight into it,
   over the old ones. It removes nothing. Publish then commits and pushes them.

@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4374 test functions (4899 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4375 test functions (4900 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -57,10 +57,10 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/studio](#devstudio) | 6 | 65 |  |
 | [dev/text](#devtext) | 5 | 44 |  |
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
-| [dev/website](#devwebsite) | 2 | 37 |  |
+| [dev/website](#devwebsite) | 2 | 38 |  |
 | [portal](#portal) | 20 | 267 | 29.0 s |
 | [tools](#tools) | 48 | 282 | 11.1 s |
-| **All** | | **4374** | **182 s** |
+| **All** | | **4375** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -4241,7 +4241,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/website
 
-37 tests in 2 files.
+38 tests in 2 files.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4249,7 +4249,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_article.py` | `test_missing_names_an_app_without_a_line_and_a_line_for_nothing` |  |  | Missing names an app without a line and a line for nothing. |
 | `test_article.py` | `test_every_part_of_the_copy_is_there` |  |  | Every part of the copy is there. |
 | `test_article.py` | `test_the_page_shows_every_portal_app_and_no_development_app` |  |  | The page shows every portal app and no development app. |
-| `test_article.py` | `test_the_count_comes_from_the_portal` |  |  | The count comes from the portal. |
+| `test_article.py` | `test_the_article_gives_no_count_of_apps` |  |  | A count goes out of date (owner, 25-12-2026): the ecosystem's lines stand where the counts stood. |
 | `test_article.py` | `test_the_page_links_the_release_the_wiki_the_video_and_github` |  |  | The page links the release the wiki the video and github. |
 | `test_article.py` | `test_the_license_and_the_disclaimer_are_the_readmes` |  |  | The license and the disclaimer are the readmes. |
 | `test_article.py` | `test_a_readme_link_points_at_the_repository` |  |  | A readme link points at the repository. |
@@ -4270,6 +4270,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_article.py` | `test_every_page_has_the_same_menu_bar` |  |  | Every page has the same menu bar. |
 | `test_article.py` | `test_the_trend_shows_each_game_against_its_baseline_and_the_average_when_all_are_measured` |  |  | One line per game, each against its own baseline, and the average of all games only for a version measured in every game (owner, 22-12-2026). |
 | `test_article.py` | `test_the_trend_keeps_the_baseline_and_the_ten_newest` |  |  | The trend keeps the baseline and the ten newest. |
+| `test_article.py` | `test_without_a_trend_file_there_is_no_trend_page_and_publish_removes_the_old_one` |  |  | No results/trend.json: no page, menu item or card (owner, 25-12-2026). |
 | `test_article.py` | `test_without_versions_the_trend_says_the_baseline_is_still_to_be_measured` |  |  | Without versions the trend says the baseline is still to be measured. |
 | `test_main_window.py` | `test_a_row_for_every_app` |  |  | A row for every app. |
 | `test_main_window.py` | `test_current_stills_cannot_be_taken_again` |  |  | Current stills cannot be taken again. |

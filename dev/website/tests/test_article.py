@@ -48,10 +48,12 @@ def test_the_page_shows_every_portal_app_and_no_development_app():
         assert found.group(1) not in page
 
 
-def test_the_count_comes_from_the_portal():
-    count = len([e for e in tomllib.loads(APPS_TOML.read_text(encoding="utf-8"))["apps"].values()
-                 if not e.get("withdrawn")])
-    assert f"brings {count} apps" in article.build().html
+def test_the_article_gives_no_count_of_apps():
+    """A count goes out of date (owner, 25-12-2026): the ecosystem's lines stand where the counts stood."""
+    page = article.build().html
+    assert not re.search(r"\d+ (apps|categories|quickfixes)\b", page, flags=re.I) and "{apps}" not in page
+    assert "<p>A Smart Ecosystem.</p>" in page
+    assert '<p><span class="mark">*</span> Developers have access to a second portal.</p>' in page
 
 
 def test_the_page_links_the_release_the_wiki_the_video_and_github():
@@ -217,7 +219,7 @@ def test_each_headline_line_in_the_copy_is_a_line_on_the_page(tmp_path, monkeypa
 def test_the_specs_row_has_its_numbers_and_their_notes(tmp_path, monkeypatch):
     """The board's numbers sit under the hero, a label with asterisks has its note at the bottom (owner,
     26-11-2026), and a copy.md without the "Specs" part has no row."""
-    plain = re.sub(r"## Specs.*?(?=## Portal)", "", article.COPY.read_text(encoding="utf-8"), flags=re.S)
+    plain = re.sub(r"## Specs.*?(?=## Ecosystem)", "", article.COPY.read_text(encoding="utf-8"), flags=re.S)
     copy = tmp_path / "copy.md"
     copy.write_text(plain.replace("## Portal", "## Specs\n\n- 3.5 GHz\n- 40 COMPUTE UNITS*\n- 2 TB**\n\n"
                                   "## Spec notes\n\n- * In theory.\n- ** An example.\n\n## Portal"), encoding="utf-8")
@@ -225,7 +227,7 @@ def test_the_specs_row_has_its_numbers_and_their_notes(tmp_path, monkeypatch):
     assert article.specs(article.read_copy(copy)["Specs"]) == [("3.5", "GHz", ""), ("40", "COMPUTE UNITS", "*"),
                                                                ("2", "TB", "**")]
     page = article.build().html
-    assert page.index("</header>") < page.index('class="band band--specs"') < page.index("<span>Apps</span>")
+    assert page.index("</header>") < page.index('class="band band--specs"') < page.index("A Smart Ecosystem.")
     assert '<span>COMPUTE UNITS<sup><a href="#spec-notes">*</a></sup></span>' in page
     assert page.index('id="spec-notes"') > page.index("<h4>Disclaimer</h4>")
     assert '<p><span class="mark">**</span> An example.</p>' in page
@@ -248,6 +250,11 @@ def test_the_newest_report_is_the_third_page_with_the_menu_bar(tmp_path):
     assert 'class="on" href="../results/benchmark-2026-12.html"' in third
     assert "results/benchmark-2026-11.html" not in page.pages and "results/benchmark-2026-11.html" not in page.files
     assert 'href="results/benchmark-2026-12.html"' in page.html
+    assert '>Benchmark results Dec 2026</a>' in third                  # no tab line: named by its month
+    newest = results / "benchmark-2026-12.html"
+    newest.write_text(newest.read_text(encoding="utf-8").replace("<head>", '<head><meta name="tab" content="h-12/21/2026">'),
+                      encoding="utf-8")
+    assert '>h-12/21/2026</a>' in article.build(results=results).html
     assert "results/" not in "".join(article.build(results=tmp_path / "none").pages)
 
 
@@ -283,6 +290,28 @@ def test_the_trend_keeps_the_baseline_and_the_ten_newest(tmp_path):
     path.write_text(json.dumps({"title": "T", "system": "Bazzite", "board": "b", "versions": versions}), encoding="utf-8")
     shown = [v["name"] for v in article.load_trend(path).shown()]
     assert shown == ["v0", *(f"v{i}" for i in range(5, 15))]
+
+
+def test_without_a_trend_file_there_is_no_trend_page_and_publish_removes_the_old_one(tmp_path):
+    """No results/trend.json: no page, menu item or card (owner, 25-12-2026). Publishing deletes a trend.html from
+    before, and publishes again after that, when git no longer knows the file."""
+    import subprocess
+
+    built = article.build(trend_file=tmp_path / "none.json")
+    assert "trend.html" not in built.pages and "trend.html" not in built.html + "".join(built.pages.values())
+    site = tmp_path / "site"
+    git = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid"]
+    subprocess.run(["git", "init", "-q", "-b", "main", str(site)], check=True)
+    (site / "trend.html").write_text("old", encoding="utf-8")
+    subprocess.run([*git, "-C", str(site), "add", "-A"], check=True)
+    subprocess.run([*git, "-C", str(site), "commit", "-qm", "start"], check=True)
+    assert "trend.html" in article.publish(built, site)
+    for text in ("", "changed"):
+        if text:
+            (site / "index.html").write_text(text, encoding="utf-8")
+        for command in article.publish_commands(site)[:-1]:         # without the push
+            subprocess.run([*git, *command[1:]], check=True, capture_output=True)
+        assert not article.uncommitted(site) and not (site / "trend.html").exists()
 
 
 def test_without_versions_the_trend_says_the_baseline_is_still_to_be_measured(tmp_path):

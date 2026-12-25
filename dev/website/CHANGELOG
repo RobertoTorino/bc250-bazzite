@@ -1,3 +1,15 @@
+Changelog: 25-12-2026 21:03:27
+
+Added. Home gives no count of apps, categories and quickfixes, as a count goes out of date. The lines of the new Ecosystem part of copy.md stand in their place. The text under the headline is new (owner, 25-12-2026).
+
+Changelog: 25-12-2026 20:43:14
+
+Added. The website no longer has the Kernel & Mesa trend page, which never had results. The benchmarks on Bazzite have ended. The page, its menu item and its card on Home show only when the app has a results/trend.json. Publish removes the old page from the website's folder (owner, 25-12-2026).
+
+Changelog: 25-12-2026 19:23:14
+
+Added. The comparison of Bazzite and Windows has its own name in the menu, h-12/21/2026, which the report names itself in a tab line. A banner on top says that it was a one-time comparison and that the focus is now on Windows. The line "More will follow." is gone (owner, 25-12-2026).
+
 Changelog: 23-12-2026 09:00:53
 
 Added. The benchmark report says with a star that its results come from the games' own built-in benchmarks, and that no gameplay was recorded or tested (owner, 23-12-2026).

@@ -12,12 +12,13 @@ What it is made of, so it keeps up with the suite:
   * the stills of the portal (tools/portal_shots.py) in images/shots/ of the app folder
   * images/hero.webp in the app folder as the hero's background, when there is one; else a drawn placeholder
   * the benchmark reports in results/ of the app folder (results/benchmark-YYYY-MM.html): the newest is the site's
-    third page, Bazzite vs Windows, with the menu bar added; the article shows its run lines under the hero and its
+    last page, named by its own tab line, with the menu bar added; the article shows its run lines under the hero and its
     numbers in a card (owner, 22-12-2026)
-  * results/trend.json in the app folder: the second page, trend.html (trend.py)
+  * results/trend.json in the app folder, when there is one: the page trend.html (trend.py)
 
-The website has three pages with one menu bar (owner, 22-12-2026): the article (index.html), the trend and the newest
-report. All three have the report's look: article.css copies it for the first two.
+The website's pages share one menu bar (owner, 22-12-2026): the article (index.html), the trend and the newest report.
+All have the report's look: article.css copies it for the first two. Without a trend.json there is no trend page, no
+menu item and no card for it (owner, 25-12-2026: no more benchmarks on Bazzite).
 
 The links go to the latest release (the newest portal), the wiki with a chapter per app, the Portal Tour video
 itself (owner, 26-11-2026: no detour through the wiki), the wiki's Portal Tour page and the repository on GitHub. Only the portal and its apps are in it: the development apps in dev/ never
@@ -32,7 +33,7 @@ import subprocess
 import sys
 import tomllib
 from dataclasses import dataclass, field
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 from bc250_core import SUITE_MANUAL_URL, SUITE_REPO_URL
@@ -49,12 +50,13 @@ RESULTS = ROOT / "results"                          # the benchmark reports: ben
 TREND = RESULTS / "trend.json"                      # the trend page's data (trend.py)
 SAIRA = HERE / "fonts"                              # the report's font, Saira, with its license
 REPORT_NAME = re.compile(r"^benchmark-(\d{4})-(\d{2})\.html$")
+REPORT_TAB = re.compile(r'<meta name="tab" content="([^"]+)">')     # a report's name in the menu
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 RELEASE_URL = f"{SUITE_REPO_URL}/releases/latest"   # GitHub's Latest release is the newest portal
 TOUR_URL = f"{SUITE_MANUAL_URL}portal-tour/"
 VIDEO_URL = f"{SUITE_MANUAL_URL}videos/portal-tour.mp4"   # the video itself, as the Portal Tour page plays it
 FONTS = ("Inter-SemiBold.ttf", "Inter-Bold.ttf", "Inter-ExtraBold.ttf", "Inter-LICENSE.txt")
-SECTIONS = ("Slogan", "Headline", "Claim", "Portal", "And more", "Safety", "Categories", "Apps", "Video", "Get it", "Closing")
+SECTIONS = ("Slogan", "Headline", "Claim", "Ecosystem", "Portal", "And more", "Safety", "Categories", "Apps", "Video", "Get it", "Closing")
 NOTE_MARK = re.compile(r"\s*(\*+)$")              # a spec's note: one asterisk or more at the end of its label
 
 
@@ -212,11 +214,13 @@ def headline(text: str) -> str:
 # --- the page ------------------------------------------------------------------------------------------------------
 
 def site_nav(suite: str, active: str, trend_title: str, report: Path | None, up: str = "") -> str:
-    """The menu bar of every page: the suite's name, the three pages, the wiki and GitHub. *active* is index, trend or
+    """The menu bar of every page: the suite's name, the pages there are, the wiki and GitHub. No *trend_title*: no trend. *active* is index, trend or
     report; *up* leads from the page's folder to the website's root."""
-    links = [("index", "Home", f"{up}index.html"), ("trend", trend_title, f"{up}trend.html")]
+    links = [("index", "Home", f"{up}index.html")]
+    if trend_title:
+        links.append(("trend", trend_title, f"{up}trend.html"))
     if report:
-        links.append(("report", "Bazzite vs Windows", f"{up}results/{report.name}"))
+        links.append(("report", report_tab(report), f"{up}results/{report.name}"))
     items = "".join(f'<a{" class=\"on\"" if key == active else ""} href="{href}">{escape(name)}</a>'
                     for key, name, href in links)
     return (f'<nav class="site"><div class="inner"><a class="name" href="{up}index.html">{escape(suite)}</a>{items}'
@@ -258,6 +262,13 @@ def newest_report(folder: Path = RESULTS) -> Path | None:
     return found[-1] if found else None
 
 
+def report_tab(report: Path) -> str:
+    """The report's name in the menu: its own tab line, such as "h-12/21/2026" for a comparison made once (owner,
+    25-12-2026), or report_label() without one."""
+    found = REPORT_TAB.search(report.read_text(encoding="utf-8"))
+    return unescape(found.group(1)) if found else report_label(report)
+
+
 def report_label(report: Path) -> str:
     """The pill's words for a report: "Benchmark results Dec 2026" for benchmark-2026-12.html."""
     year, month = REPORT_NAME.match(report.name).groups()
@@ -277,8 +288,6 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
     app_lines = table(words.get("Apps", []))
     category_lines = table(words.get("Categories", []))
     stills = shots(shot_folder)
-    count = len(entries)
-    quickfixes = sum(len(app.quickfixes) for app in entries)
     suite = suite_name(root)
     icon = next(path for path in sorted((root / "portal" / "images").glob("*-suite.webp")))   # the portal's icon
     fonts = next((root / "core").glob("*/fonts"))                                            # core's Inter
@@ -290,7 +299,7 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
     pages: dict[str, str] = {}
 
     def text(part: str) -> str:
-        return " ".join(paragraphs(words.get(part, []))).replace("{apps}", str(count))
+        return " ".join(paragraphs(words.get(part, [])))
 
     def still(name: str, alt: str) -> str:
         if name not in stills:
@@ -300,7 +309,7 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
 
     report = newest_report(results)
     trend = load_trend(trend_file if trend_file is not None else results / "trend.json")
-    trend_title = trend.title if trend else "Trend"
+    trend_title = trend.title if trend else ""
     land, land_caption, duels = "", "", []
     if report:
         report_html = report.read_text(encoding="utf-8")
@@ -328,7 +337,12 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
     notes = spec_notes(words.get("Spec notes", []))
     notes_html = ('<div id="spec-notes">' + "".join(f'<p><span class="mark">{escape(mark)}</span> {inline(note)}</p>'
                                                     for mark, note in notes) + "</div>") if notes else ""
-    slogan = "".join(f"<li>{inline(item)}</li>" for item in items(words.get("Slogan", []))).replace("{apps}", str(count))
+    slogan = "".join(f"<li>{inline(item)}</li>" for item in items(words.get("Slogan", [])))
+    # the title, the line below it and the asterisk's note
+    star = '<span class="mark">*</span>'
+    ecosystem = ('<div class="band"><div class="inner ecosystem">'
+                 + "".join(f"<p>{inline(item).replace('*', star)}</p>" for item in items(words.get("Ecosystem", [])))
+                 + "</div></div>")
     hero_land = ""
     if land:
         hero_land = (f'{land}<div class="inner land-caption"><p>{land_caption} '
@@ -366,12 +380,7 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
 {hero_land}
 </header>
 {cards}
-{spec_band}<div class="band"><div class="inner numbers">
-<div><strong>{count}</strong><span>Apps</span></div>
-<div><strong>{len(names)}</strong><span>Categories</span></div>
-<div><strong>{quickfixes}</strong><span>Quickfixes</span></div>
-<div><strong>1</strong><span>Portal</span></div>
-</div></div>
+{spec_band}{ecosystem}
 <section class="glow"><div class="inner split">
 <div>
 <p class="kicker">The portal</p>
@@ -455,8 +464,8 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
 </body>
 </html>
 """
-    script = TIP_SCRIPT
-    pages["trend.html"] = f"""<!DOCTYPE html>
+    if trend:
+        pages["trend.html"] = f"""<!DOCTYPE html>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <html lang="en">
 <head>
@@ -467,7 +476,7 @@ def build(root: Path = CHECKOUT, shot_folder: Path = SHOTS, hero: Path = HERO, r
 <link rel="stylesheet" href="article.css">
 </head>
 <body>
-{trend_page(trend, site_nav(suite, "trend", trend_title, report), script)}
+{trend_page(trend, site_nav(suite, "trend", trend_title, report), TIP_SCRIPT)}
 </body>
 </html>
 """
@@ -596,6 +605,8 @@ def publish_commands(folder: Path, commit: bool = True) -> list[list[str]]:
     """The git commands that send the written files to GitHub: stage the article's files (gone ones too), commit
     only those with COMMIT_MESSAGE, and push. Without *commit* only the push: the commit is there already."""
     git = ["git", "-C", str(folder)]
-    sending = [[*git, "add", "-A", "--", *MANAGED],
-               [*git, "commit", "-m", COMMIT_MESSAGE, "--", *MANAGED]] if commit else []
+    # git refuses a name that is neither there nor known to it, such as trend.html after its removal
+    paths = [name for name in MANAGED if (folder / name).exists() or _git(folder, "ls-files", "--", name)]
+    sending = [[*git, "add", "-A", "--", *paths],
+               [*git, "commit", "-m", COMMIT_MESSAGE, "--", *paths]] if commit else []
     return [*sending, [*git, "push"]]
