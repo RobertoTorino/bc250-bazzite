@@ -1,3 +1,7 @@
+Changelog: 25-12-2026 21:11:13
+
+Fixed. The wiki's part on Nexus Website no longer names the removed trend.json as a file that is there.
+
 Changelog: 25-12-2026 21:03:27
 
 Added. Home gives no count of apps, categories and quickfixes, as a count goes out of date. The lines of the new Ecosystem part of copy.md stand in their place. The text under the headline is new (owner, 25-12-2026).

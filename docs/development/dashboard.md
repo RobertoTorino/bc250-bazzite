@@ -728,7 +728,7 @@ are **Current**. It says **Out of date** when the portal changed since. Then the
 again. For the hero's background, put a picture named `hero.webp` in the app's `images` folder. Without one, the
 hero has the report's blue glow.
 
-The app can also write a trend page, `trend.html`. It does so only when `dev/website/results/trend.json` exists.
+The app can also write a trend page, `trend.html`. It does so only when `dev/website/results/` holds a `trend.json`.
 Then the menu bar and Home link it too. The oldest version comes first in `versions`. The first is the
 baseline, at 100% in each game. Each version has a name, a date and per game its `fps` and `low`, the 1% low.
 
