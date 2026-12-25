@@ -1,5 +1,5 @@
 {
- "next": 291,
+ "next": 293,
  "apps": [
   {
    "number": 0,
@@ -422,6 +422,11 @@
      "id": 288,
      "text": "A tools test checks that every path a window shows goes through private(), and that every applog.setup() has private=True.",
      "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the rule is rule 51 of its `CLAUDE.md`. core has `platform.private()` and its tests, but no check over the apps.\n\nbc250-windows: `tools/tests/test_private.py` reads the Python files of core, apps, portal and dev. No window may show a path that did not go through `platform.private()`, and every `applog.setup()` has `private=True`.\n\nTake the test into bc250-bazzite. Its `LEFT_OUT` names files of the Windows suite and is made anew.\n\n**Copy from:** `tools/tests/test_private.py` in bc250-windows.\n\nTwin of issue 243 of bc250-windows."
+    },
+    {
+     "id": 291,
+     "text": "Put the link to the website prominently in every README.",
+     "note": "Owner, 25-12-2026, asked for a few times before.\n\nIn bc250-bazzite the README has the link in a tip box under the introduction. It is not prominent enough: the owner looked for it and did not see it. The READMEs of bc250-bazzite-suite, ps5-bazzite and ps5-bazzite-suite have no link to a website.\n\nTo check: the README of bc250-windows, and whether each suite's website is online.\n\nA design change: show a picture first.\n\n**Where:** the README of every suite and of every website repository"
     }
    ]
   },
@@ -1698,6 +1703,11 @@
      "copy": true,
      "tag": "bc250-windows",
      "note": "The owner approved the three pages on 22-12-2026. The trend page reads results/trend.json: one line per game against its baseline at 100%, the average of all games, the baseline and the 10 newest versions. Nexus Website for Windows needs the same, with the title Driver trend, the system Windows and the data of Windows on BC-250. The Powered by Nagi logo stays on the Windows site only.\n\n**Where:** Nexus Website for Windows, wiki\n\n**Files:** `dev/website/nexus_website/article.py`, `trend.py`, `article.css`, `copy.md` (Slogan, Headline), `fonts/Saira.woff2`, `fonts/Saira-LICENSE.txt`, `dev/website/results/trend.json`, `dev/website/tests/test_article.py`, `docs/development/dashboard.md#website`\n\nChanged on 22-12-2026.\n\nBuilt in Nexus Website for BC-250 and in Nexus Website for Windows on 22-12-2026, uncommitted. Both test sets pass."
+    },
+    {
+     "id": 292,
+     "text": "Show the license and the disclaimer on the website in a smaller font, in the color Silver.",
+     "note": "Owner, 25-12-2026.\n\nThe footer of Home shows both at 15 px in #8791a8 now (`footer` in `dev/website/nexus_website/article.css`). Silver is #c0c0c0. The size is still to be chosen.\n\nA design change: show a picture first.\n\n**Where:** the websites of bc250-bazzite and bc250-windows\n\n**Files:** `dev/website/nexus_website/article.css`"
     }
    ]
   },
