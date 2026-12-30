@@ -738,8 +738,8 @@ launch = [["Open", "~/.local/bin/bc250-game-benchmark"]]
 [apps.loader]
 name = "BC-250 Game Loader"
 summary = "Starts your GOG and other Windows games directly, without Steam or Heroic open."
-tag = "bc250-loader-v0.2.0"
-sha256 = "cd15091fb28a93ba50533356605a6cc5bb9736c5c4ed58c7ed2f7f167f10bca1"
+tag = "bc250-loader-v0.3.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
