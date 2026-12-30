@@ -1,5 +1,5 @@
 {
- "next": 294,
+ "next": 296,
  "apps": [
   {
    "number": 0,
@@ -1327,6 +1327,13 @@
     {
      "id": 225,
      "text": "Categories tabs: Sustainable, Gaming, Publish (Website and Wiki)"
+    },
+    {
+     "id": 294,
+     "text": "The new Nexus icon, and a tile only as high as what it shows.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "**For:** bc250-windows. It is in windows-portable, bc250-bazzite and ps5-bazzite.\n\nAsked by the owner, 30-12-2026. The icon is the N in a hexagon without the word under it. The empty room under the names is gone, so the second row moved up.\n\n**Files:** `dev/*/images/nexus-*.webp`, `dev/*/images/nexus-*-128.png`, `portal/images/nexus.webp`, `dev/dash/nexus_dashboard/bigview.py`, `main_window.py` (`reflow`), `dev/dash/tests/test_bigview.py`, `test_main_window.py`, `tools/make_design.py`, `docs/development/dashboard.md`"
     }
    ]
   },
@@ -1593,6 +1600,13 @@
      "id": 290,
      "text": "flow.py's docstrings of starts_clock(), clock_step() and publish_command() take the fuller text of bc250-windows.",
      "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: the docstrings of `starts_clock()` and `publish_command()` in `dev/nrt/nexus_release_tool/flow.py` end with \"(owner, 15-12-2026)\".\n\nbc250-windows: they also say what the owner saw: 8 min 35 s too much, and a Pull that waited eight minutes for a press. The lines of `clock_step()` are broken more cleanly. The code is the same.\n\nCarry the two details and the line breaks to bc250-bazzite.\n\n**Copy from:** `dev/nrt/nexus_release_tool/flow.py` in bc250-windows.\n\nTwin of issue 248 of bc250-windows."
+    },
+    {
+     "id": 295,
+     "text": "Claude today reads the transcripts a line at a time.",
+     "copy": true,
+     "tag": "bc250-windows",
+     "note": "**For:** bc250-windows. Its copy of Nexus Release Tool has to be checked. It is in bc250-bazzite and ps5-bazzite.\n\nMeasured on Bazzite on BC-250, 30-12-2026. One session's transcript was 1.03 GB. The old way was stopped at its limit of 2.5 GB. A line at a time took 64 MB, with the same counts.\n\n**Files:** `dev/nrt/nexus_release_tool/plan.py` (`read_claude_answers`) and its test"
     }
    ]
   },
