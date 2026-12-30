@@ -1,3 +1,7 @@
+Changelog: 30-12-2026 21:04:27
+
+Fixed. Two tests of the portal's intro wait until its animation moves, five seconds at most. They waited a fixed time, and one of them failed in CI on GitHub.
+
 Changelog: 30-12-2026 19:55:32
 
 Added. Every development app has the new Nexus icon, the N in a hexagon without the word under it.

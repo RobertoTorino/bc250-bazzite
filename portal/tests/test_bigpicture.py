@@ -389,6 +389,15 @@ def test_a_skipped_intro_gets_no_welcome_and_sound_off_none_either(made):
     assert again.intro is None and silent.played == []
 
 
+def until_the_intro_runs(intro, most: int = 5000) -> None:
+    """Wait until the intro's animation moves, *most* ms at most: a fixed wait was too short on a slow computer."""
+    from PyQt6.QtTest import QTest
+    for _ in range(most // 10):
+        if intro.progress > 0.0:
+            return
+        QTest.qWait(10)
+
+
 def test_at_login_the_intro_waits_for_the_output_and_starts_with_its_sound(made, monkeypatch, capsys):
     """The desktop's sound starts at the same time as the portal (owner, 21-12-2026): the intro waits on its dark
     first frame, the silence loops once an output is there, and picture and sound start together."""
@@ -406,7 +415,7 @@ def test_at_login_the_intro_waits_for_the_output_and_starts_with_its_sound(made,
     sounds.output = True
     QTest.qWait(40)
     assert sounds.awake and sounds.played == [] and window.sound_box.isEnabled()    # the pill follows the output
-    QTest.qWait(120)
+    until_the_intro_runs(intro)
     assert sounds.played == [audio.INTRO] and intro.progress > 0.0
     assert "Started at login: the audio output was there after" in capsys.readouterr().err
     intro.animation.setCurrentTime(intro.animation.duration())
@@ -414,13 +423,12 @@ def test_at_login_the_intro_waits_for_the_output_and_starts_with_its_sound(made,
 
 
 def test_at_login_the_intro_starts_without_an_output_too(made, monkeypatch):
-    from PyQt6.QtTest import QTest
     monkeypatch.setattr(audio, "LOGIN_LOOK_MS", 5)
     monkeypatch.setattr(audio, "LOGIN_MAX_MS", 40)
     window, _ = made(sounds=FakeSounds(available=False))
     window.show()
     window.start_up(login=True)
-    QTest.qWait(150)
+    until_the_intro_runs(window.intro)
     assert window.intro.progress > 0.0
 
 
