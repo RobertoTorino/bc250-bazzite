@@ -1,3 +1,7 @@
+Changelog: 30-12-2026 23:26:28
+
+Added. An app can have an icon of its own: own = true in icons/categories.toml, with its icons in icons/<key>/. BC-250 Game Loader has one.
+
 Changelog: 30-12-2026 21:04:27
 
 Fixed. Two tests of the portal's intro wait until its animation moves, five seconds at most. They waited a fixed time, and one of them failed in CI on GitHub.
