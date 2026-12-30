@@ -1,3 +1,7 @@
+Changelog: 30-12-2026 21:40:43
+
+Fixed. The pill of the step that runs now is a dark blue with white text. The light blue was too bright.
+
 Changelog: 30-12-2026 21:08:00
 
 Added. The whole pill of the step that runs now is light blue, one at a time, here or on GitHub. While GitHub makes the release, Start release is light blue and says The release is running. Finished stays gray and then green.

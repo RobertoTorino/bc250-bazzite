@@ -1303,7 +1303,7 @@ def test_the_last_step_waits_until_github_runs_nothing_more(release_window, monk
     monkeypatch.setattr(w.build, "runs", [wiki, release])
     page.show_state()
     assert flow.current_step(page.facts) == "ready" and page.states["ready"] == "now"
-    # Finishing is a box with nothing to press: light blue all over while it is the step. Finished is not
+    # Finishing is a box with nothing to press: blue all over while it is the step. Finished is not
     # done while anything runs (owner, 15-12-2026)
     assert page.ready_box.toolTip().startswith("Finishing: GitHub still runs Wiki on main.")
     assert page.ready_box.isEnabled() and page.ready_box.filled == release_page.RUNS
@@ -1335,8 +1335,8 @@ def test_the_last_step_waits_until_github_runs_nothing_more(release_window, monk
     assert flow.still_running([wiki, wiki, release]) == ("Wiki on main",)
 
 
-def test_the_step_that_runs_is_light_blue_all_over(release_window, monkeypatch):
-    """Owner, 30-12-2026: the whole pill of the step that runs now is light blue, one at a time, until Finished,
+def test_the_step_that_runs_is_blue_all_over(release_window, monkeypatch):
+    """Owner, 30-12-2026: the whole pill of the step that runs now is blue, one at a time, until Finished,
     which stays gray and then green. A step that waits for the owner is not."""
     from nexus_release_tool.release_page import RUNS
     w = release_window

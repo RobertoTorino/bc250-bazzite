@@ -33,7 +33,7 @@ from bc250_core.widgets import ActionPill, InfoButton, MetricBox, current_theme,
 from . import flow
 from . import plan as rp
 from .parts import StepLog, info_row
-from .style import INK, TEAL
+from .style import TEAL
 
 if TYPE_CHECKING:
     from .main_window import ReleaseWindow
@@ -43,7 +43,8 @@ SEMVER_TIP = ("An entry that starts with Breaking. makes a major release. Added.
               "patch. With auto, Start works out the version when it writes the release.")
 # The edge of a step's pills, by where the step stands
 EDGES = {"done": GREEN, "now": ORANGE, "failed": RED, "later": GREY, "running": TEAL}
-RUNS = "#81d4fa"                       # light blue: the whole pill of the step that runs now (owner, 30-12-2026)
+RUNS = "#2f5d7c"                       # dark blue: the whole pill of the step that runs now (owner, 30-12-2026; a
+                                       # light blue hurt the eyes)
 # The line of the step to do while a command runs (owner, 05-11-2026: Push stayed lit during its two minutes, which
 # read as "push again"): what runs, and that its output is on the Commands tab.
 RUNNING = {
@@ -82,9 +83,8 @@ class Filled:
     def set_colour(self, colour: str) -> None:
         super().set_colour(colour)
         if self.filled:
-            text = "white" if self.filled == GREEN else INK
             self.setStyleSheet(self.styleSheet() + f"QFrame {{ background:{self.filled}; }}"
-                               f"QLabel, #pill QLabel:disabled {{ background:transparent; color:{text}; }}")
+                               f"QLabel, #pill QLabel:disabled {{ background:transparent; color:white; }}")
 
 
 class StepPill(Filled, ActionPill):
@@ -301,7 +301,8 @@ class ReleasePage(QWidget):
             "anymore. No pill is number 13.<br>"
             "<b>15.</b> Pull brings in the pin commit. This is the last step.<br>"
             "The edge of a pill says where its step stands. Orange is the step to do now. Green is done. Red "
-            "failed. A pill that is light blue all over runs now. Hover over a pill to read what it does and what there is to do. Only a lit pill "
+            "failed. A pill that is blue all over runs now. Hover over a pill to read what it "
+            "does and what there is to do. Only a lit pill "
             "does anything, so you never need a command or another tab. The new release starts by itself when CI "
             "passes while this window is open. The box under the pills shows GitHub's runs on "
             "the newest push, each with its jobs.", "What the release tab does")
