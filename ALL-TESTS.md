@@ -4,7 +4,7 @@
 
 Every test of the suite, by test folder: the test file, the test, how many cases a parametrized test runs, the time it took when that was 0.1 s or more, and what it checks (its docstring's first sentence, else its name). `tools/all_tests.py` writes this page from the tests, and CI fails when it is not the list of the tests as they are. The cases and the times are of one local pytest run of each folder (`tools/all_tests.py --run`), without the container and package setup each CI job has first; a test added since has none yet.
 
-4376 test functions (4901 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
+4379 test functions (4904 cases counting the parametrized ones) in 50 test folders, and 51 installer tests.
 
 ## Summary
 
@@ -46,7 +46,7 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [apps/webcam](#appswebcam) | 12 | 114 | 2.6 s |
 | [apps/xenia](#appsxenia) | 9 | 90 | 4.5 s |
 | [core](#core) | 43 | 341 | 4.6 s |
-| [dev/dash](#devdash) | 6 | 49 | 3.3 s |
+| [dev/dash](#devdash) | 6 | 50 | 3.3 s |
 | [dev/deps](#devdeps) | 7 | 143 | 7.4 s |
 | [dev/flight](#devflight) | 3 | 22 |  |
 | [dev/garbage](#devgarbage) | 1 | 11 |  |
@@ -59,8 +59,8 @@ Every test of the suite, by test folder: the test file, the test, how many cases
 | [dev/textcheck](#devtextcheck) | 2 | 19 |  |
 | [dev/website](#devwebsite) | 2 | 38 |  |
 | [portal](#portal) | 20 | 267 | 29.0 s |
-| [tools](#tools) | 48 | 283 | 11.1 s |
-| **All** | | **4376** | **182 s** |
+| [tools](#tools) | 49 | 285 | 11.1 s |
+| **All** | | **4379** | **182 s** |
 
 The pytest runs together take the time above. The rest of a local CI run is the setup of each job (a container, Python 3.12 and the job's own packages, once per test folder) and the jobs that are not pytest: the installer tests, the shell checks (shellcheck), the native build (FFmpeg) and the wiki. A push runs the jobs of what it changed, not all of them.
 
@@ -3585,7 +3585,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## dev/dash
 
-49 tests in 6 files, 3.3 s in a local run.
+50 tests in 6 files, 3.3 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -3635,7 +3635,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_tours.py` | `test_the_apps_dialog_records_the_ticked_apps_one_after_another` |  | 0.1 s | The apps dialog records the ticked apps one after another. |
 | `test_tours.py` | `test_a_failed_run_is_named_and_the_next_one_still_runs` |  | 0.1 s | A failed run is named and the next one still runs. |
 | `test_tours.py` | `test_stop_ends_the_recording_and_what_it_started` |  |  | Stop ends the recording and what it started. |
-| `test_tours.py` | `test_the_portal_dialog_records_into_videos_with_the_wiki_copy_when_asked` |  |  | The portal dialog records into videos with the wiki copy when asked. |
+| `test_tours.py` | `test_the_portal_dialog_records_into_videos_with_the_wiki_copy` |  |  | The portal dialog records into videos with the wiki copy. |
+| `test_tours.py` | `test_the_portal_dialog_says_that_the_wiki_keeps_its_old_copy` |  |  | The portal dialog says that the wiki keeps its old copy. |
 | `test_tours.py` | `test_the_portal_dialog_opens_the_newest_video_and_its_folder` |  |  | Play and Open folder work without a recording in this window (owner, 16-12-2026): Nexus Release Tool records only the wiki's copy, in the checkout, and the Videos folder stays empty. |
 | `test_tours.py` | `test_a_checkout_without_the_tour_scripts_gets_the_dialog_greyed_out` |  |  | Without record-tour.sh the dialog says so and records nothing. |
 
@@ -4560,7 +4561,7 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 
 ## tools
 
-283 tests in 48 files, 11.1 s in a local run.
+285 tests in 49 files, 11.1 s in a local run.
 
 | File | Test | Cases | Time | What it checks |
 |---|---|---|---|---|
@@ -4671,6 +4672,8 @@ The pytest runs together take the time above. The rest of a local CI run is the 
 | `test_disclaimer.py` | `test_sets_the_text_and_fills_the_marker` |  |  | Sets the text and fills the marker. |
 | `test_disclaimer.py` | `test_every_disclaimer_has_the_same_text` |  |  | Every Disclaimer section in the repository's Markdown is the hook's text (owner, 28-10-2026: all disclaimers look the same): the marker on a wiki's home page, written out word for word everywhere else. |
 | `test_disclaimer.py` | `test_every_wiki_uses_it` |  |  | Every wiki uses it. |
+| `test_free_runners.py` | `test_every_job_runs_on_a_free_runner` |  |  | Every job runs on a free runner. |
+| `test_free_runners.py` | `test_codeql_does_not_run_in_a_private_repository` |  |  | Codeql does not run in a private repository. |
 | `test_hang_limit.py` | `test_test_sh_limits_every_run` |  |  | Test sh limits every run. |
 | `test_hang_limit.py` | `test_ci_limits_every_pytest_step` |  |  | Ci limits every pytest step. |
 | `test_icons.py` | `test_installer_icon_exists` | 33 |  | Installer icon exists. |
