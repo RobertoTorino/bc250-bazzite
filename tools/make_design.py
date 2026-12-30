@@ -298,7 +298,7 @@ other.
   - the gaming blue `#0a55b0` of the gaming apps, in the emulator managers
   - the red `#c62828` of a real LED in BC-250 LED Manager, `LED_RED` in `theme.py`
 
-  The emulator managers' icon has been a brushed steel controller with a blue light since 03-12-2026.
+  The gaming apps' icon has been a blue controller with circuits since 30-12-2026.
 - **Anything else is a deviation.** Color families below lists each one with the app it is in. A new color goes
   into the family it belongs to, or it needs a reason here.
 
@@ -508,7 +508,7 @@ GAMING_TEXT = [
 ]
 GAMING_BLOCKS = [
     ("#0a55b0", "Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has "
-                "been a brushed steel controller since 03-12-2026. In the emulator managers it is a state symbol's "
+                "been a blue controller with circuits since 30-12-2026. In the emulator managers it is a state symbol's "
                 "sign while all is well."),
     ("#ef6c00", "Orange in the emulator managers: a state symbol's sign when not all is well, and error text. It "
                 "takes the place of red."),

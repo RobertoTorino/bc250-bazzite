@@ -63,7 +63,7 @@ other.
   - the gaming blue `#0a55b0` of the gaming apps, in the emulator managers
   - the red `#c62828` of a real LED in BC-250 LED Manager, `LED_RED` in `theme.py`
 
-  The emulator managers' icon has been a brushed steel controller with a blue light since 03-12-2026.
+  The gaming apps' icon has been a blue controller with circuits since 30-12-2026.
 - **Anything else is a deviation.** Color families below lists each one with the app it is in. A new color goes
   into the family it belongs to, or it needs a reason here.
 
@@ -596,7 +596,7 @@ Background colors:
 
 | Color | Hex | Used for |
 | --- | --- | --- |
-| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has been a brushed steel controller since 03-12-2026. In the emulator managers it is a state symbol's sign while all is well. |
+| ![#0a55b0](design/colors/block-0a55b0.svg) | `#0a55b0` | Gaming blue: the primary button and hover borders. It is the gaming apps' color. Their icon has been a blue controller with circuits since 30-12-2026. In the emulator managers it is a state symbol's sign while all is well. |
 | ![#ef6c00](design/colors/block-ef6c00.svg) | `#ef6c00` | Orange in the emulator managers: a state symbol's sign when not all is well, and error text. It takes the place of red. |
 | ![#000000](design/colors/block-000000.svg) | `#000000` | The emulator managers' window, whatever the theme, and the round symbols' circle. |
 | ![#050505](design/colors/block-050505.svg) | `#050505` | The emulator managers' fields and tables. |
@@ -1096,23 +1096,15 @@ Every icon of the suite and where it is used. `tools/design_icons.py` reads most
 
 ### The category icons
 
-Every app has the icon of its category, except the apps with an icon of their own below. `icons/categories.toml` assigns them, and `tools/sync_icons.py` copies each category's icon from `icons/<category>/` to the app's `images/`, the portal's `images/apps/` and `images/categories/`, and the wiki. The wiki's App categories page shows each app with its icon.
+Every app has the icon of its category. `icons/categories.toml` assigns them, and `tools/sync_icons.py` copies each category's icon from `icons/<category>/` to the app's `images/`, the portal's `images/apps/` and `images/categories/`, and the wiki. The wiki's App categories page shows each app with its icon.
 
 | Icon | Category | Apps |
 | --- | --- | --- |
-| <img src="icons/gaming/gaming-128.png" width="64" alt=""> | Gaming | BC-250 KytyPS5 Manager (`kytyps5`)<br>BC-250 PCSX2 Manager (`pcsx2`)<br>BC-250 PPSSPP Manager (`ppsspp`)<br>BC-250 PS Remote Play (`consoles`)<br>BC-250 PlayStation Quiz (`quiz`)<br>BC-250 RPCS3 Manager (`rpcs3`)<br>BC-250 Vita3K Manager (`vita3k`)<br>BC-250 XB Remote Play (`clb`)<br>BC-250 Xenia Manager (`xenia`)<br>BC-250 shadPS4 Manager (`shadps4`)<br>Bazzite DatStation (`datstation`) |
+| <img src="icons/gaming/gaming-128.png" width="64" alt=""> | Gaming | BC-250 Game Loader (`loader`)<br>BC-250 KytyPS5 Manager (`kytyps5`)<br>BC-250 PCSX2 Manager (`pcsx2`)<br>BC-250 PPSSPP Manager (`ppsspp`)<br>BC-250 PS Remote Play (`consoles`)<br>BC-250 PlayStation Quiz (`quiz`)<br>BC-250 RPCS3 Manager (`rpcs3`)<br>BC-250 Vita3K Manager (`vita3k`)<br>BC-250 XB Remote Play (`clb`)<br>BC-250 Xenia Manager (`xenia`)<br>BC-250 shadPS4 Manager (`shadps4`)<br>Bazzite DatStation (`datstation`) |
 | <img src="icons/graphics/graphics-128.png" width="64" alt=""> | Graphics | BC-250 ACE Queues (`ace`)<br>BC-250 Game Benchmark (`benchmark`)<br>BC-250 Mesh Shaders (`mesh`)<br>BC-250 Upscaler Manager (`upscaler`) |
 | <img src="icons/management/management-128.png" width="64" alt=""> | Management | BC-250 Bluetooth Manager (`btpair`)<br>BC-250 CEC Manager (`cec`)<br>BC-250 Controller Manager (`controller`)<br>BC-250 Password Manager (`password`)<br>BC-250 SFTP Manager (`sftp`)<br>BC-250 Screen Manager (`turing`)<br>BC-250 Webcam Manager (`webcam`) |
 | <img src="icons/sustainable/sustainable-128.png" width="64" alt=""> | Sustainable | BC-250 Board Test (`check`)<br>BC-250 CU Unlock (`compute`)<br>BC-250 Core Unlock (`cores`)<br>BC-250 Fan Control (`fan`)<br>BC-250 GPU Manager (`gpu`)<br>BC-250 LED Manager (`led`)<br>BC-250 Memory Manager (`vram`)<br>BC-250 Persistent ACPI (`acpi`)<br>BC-250 SSD Check (`ssd`)<br>BC-250 System Overlay (`overlay`) |
 | <img src="icons/system/system-128.png" width="64" alt=""> | System | BC-250 BIOS Reader (`bios`)<br>BC-250 Quickfix (`quickfix`) |
-
-### The apps' own icons
-
-An app with `own = true` in `icons/categories.toml` has an icon of its own, kept in `icons/<key>/`. Its category stays its tab in the portal.
-
-| Icon | App |
-| --- | --- |
-| <img src="icons/loader/loader-128.png" width="64" alt=""> | BC-250 Game Loader (`loader`) |
 
 ### The portal's symbols
 
