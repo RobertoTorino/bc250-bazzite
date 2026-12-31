@@ -5,7 +5,7 @@ reports). It was Nexus Garbage Remover until 31-12-2026."""
 
 APP_NAME = "BC-250 Garbage Remover"
 APP_ID = "bc250-garbage-remover"
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from pathlib import Path
 

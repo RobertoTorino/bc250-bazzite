@@ -6,7 +6,7 @@ its folder and its recordings keep that name, so a recorder that is installed go
 
 APP_NAME = "BC-250 Flight Recorder"
 APP_ID = "bc250-flight-recorder"
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from pathlib import Path
 

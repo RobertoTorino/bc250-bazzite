@@ -3,7 +3,7 @@
 
 APP_NAME = "BC-250 Game Benchmark"
 APP_ID = "bc250-game-benchmark"
-__version__ = "0.8.0"
+__version__ = "0.8.1"
 
 from pathlib import Path
 
