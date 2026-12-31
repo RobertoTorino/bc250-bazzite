@@ -243,6 +243,8 @@ A series stops by itself in these cases:
 - The game closed.
 - A run hung.
 
+The app then ends the game it started. A game that you started yourself stays open.
+
 ### Before a series
 
 **Play** first looks at the board's settings. It takes about 10 seconds after a restart, because vkpeak measures the GPU's

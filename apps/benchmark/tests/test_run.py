@@ -52,7 +52,7 @@ def test_a_run_with_other_settings_stops_the_series(machine, tmp_path, qapp):
     machine.wrong = {"VSync": "true"}
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "The run had other settings: VSync.")]
+    assert seen["done"] == [(False, "The run had other settings: VSync. The game was ended.")] and not machine.on
     assert seen["ran"][-1][1:] == ("Refused", "71.5", "Other settings") and not found.copied
 
 
@@ -60,7 +60,7 @@ def test_a_board_that_changes_stops_the_series(machine, tmp_path, qapp):
     machine.boards = [dict(BOARD), dict(BOARD), {**BOARD, "CUs": "24 (0x1f,0x1f,0x0,0x0)"}]
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "The board changed: CUs.")]
+    assert seen["done"] == [(False, "The board changed: CUs. The game was ended.")] and machine.killed == 1
     assert len(found.copied) == 1 and seen["checked"][-1][1]["CUs"].startswith("24")
 
 
@@ -83,7 +83,7 @@ def test_the_desktop_must_be_the_agreed_one(machine, tmp_path, qapp):
     machine.desktop = "Resolution: 3840 x 2160, Refresh rate: 120hz"
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "The game did not see a desktop of 1920 x 1080, Refresh rate: 60hz.")]
+    assert seen["done"] == [(False, "The game did not see a desktop of 1920 x 1080, Refresh rate: 60hz. The game was ended.")]
 
 
 def test_a_running_game_or_one_never_started_is_refused(machine, tmp_path, qapp):
@@ -91,6 +91,7 @@ def test_a_running_game_or_one_never_started_is_refused(machine, tmp_path, qapp)
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
     assert seen["done"] == [(False, "Shadow of the Tomb Raider is running. Quit it first.")]
+    assert machine.on and not machine.killed                            # the user's own game stays open
     machine.on = False
     machine.pfx = None
     found, seen = series(machine, tmp_path, qapp)
@@ -291,7 +292,7 @@ def test_a_game_with_mangohud_stops_before_the_first_run(machine, tmp_path, qapp
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
     assert seen["done"] == [(False, "MangoHud runs in Shadow of the Tomb Raider and costs frames. Remove it from the "
-                                    "game's launch options in Steam.")]
+                                    "game's launch options in Steam. The game was ended.")]
     assert machine.runs == 0 and not seen["ran"]
 
 
@@ -299,7 +300,7 @@ def test_a_warm_up_without_gpu_values_stops_the_series(machine, tmp_path, qapp):
     machine.watts = None
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "The board gave no GPU power in the warm-up. No run counts without them.")]
+    assert seen["done"] == [(False, "The board gave no GPU power in the warm-up. No run counts without them. The game was ended.")]
     assert machine.runs == 1 and not found.copied
 
 

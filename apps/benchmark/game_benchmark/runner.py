@@ -284,6 +284,7 @@ class Series(QObject):
         self.stopping = False                   # Stop: no run after this one
         self.cancelled = False                  # the window closes: leave the game as it is
         self.abandoned = False                  # Stop the series in the window that asks for a hand: end the game
+        self.opened = False                     # the series started the game, so it may end it too
         self.copied: list[Path] = []
         self.saved = saved                      # a series to resume
         self.pauses = {board.RECORDER} if pauses is None else pauses    # the units the question let pause
@@ -325,7 +326,11 @@ class Series(QObject):
             self._log(f"Stopped: {error}")
             if "board" in self.state:               # a series that began: Resume goes on with it
                 self._end(str(error))
-            self.done.emit(False, str(error) + self._unkept())
+            ended = self.opened and not self.cancelled and self.machine.running(self.profile.program)
+            if ended:                               # it would stay open, and keep the GPU busy
+                self._kill()
+                self._log("The game was ended")
+            self.done.emit(False, str(error) + " The game was ended." * ended + self._unkept())
         else:
             finished = sum(run["counts"] for run in self.state["runs"]) >= COUNTED
             self._end("All runs done" if finished else "Stopped after a run")
@@ -412,6 +417,7 @@ class Series(QObject):
         self.starting.emit()
         if problem := m.launch(profile):
             raise Stopped(problem)
+        self.opened = True
         self._wait(lambda: m.window(profile.window) is not None, WINDOW_WAIT, "Waiting for the game's launcher",
                    "The game's launcher did not open.", game=False)
         m.sleep(2)
@@ -514,8 +520,12 @@ class Series(QObject):
             samples.append(m.reading())
         return samples
 
-    def _hung(self, run: int, why: str) -> None:
+    def _kill(self) -> None:
         self.machine.kill(self.profile, self.pfx)
+        self.opened = False
+
+    def _hung(self, run: int, why: str) -> None:
+        self._kill()
         self._record(run, "Hung", "—", why[0].upper() + why[1:])
         raise Stopped(f"Run {run + 1} hung: {why}. The game was ended. Resume goes on from here.")
 
@@ -637,7 +647,7 @@ class Series(QObject):
 
     def _check(self) -> None:
         if self.abandoned:
-            self.machine.kill(self.profile, self.pfx)
+            self._kill()
             raise Stopped("Stopped by hand. The game was ended.")
         if self.cancelled:
             raise Stopped("Canceled.")
