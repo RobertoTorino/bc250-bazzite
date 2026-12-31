@@ -1,3 +1,7 @@
+Changelog: 31-12-2026 02:49:06
+
+Version 7.12.0.
+
 Changelog: 31-12-2026 01:57:47
 
 Added. The full-screen window has cards for values (full/cards.py), a row to check or uncheck (CheckRow), and the symbols power and clock. A list to choose from is as large as the rest of a dialog.

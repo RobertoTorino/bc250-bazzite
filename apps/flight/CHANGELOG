@@ -1,3 +1,7 @@
+Changelog: 31-12-2026 02:49:06
+
+Release 0.1.0.
+
 Changelog: 31-12-2026 01:57:47
 
 Added. The window has the new full-screen design, for a controller too. The values are in the cards CPU, GPU and Board. The Time symbol asks for the day, the hour and the minute of a crash, instead of a field to type in. The window reads only the end of today's file for the last minutes, not the whole day, and rests while another window has the focus.
