@@ -301,7 +301,8 @@ class CheckRow(_Focusable, QAbstractButton):
             font.setBold(bold)
             painter.setFont(font)
             painter.setPen(QColor(color))
-            place = QRect(round(start * self.width()), 0, round((end - start) * self.width()), self.height())
+            at = max(round(start * self.width()), round(box.right() + 16 * s))     # beside the box in a small window too
+            place = QRect(at, 0, round(end * self.width()) - at, self.height())
             painter.drawText(place, int(align),
                              painter.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, place.width()))
 

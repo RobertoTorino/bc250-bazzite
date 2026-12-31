@@ -431,8 +431,8 @@
     {
      "id": 296,
      "text": "Flight Recorder and Garbage Remover are apps of the portal, in the new full-screen design.",
-     "copy": true,
-     "note": "Owner, 31-12-2026: Flight Recorder goes to Sustainable and Garbage Remover to System. The pictures of the new design are approved.\n\nNeeded in ps5-bazzite and bc250-windows, each with its own prefix and its own versions of the two apps.\n\n**Files:** `apps/flight/`, `apps/garbage/`, `core/bc250_core/full/cards.py`, `view.py` (`CheckRow`), `glyphs.py` (`power`, `clock`), `design.py` and `popups.py` (the lists), `dev/deps/nexus_deps/system.py`, `docs/apps/flight.md`, `docs/apps/garbage.md`, `tools/installer-tests/flight.sh` and `garbage.sh`.\n\nBuilt in ps5-bazzite on 31-12-2026. Still needed in bc250-windows."
+     "note": "Owner, 31-12-2026: Flight Recorder goes to Sustainable and Garbage Remover to System. The pictures of the new design are approved.\n\nNeeded in ps5-bazzite and bc250-windows, each with its own prefix and its own versions of the two apps.\n\n**Files:** `apps/flight/`, `apps/garbage/`, `core/bc250_core/full/cards.py`, `view.py` (`CheckRow`), `glyphs.py` (`power`, `clock`), `design.py` and `popups.py` (the lists), `dev/deps/nexus_deps/system.py`, `docs/apps/flight.md`, `docs/apps/garbage.md`, `tools/installer-tests/flight.sh` and `garbage.sh`.\n\nBuilt in ps5-bazzite on 31-12-2026.\n\nBuilt in bc250-windows on 31-12-2026: Garbage Remover as Win Garbage Remover, and Flight Recorder as the page Recorder of Logwatch Manager.",
+     "done": "31-12-2026"
     }
    ]
   },
