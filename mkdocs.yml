@@ -71,6 +71,7 @@ nav:
           - BC-250 Core Unlock: apps/cores.md
           - BC-250 CU Unlock: apps/compute.md
           - BC-250 Fan Control: apps/fan.md
+          - BC-250 Flight Recorder: apps/flight.md
           - BC-250 GPU Manager: apps/gpu.md
           - BC-250 LED Manager: apps/led.md
           - BC-250 Memory Manager: apps/vram.md
@@ -84,6 +85,7 @@ nav:
           - BC-250 Upscaler Manager: apps/upscaler.md
       - System:
           - BC-250 BIOS Reader: apps/bios.md
+          - BC-250 Garbage Remover: apps/garbage.md
           - BC-250 Quickfix: apps/quickfix.md
       - Management:
           - BC-250 Bluetooth Manager: apps/btpair.md

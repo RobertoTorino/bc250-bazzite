@@ -169,7 +169,7 @@ def test_no_password_no_series(machine, tmp_path, qapp):
     machine.password = False
     found, seen = series(machine, tmp_path, qapp)
     found.start(threaded=False)
-    assert seen["done"] == [(False, "Nexus Flight Recorder still runs. Give the password to stop it for the series.")]
+    assert seen["done"] == [(False, "BC-250 Flight Recorder still runs. Give the password to stop it for the series.")]
     assert machine.recorder_calls == [False]
 
 

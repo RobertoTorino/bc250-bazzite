@@ -415,8 +415,7 @@ fresh() {
     cat <<EOT
     - What belongs to the board: kernel arguments, the VRAM split and the quickfixes. SETUP.md, part 4, has them.
     - The suite's apps. Install them through the portal, from the checkout in $target.
-    - The hourly notifications of Nexus Dependencies and Nexus Garbage Remover: run dev/deps/install.sh and
-      dev/garbage/install.sh in one checkout.
+    - The hourly notification of Nexus Dependencies: run dev/deps/install.sh in one checkout.
     - Signing in to Claude Code, from its panel in VS Code.
     - The workspace's CLAUDE.md and Claude Code's memory: they live only on a machine and in its backups.
 EOT

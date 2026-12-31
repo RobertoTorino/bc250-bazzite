@@ -44,6 +44,8 @@ body:
         - led
         - benchmark
         - loader
+        - flight
+        - garbage
     validations:
       required: true
   - type: textarea

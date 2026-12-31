@@ -44,6 +44,7 @@ never acts in it. The same apps as above leave the controller to what they do.
 | ![](../assets/apps/ssd.webp){ .app-icon } [BC-250 SSD Check](ssd.md) | The health, power cycles and power-on hours of the board's SSDs. |
 | ![](../assets/apps/overlay.webp){ .app-icon } [BC-250 System Overlay](overlay.md) | CPU, GPU, refresh rate, fan and temperatures in a small window that stays on top. |
 | ![](../assets/apps/led.webp){ .app-icon } [BC-250 LED Manager](led.md) | Sets what the Ethernet port's LEDs show. |
+| ![](../assets/apps/flight.webp){ .app-icon } [BC-250 Flight Recorder](flight.md) | What the board does, one line per second, kept for the minutes before a crash or a freeze. **Changes the board.** |
 
 **Graphics**: graphics features for games.
 
@@ -60,6 +61,7 @@ never acts in it. The same apps as above leave the controller to what they do.
 |---|---|
 | ![](../assets/apps/bios.webp){ .app-icon } [BC-250 BIOS Reader](bios.md) | The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only. |
 | ![](../assets/apps/quickfix.webp){ .app-icon } [BC-250 Quickfix](quickfix.md) | Small quickfixes for one job each: Board Test's optional tools, MangoHud's config, GPU metrics, the sensors driver, the regulator's sensors, the memory map, the journal, the IOMMU, the CPU mitigations and Bluetooth's ERTM. Always installed. |
+| ![](../assets/apps/garbage.webp){ .app-icon } [BC-250 Garbage Remover](garbage.md) | Finds crash dumps, the Trash and caches that fill up, and deletes what you check. |
 
 **Management**: managing what goes with the board.
 
@@ -95,7 +97,6 @@ Development tab opens [Nexus Dashboard for BC-250](../development/dashboard.md).
 
 - Nexus Release Tool
 - Nexus Dependencies for BC-250
-- Nexus Garbage Remover
 - Nexus Installer Tests
 - Nexus Sound Lab
 - Nexus TTS

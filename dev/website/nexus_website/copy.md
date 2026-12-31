@@ -112,6 +112,8 @@ asks before it installs or opens them. Every change is software-only, and you ca
 | cores | Go for 8 cores and 16 threads. It finds bad cores before you make the unlock stick. |
 | acpi | Give the CPU its C-states and frequency scaling, through a persistent ACPI override. |
 | vram | Memory set for your games. It shows what the board runs, sets the VRAM split, GTT and swap, and learns from your games. |
+| flight | The minutes before a crash, on record. One line per second, kept for seven days. |
+| garbage | Free up space. It finds crash dumps, the Trash and full caches, and deletes what you check. |
 | fan | Stay cool under load. A thermal guard warns, cools and shuts down cleanly at a critical temperature. |
 | upscaler | Sharper games with HelixSR, a drop-in upscaler for FSR 3.1 with DLSS-style networks. |
 | ace | Async compute for your games. A patched RADV, built on the board and tested. |

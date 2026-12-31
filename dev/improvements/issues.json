@@ -1,5 +1,5 @@
 {
- "next": 296,
+ "next": 297,
  "apps": [
   {
    "number": 0,
@@ -427,6 +427,12 @@
      "id": 291,
      "text": "Put the link to the website prominently in every README.",
      "note": "Owner, 25-12-2026, asked for a few times before.\n\nIn bc250-bazzite the README has the link in a tip box under the introduction. It is not prominent enough: the owner looked for it and did not see it. The READMEs of bc250-bazzite-suite, ps5-bazzite and ps5-bazzite-suite have no link to a website.\n\nTo check: the README of bc250-windows, and whether each suite's website is online.\n\nA design change: show a picture first.\n\n**Where:** the README of every suite and of every website repository"
+    },
+    {
+     "id": 296,
+     "text": "Flight Recorder and Garbage Remover are apps of the portal, in the new full-screen design.",
+     "copy": true,
+     "note": "Owner, 31-12-2026: Flight Recorder goes to Sustainable and Garbage Remover to System. The pictures of the new design are approved.\n\nNeeded in ps5-bazzite and bc250-windows, each with its own prefix and its own versions of the two apps.\n\n**Files:** `apps/flight/`, `apps/garbage/`, `core/bc250_core/full/cards.py`, `view.py` (`CheckRow`), `glyphs.py` (`power`, `clock`), `design.py` and `popups.py` (the lists), `dev/deps/nexus_deps/system.py`, `docs/apps/flight.md`, `docs/apps/garbage.md`, `tools/installer-tests/flight.sh` and `garbage.sh`.\n\nBuilt in ps5-bazzite on 31-12-2026. Still needed in bc250-windows."
     }
    ]
   },
@@ -1497,7 +1503,7 @@
   },
   {
    "number": 50,
-   "name": "Nexus Flight Recorder",
+   "name": "BC-250 Flight Recorder",
    "description": "Writes down what the board does, one line per second, so the minutes before a fault are there afterward.",
    "issues": [
     {
@@ -1508,7 +1514,7 @@
   },
   {
    "number": 51,
-   "name": "Nexus Garbage Remover",
+   "name": "BC-250 Garbage Remover",
    "description": "Finds the garbage on this machine and deletes the places you check.",
    "issues": [
     {

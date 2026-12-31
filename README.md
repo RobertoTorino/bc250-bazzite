@@ -53,6 +53,7 @@ This list follows the portal's categories.
 - <img src="portal/images/apps/ssd.webp" width="20" height="20" alt=""/> **[BC-250 SSD Check](apps/ssd)**: The health, power cycles and power-on hours of the board's SSDs.
 - <img src="portal/images/apps/overlay.webp" width="20" height="20" alt=""/> **[BC-250 System Overlay](apps/overlay)**: CPU, GPU, refresh rate, fan and temperatures in a small window that stays on top.
 - <img src="portal/images/apps/led.webp" width="20" height="20" alt=""/> **[BC-250 LED Manager](apps/led)**: Sets what the Ethernet port's LEDs show.
+- <img src="portal/images/apps/flight.webp" width="20" height="20" alt=""/> **[BC-250 Flight Recorder](apps/flight)**: What the board does, one line per second, kept for the minutes before a crash or a freeze.
 
 **Graphics**: graphics features for games.
 
@@ -65,6 +66,7 @@ This list follows the portal's categories.
 
 - <img src="portal/images/apps/bios.webp" width="20" height="20" alt=""/> **[BC-250 BIOS Reader](apps/bios)**: The BIOS settings as the setup screen shows them, hidden menus included. Stock or modded BIOS. Read-only.
 - <img src="portal/images/apps/quickfix.webp" width="20" height="20" alt=""/> **[BC-250 Quickfix](apps/quickfix)**: Small quickfixes for one job each. Always installed. The quickfixes cover these:
+- <img src="portal/images/apps/garbage.webp" width="20" height="20" alt=""/> **[BC-250 Garbage Remover](apps/garbage)**: Finds crash dumps, the Trash and caches that fill up, and deletes what you check.
   - Board Test's optional tools
   - MangoHud's config
   - GPU metrics
@@ -105,7 +107,6 @@ The portal's Development tab opens **[Nexus Dashboard for BC-250](dev/dash)**, w
 
 - Nexus Release Tool
 - Nexus Dependencies for BC-250
-- Nexus Garbage Remover
 - Nexus Improvements for BC-250
 - Nexus Installer Tests
 - Nexus Sound Lab

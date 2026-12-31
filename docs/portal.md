@@ -230,7 +230,6 @@ opens them all:
 
 - Nexus Release Tool
 - Nexus Dependencies for BC-250, for the suite's packages and tools on this machine
-- Nexus Garbage Remover, for crash dumps, the Trash and caches
 - Nexus Installer Tests, which runs the installer tests one at a time
 - Nexus Sound Lab, for short sound effects for the windows
 - Nexus TTS, which speaks a text aloud
@@ -576,6 +575,8 @@ Uninstalling an app removes the app. Two things stay on purpose:
 The GPU Manager changes nothing of its own. The governor and its `config.toml` belong to the governor package, which
 stays installed. HelixSR keeps the imported payload (`~/.local/share/bc250-upscaler`). It leaves the games it
 deployed to as they are. So **Remove** each deployment in the app first.
+
+Flight Recorder leaves its recordings in `/var/log/nexus-flight-recorder`.
 
 Settings live in `~/.config/bc250-*`. Results and logs live in `~/.local/share/bc250-*`. Board Test also writes its
 reports to `~/Desktop/bc250-board-test`. Each app's `install.sh --uninstall --purge` removes them. The portal's

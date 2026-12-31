@@ -52,12 +52,14 @@ Every app with its icon and its category.
 | ![](../assets/apps/ssd.webp){ .app-icon } [BC-250 SSD Check](ssd.md) | Sustainable |
 | ![](../assets/apps/overlay.webp){ .app-icon } [BC-250 System Overlay](overlay.md) | Sustainable |
 | ![](../assets/apps/led.webp){ .app-icon } [BC-250 LED Manager](led.md) | Sustainable |
+| ![](../assets/apps/flight.webp){ .app-icon } [BC-250 Flight Recorder](flight.md) | Sustainable |
 | ![](../assets/apps/upscaler.webp){ .app-icon } [BC-250 Upscaler Manager](upscaler.md) | Graphics |
 | ![](../assets/apps/ace.webp){ .app-icon } [BC-250 ACE Queues](ace.md) | Graphics |
 | ![](../assets/apps/mesh.webp){ .app-icon } [BC-250 Mesh Shaders](mesh.md) | Graphics |
 | ![](../assets/apps/benchmark.webp){ .app-icon } [BC-250 Game Benchmark](benchmark.md) | Graphics |
 | ![](../assets/apps/bios.webp){ .app-icon } [BC-250 BIOS Reader](bios.md) | System |
 | ![](../assets/apps/quickfix.webp){ .app-icon } [BC-250 Quickfix](quickfix.md) | System |
+| ![](../assets/apps/garbage.webp){ .app-icon } [BC-250 Garbage Remover](garbage.md) | System |
 | ![](../assets/apps/turing.webp){ .app-icon } [BC-250 Screen Manager](turing.md) | Management |
 | ![](../assets/apps/webcam.webp){ .app-icon } [BC-250 Webcam Manager](webcam.md) | Management |
 | ![](../assets/apps/controller.webp){ .app-icon } [BC-250 Controller Manager](controller.md) | Management |

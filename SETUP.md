@@ -131,12 +131,11 @@ cd ~/Projects/bc250-bazzite
 ./install.sh
 ```
 
-**The development apps' notifications.** Nexus Dependencies for BC-250 and Nexus Garbage Remover send an hourly
-notification once they are installed. Install them from one checkout:
+**The development apps' notifications.** Nexus Dependencies for BC-250 sends an hourly notification once it is
+installed. Install it from one checkout. BC-250 Garbage Remover, from the portal, has one too:
 
 ```bash
 ~/Projects/bc250-bazzite/dev/deps/install.sh
-~/Projects/bc250-bazzite/dev/garbage/install.sh
 ```
 
 **Quickfixes.** Turn on in BC-250 Quickfix what this board needs, for example **Sensors Module** and

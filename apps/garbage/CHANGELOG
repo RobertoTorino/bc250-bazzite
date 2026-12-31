@@ -1,0 +1,72 @@
+Changelog: 31-12-2026 01:57:47
+
+Added. The window has the new full-screen design, for a controller too. Each place is a large row to check or uncheck.
+
+Changelog: 31-12-2026 01:38:59
+
+Added. BC-250 Garbage Remover is an app of the portal. It was Nexus Garbage Remover, a development app that ran from a checkout. It shows its version in the info symbol. Escape and a controller's B close it. Its installer adds the hourly notification, and removes the one of Nexus Garbage Remover.
+
+Changelog: 19-12-2026 04:56:34
+
+Fixed. Claude Code's conversations are not in the list anymore (owner, 19-12-2026). Every row is checked at first, so
+Delete took them along and no old conversation could be continued. A test keeps Claude's folder out of the list. The
+wiki says so.
+
+Changelog: 13-12-2026 06:41:43
+
+Fixed. install.sh makes the checkout's dev venv when there is none (tools/dev-venv.sh), so the installed app
+starts (owner, 13-12-2026). It only printed a note, and the launcher then failed with No venv. When the venv
+cannot be made, the install stops and writes no launcher.
+
+Changelog: 13-12-2026 00:03:23
+
+Added. Five more places are in the list (owner, 13-12-2026): uv's download cache, dnf's cache, VS Code's extension
+downloads, the local CI's cache of each suite and Claude Code's conversations. Claude's memory folders stay and are
+not counted. The wiki names them.
+
+Changelog: 05-12-2026 13:08:00
+
+Fixed. A failure stays red. The red comes from core's nexus.py now, since the suite's red is orange.
+
+Changelog: 04-12-2026 09:39:47
+
+Fixed. The window's header has no icon anymore. The title and the rows under it start at the left edge, as in every
+app of the suite (owner, 04-12-2026).
+
+Changelog: 27-11-2026 05:21:38
+
+Fixed. Emptying the Trash left one small file, so the Trash kept showing with a few hundred bytes. The desktop keeps directorysizes beside the Trash's two folders, its list of the trashed folders' sizes.
+The command deleted only what is inside the two folders. It now deletes that file too and keeps the two folders.
+The desktop writes the file again when it needs it. The wiki shows the new command.
+
+Changelog: 24-11-2026 21:25:57
+
+Fixed. The Trash shows whenever it holds a file, however small. Like every place, it was left out
+under 1 MB, so a Trash of a few files could not be emptied here.
+
+Changelog: 24-11-2026 15:46:27
+
+Fixed. The texts name the dashboard Nexus Dashboard for BC-250, its new name.
+
+Changelog: 22-11-2026 23:04:16
+
+Fixed. The text was rewritten to the writing standard: the README's introduction, which now lists the places, the
+info text, the line after a Delete that did not empty everything, the tooltips of the crash dumps, pip and Homebrew,
+and the help of --remind. No label was renamed and no fact was wrong. Nothing the app does has changed. No test
+changed.
+
+Changelog: 22-11-2026 18:33:23
+
+Fixed. The two boxes and the Delete pill now stand side by side with the row's spacing. They were spread over the width
+of the window. Homebrew's row measured all of ~/.cache/Homebrew, so it came back after every Delete. brew cleanup keeps
+the folders api, bootsnap and tool-selection, and the row now leaves them out. The wiki says so. .checkout-only and
+.gitignore open with their license line. tools/installer-tests/garbage.sh tests install.sh, and test_garbage.py tests
+Homebrew's row.
+
+Changelog: 22-11-2026 15:43:13
+
+Added. Nexus Garbage Remover, a development app. It lists the garbage on this machine: crash dumps, Steam's crash
+reports, the Trash, picture previews, pip's download cache and Homebrew's downloads, each with its size and the
+command that empties it. Delete empties the checked places after it asks, the crash dumps through pkexec. An hourly
+timer sends a notification from 1 GB on, once a day or sooner when it grew by 1 GB. Our tools' own leftovers stay
+with tools/clean_caches.py.

@@ -176,6 +176,14 @@ launchers = ["~/.local/bin/bc250-game-benchmark"]
 name = "BC-250 Game Loader"
 launchers = ["~/.local/bin/bc250-loader"]
 
+[app.flight]
+name = "BC-250 Flight Recorder"
+launchers = ["~/.local/bin/bc250-flight-recorder"]
+
+[app.garbage]
+name = "BC-250 Garbage Remover"
+launchers = ["~/.local/bin/bc250-garbage-remover"]
+
 [[tool]]
 name = "flashrom"
 rpm = "flashrom"
@@ -286,6 +294,16 @@ usage = "Password prompt for installing and removing the boot part."
 owner = "kytyps5"
 need = "required"
 usage = "Password prompt for installing and removing the GPU helper."
+
+[[tool.source]]
+owner = "flight"
+need = "required"
+usage = "Password prompt for installing, starting and stopping the recorder."
+
+[[tool.source]]
+owner = "garbage"
+need = "optional"
+usage = "Password prompt for deleting the crash dumps."
 
 [[tool]]
 name = "umr"
@@ -730,6 +748,11 @@ owner = "vram"
 need = "optional"
 usage = "The fallback to restart the board after a learning step, when systemctl may not."
 
+[[tool.source]]
+owner = "flight"
+need = "optional"
+usage = "Removes the recorder's service when the app is uninstalled."
+
 [[tool]]
 name = "ujust"
 description = "Bazzite's command for its ready-made maintenance tasks (ujust --choose lists them)."
@@ -819,6 +842,16 @@ usage = "Install and remove the CU unlock's boot service, and restart between CU
 owner = "vram"
 need = "required"
 usage = "Turn the recording service on and off, restart systemd-oomd for the memory guard, and turn on the swap file's unit."
+
+[[tool.source]]
+owner = "flight"
+need = "required"
+usage = "Starts and stops the recorder's service, and says whether it runs."
+
+[[tool.source]]
+owner = "garbage"
+need = "optional"
+usage = "Turns on the timer of the hourly check."
 
 [[tool]]
 name = "journalctl"
@@ -920,6 +953,11 @@ anchor = "the-controller-box"
 owner = "vram"
 need = "optional"
 usage = "The notification when a game wants a profile or a change is ready; without it only the window says so."
+
+[[tool.source]]
+owner = "garbage"
+need = "optional"
+usage = "The hourly notification when there is much garbage."
 
 [[tool]]
 name = "radeontop"
@@ -1334,6 +1372,11 @@ usage = "Gives the installed driver's files and the guard service their SELinux 
 owner = "mesh"
 need = "optional"
 usage = "Gives the installed driver's files their SELinux labels."
+
+[[tool.source]]
+owner = "flight"
+need = "optional"
+usage = "Gives the recorder's files their SELinux labels."
 
 [[tool]]
 name = "kscreen-doctor"
@@ -1948,6 +1991,14 @@ specifier = ">=6.11,<7"
 
 [[dependency.source]]
 owner = "loader"
+specifier = ">=6.11,<7"
+
+[[dependency.source]]
+owner = "flight"
+specifier = ">=6.11,<7"
+
+[[dependency.source]]
+owner = "garbage"
 specifier = ">=6.11,<7"
 
 [[dependency]]

@@ -39,7 +39,7 @@ COUNTED = RUNS - WARM_UP                # as history.COUNTED
 STATE = "series.json"                   # in the runs folder
 STEPS = "steps.log"                     # there too: every step of the series, with its time (owner, 21-12-2026)
 STALL = 60                              # s without CPU time for the game: it hung
-PASSWORD_WAIT = 120                     # s for the password that stops Nexus Flight Recorder and the updates
+PASSWORD_WAIT = 120                     # s for the password that stops BC-250 Flight Recorder and the updates
 # Run as root by pkexec: stops the units, waits while the flag file is there and the app runs, starts them again.
 _HELPER = ('f="$1"; p="$2"; shift 2; systemctl stop "$@" || exit 1; '
            'while [ -e "$f" ] && kill -0 "$p" 2>/dev/null; do sleep 2; done; systemctl start "$@"')
@@ -337,7 +337,7 @@ class Series(QObject):
         finally:
             self.machine.stop_keys()
             if self.paused and not self.machine.resume(self.paused):
-                self.said.emit("Nexus Flight Recorder or the updates did not start again. Restart the board.")
+                self.said.emit("BC-250 Flight Recorder or the updates did not start again. Restart the board.")
 
     def _save(self, busy: bool) -> None:
         self.state["busy"] = busy
@@ -373,11 +373,11 @@ class Series(QObject):
         if ready.UPDATES in self.pauses and m.active(ready.UPDATES):    # owner, 20-12-2026: no update during a series
             units.append(ready.UPDATES)
         if units:                                               # owner, 17-12-2026: the recorder is off for the benchmarks
-            self.said.emit("Stopping Nexus Flight Recorder for the series" if units == [board.RECORDER] else
-                           "Pausing Nexus Flight Recorder and the updates for the series" if len(units) > 1 else
+            self.said.emit("Stopping BC-250 Flight Recorder for the series" if units == [board.RECORDER] else
+                           "Pausing BC-250 Flight Recorder and the updates for the series" if len(units) > 1 else
                            "Pausing the updates for the series")
             if not m.pause(units):
-                raise Stopped("Nexus Flight Recorder still runs. Give the password to stop it for the series."
+                raise Stopped("BC-250 Flight Recorder still runs. Give the password to stop it for the series."
                               if board.RECORDER in units else "The updates still run. Give the password to pause them.")
             self.paused = units
             start = m.board()

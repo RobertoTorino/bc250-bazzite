@@ -189,3 +189,13 @@ tile = "portal/images/apps/benchmark.webp"
 category = "gaming"
 icons = ["apps/loader/images/bc250-loader"]
 tile = "portal/images/apps/loader.webp"
+
+[flight]
+category = "sustainable"
+icons = ["apps/flight/images/bc250-flight-recorder"]
+tile = "portal/images/apps/flight.webp"
+
+[garbage]
+category = "system"
+icons = ["apps/garbage/images/bc250-garbage-remover"]
+tile = "portal/images/apps/garbage.webp"

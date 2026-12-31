@@ -271,14 +271,14 @@ Then **Before the benchmark** asks what to close and to pause:
 
 - browsers, launchers and other programs that use more than 200 MB
 - Steam, but not for a game that Steam starts
-- Nexus Flight Recorder, so it takes no CPU time from the game
+- BC-250 Flight Recorder, so it takes no CPU time from the game
 - the updates of Bazzite and Flatpak
 - BC250 Bazzite Suite, the portal, when it is open
 
 The app checks every row. It checks a row for a fair series again at the next series, also when you unchecked it.
 **Start benchmark** closes and pauses what is checked. **Cancel** starts nothing.
 
-Nexus Flight Recorder and the updates need your password, once, at the start. The app stops the recorder's service and
+BC-250 Flight Recorder and the updates need your password, once, at the start. The app stops the recorder's service and
 the timer `uupd.timer`, which updates Bazzite and the Flatpaks once a day. No update starts while the series runs. Both
 start again when the series ends, also when it stops early or the app closes. A restart of the board starts them too.
 To start the updates by hand, run `sudo systemctl start uupd.timer`. The bottom row shows the recorder as **Flight

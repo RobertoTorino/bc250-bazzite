@@ -1,3 +1,7 @@
+Changelog: 31-12-2026 01:40:37
+
+Added. BC-250 Flight Recorder (apps/flight) and BC-250 Garbage Remover (apps/garbage) are apps of the portal. They were the development apps Nexus Flight Recorder and Nexus Garbage Remover in dev/. Each has its own chapter in the wiki.
+
 Changelog: 30-12-2026 23:59:33
 
 Fixed. The Gaming category has a new icon in icons/gaming/, a blue controller with circuits in place of the steel one. Every app of the category has it. Game Loader's own icon was the same picture, so own = true in icons/categories.toml and icons/<key>/ are gone again.

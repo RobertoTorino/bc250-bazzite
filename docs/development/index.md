@@ -34,7 +34,6 @@ dev/<name>/                   the development apps, run from the checkout and ne
                               Dashboard (the door to the others), dev/nrt/ Nexus Release Tool,
                               dev/itests/ Nexus Installer Tests, dev/sounds/ Nexus Sound Lab,
                               dev/deps/ Nexus Dependencies for BC-250, dev/text/ Nexus TTS, dev/studio/ Nexus Remix Studio,
-                              dev/garbage/ Nexus Garbage Remover, dev/flight/ Nexus Flight Recorder,
                               dev/textcheck/ Nexus Text Check for BC-250,
                               dev/improvements/ Nexus Improvements for BC-250
 docs/ mkdocs.yml              this wiki (MkDocs Material)
@@ -261,7 +260,7 @@ Each one serves one tool or one kind of work. Without it, that tool does not run
 | ffmpeg | the video tours, `tools/record-tour.sh` and `tools/record-app-tour.sh` | comes with Bazzite |
 | Nexus TTS's speech engine | the voice of the Portal Tour, `tools/record-tour.sh` | **Set up the speech engine** in [Nexus TTS](dashboard.md#nexus-tts). It needs uv (`brew install uv`) or a Python from 3.10 to 3.13 |
 | Rust, maturin, nasm and the libva headers | BC-250 PS Remote Play's native core, for `cargo test` or `maturin build` on the machine itself | rustup from [rustup.rs](https://rustup.rs), `brew install nasm`, and maturin with pip in the venv |
-| notify-send | the hourly notifications of Nexus Dependencies and Nexus Garbage Remover | comes with Bazzite |
+| notify-send | the hourly notifications of Nexus Dependencies and BC-250 Garbage Remover | comes with Bazzite |
 | setools (`sesearch`, `seinfo`) | reading the SELinux policy on the board, such as which label a file needs | in a distrobox, see below |
 
 The container of `tools/ci-local.sh` has Rust, maturin, nasm and the libva headers, so a CI run needs none of
@@ -293,7 +292,7 @@ for you.
 
 [Nexus Dependencies](dashboard.md#deps) shows every source with a newer version at once: Bazzite's image, the Flatpaks,
 Homebrew's packages, the Rust toolchain, the packages of `.venv-linux` and Prime95's mprime in `~/mprime`. It also
-shows when Nexus Flight Recorder's installed service is not this checkout's.
+shows when BC-250 Flight Recorder's service is from another version than the app.
 **Update** on a card installs that source's updates after it shows the command and asks. Its hourly notification
 says when something is newer.
 
@@ -339,7 +338,7 @@ new version. Make it again after the next start.
 
 ### Keeping it clean
 
-[Nexus Garbage Remover](dashboard.md#garbage-remover) shows what can go from the machine. It lists crash dumps, Steam's
+[BC-250 Garbage Remover](../apps/garbage.md) shows what can go from the machine. It lists crash dumps, Steam's
 crash reports, the Trash and caches that fill up. It deletes what you check, after it asks. Its hourly notification says
 when there is 1 GB or more. Our tools' own leftovers go by themselves. `tools/clean_caches.py` removes them before
 every local CI run.
@@ -780,7 +779,7 @@ as its `AppInfo`.
 | `steam_art` | `draw_icon_art()`, which draws a shortcut's four pictures from an app's icon, in the icon's color | consoles |
 | `processes` | `find(match)` gives a program's processes in `/proc`, without zombies. `end(pids)` sends SIGKILL to them and every process under them, for Exit &lt;emulator&gt; in the game managers. It uses the standard library only |
 | `upstream` | `publish()` / `read_all()`, the updates outside the suite an app can install now, for the portal's tiles. It uses the standard library only | new: helixsr, pcsx2, portal |
-| `full` | The full-screen window in the portal's look. `full.window` has `FullWindow`, which an app fills with its own symbols and contents. `full.view` has the big symbols, the page buttons and the game boxes. `full.glyphs` draws the symbols, `full.design` has the sizes, `full.status` the line under the title and the batteries, `full.popups` the menu and the dialogs at a size to read from the couch, and `full.keys` the controller. BC-250 Game Loader and BC-250 Game Benchmark use it |
+| `full` | The full-screen window in the portal's look. `full.window` has `FullWindow`, which an app fills with its own symbols and contents. `full.view` has the big symbols, the page buttons, the game boxes and the rows to check. `full.cards` has the cards for values. `full.glyphs` draws the symbols, `full.design` has the sizes, `full.status` the line under the title and the batteries, `full.popups` the menu and the dialogs at a size to read from the couch, and `full.keys` the controller. BC-250 Game Loader, BC-250 Game Benchmark, BC-250 Flight Recorder and BC-250 Garbage Remover use it |
 | `sensors` | `Sensors.read()`, `Reading`, `Fan`, `Rail`. `Sensors.read()` gives the board's live values from `/proc` and `/sys` without root. They are the CPU, GPU, the governor's range, VRAM, RAM, temperatures, network, disk and fans. They also include the CPU and GPU rails of the `bc250_vrm` module. `gpu_watts()` gives the power of the chip's graphics part, `gpu_memory()` what the GPU uses and `swap()` the swap | System Overlay. BC-250 Screen Manager and BC-250 Game Benchmark use it too |
 | `nexus` | The development apps' design, with the theme `NEXUS`. It keeps its own red, `RED`, and filled info and refresh symbols. It also holds their header, `header()`, which shows the checkout's last commit and its time in place of a version |
 | `wifi` | The Wi-Fi adapters and whether the running kernel has a driver and firmware for them, `report()`. It uses the standard library only. Run it with `python3 -m bc250_core.wifi` | new: check's test 53 |

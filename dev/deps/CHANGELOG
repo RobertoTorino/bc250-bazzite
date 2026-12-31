@@ -1,3 +1,7 @@
+Changelog: 31-12-2026 01:40:37
+
+Fixed. The card of BC-250 Flight Recorder compares the service's files with the installed app's, not with the checkout's. The catalog has BC-250 Flight Recorder and BC-250 Garbage Remover, and the tools they run.
+
 Changelog: 20-12-2026 22:34:23
 
 Added. The catalog names BC-250 Game Benchmark as a user of vkpeak.

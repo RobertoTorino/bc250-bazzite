@@ -32,6 +32,7 @@ and the journal. [BIOS Reader](apps/bios.md) shows every BIOS setting, hidden me
 [BC-250 System Overlay](apps/overlay.md) shows CPU, GPU, fan and temperatures in a window that stays on top.
 [Screen Manager](apps/turing.md) shows them on a small USB screen.
 [Fan Control](apps/fan.md) guards the board against overheating.
+[Flight Recorder](apps/flight.md) records what the board does, for the minutes before a crash.
 </div>
 <div class="home-card" markdown>
 #### :material-speedometer: Tuning
@@ -63,6 +64,7 @@ They work beside the system Mesa.
 [Controller](apps/controller.md) updates the DualSense's firmware.
 [Bluetooth Manager](apps/btpair.md) pairs your Bluetooth keyboard, mouse and controllers at every boot.
 [SSD Check](apps/ssd.md) checks a drive's health and speed.
+[Garbage Remover](apps/garbage.md) finds crash dumps, the Trash and full caches, and deletes what you check.
 [Password Manager](apps/password.md) makes a random password and keeps it nowhere.
 </div>
 <div class="home-card" markdown>
@@ -130,6 +132,7 @@ Only the apps with an orange triangle on their tile do. These are the apps for:
 - the ACPI override
 - the VRAM split
 - the thermal guard
+- the flight recorder
 - the patched GPU drivers
 
 Most of Quickfix's fixes are marked too. These changes are all software-only, and you can undo them. The portal

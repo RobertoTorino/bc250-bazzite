@@ -12,7 +12,7 @@ from pathlib import Path
 
 CU_MASKS = Path("/etc/bc250-cu-bisect/masks")                     # BC-250 CU Unlock's boot service
 GOVERNOR = Path("/etc/cyan-skillfish-governor-smu/config.toml")     # BC-250 GPU Governor's
-RECORDER = "nexus-flight-recorder.service"                         # Nexus Flight Recorder: off during a series
+RECORDER = "nexus-flight-recorder.service"                         # BC-250 Flight Recorder: off during a series
 _MASKS = re.compile(r"^0x[0-9a-fA-F]{1,2}(,0x[0-9a-fA-F]{1,2}){3}$")
 _MAX = re.compile(r"^\s*max\s*=\s*(\d+)", re.M)
 _MESA = re.compile(r"driverInfo\s*=\s*(Mesa [^\s]+)")
@@ -102,7 +102,7 @@ def system(run=subprocess.run) -> tuple[str, str]:
 
 
 def recorder(run=subprocess.run) -> str:
-    """Nexus Flight Recorder's service: On, Off, or Not installed."""
+    """BC-250 Flight Recorder's service: On, Off, or Not installed."""
     try:
         out = run(["systemctl", "show", RECORDER, "--property=LoadState,ActiveState"], capture_output=True, text=True,
                   timeout=20).stdout
