@@ -142,16 +142,14 @@ run, such as pytest's cache in an app's folder. An installer copies an app's fol
 folder changes during the copy. On GitHub each job has its own checkout as well.
 
 One run goes at a time on a computer, because two runs would share the venvs and the logs. A second run says that
-another run is going, and waits until it ends. That holds for a run from a terminal and for Nexus Release Tool's
-Push. Jobs with the same requirements share a venv, and they install into it one after the other.
+another run is going, and waits until it ends. Jobs with the same requirements share a venv, and they install into it one after the other.
 
 Within a run, several jobs go at a time. Their number is half the cores. It is lower when the free memory is short,
 with one job per 1.5 GB. It is never under two. You can set the number yourself with `--workers N`. A job that
 compiles, such as `native` with cargo, is the exception. It runs after the others, alone, since its compilers need
 the computer's memory for themselves.
 
-The push commands Nexus Release Tool shows run it first (`tools/ci-local.sh && git push`). So nothing is pushed when
-a job fails.
+Nexus Release Tool's Push does not run it. Run it yourself when you want to know before a push whether CI will pass.
 
 Before each run, `tools/clean_caches.py` removes what earlier runs and tests left on the computer:
 

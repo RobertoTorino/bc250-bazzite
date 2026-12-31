@@ -102,7 +102,7 @@ The left edge of a pill says where its step stands:
 - A step that waits for you is not blue. Finished stays gray until it turns green.
 
 Hover over a pill to read its step's line. The line says what there is to do. While a command runs, the line says
-what runs. For example, **Push them** first runs CI's jobs of what you changed here, then pushes. The step is done
+what runs. For example, **Push them** says that `git push` runs. The step is done
 when its command ends. Its output is on the Commands tab. Only a lit pill does anything. So you never need a command
 or another tab. The round **i** at the right end of the header explains the release tab. Every other tab explains
 itself behind the round **i** in its first row. Click it to read the whole explanation.
@@ -124,11 +124,9 @@ The numbered list below follows the release's ten steps. The step **CI passes** 
 
     On a yes, it writes the version with its CHANGELOG entry, then commits. A no leaves the commit where it is.
 3. **Push them** (**Push**): first, the commits from GitHub that this checkout lacks come in under your commits
-   (`git pull --rebase --autostash`). An example is the last release's `Pin ...` commit. Then CI's jobs run here
-   first (`tools/ci-local.sh`). GitHub knows nothing of this push yet. While the jobs run, two lines count the jobs
-   done and name a job that failed. These are the step's line and the ticker under the steps' pills. When a job
-   fails, nothing is pushed and the step turns red. It shows the job's name and where its log is. Fix it, then commit
-   and push. When the failure was no fault of the code, push again.
+   (`git pull --rebase --autostash`). An example is the last release's `Pin ...` commit. Then `git push` runs.
+   CI's jobs run on GitHub only, in the next step. To run them on this computer first, run `tools/ci-local.sh`
+   yourself before Push.
    Sometimes GitHub's servers fail during the push. Git then shows a line such as
    `! [remote rejected] main -> main (fatal error in commit_refs_rules)`. The step then says the fault is GitHub's.
    [githubstatus.com](https://www.githubstatus.com) may report it only minutes later. Wait a few minutes, then push
@@ -350,7 +348,8 @@ GitHub build looks at these times:
 - every 10 seconds after a push, until GitHub has started its runs, a few seconds after the push
 - every 5 minutes otherwise
 
-**Refresh** looks at once. Its pill reads *Refreshing…* while it reads the checkout and GitHub's runs. That takes a
+**Refresh** looks at once. When the window opens, its pill reads *Reading…* until the checkout is read, and no step can be pressed
+before that. After a click, the pill reads *Refreshing…* while it reads the checkout and GitHub's runs. That takes a
 second or two. Then it reads *Refreshed* with the time. When a run it saw running finishes, a desktop notification
 says whether it passed. It needs no GitHub token. Answers that did not change do not count against GitHub's limit of
 60 requests an hour.

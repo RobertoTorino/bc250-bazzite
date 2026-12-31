@@ -1600,8 +1600,8 @@
     },
     {
      "id": 289,
-     "text": "Ask the owner whether Push drops the local CI run and the build pill looks every 5 s, as in bc250-windows.",
-     "note": "Found by the check of issue 178, 22-12-2026.\n\nbc250-bazzite: `push_command()` in `dev/nrt/nexus_release_tool/plan.py` runs `tools/ci-local.sh` before `git push`. `flow.py`, `release_page.py` and `main_window.py` show the local CI. `BUILD_BUSY_MS` is 15 s.\n\nbc250-windows: since 15-12-2026 Push is the pull and `git push` only. The owner changed it after a release took 25 minutes. All that showed the local CI went with it. `BUILD_BUSY_MS` is 5 s. The root CHANGELOG names both among the changes of the owner that stay. `tools/ci-local.sh` itself is still there.\n\nAsk the owner first whether bc250-bazzite follows. No entry there says why it kept the local CI. A look every 5 s falls under the rule on CPU load. Then make the same removal in the four files and set the value.\n\nChanges what a person sees: show a picture first.\n\n**Copy from:** `dev/nrt/nexus_release_tool/plan.py`, `dev/nrt/nexus_release_tool/flow.py`, `dev/nrt/nexus_release_tool/release_page.py`, `dev/nrt/nexus_release_tool/main_window.py`, `dev/nrt/tests/test_flow.py`, `dev/nrt/tests/test_plan.py` in bc250-windows.\n\nTwin of issue 245 of bc250-windows."
+     "text": "Ask the owner whether the build pill looks every 5 s, as in bc250-windows.",
+     "note": "Found by the check of issue 178, 22-12-2026.\n\nDone, 31-12-2026: Push no longer runs `tools/ci-local.sh` before `git push`, as in bc250-windows. The owner decided it for bc250-bazzite and ps5-bazzite.\n\nStill open: `BUILD_BUSY_MS` in `dev/nrt/nexus_release_tool/main_window.py` is 15 s here and 5 s in bc250-windows. A look every 5 s falls under the rule on CPU load. Ask the owner first whether bc250-bazzite follows."
     },
     {
      "id": 290,
