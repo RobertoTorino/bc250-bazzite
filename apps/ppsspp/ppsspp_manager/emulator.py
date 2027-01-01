@@ -28,11 +28,11 @@ from bc250_core.updates import Fetch, ReleaseInfo, github_fetch
 
 from . import APP_ID, __version__
 
-VERSION = "2.0.1"
+VERSION = "2.0.2"
 TAG = f"v{VERSION}"
 ASSET = f"PPSSPP-{TAG}-anylinux-x86_64.AppImage"
-SHA256 = "410bb04b598ff084a469d9cd77885c1c03f190510e9b6875e6a4d9fecc534a78"
-SIZE = 61146883                         # bytes of the AppImage
+SHA256 = "39c8fbfa9f36794d92f674213e02c5c5ba3a3accab1cb72c6c7c1eb4f2887298"
+SIZE = 61331557                         # bytes of the AppImage
 SIZE_MB = round(SIZE / (1 << 20))       # for the question before downloading
 MEMBER = "ppsspp.AppImage"              # the name it is installed under, the same for every version
 REPO = "hrydgard/ppsspp"
@@ -88,7 +88,7 @@ def sha256(path: Path) -> str:
 
 def tested() -> Build:
     """The build this version of the app was tried with."""
-    return Build(VERSION, TAG, "2026-12-16", builds.RELEASE, URL, ASSET, SHA256, SIZE, RELEASE_PAGE)
+    return Build(VERSION, TAG, "2026-12-22", builds.RELEASE, URL, ASSET, SHA256, SIZE, RELEASE_PAGE)
 
 
 def install(home: Path, fetch: Download = download, progress: Progress | None = None) -> str:

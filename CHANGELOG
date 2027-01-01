@@ -1,3 +1,7 @@
+Changelog: 31-12-2026 10:25:07
+
+Fixed. The release check in CLAUDE.md no longer names To copy in Nexus Improvements. The owner removed that rule.
+
 Changelog: 31-12-2026 06:26:30
 
 Fixed. tools/move_pin.py cannot hang on gpg anymore when it checks FFmpeg's signature. It starts no gpg-agent, and stops after 60 seconds without an answer.
