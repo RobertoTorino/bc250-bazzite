@@ -1,3 +1,7 @@
+Changelog: 02-01-2027 00:14:37
+
+Release 8.19.0.
+
 Changelog: 01-01-2027 20:04:41
 
 Added. Install puts in Xenia Canary build 24563c9, where it put in build 1f42b6c. Not tried on a board yet.

@@ -396,8 +396,8 @@ launch = [["Open", "~/.local/bin/bc250-console-linkb"]]
 [apps.shadps4]
 name = "BC-250 shadPS4 Manager"
 summary = "PS4 games with the shadPS4 emulator. It sets up a tested shadPS4 release, finds your games or unpacks them from .pkg files, and adds them to Steam."
-tag = "bc250-shadps4-v10.18.1"
-sha256 = "94a903771122f58b4118603565b23c383de019cee27fb977f8dcccab8a975fca"
+tag = "bc250-shadps4-v10.19.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -436,8 +436,8 @@ launch = [["Open", "~/.local/bin/bc250-playstation-quiz"]]
 [apps.ppsspp]
 name = "BC-250 PPSSPP Manager"
 summary = "PSP games with the PPSSPP emulator. It sets up a tested PPSSPP release, finds your games and adds them to Steam."
-tag = "bc250-ppsspp-v8.14.1"
-sha256 = "5c8b6935e9389b116c08cba2c7f336ac24622345c6aec120074dfee2077f35ed"
+tag = "bc250-ppsspp-v8.15.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -449,8 +449,8 @@ launch = [["Open", "~/.local/bin/bc250-ppsspp-manager"]]
 [apps.pcsx2]
 name = "BC-250 PCSX2 Manager"
 summary = "PS2 games with the PCSX2 emulator. It sets up a tested PCSX2 release and your PS2 BIOS, finds your games and adds them to Steam."
-tag = "bc250-pcsx2-v10.20.1"
-sha256 = "51148701d94b02f7be2ea7334ac29e3cc4cc9ce85c1bef36bc4a45ce6f3973cc"
+tag = "bc250-pcsx2-v10.21.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -462,8 +462,8 @@ launch = [["Open", "~/.local/bin/bc250-pcsx2-manager"]]
 [apps.vita3k]
 name = "BC-250 Vita3K Manager"
 summary = "PS Vita games with the Vita3K emulator. It sets up a tested Vita3K build and the firmware, installs your games through it and adds them to Steam."
-tag = "bc250-vita3k-v8.21.1"
-sha256 = "23e916b79b874199d8da7325ed5287207a7d5096d2c2c8f0a087d4d266f4b902"
+tag = "bc250-vita3k-v8.22.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
@@ -475,8 +475,8 @@ launch = [["Open", "~/.local/bin/bc250-vita3k-manager"]]
 [apps.xenia]
 name = "BC-250 Xenia Manager"
 summary = "XBOX 360 games with the Xenia emulator, which is experimental on Linux. It sets up a tested Xenia build, finds your games and adds them to Steam."
-tag = "bc250-xenia-v8.18.1"
-sha256 = "ebd11209f92e936c7160ccdbef60e68e7ffe0c40eb73cf86043a978c6198f358"
+tag = "bc250-xenia-v8.19.0"
+sha256 = ""
 required = false
 changes_board = false
 category = "gaming"
